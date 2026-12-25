@@ -1,6 +1,6 @@
 // The feeds: every look as people will meet it. Pieces come from campaign/looks (pieces.js draws them, shot.mjs exports them).
 import { LOOKS } from '../campaign/looks/looks.js?r=3';
-import { PIECES, SIZE } from '../campaign/looks/pieces.js?r=3';
+import { PIECES, SIZE } from '../campaign/looks/pieces.js?r=5';
 import { THRILLS, BY } from '../campaign/looks/codes.js?r=1';
 import { pattern } from '../campaign/looks/shape.js?r=1';
 const O = '../campaign/looks/out/', T = '../campaign/looks/t/', $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -21,7 +21,7 @@ const PARK = [['tnt-tents', 'Eight tents, eight patterns', 1], ['tnt-gate', 'The
 // the ten-slide swipe post, and the films made from a look
 const swipe = (l) => { const p = of(l.id, 'slide'); if (!p.length) return ''; const a = esc(JSON.stringify(p.map((q, i) => [String(i + 1), O + q.id + '.jpg'])));
   return `<div class="swp"><h3 class="sub">Swipe post <span>Ten slides. One track runs behind them all, so people keep going.</span></h3><div class="swp-r" tabindex="0" aria-label="The ten slides, side by side">${p.map((q, i) => `<a href="${O + q.id}.jpg" data-view="${O + q.id}.jpg" data-w="Swipe post" data-t="Pick your thrill" data-l="Slide ${i + 1} of ${p.length}" data-a="${a}">${pic(q, `Slide ${i + 1}`)}</a>`).join('')}</div></div>`; };
-const FILMS = { mon: ['giants', 'Eight giants', 'Eleven seconds: every giant stands up on the beat, its word behind it.'], line: ['one-line', 'One line', 'Eleven seconds: the ribbon draws seven to one, then lets go down the hill.'] };
+const FILMS = { mon: ['giants', 'Eight giants', 'Eleven seconds: every giant stands up on the beat, its word behind it.'], line: ['one-line', 'One line', 'Eleven seconds: the ribbon draws seven to one, then lets go down the hill.'], pat: ['patterns', 'Find your pattern', 'Eleven seconds: each pattern fills the screen, breaks up and stays on the crowd.'] };
 const films = (l) => { const f = FILMS[l.id]; if (!f) return ''; const M = `../motion/out/${f[0]}-`;
   return `<div class="flm"><div class="flm-t"><h3 class="sub">Film</h3><p class="t-poster">${f[1]}</p><p>${f[2]} With its own sound. For Reels, Story ads and the feed.</p></div>${[['story', 1080, 1920, 'Reel and Story'], ['feed', 1080, 1350, 'Feed 4:5']].map(([k, w, h, n]) => `<a class="fv ${k}" href="${M + k}.mp4" data-view="${M + k}.jpg" data-video="${M + k}.mp4" data-w="Film" data-t="${f[1]}" data-l="${n}"><video muted loop playsinline preload="none" poster="${M + k}.jpg" data-src="${M + k}.mp4" width="${w}" height="${h}"></video><span>Play with sound</span></a>`).join('')}</div>`; };
 

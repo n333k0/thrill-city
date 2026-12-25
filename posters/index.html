@@ -25,6 +25,7 @@
 @media (max-width: 760px) { .fg, .fg.six, .fg.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sw3 { grid-template-columns: minmax(0, 1fr); } .p-idx { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; } .p-idx a { flex: none; } .face { flex: 1 0 100%; justify-content: center; } .face > span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fg img { transition: none; } }
   .swp-r { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(220px, 21vw, 380px); overflow-x: auto; border-radius: 12px; margin-bottom: clamp(24px, 3vw, 56px); scrollbar-color: rgba(255, 244, 226, .4) transparent; } .swp-r a, .swp-r img { display: block; width: 100%; height: auto; }
+@media (max-width: 700px) { #lk { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; } #lk button { padding-left: 9px; padding-right: 9px; font-size: 13px; } }
 </style>
 </head>
 <body class="tc">
@@ -41,7 +42,7 @@
 import { SETS, FACES } from './posters.js?r=2';
 import { SWIPES } from './swipe.js?r=1';
 import { LOOKS } from '../campaign/looks/looks.js?r=3';
-import { PIECES } from '../campaign/looks/pieces.js?r=3';
+import { PIECES } from '../campaign/looks/pieces.js?r=5';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;'), $ = (i) => document.getElementById(i);
 // the flyers that sell, one per moment (they come from the flyer studio, campaign/): [file, title, what it is for, sizes besides the post]
 const SALE = [['p-loop', 'Presale', 'The lead presale flyer: the neon loop.'], ['p-marq', 'Presale', 'Los Angeles as the headline.'], ['p-hold', 'Presale', 'Hold tight, the chrome hand.'], ['o-live', 'Presale is live', 'The morning presale opens.'], ['o-24', '24 hours left', 'The last day of presale.'], ['o-tier', 'Tier 1 is gone', 'When the first price sells out.'], ['o-sale', 'On sale now', 'When tickets open to everyone.'], ['o-low', 'Last tickets', 'The last week.'], ['o-out', 'Sold out', 'Thanks people and keeps the list open.'], ['l-az', 'Lineup, A to Z', 'Placeholder names. For one day or two.', '-1day'], ['l-marq', 'Lineup, big names first', 'Placeholder names. For one day or two.', '-1day'], ['l-stg', 'Lineup by stage', 'Placeholder names. For one day or two.', '-1day']];
@@ -72,6 +73,6 @@ const h = location.hash.slice(1); if (h) { const el = $(h); el?.scrollIntoView({
 </script>
 <script>document.fonts.ready.then(() => document.documentElement.classList.add('ready'));</script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=8"></script>
+<script type="module" src="../brand/nav.js?r=9"></script>
 </body>
 </html>

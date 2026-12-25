@@ -346,6 +346,43 @@
   "group": "scene"
  },
  {
+  "id": "patterns",
+  "name": "Find your pattern",
+  "kind": "Edit",
+  "line": "Each thrill’s pattern fills the screen, breaks up cell by cell and stays on the dancers, as if a projector had found them. It ends on the whole crowd and the button.",
+  "how": "ChatGPT pictures, with the patterns, light and cuts made in code",
+  "sound": "Own sound: the 124 bpm groove, a run of clicks as the pattern breaks up and a drop on the logo.",
+  "live": "patterns/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/patterns-story.mp4",
+    "poster": "out/patterns-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 10.6,
+    "mb": 5.2,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/patterns-feed.mp4",
+    "poster": "out/patterns-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 10.6,
+    "mb": 3.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sell"
+ },
+ {
   "id": "giants",
   "name": "Eight giants",
   "kind": "Drawn film",

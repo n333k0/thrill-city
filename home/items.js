@@ -39,10 +39,10 @@ export const GROUPS = [
   { id: 'social', name: 'Social', h: 'social/plan.html', line: 'A six-week plan and eight looks, each with its feed, Stories and ads.', job: 'Fills the account until presale opens, then sells.', pics: ['campaign/looks/t/mon-scream.webp', 'campaign/looks/t/pat-lit-climb.webp'], items: [
     { id: 'plan', name: 'Six-week plan', line: 'What to post, in what order.', h: 'social/plan.html' },
     { id: 'kit', name: 'The pieces', line: 'Carousels, Stories, countdowns and templates.', h: 'social/' },
-    { id: 'feeds', name: 'The feeds', line: 'Eight looks as people will meet them: profile, Stories, ads, a ten-slide swipe post and two films.', h: 'social/feeds.html' },
+    { id: 'feeds', name: 'The feeds', line: 'Eight looks as people will meet them: profile, Stories, ads, a ten-slide swipe post and three films.', h: 'social/feeds.html' },
     { id: 'feed', name: 'Take my hand posts', line: 'Twelve posts with captions.', h: 'hand/feed.html' },
   ] },
-  { id: 'films', name: 'Films', h: 'motion/', line: 'Short vertical films for Reels, Stories and paid ads.', job: 'Stops the scroll and ends on the sign-up.', pics: ['motion/out/after-dark-feed.jpg', 'motion/out/giants-feed.jpg'], items: [
+  { id: 'films', name: 'Films', h: 'motion/', line: 'Short vertical films for Reels, Stories and paid ads.', job: 'Stops the scroll and ends on the sign-up.', pics: ['motion/out/patterns-feed.jpg', 'motion/out/giants-feed.jpg'], items: [
     { id: 'loops', name: 'Logo loops', line: 'The sign lighting up, for screens and profiles.', h: 'loops/' },
   ] },
   { id: 'pictures', name: 'Pictures', h: 'pictures/', line: 'Every picture in one place, clean, without words or logo.', job: 'The material for any new flyer, page, screen or print.', pics: ['pictures/all/t/panther.webp', 'pictures/all/t/run.webp', 'pictures/all/t/big-loop.webp', 'pictures/all/t/lit-spin.webp'], items: [] },

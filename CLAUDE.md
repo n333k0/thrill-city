@@ -14,8 +14,8 @@ Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are t
 - Link thumbnails: one row per page in `home/og.py`, which also writes the tags.
 - Local address: `python3 -m http.server 8766` in the folder above, then `http://localhost:8766/thrill-city/`. The scripts use it.
 - `flyers/`, `pictures/first.html`, `pictures/out/`, `pictures/plates/` are the first rounds. Kept, not linked from the front page.
-- New film: add it to `motion/films.json` by hand (`motion/build-index.py` would drop the ones added later). Flat drawn films use `motion/shared/flat.js`, see `motion/giants/` and `motion/one-line/`.
-- `hand`, `park`, `midway`, `front-row` came from the owner's Codex work (originals in `~/Developer/thrill-city` on the owner's computer).
+- New film: add it to `motion/films.json` by hand (`motion/build-index.py` would drop the ones added later). Flat drawn films use `motion/shared/flat.js`, see `motion/giants/` and `motion/one-line/`; `motion/patterns/` does the same over pictures.
+- `hand`, `park`, `midway`, `front-row` came from the owner's Codex work (originals in `~/Developer/RASA/sources/thrill-city` on the owner’s computer).
 
 ## Look
 - One logo only: `brand/logo/thrill-city.png`, in its own colours, always on dark. Never recoloured, redrawn, flattened or set as text. On every page, same treatment: plain, about 50 px high in a bar, never in a box. If the picture is light, darken the picture.
