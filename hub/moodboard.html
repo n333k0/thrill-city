@@ -8,7 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../brand/brand.css">
 <link rel="stylesheet" href="../brand/type2.css">
-<link rel="stylesheet" href="page.css?r=2">
+<link rel="stylesheet" href="page.css?r=3">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: var(--ink); color: var(--cream); }
@@ -77,6 +77,6 @@ if (tall) { b.classList.add('tall');
 Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; }))]).then(() => document.documentElement.classList.add('ready'));
 </script>
 <script type="module" src="page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=6"></script>
+<script type="module" src="../brand/nav.js?r=7"></script>
 </body>
 </html>

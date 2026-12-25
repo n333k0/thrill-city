@@ -31,13 +31,15 @@ export const GROUPS = [
     { id: 'emails', sec: 'after', name: 'Three emails', line: 'You are on the list, presale is open, the lineup is here.', job: 'Brings the sign-ups back on the day tickets open.', h: 'email/' },
     { id: 'bio', sec: 'after', name: 'Link in bio', line: 'Every link from the Instagram profile, with the sign-up first.', job: 'Turns a profile visit into a sign-up.', h: 'bio/' },
   ] },
-  { id: 'flyers', name: 'Flyers', h: 'posters/', line: 'More than eighty designs, as posts and Stories, in three typefaces.', job: 'Ready to post. Tap one to see it whole and download it.', pics: ['posters/t/c-p-loop-feed.webp', 'posters/t/plus-one-anton-feed.webp'], items: [
+  { id: 'flyers', name: 'Flyers', h: 'posters/', line: 'The sale step by step, eight graphic looks and the picture posters.', job: 'Ready to post. Tap one to see it whole and download it.', pics: ['posters/t/c-p-loop-feed.webp', 'posters/t/plus-one-anton-feed.webp'], items: [
     { id: 'studio', name: 'Flyer studio', line: 'Change the words, the date and the picture, then save it.', h: 'campaign/?set=presale' },
+    { id: 'maker', name: 'Shape maker', line: 'Pick a thrill, shuffle, save. Makes new tracks, lights and patterns.', h: 'campaign/looks/' },
     { id: 'flyers-first', name: 'First versions', line: 'Where the flyers started.', h: 'posters/first.html' },
   ] },
-  { id: 'social', name: 'Social', h: 'social/plan.html', line: 'Six weeks of Instagram: what goes out each day, with its caption.', job: 'Fills the account until presale opens, then sells.', pics: ['hand/feed/01a.webp', 'hand/feed/10a.webp'], items: [
+  { id: 'social', name: 'Social', h: 'social/plan.html', line: 'A six-week plan and eight looks, each with its feed, Stories and ads.', job: 'Fills the account until presale opens, then sells.', pics: ['campaign/looks/t/mon-scream.webp', 'campaign/looks/t/pat-spin.webp'], items: [
     { id: 'plan', name: 'Six-week plan', line: 'What to post, in what order.', h: 'social/plan.html' },
     { id: 'kit', name: 'The pieces', line: 'Carousels, Stories, countdowns and templates.', h: 'social/' },
+    { id: 'feeds', name: 'The feeds', line: 'Eight looks as people will meet them: profile, Stories and ads.', h: 'social/feeds.html' },
     { id: 'feed', name: 'Take my hand posts', line: 'Twelve posts with captions.', h: 'hand/feed.html' },
   ] },
   { id: 'films', name: 'Films', h: 'motion/', line: 'Short vertical films for Reels, Stories and paid ads.', job: 'Stops the scroll and ends on the sign-up.', pics: ['motion/out/after-dark-feed.jpg', 'motion/out/snake-feed.jpg'], items: [

@@ -1,0 +1,5 @@
+// node campaign/looks/shot.mjs [filter] : a JPG of every piece whose id matches, in campaign/looks/out/. PAR=2 by default.
+import { PIECES, SIZE } from './pieces.js'; import { spawnSync, spawn } from 'node:child_process'; import { writeFileSync, mkdirSync } from 'node:fs'; import { tmpdir } from 'node:os';
+const f = new RegExp(process.argv[2] || '.'), L = PIECES.filter((p) => f.test(p.id)), dir = new URL('./out/', import.meta.url).pathname; mkdirSync(dir, { recursive: true });
+const N = +(process.env.PAR || 2), B = process.env.BASE || 'http://localhost:8766/thrill-city/'; const jobs = L.map((p) => { const [w, h] = SIZE[p.fmt || 'post']; return { url: `${B}campaign/looks/piece.html?id=${p.id}`, w, h, out: `${dir}${p.id}.jpg`, wait: 120, q: 88 }; });
+await Promise.all(Array.from({ length: N }, (_, i) => { const j = jobs.filter((_, k) => k % N === i); if (!j.length) return; const p = `${tmpdir()}/looks-${process.pid}-${i}.json`; writeFileSync(p, JSON.stringify(j)); return new Promise((r) => spawn('node', [new URL('../../tools/batch.mjs', import.meta.url).pathname, p], { stdio: 'inherit' }).on('exit', r)); }));

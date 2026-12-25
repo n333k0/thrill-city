@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../brand/brand.css?r=2">
 <link rel="stylesheet" href="../brand/type2.css">
-<link rel="stylesheet" href="../hub/page.css?r=2">
+<link rel="stylesheet" href="../hub/page.css?r=3">
 <style>
 .w { columns: 5; column-gap: var(--gap); } .w a { display: block; break-inside: avoid; margin-bottom: var(--gap); border-radius: 12px; overflow: hidden; background: var(--fill); }
 .w img { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.2,.8,.2,1); } .w a:hover img { transform: scale(1.03); }
@@ -32,17 +32,17 @@
 <main id="pics"></main>
 <footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. Nothing here is announced. The 2027 date, venue, lineup and prices are to be confirmed.</p></footer>
 <script type="module">
-import { GROUPS } from './list.js?r=1';
+import { GROUPS } from './list.js?r=2';
 import { ALL } from '../posters/posters.js?r=2';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 document.getElementById('idx').innerHTML = GROUPS.map((g) => `<a href="#${g.id}"><b>${g.items.length}</b>${g.name}</a>`).join('');
 document.getElementById('pics').innerHTML = GROUPS.map((g, k) => `<section class="p-sec ${g.id}" id="${g.id}"><header class="p-h"><span class="p-n" aria-hidden="true">${k + 1}</span><div><h2 class="t-wide">${g.name}</h2><p>${g.line}</p><p class="use">${g.use}</p></div></header>
-  <div class="w">${g.items.map(([id, name, w, h, x]) => { const f = `all/${id}.${x}`, p = ALL.find((q) => q.pic === id), a = [['Download', f]]; if (p) a.push(['See its flyer', `../posters/#${p.id}`]);
+  <div class="w">${g.items.map(([id, name, w, h, x, cut]) => { const f = `all/${id}.${x}`, p = ALL.find((q) => q.pic === id), a = [['Download', f]]; if (cut) a.push(['Download cut-out', `all/${id}-cut.webp`]); if (p) a.push(['See its flyer', `../posters/#${p.id}`]);
     return `<a id="${id}" href="${f}" data-view="${f}" data-w="${g.name}" data-t="${esc(name)}" data-l="${w} × ${h} pixels" data-a="${esc(JSON.stringify(a))}"><img loading="lazy" src="all/t/${id}.webp" width="${w}" height="${h}" alt="${esc(name)}"></a>`; }).join('')}</div></section>`).join('');
 const h = location.hash.slice(1); if (h) { const el = document.getElementById(h); el?.scrollIntoView({ block: 'center' }); if (el?.dataset.view) addEventListener('load', () => setTimeout(() => el.click(), 60)); }
 </script>
 <script>document.fonts.ready.then(() => document.documentElement.classList.add('ready'));</script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=6"></script>
+<script type="module" src="../brand/nav.js?r=7"></script>
 </body>
 </html>

@@ -23,6 +23,8 @@ P = [
  ('lab/snake/index.html','Infinity snake','A figure-eight track with emerald scales.','snake','Infinity|snake','lab-snake'),
  ('social/index.html','Social','Carousels, Stories, countdowns and templates.','couple','Social','social'),
  ('social/plan.html','Six-week plan','Six weeks of Instagram: what goes out each day, with its caption.','front-seat','Six-week|plan','plan'),
+ ('social/feeds.html','The feeds','Eight looks for Instagram, each one as a profile, Stories and ads.','mon-city','The|feeds','feeds'),
+ ('campaign/looks/index.html','Shape maker','Pick a thrill, shuffle, save. Tracks, lights and patterns for the campaign.','mon-loop','Shape|maker','maker'),
  ('hand/feed.html','Take my hand posts','Twelve posts with captions, in the order they go out.','swing-hands','Twelve|posts','hand-feed'),
  ('hand/index.html','Take my hand','A campaign site about going with someone.','run','Take my|hand','hand'),
  ('campaign/index.html','Flyer studio','Change the words, the date and the picture, then save the flyer.','grip','Flyer|studio','studio'),

@@ -111,7 +111,7 @@ html:has(body.tc) { background: #07060d; scroll-behavior: smooth; scroll-padding
   .p-hero h1 { font-size: clamp(40px, var(--hp, 20vw), 160px); }
   .p-stick { padding: 6px var(--gx); gap: 4px; }
   .p-tabs { flex: 1 0 100%; } .p-tabs a { flex: 1; min-height: 44px; padding: 0 8px; font-size: 19px; }
-  .p-h { grid-template-columns: auto minmax(0, 1fr); align-items: center; } .p-h .p-btn { grid-column: 1 / -1; justify-self: start; }
+  .p-h { grid-template-columns: auto minmax(0, 1fr); align-items: center; } .p-h .p-btn, .p-h > .p-row { grid-column: 1 / -1; justify-self: start; }
   .p-set { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 14px; justify-items: stretch; }
   .p-set .seg { justify-content: space-between; } .p-set .seg .sw button { padding: 0 12px; }
   .p-set .plain { justify-self: center; }

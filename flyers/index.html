@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@200;300;400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../brand/type2.css">
-<link rel="stylesheet" href="../hub/page.css?r=2">
+<link rel="stylesheet" href="../hub/page.css?r=3">
 <style>
   :root { --mono: 'JetBrains Mono', monospace; --disp: 'Montserrat', sans-serif; --serif: 'Instrument Serif', serif; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -149,6 +149,6 @@ document.fonts.ready.then(() => Promise.all([...document.images].map((im) => im.
 fetch('../brand/logo/rasa-logo.svg').then((r) => r.text()).then((t) => { const d = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement; const sym = document.getElementById('rasa'); [...d.childNodes].forEach((n) => sym.appendChild(document.importNode(n, true))); document.querySelectorAll('.rasa').forEach((s) => (s.style.color = '#fff')); });
 </script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=6"></script>
+<script type="module" src="../brand/nav.js?r=7"></script>
 </body>
 </html>

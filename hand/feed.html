@@ -93,6 +93,6 @@ document.querySelectorAll('.copy').forEach((b) => b.addEventListener('click', as
   try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { const r = document.createRange(); r.selectNodeContents(b.closest('.cap').querySelector('.txt')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected: press copy'; }
   setTimeout(() => (b.textContent = 'Copy caption'), 2000); }));
 </script>
-<script type="module" src="../brand/nav.js?r=6"></script>
+<script type="module" src="../brand/nav.js?r=7"></script>
 </body>
 </html>
