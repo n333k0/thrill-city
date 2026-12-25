@@ -20,6 +20,7 @@ Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are t
 - Type: Anton (condensed) for every headline, on sites, flyers, emails and films. Archivo wide for section names, Archivo for text. Instrument Serif is only an option, shown on the Brand page and in the flyers switch. Tokens: `--head` in `brand/brand.css`.
 - Every piece says what it is and what it does for the sale. The client reads it alone.
 - Flyers: the headline sits centred between the logo and the button.
+- Centred headlines fill their width, measured per word. Pages: `brand/fit.js` (loaded by `brand/nav.js`; tune with `data-fit`). Flyers: `fitHeads()` in `campaign/studio.js`. Social: `fit()` in `social/kit.js`. Reels: `serif()` in `loops/js/reel.js`. Never type a fixed size for a new headline.
 - Words are set in code, never drawn by an image model.
 
 ## Facts

@@ -11,6 +11,8 @@
   /* words: drawn by the same clock as the picture (film.js sets transform and visibility), never faded */
   .w { position: absolute; left: 0; right: 0; margin: 0; text-align: center; white-space: nowrap; color: var(--cream); visibility: hidden; will-change: transform; }
   .cmd { font: 400 calc(var(--u) * var(--cmd)) / 1 var(--head); text-transform: uppercase; letter-spacing: 0; text-shadow: 0 calc(var(--u) * 0.4) calc(var(--u) * 2.4) rgba(7, 6, 13, 0.55); }
+  /* two short words: set bigger, so they fill the frame like Hold tight does */
+  #w-let { font-size: calc(var(--u) * var(--let)); line-height: 1; }
   .cta span { display: inline-flex; align-items: center; gap: calc(var(--u) * var(--cta) * 0.7); background: var(--cream); color: var(--ink);
     font: 700 calc(var(--u) * var(--cta)) / 1 var(--caps); letter-spacing: 0.17em; text-transform: uppercase;
     padding: calc(var(--u) * var(--cta) * 1.02) calc(var(--u) * var(--cta) * 1.8) calc(var(--u) * var(--cta) * 1.02) calc(var(--u) * var(--cta) * 1.96); border-radius: 999px; }

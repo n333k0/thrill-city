@@ -9,9 +9,9 @@ import { makeSound } from './sound.js';
 const q = new URLSearchParams(location.search);
 const GREY = q.has('grey');
 const FMT = {
-  story: { w: 1080, h: 1920, logoW: 0.80, logoY: 0.405, cmd: 21, cmdY: 0.15, letY: 0.128, cta: 2.75, ctaY: 0.655, placeY: 0.722, carDrop: 0, upGain: 0.34, lookDown: 0.19 },
-  feed:  { w: 1080, h: 1350, logoW: 0.70, logoY: 0.37, cmd: 20, cmdY: 0.1, letY: 0.07, cta: 2.75, ctaY: 0.735, placeY: 0.825, carDrop: 0.05, upGain: 0.34, lookDown: 0.19 },
-  wide:  { w: 1920, h: 1080, logoW: 0.36, logoY: 0.385, cmd: 10.5, cmdY: 0.09, letY: 0.07, cta: 1.5, ctaY: 0.775, placeY: 0.868, carDrop: 0.12, upGain: 0.62, lookDown: 0.36 },
+  story: { w: 1080, h: 1920, logoW: 0.80, logoY: 0.405, cmd: 21, let: 35, cmdY: 0.15, letY: 0.1, cta: 2.75, ctaY: 0.655, placeY: 0.722, carDrop: 0, upGain: 0.34, lookDown: 0.19 },
+  feed:  { w: 1080, h: 1350, logoW: 0.70, logoY: 0.37, cmd: 20, let: 34, cmdY: 0.1, letY: 0.56, cta: 2.75, ctaY: 0.735, placeY: 0.825, carDrop: 0.05, upGain: 0.34, lookDown: 0.19 },
+  wide:  { w: 1920, h: 1080, logoW: 0.36, logoY: 0.385, cmd: 14.5, let: 23, cmdY: 0.07, letY: 0.52, cta: 1.5, ctaY: 0.775, placeY: 0.868, carDrop: 0.12, upGain: 0.62, lookDown: 0.36 },
 };
 const fmt = FMT[q.get('fmt')] ? q.get('fmt') : 'story', F = FMT[fmt];
 const S = { width: F.w, height: F.h, fps: TIME.fps, duration: TIME.duration };
@@ -39,7 +39,7 @@ const fbm = (x, y) => vnoise(x, y) * 0.55 + vnoise(x * 2.1 + 9, y * 2.1 + 4) * 0
 
 // ---- stage
 const stage = document.getElementById('stage'); stage.style.width = S.width + 'px'; stage.style.height = S.height + 'px';
-stage.style.setProperty('--u', S.width / 100 + 'px'); stage.style.setProperty('--cmd', F.cmd); stage.style.setProperty('--cta', F.cta);
+stage.style.setProperty('--u', S.width / 100 + 'px'); stage.style.setProperty('--cmd', F.cmd); stage.style.setProperty('--let', F.let); stage.style.setProperty('--cta', F.cta);
 const fit = () => { if (q.has('shoot')) return; const k = Math.min(innerWidth / S.width, innerHeight / S.height); stage.style.transform = `translate(${(innerWidth - S.width * k) / 2}px, ${(innerHeight - S.height * k) / 2}px) scale(${k})`; };
 addEventListener('resize', fit); fit();
 if (q.get('date') === '1') document.getElementById('w-place').innerHTML = 'Los Angeles<b>/</b>May 1, 2027';

@@ -85,8 +85,8 @@ const PIECES = [
   { id: 'p-loop', set: 'presale', t: 'loop', name: 'Loop', pick: 1, img: 'neon-loop-moon', band: 1, v: { '--lt': '27cqw', '--lw': '43cqw', '--ct': '63.5cqw', '--cs': '11cqw', '--shade': 'linear-gradient(rgba(7,6,13,.55), rgba(7,6,13,0) 18%, rgba(7,6,13,0) 74%, rgba(7,6,13,.86))' }, sv: { '--lt': '53cqw', '--ct': '89.5cqw', '--iy': '26cqw' } },
   { id: 'p-marq', set: 'presale', t: 'marq', name: 'Marquee', pick: 1, img: 'eclipse-palms', v: { '--pos': '50% 60%' } },
   { id: 'p-hold', set: 'presale', t: 'cmd', name: 'Command', img: 'chrome-grip', head: 'Hold tight', v: { '--pos': '50% 40%' } },
-  { id: 'p-orig', set: 'presale', t: 'orig', name: 'Original', img: 'bubble', v: { '--lt': '4cqw', '--lw': '44cqw', '--kt': '85cqw', '--shade': 'linear-gradient(rgba(7,6,13,.5), rgba(7,6,13,0) 30%, rgba(7,6,13,0) 62%, rgba(7,6,13,.9) 80%)' }, band: 1, sv: { '--iy': '5cqw', '--slt': '27cqw', '--shade': 'linear-gradient(rgba(7,6,13,.55), rgba(7,6,13,0) 22%, rgba(7,6,13,0) 50%, rgba(7,6,13,.7) 62%)' } },
-  { id: 'p-day', set: 'presale', t: 'loop', name: 'Dusk', img: 'star-sky', cls: 'day', v: { '--lt': '12cqw', '--lw': '52cqw', '--ct': '71cqw', '--cs': '13cqw' }, sv: { '--lt': '40cqw', '--ct': '100cqw' } },
+  { id: 'p-orig', set: 'presale', t: 'orig', name: 'Original', img: 'bubble', v: { '--lt': '4cqw', '--lw': '44cqw', '--kt': '78cqw', '--shade': 'linear-gradient(rgba(7,6,13,.5), rgba(7,6,13,0) 30%, rgba(7,6,13,0) 62%, rgba(7,6,13,.9) 80%)' }, band: 1, sv: { '--iy': '5cqw', '--slt': '27cqw', '--shade': 'linear-gradient(rgba(7,6,13,.55), rgba(7,6,13,0) 22%, rgba(7,6,13,0) 50%, rgba(7,6,13,.7) 62%)' } },
+  { id: 'p-day', set: 'presale', t: 'loop', name: 'Dusk', img: 'star-sky', cls: 'day', fw: .88, v: { '--lt': '12cqw', '--lw': '52cqw', '--ct': '71cqw', '--cs': '13cqw' }, sv: { '--lt': '38cqw', '--ct': '94cqw' } },
   { id: 'p-more', set: 'presale', t: 'cmd', name: 'Command · red', img: 'cherries-red', head: 'One more', v: { '--pos': '50% 30%', '--hb': '29cqw' } },
   { id: 'p-poppy', set: 'presale', t: 'marq', name: 'Marquee · poppy', img: 'poppy-la', v: { '--wt': '63cqw', '--ws': '20cqw', '--shade': 'linear-gradient(rgba(7,6,13,0) 50%, rgba(7,6,13,.8))' }, sv: { '--swt': '80cqw' } },
   { id: 'p-frame', set: 'presale', t: 'frame', name: 'Frame', img: 'moth' },
@@ -98,7 +98,7 @@ const PIECES = [
   // on sale: status posts. Tier names, counts and deadlines are placeholders until ticketing is set up.
   { id: 'o-live', set: 'sale', t: 'sale', cls: 'cmd', name: 'Presale is live', img: 'bubble', head: 'Presale <br>is live', tr: ['Presale', 'Open now'], cta: 'Get presale tickets', sub: 'Sign-up list first · ' + F.link, v: { '--hs': '17cqw', '--pos': '50% 30%' } },
   { id: 'o-24', set: 'sale', t: 'sale', cls: 'cmd', name: '24 hours left', img: 'prism-rider', head: '24 hours <br>left', tr: ['Presale', 'Ends tomorrow'], cta: 'Get presale tickets', sub: 'Presale price ends at midnight', v: { '--hs': '17cqw' } },
-  { id: 'o-tier', set: 'sale', t: 'sale', cls: 'cmd rg', name: 'Tier moved', img: 'cherries-red', head: 'Tier 1 <br>is gone', tr: ['Tickets', 'Moving fast'], cta: 'Get tier 2', sub: 'Price goes up with each tier',
+  { id: 'o-tier', set: 'sale', t: 'sale', cls: 'cmd rg', name: 'Tier moved', fh: .27, img: 'cherries-red', head: 'Tier 1 <br>is gone', tr: ['Tickets', 'Moving fast'], cta: 'Get tier 2', sub: 'Price goes up with each tier',
     rungs: [['Tier 1', 'Sold out', 'out'], ['Tier 2', 'On sale now', 'on'], ['Tier 3', 'Next', 'next']], v: { '--hs': '15cqw', '--hb': '50cqw', '--pos': '50% 20%', '--shade': 'linear-gradient(rgba(7,6,13,.55), rgba(7,6,13,.1) 26%, rgba(7,6,13,.55) 52%, rgba(7,6,13,.92))' } },
   { id: 'o-sale', set: 'sale', t: 'sale', cls: 'cmd', name: 'On sale now', img: 'neon-loop-moon', head: 'On sale <br>now', tr: ['Tickets', 'General sale'], cta: 'Get tickets', v: { '--hs': '17cqw' } },
   { id: 'o-low', set: 'sale', t: 'sale', cls: 'cmd', name: 'Last tickets', img: 'chrome-grip', head: 'Last <br>tickets', tr: ['Tickets', 'Final release'], cta: 'Get the last ones', sub: 'When these go, the gates are full', v: { '--hs': '18cqw', '--pos': '50% 40%' } },
@@ -115,7 +115,7 @@ const PIECES = [
   // poster type (owner's reference, 2026-12-25): the same centred layout in the heavy condensed capitals of brand/type2.css
   { id: 'x-hold', set: 'poster', t: 'cmd', cls: 'pst', name: 'Hold tight', img: 'chrome-grip', head: 'Hold <br>tight', v: { '--pos': '50% 40%' } },
   { id: 'x-dark', set: 'poster', t: 'cmd', cls: 'pst', name: 'After dark', img: 'eclipse-palms', head: 'After <br>dark', v: { '--pos': '50% 60%' } },
-  { id: 'x-go', set: 'poster', t: 'cmd', cls: 'pst', name: 'Let go', img: 'fairy-swing', head: 'Let go', v: { '--hs': '30cqw' } },
+  { id: 'x-go', set: 'poster', t: 'cmd', cls: 'pst', name: 'Let go', img: 'fairy-swing', head: 'Let go' },
   { id: 'x-night', set: 'poster', t: 'cmd', cls: 'pst', name: 'All night', img: 'scream', head: 'All <br>night' },
   { id: 'x-drop', set: 'poster', t: 'cmd', cls: 'pst pale', name: 'Double drop', img: 'cherries-pink', head: 'Double <br>drop' },
   { id: 'x-brakes', set: 'poster', t: 'cmd', cls: 'pst', name: 'No brakes', img: 'bumper-car', head: 'No <br>brakes' },
@@ -153,9 +153,9 @@ function render() {
   grid.querySelectorAll('.e').forEach((el) => {
     const p = PIECES.find((x) => x.id === el.closest('.card').dataset.id); const k = key(p, el.dataset.f);
     const saved = localStorage.getItem(k); if (saved !== null && !only) el.innerHTML = saved;
-    if (!only) { el.contentEditable = 'true'; el.spellcheck = false; el.addEventListener('input', () => localStorage.setItem(k, el.innerHTML)); }
+    if (!only) { el.contentEditable = 'true'; el.spellcheck = false; el.addEventListener('input', () => { localStorage.setItem(k, el.innerHTML); fitHeads(); }); }
   });
-  requestAnimationFrame(tidy);
+  requestAnimationFrame(() => { tidy(); fitHeads(); });
   document.querySelectorAll('.seg').forEach((seg) => {
     const k = seg.dataset.k; seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', String(S[k]) === b.dataset.v));
     if (seg.dataset.for) seg.hidden = seg.dataset.for === 'lineup' ? S.set !== 'lineup' : S.fmt !== 'story';
@@ -176,6 +176,19 @@ document.addEventListener('click', (ev) => {
   if (ev.target.id === 'reset') { Object.keys(localStorage).filter((k) => k.startsWith('tc27:')).forEach((k) => localStorage.removeItem(k)); render(); }
 });
 
+// The headline fills the sheet (owner, 2026-12-25): a centred headline is set as wide as its layout allows, never at a guessed size.
+// w: the share of the sheet's width its longest line takes. h: the tallest the block may be, as a share of the sheet's height.
+const FIT = { cmd: ['.head', .88, .3], sale: ['.head', .88, .36], loop: ['.city', .62, .2], marq: ['.word', .95, .3], frame: ['.city', .66, .2], orig: ['.k3', .6, .2] };
+function fitHeads() {
+  document.querySelectorAll('.ab').forEach((ab) => {
+    const p = PIECES.find((x) => 'ab-' + x.id === ab.id), [sel, w0, h0] = FIT[p?.t] || [], el = sel && ab.querySelector(sel); if (!el) return;
+    const W = ab.clientWidth, st = ab.classList.contains('story'), w = p.fw || w0, h = p.fh || (p.cls?.includes('pst') ? (st ? .41 : .52) : h0);
+    el.style.whiteSpace = 'nowrap'; el.style.fontSize = '20cqw'; const r = document.createRange(); r.selectNodeContents(el);
+    const wide = r.getBoundingClientRect().width / W, tall = el.offsetHeight / W; if (!wide) return;
+    el.style.fontSize = (20 * Math.min(w / wide, h * 1.25 * (st ? 1.15 : 1) / tall)).toFixed(2) + 'cqw';
+  });
+}
+
 // A bullet never starts or ends a line: where two names break onto separate lines, the bullet between them becomes the line break.
 function tidy() {
   document.querySelectorAll('.tier, .rest').forEach((t) => {
@@ -187,4 +200,4 @@ function tidy() {
 if (only) { document.body.classList.add('only'); document.body.classList.remove('tc'); if (Q.get('view')) document.body.classList.add('view'); } if (only && S.guide === '1') document.body.classList.add('guide');
 render();
 Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; }))])
-  .then(() => document.fonts.load('400 20px "Instrument Serif"')).then(() => { tidy(); document.documentElement.classList.add('ready'); });
+  .then(() => document.fonts.load('400 20px "Anton"')).then(() => { tidy(); fitHeads(); document.documentElement.classList.add('ready'); });

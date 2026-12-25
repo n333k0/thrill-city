@@ -134,7 +134,7 @@ The owner sent the logo and the rule: use only that one, in those colours. Every
   own button in that corner, use `data-lift`, `data-lift-m` or `data-side` on the script tag. `?bare=1` hides it for screenshots.
 - **Inner pages share one look**: `hub/page.css` and `hub/page.js` (heavy type, pink band, numbered sections).
 - **Social kit**: two tabs, the plan (`social/plan.html`) and the pieces (`social/`). Pieces are drawn in the heavy type by default; the "Headlines"
-  switch (`?ty=0`) brings the serif back. `fit()` in `kit.js` brings a headline down until its longest line fits.
+  switch (`?ty=0`) brings the serif back. `fit()` in `kit.js` sets each headline so its longest line fills 86% of the piece.
 - **Selling tickets**: `launch/all.html` tells the sale moment by moment; each launch page has the sale track, three steps, the night and Q&A.
 - **From the Codex folder** (`~/Developer/thrill-city`, 3 GB, local only): `hand/` with its posts and films, `park/`, `midway/`, `front-row/`. All use the one
   logo. Only what the pages need was brought in.
@@ -150,3 +150,8 @@ Asked by the owner: fewer links, all pictures together, all typefaces together, 
 - v1 to v3 had the name typed in letters; v5 to v7 had the logo in a box; the 3D scenes had none. All now carry the same plain logo.
 - From the Codex work: pictures, posters, the films (silent when the track could not be cleared) and the logo studies. Left out, in `RASA/sources/thrill-city-held`: a picture with video-game characters, films with artists' names or serif type.
 - With this version `rasa-world` would pass the 1 GB limit of GitHub Pages. The project now has its own repository, `n333k0/thrill-city`, and the old addresses forward (owner's yes, 2026-12-25).
+
+### Headlines that fill the width (owner, 2026-12-25)
+"When fonts are centred make them adjust more to the width, make them bigger, like the Let go, or the Speaker word." One size for every word left the short ones small.
+Now every centred headline is measured: flyers and posts 86 to 95% of the sheet, page titles 90% of a phone and up to 80% of a computer (30% of its height at most), 3D scene names 90% and 62%.
+Same rule in The Drop (Hold tight and Let go), the two flyer films, the three reels and the link thumbnails. The ride site (v5) also ran "After dark" past the edge of a phone; it now fits.

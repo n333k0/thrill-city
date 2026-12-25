@@ -31,7 +31,7 @@ function draw(t) {
     ctx.fillText(c.n, W / 2 + dir * (1 - e) * W - dir * inP3(out) * W, 1110); ctx.restore();
     // the command rises under it a few frames later
     const k = [0, 1].map((j) => clamp((f - c.f0 - 3 - j * 2) / 6)), o = [0, 1].map(() => clamp((f - (c.f1 - 3) + 1) / 3));
-    serif(ctx, [c.words.join(' ')], { y: 1330, size: 236, k, o });
+    serif(ctx, [c.words.join(' ')], { y: 1354, size: 236, k, o });
     mono(ctx, 'Thrill City', 70, 300); mono(ctx, 'Los Angeles', W - 70, 300, { align: 'right' });
     mono(ctx, 'Presale countdown', W / 2, 1452, { align: 'center', color: PINK });
     // five ticks: one goes dark with every card

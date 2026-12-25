@@ -12,5 +12,5 @@ const q=new URLSearchParams(location.search),p=GROUPS.flatMap(g=>g.items).find(i
 b.src=`../pictures/all/${p[0]}.${p[4]}`;b.style.objectPosition=q.get('pos')||'50% 45%';
 q.get('t').split('|').forEach((t,i)=>{if(i)h.append(document.createElement('br'));h.append(t)});
 await document.fonts.load('400 100px Anton');await document.fonts.ready;await b.decode().catch(()=>{});
-let s=q.get('t').includes('|')?150:190;h.style.fontSize=s+'px';while(h.scrollWidth>860&&s>60)h.style.fontSize=(s-=4)+'px';
+let s=q.get('t').includes('|')?166:290;h.style.fontSize=s+'px';while(h.scrollWidth>860&&s>60)h.style.fontSize=(s-=4)+'px';
 document.documentElement.classList.add('ready');</script></body></html>

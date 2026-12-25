@@ -48,7 +48,8 @@ export function serif(ctx, lines, { x = W / 2, y, size, lead = 0.86, align = 'ce
   lines = lines.map((l) => l.toUpperCase()); lead = Math.max(lead, 0.98); size *= 0.86;   // Anton: capitals only, and no line may touch the next
   ctx.save(); ctx.textAlign = align; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = color;
   let fs = size; ctx.font = `400 ${fs}px ${SERIF}`; ctx.letterSpacing = `0px`;
-  const widest = Math.max(...lines.map((l) => ctx.measureText(l).width)); if (widest > maxW) { fs = Math.floor(fs * maxW / widest); ctx.font = `400 ${fs}px ${SERIF}`; ctx.letterSpacing = `0px`; }
+  const widest = Math.max(...lines.map((l) => ctx.measureText(l).width)); { fs = Math.floor(Math.min(fs * maxW / widest, size * 1.4));   // fills the width, up or down
+    ctx.font = `400 ${fs}px ${SERIF}`; ctx.letterSpacing = `0px`; }
   lines.forEach((line, i) => {
     const a = k[i] ?? 1, out = o[i] ?? 0, by = y + i * fs * lead; if (a <= 0 || out >= 1) return;
     const e = outP4(a), ex = inP3(out);
@@ -76,7 +77,7 @@ export function endCard(ctx, K, tau, beat, { head = 'Los Angeles', cta = 'Sign u
   const e0 = outP4(a0);
   if (date) mono(ctx, date, W / 2, 330 - (1 - outP4(a3)) * 60, { align: 'center', size: 27, alpha: a3 > 0 ? 1 : 0 });
   if (a0 > 0) { ctx.save(); const w = 800 * (1 + 0.16 * (1 - e0)); logoMark(ctx, K, W / 2, 720 - (1 - e0) * 1200, w, { glow: 0.75 }); ctx.restore(); }
-  serif(ctx, [head], { y: 1252, size: 176, k: [a1] });
+  serif(ctx, [head], { y: 1252, size: 176, k: [a1], maxW: 840 });
   if (sub) mono(ctx, sub, W / 2, 1330 + (1 - outP4(a2)) * 500, { align: 'center', size: 27, color: CREAM, alpha: a2 > 0 ? 1 : 0 });
   if (cta && a2 > 0) pill(ctx, cta + '  ↗', W / 2, 1384 + (1 - outP4(a2)) * 700);
   if (chips && a2 > 0) chips.forEach(([label, color], i) => { const a = clamp((tau - beat * 2 - i * 0.1) / 0.23); if (a <= 0) return; mono(ctx, label, W / 2 + (i - 1) * 300, 1420 + (1 - outP4(a)) * 600, { align: 'center', size: 30, color, weight: 700, font: CAPS, track: 0.2 }); });

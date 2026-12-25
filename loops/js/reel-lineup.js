@@ -51,7 +51,7 @@ function draw(t) {
     shade(ctx, 0.75, 0.9);
     flash(ctx, f, 0, '47,214,230', 0.3); flash(ctx, f, lastLand, '255,63,146', 0.3);
     mono(ctx, 'Thrill City', 70, 300); mono(ctx, 'Los Angeles', W - 70, 300, { align: 'right' });
-    serif(ctx, ['Turn it up'], { y: 520, size: 200, k: [clamp((f + 1) / 7)], o: [clamp((f - endF + 5) / 4)] });
+    serif(ctx, ['Turn it up'], { y: 548, size: 200, k: [clamp((f + 1) / 7)], o: [clamp((f - endF + 5) / 4)] });
     ctx.font = `700 60px ${CAPS}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.letterSpacing = '0px';
     for (let r = 0; r < ROWS; r++) {
       const rise = outP4(clamp((f - 2 - r * 2 + 1) / 7)), y = BY + r * (CH + GY) + (1 - rise) * (H - BY);

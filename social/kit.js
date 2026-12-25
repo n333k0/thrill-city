@@ -6,13 +6,17 @@ const Q = new URLSearchParams(location.search);
 const IMG = (n) => `../brand/img/${n}.jpg`;
 const LOGO = '../brand/logo/thrill-city.png';   // the one logo (owner's rule, 2026-12-24): never another file, never recoloured
 const S = { set: Q.get('set') || 'all', date: Q.get('date') || '1', guide: Q.get('guide') || '1', sc: Q.get('sc') || '0', ty: Q.get('ty') || '1' };
-// heavy capitals run wider than the serif the sizes were drawn for: bring a headline down until its longest line fits its piece
+// the headline fills its piece (owner, 2026-12-25): its longest line is set to 86% of the width, up or down, and never taller than the picture can carry
 function fit() {
   if (S.ty !== '1') return;
   document.querySelectorAll('#kit .head, #kit .en .q, #kit .an-b .word').forEach((el) => {
-    el.style.removeProperty('--fit'); const ab = el.closest('.ab'), room = Math.min(el.clientWidth || 1e9, ab.clientWidth * .9); if (!ab.clientWidth) return;
-    const r = document.createRange(); r.selectNodeContents(el); const wide = Math.max(...[...r.getClientRects()].map((x) => x.width));
-    if (el.scrollWidth > el.clientWidth + 1 || wide > ab.clientWidth * .9) { const now = parseFloat(getComputedStyle(el).fontSize), base = el.matches('.q') || el.matches('.word') ? .82 : .9; el.style.setProperty('--fit', (base * (ab.clientWidth * (el.matches('.word') ? .9 : .86)) / Math.max(wide, el.scrollWidth)).toFixed(3)); }
+    el.style.setProperty('--fit', 1); const ab = el.closest('.ab'), W = ab.clientWidth; if (!W) return;
+    const word = el.matches('.word'), close = el.closest('.close'), now = parseFloat(getComputedStyle(el).fontSize) / W, cs = getComputedStyle(el);
+    const cv = fit.cv ||= document.createElement('canvas').getContext('2d'); cv.font = `400 100px ${cs.fontFamily}`;
+    const box = (el.matches('.head') ? el.parentElement.clientWidth : el.clientWidth) / W;
+    const lines = el.innerText.split('\n').filter((x) => x.trim()), em = Math.max(...lines.map((l) => cv.measureText(l.trim().toUpperCase()).width / 100));
+    const want = Math.min((word ? .9 : Math.min(.86, box)) / em, lines.length > 1 ? .24 : close ? .24 : .34);
+    el.style.whiteSpace = 'nowrap'; el.style.setProperty('--fit', (want / now).toFixed(3));
   });
 }
 const only = Q.get('only');
