@@ -458,6 +458,7 @@ function seek(t) {
     const s = td / (DUR - T.drop); wide(lerp(-0.34, -0.16, out3(s * 1.3)), lerp(1.2, 1.5, s), lerp(18, 20.5, out3(s * 1.5)), lerp(7.4, 8, out3(s * 1.5)), portrait ? 50 : camera.aspect < 1.45 ? 46 : 36);
     const sh = Math.exp(-td * 6) * 0.12; camera.position.x += Math.sin(td * 70) * sh; camera.position.y += Math.cos(td * 83) * sh;      // the hit shakes the lens
   }
+  if (LIVE && t >= T.cutB && t < T.drop) camera.rotateX(-(1 - LIVE.free) * THREE.MathUtils.degToRad(camera.fov / 2) * 1.05);      // the close shots sit above the words too
   camera.updateProjectionMatrix(); camera.updateMatrixWorld();
   if (look.any) finishFrame(t, { k, hit, glow, dim, brk, rise });
   composer.render();
