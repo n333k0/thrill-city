@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thrill City 2027 · films (internal preview)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · Films"><meta property="og:description" content="Every film for the campaign, in the sizes it is posted in."><meta property="og:url" content="https://n333k0.github.io/thrill-city/motion/"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/films.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../brand/brand.css">
+<link rel="stylesheet" href="../brand/type2.css">
+<link rel="stylesheet" href="../hub/page.css?r=2">
+<style>
+.films.four { --n: 4; }
+.after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.after .p-card { padding: clamp(16px, 2vw, 38px); } .after h2 { margin: 0 0 12px; font-size: clamp(22px, 2.4vw, 44px); } .after p { margin: 0; max-width: 56ch; opacity: .84; text-wrap: balance; } .after a { color: inherit; text-underline-offset: 3px; } .after a:hover { color: var(--hot); }
+@media (max-width: 760px) { .films, .after { grid-template-columns: minmax(0, 1fr) !important; } }
+</style>
+</head>
+<body class="tc">
+<div class="p-bar" aria-hidden="true" data-t="Films|With sound|Story, feed and wide|Internal preview|Not published"></div>
+<header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, everything"></a><span class="p-tag">Internal preview</span></header>
+<section class="p-hero">
+  <h1 class="t-poster" style="--h:18vw;--hp:34vw">Films</h1>
+  <p class="p-lede">Every film for the campaign, in the sizes it is posted in. They stop the scroll, show the night and end on the sign-up.</p>
+</section>
+<main>
+<p class="p-how" id="count"></p>
+<div id="grid"></div>
+<noscript><p class="p-how">The list of films needs JavaScript.</p></noscript>
+<section class="p-sec after">
+  <div class="p-card"><h2 class="t-wide">Before you post</h2><p>Most tracks were made for these films and are free to use. Listen first, and swap in a licensed track if the edit calls for one.</p></div>
+  <div class="p-card"><h2 class="t-wide">The silent ones</h2><p>The logo loops for screens and the first three reels have their own page: <a href="../loops/">logo loops and first reels</a>.</p></div>
+</section>
+</main>
+<footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview, not published. These are drafts for review: the date, venue and lineup are not confirmed, so none of the films shows any.</p></footer>
+<script>
+(async () => {
+  const films = await fetch('films.json?r=' + Date.now()).then((r) => r.json()).catch(() => []);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const nf = films.reduce((n, f) => n + f.files.length, 0);
+  document.getElementById('count').textContent = `${films.length} films in ${nf} files. Pick a size on the card, then download it.`;
+  const card = (f) => {
+    const a = f.files[0];
+    const media = a ? `<div class="f-media"><video muted loop playsinline controls preload="none" poster="${a.poster}" src="${a.file}" aria-label="${esc(f.name)}"></video></div>`
+      : `<div class="f-media"><img src="${f.stills[0].file}" alt="${esc(f.name)}" loading="lazy"></div>`;
+    const seg = f.files.length > 1 ? `<div class="seg f-swap"><span>Showing</span><div class="sw">${f.files.map((x, i) => `<button type="button" class="${i ? '' : 'on'}" data-i="${i}" aria-label="${x.ratio}, ${esc(x.use)}">${x.ratio}</button>`).join('')}</div></div>` : '';
+    // the film pages load their libraries from motion/node_modules, which is not published: the live page is offered on this machine only
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const links = [f.live && (local || f.live.startsWith('../lab/')) ? `<a class="p-btn solid" href="${f.live}">Open live</a>` : '', ...f.files.map((x) => `<a class="p-btn" href="${x.file}" download>MP4 ${x.ratio}<i>${x.mb} MB</i></a>`), ...f.stills.map((s) => `<a class="p-btn" href="${s.file}" download>Still <i>${esc(s.file.split('-').pop().replace('.jpg', ''))}</i></a>`)].join('');
+    return `<article class="p-card f-card" id="${f.id}" data-files='${esc(JSON.stringify(f.files))}'>${media}
+      <div class="f-tx"><h3 class="t-wide">${esc(f.name)}</h3><p class="f-kind">${esc(f.kind)} · ${a ? a.dur + ' seconds' : 'stills'}</p><p>${esc(f.line)}</p>
+      <details><summary>About the sound</summary><p>${f.sound ? esc(f.sound) : 'No sound.'}</p></details>${seg}<div class="f-links">${links}</div></div></article>`;
+  };
+  // the groups, by what the films are for
+  const G = [['show', 'Show the night', 'For Reels and Stories while nobody knows the lineup yet.'], ['sell', 'Ask for the sign-up', 'For paid ads and the day presale opens. They end on the button.'], ['scene', 'The rides in 3D', 'One picture from the campaign, turned into a ride.'], ['edit', 'Colour cuts', 'Fast edits for a feed that needs a change of pace.'], ['loop', 'Loops for screens', 'For stage screens, Story backgrounds and the door. <a href="../loops/" style="color:inherit">The logo loops</a> are next to them.']];
+  document.getElementById('grid').innerHTML = G.map(([id, name, line], k) => { const l = films.filter((f) => f.group === id); return `<section class="p-sec" id="${id}"><header class="p-h"><span class="p-n" aria-hidden="true">${k + 1}</span><div><h2 class="t-wide">${name}</h2><p>${line}</p></div></header><div class="p-g films${l.length === 4 ? ' four' : ''}" style="${l.length === 4 ? '' : '--n:3'}">${l.map(card).join('')}</div></section>`; }).join('');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vids = [...document.querySelectorAll('.f-media video')];
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: 0.35 });
+    vids.forEach((v) => io.observe(v));
+  }
+  document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
+    const card = b.closest('.f-card'), v = card.querySelector('video'), x = JSON.parse(card.dataset.files)[+b.dataset.i];
+    card.querySelectorAll('.seg button').forEach((y) => y.classList.toggle('on', y === b));
+    v.poster = x.poster; v.src = x.file; if (!still) { const p = v.play(); if (p) p.catch(() => {}); }
+  }));
+  if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  document.documentElement.classList.add('ready');
+})();
+</script>
+<script type="module" src="../hub/page.js?r=2"></script>
+<script type="module" src="../brand/nav.js?r=5"></script>
+</body>
+</html>

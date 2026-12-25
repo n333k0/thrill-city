@@ -1,0 +1,765 @@
+[
+ {
+  "id": "after-dark",
+  "name": "After dark",
+  "kind": "2025 footage",
+  "line": "Real moments from the 2025 night, with one word at a time in the condensed face. It shows what the party is in fifteen seconds.",
+  "how": "the 2025 footage, the words set in code",
+  "sound": "Own sound: the house track from Rush.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/after-dark-story.mp4",
+    "poster": "out/after-dark-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 15.5,
+    "mb": 7.2,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/after-dark-feed.mp4",
+    "poster": "out/after-dark-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 15.5,
+    "mb": 6.1,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "show"
+ },
+ {
+  "id": "take-my-hand",
+  "name": "Take my hand",
+  "kind": "Campaign film",
+  "line": "The invitation: someone holds out a hand and the night starts. It opens the “bring someone” posts.",
+  "how": "campaign pictures, the 3D rides, 2025 footage and type",
+  "sound": "Own sound: an original electronic track with ride ambience.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "../hand/films/take-my-hand.mp4",
+    "poster": "../hand/films/take-my-hand.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 16,
+    "mb": 7.3,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "show"
+ },
+ {
+  "id": "saved-you-a-seat",
+  "name": "I saved you a seat",
+  "kind": "Campaign film",
+  "line": "Ten seconds to send to one person.",
+  "how": "the 3D rides, 2025 footage and type",
+  "sound": "Own sound: an original electronic track with ride ambience.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "../hand/films/saved-you-a-seat.mp4",
+    "poster": "../hand/films/saved-you-a-seat.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 10,
+    "mb": 5.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "show"
+ },
+ {
+  "id": "rush",
+  "name": "Rush",
+  "kind": "Picture film",
+  "line": "Fifteen seconds cut on a 124 bpm house beat: eighteen campaign pictures, whip cuts, zoom punches on the kick, four commands, a break where the kick drops out, then the logo and the presale button. This cut has no strobe passage.",
+  "how": "the campaign pictures, a WebGL shader for blur, colour split and flashes, type on its own canvas",
+  "sound": "Own sound: house groove at 124 bpm, with a break and two drops.",
+  "live": "rush/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/rush-story.mp4",
+    "poster": "out/rush-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 15.5,
+    "mb": 7.2,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/rush-feed.mp4",
+    "poster": "out/rush-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 15.5,
+    "mb": 5.7,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "show"
+ },
+ {
+  "id": "eclipse",
+  "name": "Eclipse",
+  "kind": "Picture film",
+  "line": "The eclipse picture in two layers with real parallax: the ring breathes, a train crosses the near track, the camera falls into the eclipse and the logo strikes on inside the ring.",
+  "how": "one campaign picture cut into layers in code, WebGL light and embers",
+  "sound": "Own sound: sub pulses, then the 124 bpm groove and a drop.",
+  "live": "eclipse/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/eclipse-story.mp4",
+    "poster": "out/eclipse-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 4.0,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/eclipse-feed.mp4",
+    "poster": "out/eclipse-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 3.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "show"
+ },
+ {
+  "id": "prism",
+  "name": "Prism",
+  "kind": "Picture film",
+  "line": "The prism rider: rays sweep from behind her, the picture splits into its colours on every stab, the push speeds up into a white flash and cuts to the logo.",
+  "how": "one campaign picture, WebGL rays and colour split",
+  "sound": "Own sound: stabs, the 124 bpm groove and a drop.",
+  "live": "prism/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/prism-story.mp4",
+    "poster": "out/prism-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 8.7,
+    "mb": 5.4,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/prism-feed.mp4",
+    "poster": "out/prism-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 8.7,
+    "mb": 4.1,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "show"
+ },
+ {
+  "id": "bubble",
+  "name": "Bubble",
+  "kind": "3D scene",
+  "line": "A lit park inside a soap bubble over a violet ocean. The camera pushes in to the rides, the bubble bursts on the drop and the logo comes on over the night sea.",
+  "how": "three.js: our own geometry, a thin-film shader for the bubble, bloom. Also a live scene in the 3D lab",
+  "sound": "Own sound: 124 bpm groove, a riser and a drop.",
+  "live": "../lab/bubble/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/bubble-story.mp4",
+    "poster": "out/bubble-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 6.9,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/bubble-feed.mp4",
+    "poster": "out/bubble-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 5.5,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "scene"
+ },
+ {
+  "id": "speaker",
+  "name": "Speaker",
+  "kind": "3D scene",
+  "line": "A tower of speakers pumping on the kick with a track spiralling up it. You ride behind the train, the lasers cross, and the logo lands on the drop.",
+  "how": "three.js: our own geometry, cones driven by the kick, volumetric-style smoke, bloom. Also a live scene in the 3D lab",
+  "sound": "Own sound: 124 bpm groove, a break and a drop.",
+  "live": "../lab/speaker/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/speaker-story.mp4",
+    "poster": "out/speaker-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 7.7,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/speaker-feed.mp4",
+    "poster": "out/speaker-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 5.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "scene"
+ },
+ {
+  "id": "wheel",
+  "name": "Record wheel",
+  "kind": "3D scene",
+  "line": "It opens close on the grooves of a teal record. The camera pulls back: the record is the disc of a ferris wheel, the tone arm is a crane, and an aurora hangs over it.",
+  "how": "three.js: our own geometry, a groove shader, aurora ribbons, bloom. Also a live scene in the 3D lab",
+  "sound": "Own sound: 124 bpm groove and a drop.",
+  "live": "../lab/wheel/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/wheel-story.mp4",
+    "poster": "out/wheel-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 5.6,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/wheel-feed.mp4",
+    "poster": "out/wheel-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 6.8,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "scene"
+ },
+ {
+  "id": "snake",
+  "name": "Infinity snake",
+  "kind": "3D scene",
+  "line": "A cherry train rides a figure-eight track covered in emerald scales. The camera follows through both crossings, pulls out, and the eight turns on its side above the logo.",
+  "how": "three.js: our own geometry, an iridescent scale shader, bloom. Also a live scene in the 3D lab",
+  "sound": "Own sound: 124 bpm groove and a drop.",
+  "live": "../lab/snake/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/snake-story.mp4",
+    "poster": "out/snake-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 9.6,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/snake-feed.mp4",
+    "poster": "out/snake-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 6.7,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "scene"
+ },
+ {
+  "id": "presale-ad",
+  "name": "Presale ad",
+  "kind": "Edit",
+  "line": "Thirteen seconds for paid social, cut on the beat: the drop, tickets landing, the sign striking on, and the Loop flyer with the presale button to finish.",
+  "how": "ffmpeg, from The drop, Ticket drop, Power on and the Loop film",
+  "sound": "Own sound: one 124 bpm score written for the cut.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/presale-ad-story.mp4",
+    "poster": "out/presale-ad-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 13.1,
+    "mb": 8.9,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/presale-ad-feed.mp4",
+    "poster": "out/presale-ad-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 13.1,
+    "mb": 7.6,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sell"
+ },
+ {
+  "id": "the-drop",
+  "name": "The drop",
+  "kind": "Ride film",
+  "line": "You ride the front seat at night: the chain lift clacks up, the train hangs at the top, drops through three neon rings and brakes in front of the sign, with the presale button under it.",
+  "how": "three.js, speed worked out from gravity and drag, motion blur, bloom",
+  "sound": "Own sound: chain lift, wind, the rings and the brake.",
+  "live": "the-drop/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/the-drop-story.mp4",
+    "poster": "out/the-drop-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 10.0,
+    "mb": 7.1,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/the-drop-feed.mp4",
+    "poster": "out/the-drop-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 10.0,
+    "mb": 5.7,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "16:9",
+    "use": "Screens and YouTube",
+    "file": "out/the-drop-wide.mp4",
+    "poster": "out/the-drop-wide.jpg",
+    "w": 1920,
+    "h": 1080,
+    "dur": 10.0,
+    "mb": 7.0,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sell"
+ },
+ {
+  "id": "ticket-drop",
+  "name": "Ticket drop",
+  "kind": "Physics film",
+  "line": "Presale tickets start landing at your feet. The camera rises, the pile grows, and the sign strikes on over it with the presale button.",
+  "how": "three.js, Rapier rigid-body physics baked at load, bloom",
+  "sound": "Own sound: a tap for every ticket that lands, a strike, then a 124 bpm kick.",
+  "live": "ticket-drop/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/ticket-drop-story.mp4",
+    "poster": "out/ticket-drop-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.0,
+    "mb": 7.5,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/ticket-drop-feed.mp4",
+    "poster": "out/ticket-drop-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.0,
+    "mb": 6.4,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "16:9",
+    "use": "Screens and YouTube",
+    "file": "out/ticket-drop-wide.mp4",
+    "poster": "out/ticket-drop-wide.jpg",
+    "w": 1920,
+    "h": 1080,
+    "dur": 9.0,
+    "mb": 8.0,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sell"
+ },
+ {
+  "id": "power-on",
+  "name": "Power on",
+  "kind": "Logo film",
+  "line": "A dead neon sign on a wet lot. A spark rides the hat like a train on its track, the script strikes on after two false starts, CITY follows letter by letter, and the presale button lands.",
+  "how": "three.js, postprocessing bloom, sparks and puddle reflections computed per frame",
+  "sound": "Own sound: tube hum, sparks, a strike and a kick.",
+  "live": "power-on/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/power-on-story.mp4",
+    "poster": "out/power-on-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.0,
+    "mb": 7.0,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/power-on-feed.mp4",
+    "poster": "out/power-on-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.0,
+    "mb": 7.5,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "16:9",
+    "use": "Screens and YouTube",
+    "file": "out/power-on-wide.mp4",
+    "poster": "out/power-on-wide.jpg",
+    "w": 1920,
+    "h": 1080,
+    "dur": 9.0,
+    "mb": 7.5,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sell"
+ },
+ {
+  "id": "pick-loop",
+  "name": "Loop, in motion",
+  "kind": "Flyer in motion",
+  "line": "The Loop flyer, switched on: the track lights, the sign strikes, the park follows, then Los Angeles and the button. The last frame is the flyer.",
+  "how": "the flyer studio page itself, GSAP for the type, the shared lit-logo shader",
+  "sound": "Own sound: sparks along the track, a strike, then a 124 bpm kick.",
+  "live": "picks/?only=p-loop",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/pick-loop-story.mp4",
+    "poster": "out/pick-loop-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 8.0,
+    "mb": 3.9,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/pick-loop-feed.mp4",
+    "poster": "out/pick-loop-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 8.0,
+    "mb": 3.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sell"
+ },
+ {
+  "id": "pick-marq",
+  "name": "Marquee, in motion",
+  "kind": "Flyer in motion",
+  "line": "The Marquee flyer: Los Angeles lands first, the sign comes on under the eclipse, then the presale box.",
+  "how": "the flyer studio page itself, GSAP for the type, the shared lit-logo shader",
+  "sound": "Own sound: a whoosh for the headline, a strike, then a 124 bpm kick.",
+  "live": "picks/?only=p-marq",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/pick-marq-story.mp4",
+    "poster": "out/pick-marq-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 8.0,
+    "mb": 2.8,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/pick-marq-feed.mp4",
+    "poster": "out/pick-marq-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 8.0,
+    "mb": 2.3,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sell"
+ },
+ {
+  "id": "again",
+  "name": "Again",
+  "kind": "Colour edit",
+  "line": "Up, down, around, one more. Colour fields cut against the ride.",
+  "how": "the 3D ride, pictures and type",
+  "sound": "No sound yet: the track on the first cut could not be cleared.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "codex/again.mp4",
+    "poster": "codex/again.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 11,
+    "mb": 4.5,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "edit"
+ },
+ {
+  "id": "pick-your-ride",
+  "name": "Pick your ride",
+  "kind": "Colour edit",
+  "line": "Seven seconds of rides, tape and tickets.",
+  "how": "the 3D rides, 2025 footage and type",
+  "sound": "No sound yet: the track on the first cut could not be cleared.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "codex/pick-your-ride.mp4",
+    "poster": "codex/pick-your-ride.jpg",
+    "w": 540,
+    "h": 960,
+    "dur": 7.5,
+    "mb": 3.4,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "edit"
+ },
+ {
+  "id": "all-the-way-round",
+  "name": "All the way round",
+  "kind": "Colour edit",
+  "line": "The long cut: tickets, the climb, the drop and the 2025 crowd.",
+  "how": "the 3D rides, 2025 footage and type",
+  "sound": "No sound yet: the track on the first cut could not be cleared.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "codex/all-the-way-round.mp4",
+    "poster": "codex/all-the-way-round.jpg",
+    "w": 540,
+    "h": 960,
+    "dur": 22.5,
+    "mb": 7.0,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "edit"
+ },
+ {
+  "id": "after-hours",
+  "name": "After hours",
+  "kind": "3D scene",
+  "line": "The station after closing: an empty coaster car on wet concrete, and the sign striking on above it. A short film for Stories and three stills for posters and screens.",
+  "how": "Blender 4.5 on this machine: Cycles for the stills, Eevee for the film",
+  "sound": "Own sound: drips, a strike and the tube hum.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/after-hours-story.mp4",
+    "poster": "out/after-hours-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 6.0,
+    "mb": 6.1,
+    "audio": true
+   }
+  ],
+  "stills": [
+   {
+    "file": "out/after-hours-feed.jpg",
+    "w": 0
+   },
+   {
+    "file": "out/after-hours-wide.jpg",
+    "w": 0
+   }
+  ],
+  "group": "loop"
+ },
+ {
+  "id": "swing-loop",
+  "name": "Swing ride",
+  "kind": "Loop",
+  "line": "The swing ride turning at dusk. A background for Stories and screens.",
+  "how": "the 3D ride",
+  "sound": "Silent loop.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "../hand/films/swing-loop.mp4",
+    "poster": "../hand/films/swing-loop.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 6,
+    "mb": 2.6,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "loop"
+ },
+ {
+  "id": "big-wheel",
+  "name": "Big wheel",
+  "kind": "Loop",
+  "line": "The wheel turning around the logo, six seconds, no end.",
+  "how": "the 3D wheel",
+  "sound": "Silent loop, for screens.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Screens",
+    "file": "codex/big-wheel.mp4",
+    "poster": "codex/big-wheel.jpg",
+    "w": 540,
+    "h": 680,
+    "dur": 6,
+    "mb": 2.1,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "loop"
+ }
+]

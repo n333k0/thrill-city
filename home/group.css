@@ -1,0 +1,14 @@
+/* The cards of the Websites and Selling tickets pages: a picture of the page, what it is, what it does. Uses hub/page.css. */
+.gg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.gg.n1 { grid-template-columns: minmax(0, 1fr); } .gg.n2, .gg.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gc { background: var(--fill); border-radius: var(--rad); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.gp { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--deep); } .gp img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); } .gc:hover .gp img { transform: scale(1.03); }
+.gt { padding: clamp(16px, 1.6vw, 30px); display: flex; flex-direction: column; align-items: flex-start; gap: 10px; flex: 1; }
+.gt h3 { margin: 0; font-size: clamp(32px, 3vw, 58px); } .gt h3 a { color: inherit; text-decoration: none; } .gt h3 a:hover { color: var(--hot); }
+.gt p { margin: 0; max-width: 46ch; text-wrap: pretty; } .gj { opacity: .84; } .gj b { display: block; color: var(--hot); font-size: 13px; margin-bottom: 2px; }
+.gtag { background: var(--hot); color: #07060d; border-radius: 99px; padding: 7px 12px; font: 700 12px/1 var(--text); }
+.gb { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 8px; }
+.gc.big { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: center; } .gc.big h3 { font-size: clamp(44px, 5vw, 96px); } .gc.big .gt { padding: clamp(18px, 2.6vw, 54px); gap: 16px; } .gc.big .gb { margin-top: 0; }
+@media (max-width: 1000px) { .gg { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gc.big { display: flex; } }
+@media (max-width: 640px) { .gg, .gg.n2, .gg.four { grid-template-columns: minmax(0, 1fr); } .gt h3, .gc.big h3 { font-size: 40px; } }
+@media (prefers-reduced-motion: reduce) { .gp img { transition: none; } }

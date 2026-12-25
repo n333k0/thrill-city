@@ -1,0 +1,75 @@
+// Everything made for Thrill City 2027, in one list. The front page (../index.html), the Websites and Selling tickets pages (home/group.js),
+// the menu on every page (brand/nav.js) and the thumbnail job (shots.mjs) all read it: add a piece here and it shows up in the four places.
+// A door (group): h its page, line what it is, job what it does for the sale, pics the pictures on its card.
+// A piece (item): h link from the thrill-city folder, line what it is, job what it does, tag 'Our pick' for the one we would build,
+// t picture (left out: home/shots/<id>.jpg, a screenshot of the page), sec the section it sits in, sub the doors inside it.
+export const LIVE = 'https://n333k0.github.io/thrill-city/';
+export const GROUPS = [
+  { id: 'sites', name: 'Websites', h: 'websites/', line: 'The event site, in ten versions. Version 7 is the one we would build.', job: 'Tells people what the night is and takes the sign-up.', pics: ['home/shots/v7.jpg'],
+    secs: [['pick', 'The one we would build', 'It loads fast, says what the night is in one screen, and every section ends on the sign-up.'], ['other', 'Other directions', 'Each one solves the same job another way. Parts of them can move into the pick.'], ['first', 'Where it started', 'The first studies of the park in 3D. Kept for the record.']], items: [
+    { id: 'v7', sec: 'pick', tag: 'Our pick', name: 'The park after dark', line: 'Films play inside giant headlines. The night, the tickets and the questions sit on one page.', job: 'The home of the event, from the first tease to the last ticket.', h: 'v7/' },
+    { id: 'hand', sec: 'other', name: 'Take my hand', line: 'A campaign site about going with someone. You ride in 3D and save an invitation with two names.', job: 'Makes each person bring a friend.', h: 'hand/' },
+    { id: 'v4', sec: 'other', name: 'The Park', line: 'The full visitor site: a 3D park, stages, rides, art and tickets.', job: 'For after the lineup is out, when people plan their night.', h: 'v4/' },
+    { id: 'park', sec: 'other', name: 'Plan a visit', line: 'A calm site with real 2025 photos, rides, music and practical answers.', job: 'Answers the questions that stop someone from buying.', h: 'park/' },
+    { id: 'v5', sec: 'other', name: 'The poster wall', line: 'Eight full-screen pictures, one command on each, then the form.', job: 'The fastest one for someone who arrives from an ad.', h: 'v5/' },
+    { id: 'v6', sec: 'other', name: 'The walk', line: 'You move sideways through the park, from the gate to the last ride.', job: 'Shows how the night feels before there is a lineup.', h: 'v6/' },
+    { id: 'v8', sec: 'other', name: 'Countdown', line: 'A clock the size of the screen, colour blocks and wide type.', job: 'For the last days before presale opens.', h: 'v8/' },
+    { id: 'v3', sec: 'first', name: 'The valley', line: 'The real park at full scale in its valley.', job: 'Third 3D study.', h: 'v3/' },
+    { id: 'v2', sec: 'first', name: 'The island', line: 'The park as a floating island. You ride one of its coasters.', job: 'Second 3D study.', h: 'v2/' },
+    { id: 'v1', sec: 'first', name: 'The first ride', line: 'One coaster, one scroll.', job: 'First 3D study.', h: 'v1/' },
+  ] },
+  { id: 'sale', name: 'Selling tickets', h: 'tickets/', line: 'The pages a post, a Story link or an email opens.', job: 'One page, one message, one button for each moment of the sale.', pics: ['home/shots/l-all.jpg'],
+    secs: [['plan', 'The sale, moment by moment', 'Eight moments from the first tease to sold out. Each one has its page, its post, its film and its email.'], ['form', 'Sign-up pages', 'Four ways to ask for the same email. The first is the default; test one of the others against it.'], ['after', 'After the sign-up', 'What keeps people close until the gates open, and gets them to bring someone.']], items: [
+    { id: 'l-all', sec: 'plan', tag: 'Start here', name: 'The whole sale', line: 'Every moment side by side: page, post, film and email.', job: 'The plan to follow, in order.', h: 'launch/all.html' },
+    { id: 'l-presale', sec: 'plan', name: 'Launch pages', line: 'One page that changes with the moment.', job: 'Change one word in the link and the page is ready for that day.', h: 'launch/?p=presale', sub: [['Lineup soon', 'launch/?p=lineup'], ['Presale live', 'launch/?p=live'], ['24 hours left', 'launch/?p=24h'], ['Tier gone', 'launch/?p=tier'], ['On sale', 'launch/?p=sale'], ['Last tickets', 'launch/?p=last'], ['Sold out', 'launch/?p=out']] },
+    { id: 'presale', sec: 'form', tag: 'Default', name: 'Presale sign-up', line: 'The logo, one promise and two fields.', job: 'The page the link sticker opens.', h: 'presale/' },
+    { id: 'enter', sec: 'form', name: 'Tell us what you came for', line: 'Opens with a few phrases, asks what you like, ends on the form.', job: 'Collects the email and what each person wants to do.', h: 'enter/?intro=1', sub: [['Five offers', 'enter/all.html']] },
+    { id: 'midway', sec: 'form', name: 'The ticket', line: 'A yellow stub, a wheel you can spin and a souvenir to save.', job: 'Gives something to keep, and to post, in return for the email.', h: 'midway/' },
+    { id: 'front-row', sec: 'form', name: 'Front row', line: 'Scroll and you are in the first car.', job: 'For people who tap from a ride film.', h: 'front-row/' },
+    { id: 'invite', sec: 'after', name: 'The invitation', line: 'A holographic ticket with your name on it, inside an envelope.', job: 'For guests, press, artists and friends of friends.', h: 'invite/', sub: [['Make one', 'invite/make.html']] },
+    { id: 'map', sec: 'after', name: 'Park map', line: 'The park at night. Tap a ride or a stage and build your route.', job: 'Helps a group agree on a plan, and share it.', h: 'map/' },
+    { id: 'emails', sec: 'after', name: 'Three emails', line: 'You are on the list, presale is open, the lineup is here.', job: 'Brings the sign-ups back on the day tickets open.', h: 'email/' },
+    { id: 'bio', sec: 'after', name: 'Link in bio', line: 'Every link from the Instagram profile, with the sign-up first.', job: 'Turns a profile visit into a sign-up.', h: 'bio/' },
+  ] },
+  { id: 'flyers', name: 'Flyers', h: 'posters/', line: 'More than eighty designs, as posts and Stories, in three typefaces.', job: 'Ready to post. Tap one to see it whole and download it.', pics: ['posters/t/c-p-loop-feed.webp', 'posters/t/plus-one-anton-feed.webp'], items: [
+    { id: 'studio', name: 'Flyer studio', line: 'Change the words, the date and the picture, then save it.', h: 'campaign/?set=presale' },
+    { id: 'flyers-first', name: 'First versions', line: 'Where the flyers started.', h: 'posters/first.html' },
+  ] },
+  { id: 'social', name: 'Social', h: 'social/plan.html', line: 'Six weeks of Instagram: what goes out each day, with its caption.', job: 'Fills the account until presale opens, then sells.', pics: ['hand/feed/01a.webp', 'hand/feed/10a.webp'], items: [
+    { id: 'plan', name: 'Six-week plan', line: 'What to post, in what order.', h: 'social/plan.html' },
+    { id: 'kit', name: 'The pieces', line: 'Carousels, Stories, countdowns and templates.', h: 'social/' },
+    { id: 'feed', name: 'Take my hand posts', line: 'Twelve posts with captions.', h: 'hand/feed.html' },
+  ] },
+  { id: 'films', name: 'Films', h: 'motion/', line: 'Short vertical films for Reels, Stories and paid ads.', job: 'Stops the scroll and ends on the sign-up.', pics: ['motion/out/after-dark-feed.jpg', 'motion/out/snake-feed.jpg'], items: [
+    { id: 'loops', name: 'Logo loops', line: 'The sign lighting up, for screens and profiles.', h: 'loops/' },
+  ] },
+  { id: 'pictures', name: 'Pictures', h: 'pictures/', line: 'Every picture in one place, clean, without words or logo.', job: 'The material for any new flyer, page, screen or print.', pics: ['pictures/all/t/panther.webp', 'pictures/all/t/run.webp', 'pictures/all/t/bumper.webp', 'pictures/all/t/poppy.webp'], items: [] },
+  { id: 'lab', name: '3D scenes', h: 'lab/', line: 'Four campaign pictures you can turn with your finger.', job: 'For the site, stage screens and new films from any angle.', pics: ['lab/bubble/still.jpg'], items: [
+    { id: 'lab-bubble', name: 'Bubble', line: 'The park inside a soap bubble over the ocean.', h: 'lab/bubble/' },
+    { id: 'lab-speaker', name: 'Speaker', line: 'A speaker tower with a track spiralling up it.', h: 'lab/speaker/' },
+    { id: 'lab-wheel', name: 'Record wheel', line: 'A ferris wheel around a spinning record.', h: 'lab/wheel/' },
+    { id: 'lab-snake', name: 'Infinity snake', line: 'A figure-eight track with emerald scales.', h: 'lab/snake/' },
+  ] },
+  { id: 'brand', name: 'Brand', h: 'brand/', line: 'The logo, the typefaces, the colours and the reasons.', job: 'Keeps every new piece looking like the same night.', pics: ['home/shots/brand.jpg'], items: [
+    { id: 'type', name: 'Typefaces', line: 'The condensed main face and its two alternatives.', h: 'brand/type.html' },
+    { id: 'hub', name: 'Direction', line: 'Why it looks like this, and what is still to approve.', h: 'hub/' },
+    { id: 'moodboard', name: 'Moodboard', line: 'The references on one board.', h: 'hub/moodboard.html' },
+  ] },
+];
+// How the pieces work together: [title, what happens, link, link text, picture]
+export const PATH = [
+  ['They see it', 'A film, a post or a Story stops the scroll.', 'motion/', 'Films', 'posters/t/c-p-marq-feed.webp'],
+  ['They tap', 'The link opens a page made for that day of the sale.', 'launch/all.html', 'The sale', 'home/shots/m-launch.jpg'],
+  ['They sign up', 'One email and one name. Nothing else to fill in.', 'presale/', 'Sign-up page', 'home/shots/m-presale.jpg'],
+  ['They come back', 'Three emails bring them back on the right day.', 'email/', 'Emails', 'home/shots/m-emails.jpg'],
+  ['They bring someone', 'A postcard or a ticket with a friend’s name on it.', 'invite/', 'Invitation', 'home/shots/m-invite.jpg'],
+];
+// What RASA has to confirm before anything goes out: [what, what it unlocks]
+export const NEEDS = [
+  ['Date and venue', 'May 1, 2027 is a placeholder. The flyer studio changes it everywhere in one step.'],
+  ['Lineup', 'The lineup layouts are ready with placeholder names.'],
+  ['Prices and tiers', 'They go on the ticket pages and in the presale email.'],
+  ['The sign-up form', 'The forms are drawn. They need your list or ticketing account behind them.'],
+  ['Music and photo rights', 'For the final films, and for the 2025 photos in paid ads.'],
+  ['Marketing approval', 'Nothing here has been posted.'],
+];

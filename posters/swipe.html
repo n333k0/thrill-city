@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Thrill City · swipe post</title>
+<link rel="stylesheet" href="../brand/brand.css"><link rel="stylesheet" href="../brand/type2.css">
+<style>*{box-sizing:border-box;margin:0}html,body{background:#0b0912;overflow:hidden}
+/* three slides side by side, 3240x1350: swipe.html?i=dive-in, cut by posters/swipe.py */
+#a{position:relative;width:3240px;height:1350px;overflow:hidden}#a>img.p{width:100%;height:100%;object-fit:cover;display:block}
+.g{position:absolute;inset:0;background:linear-gradient(#0b091233,#0b091200 40%,#0b0912b8)}.m{position:absolute;left:1080px;width:1080px;top:0;bottom:0;background:radial-gradient(circle at 50% 46%,#0b0912b0,#0b091200 62%)}
+.m img{position:absolute;left:180px;width:720px;top:330px;filter:drop-shadow(0 4px 26px #000)}
+h1{position:absolute;bottom:96px;width:1080px;text-align:center;font:400 200px/.93 var(--poster);text-transform:uppercase;white-space:nowrap}
+.f{position:absolute;bottom:44px;width:1080px;text-align:center;font:700 25px/1 var(--text);letter-spacing:.05em;text-transform:uppercase;color:#fff4e2}</style></head><body><div id="a"></div>
+<script type="module">
+import { SWIPES } from './swipe.js?r=1';
+const p = SWIPES.find((x) => x.id === new URLSearchParams(location.search).get('i')) || SWIPES[0], a = document.getElementById('a');
+a.innerHTML = `<img class="p" src="../pictures/all/${p.pic}.jpg" alt=""><div class="g"></div><div class="m"><img src="../brand/logo/thrill-city.png" alt=""></div><h1 style="left:0;color:${p.c}"><span>${p.words[0]}</span></h1><h1 style="left:2160px;color:${p.c}"><span>${p.words[1]}</span></h1><p class="f" style="left:1080px">Los Angeles</p><p class="f" style="left:2160px">Sign up for presale</p>`;
+await Promise.all(['100px Anton', '700 20px Archivo'].map((f) => document.fonts.load(f)));
+const fs = Math.min(560, ...[...a.querySelectorAll('h1 span')].map((s) => 200 * 940 / s.getBoundingClientRect().width)); a.querySelectorAll('h1').forEach((h) => (h.style.fontSize = fs + 'px'));
+await Promise.all([...a.querySelectorAll('img')].map((i) => i.decode())); document.documentElement.classList.add('ready');
+</script></body></html>

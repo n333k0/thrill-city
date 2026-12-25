@@ -1,0 +1,8 @@
+.DS_Store
+motion/node_modules/
+motion/**/frames/
+motion/**/out/frames*/
+motion/ad/work/
+.playwright-mcp/
+node_modules/
+motion/out/*.tmp.mp4

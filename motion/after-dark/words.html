@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><title>words</title><link rel="stylesheet" href="../../brand/brand.css"><link rel="stylesheet" href="../../brand/type2.css">
+<style>*{margin:0;box-sizing:border-box}html,body{background:transparent;overflow:hidden}body{display:grid;place-content:center;justify-items:center;height:100vh;color:var(--c,#fff4e2)}
+span{display:block;font:400 200px/.93 var(--poster);text-transform:uppercase;white-space:nowrap;filter:drop-shadow(0 6px 30px rgba(0,0,0,.55))}
+.btn{font:700 40px/1 var(--text);background:#fff4e2;color:#07060d;border-radius:99px;padding:32px 54px;margin-top:60px}img{width:760px;filter:drop-shadow(0 6px 30px #000)}b{font:400 190px/.93 var(--poster);text-transform:uppercase;margin-top:40px}</style></head><body><script type="module">
+// words.html?t=Hands|up&c=ffd21f : one line per word, each as wide as the frame allows. t=end : the last card.
+const q=new URLSearchParams(location.search),t=q.get('t');document.body.style.setProperty('--c','#'+(q.get('c')||'fff4e2'));
+if(t==='end')document.body.innerHTML='<img src="../../brand/logo/thrill-city.png" alt=""><b>Los Angeles</b><p class="btn">Sign up for presale</p>';
+else{document.body.innerHTML=t.split('|').map(x=>`<span>${x}</span>`).join('');await document.fonts.load('200px Anton');const s=[...document.querySelectorAll('span')],fs=Math.min(innerHeight*.5/s.length/.93,...s.map(x=>200*(innerWidth-90)/x.offsetWidth));s.forEach(x=>x.style.fontSize=fs+'px')}
+await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));document.documentElement.classList.add('ready')</script></body></html>

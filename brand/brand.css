@@ -1,0 +1,19 @@
+/* Thrill City 2027: shared brand tokens. Every campaign page links this file. */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@200;300;400;500;600;700;800&display=swap');
+:root {
+  --ink: #07060d;        /* night: page background, one black everywhere */
+  --ink-2: #110e1c;      /* cards, very subtle fill */
+  --cream: #fff4e2;      /* type on dark */
+  --pink: #ff3f92;       /* the logo's pink: the brand accent */
+  --cherry: #d8263c;     /* red satin, the ride */
+  --teal: #2fd6e6;       /* Neon Jungle  · stage 01 */
+  --amber: #ffb24a;      /* Gold Rush    · stage 02 */
+  --violet: #b56bff;     /* Ultraviolet  · stage 03 */
+  --lilac: #cdb7ff;
+  --head: 'Anton', 'Impact', 'Haettenschweiler', sans-serif; --head-case: uppercase;   /* headlines: the condensed face, always in capitals (owner, 2026-12-25) */
+  --say: 'Archivo', 'Inter', system-ui, sans-serif;         /* short sentences next to a headline */
+  --serif: 'Instrument Serif', 'Times New Roman', serif;   /* first round only; kept as an option in Flyers */
+  --caps: 'Montserrat', sans-serif;                         /* names and labels, as on the 2025 flyers */
+  --mono: 'JetBrains Mono', ui-monospace, monospace;        /* details: dates, places, counters */
+  --body: 'Inter', system-ui, sans-serif;
+}

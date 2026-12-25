@@ -1,0 +1,21 @@
+/* Thrill City 2027 · the front page. Uses hub/page.css. */
+.f-hero { position: relative; min-height: min(86vh, 900px); display: grid; align-content: center; justify-items: center; text-align: center; gap: clamp(12px, 1.6vw, 26px); padding: 40px var(--gx); overflow: hidden; isolation: isolate; }
+.f-bg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; opacity: .5; -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+.f-lg { width: clamp(150px, 17vw, 300px); height: auto; } .f-hero h1 { margin: 0; font-size: clamp(56px, 11.5vw, 210px); }
+.f-hero .p-lede { opacity: 1; font-size: clamp(16px, 1.3vw, 23px); max-width: 48ch; }
+.f-h { text-align: center; margin-bottom: clamp(20px, 2.4vw, 42px); } .f-h h2 { margin: 0 0 .16em; font-size: clamp(44px, 7vw, 128px); } .f-h p { margin: 0; opacity: .84; text-wrap: balance; }
+.f-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
+.f-path a { position: relative; display: block; color: inherit; text-decoration: none; } .f-ph { display: block; aspect-ratio: 4 / 5; border-radius: var(--rad); overflow: hidden; background: var(--fill); } .f-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.f-path h3 i { font-style: normal; color: var(--hot); margin-right: .32em; }
+.f-path h3 { margin: 16px 0 6px; font-size: clamp(24px, 1.95vw, 38px); transition: color .18s; } .f-path p { margin: 0 0 8px; opacity: .84; text-wrap: pretty; font-size: .95em; } .f-path b { color: var(--hot); font-size: 14px; }
+.f-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); }
+.f-door { display: flex; flex-direction: column; background: var(--fill); border-radius: var(--rad); overflow: hidden; color: inherit; text-decoration: none; min-width: 0; }
+.f-pics { display: grid; gap: 3px; aspect-ratio: 16 / 10; overflow: hidden; background: var(--deep); } .f-pics.n2 { grid-template-columns: 1fr 1fr; gap: 0; } .f-pics.n4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; } .f-pics img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; } .f-pics.n1 img { object-position: 50% 0; }
+.f-txt { padding: clamp(14px, 1.3vw, 24px); display: grid; gap: 8px; } .f-txt h3 { margin: 0; font-size: clamp(32px, 3vw, 58px); transition: color .18s; } .f-txt p { margin: 0; text-wrap: pretty; } .f-job { opacity: .74; font-size: .92em; }
+.f-door:hover h3, .f-path a:hover h3 { color: var(--hot); } .f-path a:hover img { transform: scale(1.03); }
+.f-needs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .f-needs li { display: flex; gap: 18px; align-items: flex-start; background: var(--fill); border-radius: var(--rad); padding: clamp(16px, 1.6vw, 28px); } .f-needs b { font-size: 46px; color: var(--hot); min-width: .6em; } .f-needs h3 { margin: 0 0 4px; font: 700 clamp(17px, 1.3vw, 23px)/1.15 var(--text); } .f-needs p { margin: 0; opacity: .82; text-wrap: pretty; }
+@media (max-width: 1100px) { .f-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } .f-path { grid-template-columns: repeat(3, minmax(0, 1fr)); } .f-needs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .f-hero { min-height: min(78svh, 680px); } .f-hero h1 { font-size: 19vw; } .f-h h2 { font-size: 13.5vw; } .f-doors, .f-needs { grid-template-columns: minmax(0, 1fr); }
+  .f-path { grid-template-columns: minmax(0, 1fr); } .f-path a { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; align-content: center; } .f-ph { grid-row: 1 / 4; align-self: start; } .f-path h3 { margin: 2px 0 2px; } .f-path p { margin: 0 0 4px; } }
+@media (prefers-reduced-motion: reduce) { .f-ph img { transition: none; } }
+.p-foot a { color: inherit; }

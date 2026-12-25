@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Link thumbnails and link tags for every page people may share.
+  python3 home/og.py jobs.json   writes the screenshot jobs (then: node tools/batch.mjs jobs.json)
+  python3 home/og.py --tags      writes the og and twitter tags into each page that has none
+One row per page: file, title, description, picture (id in pictures/list.js), headline of the thumbnail (| breaks the line)."""
+import json, os, re, sys, urllib.parse
+LIVE = 'https://n333k0.github.io/thrill-city/'
+P = [
+ ('index.html','The launch campaign','Everything RASA needs to launch Thrill City 2027 and sell it out, in eight sections.','gate-loop','The 2027|launch','home'),
+ ('websites/index.html','Websites','','loop-stage','Websites','websites'),
+ ('tickets/index.html','Selling tickets','','half-ticket','Selling|tickets','tickets'),
+ ('pictures/index.html','Pictures','','panther','Pictures','pictures'),
+ ('posters/index.html','Flyers','','run','Flyers','posters'),
+ ('posters/first.html','First versions','','horse','First|versions','posters-first'),
+ ('brand/index.html','Brand','','eclipse','Brand','brand'),
+ ('brand/type.html','Typefaces','The condensed main face and its two alternatives.','arc','Typefaces','type'),
+ ('motion/index.html','Films','Every film for the campaign, in the sizes it is posted in.','sky','Films','films'),
+ ('loops/index.html','Logo loops','The sign lighting up, for screens and profiles.','gate','Logo|loops','loops'),
+ ('lab/index.html','3D scenes','Four campaign pictures you can turn with your finger.','bubble','3D|scenes','lab'),
+ ('lab/bubble/index.html','Bubble','The park inside a soap bubble over the ocean.','bubble','Bubble','lab-bubble'),
+ ('lab/speaker/index.html','Speaker','A speaker tower with a track spiralling up it.','speaker','Speaker','lab-speaker'),
+ ('lab/wheel/index.html','Record wheel','A ferris wheel around a spinning record.','wheel','Record|wheel','lab-wheel'),
+ ('lab/snake/index.html','Infinity snake','A figure-eight track with emerald scales.','snake','Infinity|snake','lab-snake'),
+ ('social/index.html','Social','Carousels, Stories, countdowns and templates.','couple','Social','social'),
+ ('social/plan.html','Six-week plan','Six weeks of Instagram: what goes out each day, with its caption.','front-seat','Six-week|plan','plan'),
+ ('hand/feed.html','Take my hand posts','Twelve posts with captions, in the order they go out.','swing-hands','Twelve|posts','hand-feed'),
+ ('hand/index.html','Take my hand','A campaign site about going with someone.','run','Take my|hand','hand'),
+ ('campaign/index.html','Flyer studio','Change the words, the date and the picture, then save the flyer.','grip','Flyer|studio','studio'),
+ ('hub/index.html','Direction','Why it looks like this, and what is still to approve.','prism-rider','Direction','hub'),
+ ('hub/moodboard.html','Moodboard','The references on one board.','cherries','Moodboard','moodboard'),
+ ('launch/index.html','The night','Coasters after dark, house and techno. Los Angeles.','arc','After|dark','launch'),
+ ('launch/all.html','The whole sale','Every moment of the sale side by side: page, post, film and email.','dots','The whole|sale','sale'),
+ ('presale/index.html','Presale sign-up','Coasters, house, techno and art in Los Angeles. This list buys first.','gate-loop','Sign up for|presale','presale'),
+ ('enter/index.html','The park awakens','Tell us what you came for. Los Angeles, 21 and over.','jungle','The park|awakens','enter'),
+ ('enter/all.html','Five offers','One page, five offers.','rainbow','Five|offers','offers'),
+ ('midway/index.html','The ticket','Spin the wheel, keep the ticket.','d-wheel','All the way|around','midway'),
+ ('front-row/index.html','Front row','Scroll and you are in the first car.','d-lift','Front|row','front-row'),
+ ('map/index.html','Park map','The park at night. Tap a ride or a stage and build your route.','r1-aerial','Park|map','map'),
+ ('email/index.html','Three emails','You are on the list, presale is open, the lineup is here.','grip','Three|emails','emails'),
+ ('bio/index.html','Links','Every Thrill City link in one place.','eclipse','All the|links','bio'),
+ ('park/index.html','Plan a visit','Rides, music and practical answers.','r1-moon','Plan a|visit','park'),
+] + [(f'v{n}/index.html',t,d,p,h,f'v{n}') for n,t,d,p,h in [
+ (1,'The first ride','One coaster, one scroll.','v-jungle','The first|ride'),(2,'The island','The park as a floating island.','v-uv','The|island'),(3,'The valley','The real park at full scale in its valley.','r1-aerial','The|valley'),
+ (4,'The Park','The full visitor site: a 3D park, stages, rides, art and tickets.','gate-loop','Every thrill|begins here'),(5,'The poster wall','Full-screen pictures, one command on each.','grip','Hold|tight'),(6,'The walk','Move sideways through the park, from the gate to the last ride.','loop-stage','The|walk'),
+ (7,'The park after dark','Coasters at night, house and techno, art. Los Angeles, 21 and over.','sky','The park|after dark'),(8,'Countdown','Get in line before the drop.','dots','Get in line')]]
+if sys.argv[1:] == ['--tags']:
+    for f, t, d, *_ , o in P:
+        if not os.path.exists(f): print('missing', f); continue
+        s = open(f).read(); img = f'{LIVE}home/og/{o}.jpg'
+        if 'og:image"' in s:
+            if '/home/og/' in s: s = re.sub(r'https://n333k0\.github\.io/thrill-city/home/og/[\w-]+\.jpg', img, s); open(f, 'w').write(s)
+            continue
+        tag = f'<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · {t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{LIVE}{f.replace("index.html", "")}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
+        n, k = re.subn(r'(</title>)', lambda m: m[1] + '\n' + tag, s, count=1); print(f, 'ok' if k else 'NO TITLE'); open(f, 'w').write(n)
+else:
+    json.dump([dict(url='http://localhost:8766/thrill-city/home/og.html?' + urllib.parse.urlencode(dict(p=p, t=h, pos={'run': '50% 6%', 'half-ticket': '50% 60%'}.get(p, '50% 45%'))), w=1200, h=630, out=f'home/og/{o}.jpg', q=84, wait=80) for f, t, d, p, h, o in P], open(sys.argv[1], 'w'))

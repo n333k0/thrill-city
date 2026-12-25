@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Link thumbnail, 1200 x 630</title>
+<!-- One designed thumbnail per page: og.html?p=<picture id>&t=<title, | breaks the line>. Written to home/og/ by home/og.py. -->
+<link rel="stylesheet" href="../brand/brand.css"><link rel="stylesheet" href="../brand/type2.css">
+<style>*{box-sizing:border-box}body{margin:0;width:1200px;height:630px;overflow:hidden;position:relative;background:#07060d;color:#fff4e2}
+img.b{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,6,13,.93) 0 34%,rgba(7,6,13,.55) 62%,rgba(7,6,13,.12))}
+.x{position:absolute;inset:52px 60px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}
+.l{width:176px;height:auto}h1{margin:0;font-size:150px;white-space:nowrap}p{margin:14px 0 0;font:600 25px/1 var(--text)}</style></head>
+<body><img class="b" alt=""><div class="s"></div><div class="x"><img class="l" src="../brand/logo/thrill-city-900.png" alt=""><div><h1 class="t-poster"></h1><p>Los Angeles, 2027. Internal preview.</p></div></div>
+<script type="module">import { GROUPS } from '../pictures/list.js';
+const q=new URLSearchParams(location.search),p=GROUPS.flatMap(g=>g.items).find(i=>i[0]===q.get('p')),b=document.querySelector('.b'),h=document.querySelector('h1');
+b.src=`../pictures/all/${p[0]}.${p[4]}`;b.style.objectPosition=q.get('pos')||'50% 45%';
+q.get('t').split('|').forEach((t,i)=>{if(i)h.append(document.createElement('br'));h.append(t)});
+await document.fonts.load('400 100px Anton');await document.fonts.ready;await b.decode().catch(()=>{});
+let s=q.get('t').includes('|')?150:190;h.style.fontSize=s+'px';while(h.scrollWidth>860&&s>60)h.style.fontSize=(s-=4)+'px';
+document.documentElement.classList.add('ready');</script></body></html>
