@@ -160,6 +160,9 @@ Same rule in The Drop (Hold tight and Let go), the two flyer films, the three re
 Asked: as much development as the photographic route, in geometric, monumental, abstract and 3D directions, inspired by the painted park structures, everything at night, added to the sections that already exist.
 - One system under all of them, the eight thrills (`campaign/looks/codes.js`). Each thrill has a word, a pattern, an icon, a giant and its colours, so a tent, a ride or a stage can wear one.
 - The looks, in order: Monuments (the lead), One line (the countdown), Patterns (the signs), Floodlight (the sale), Night toys (paid posts), Gates (areas), Light (screens), Glass (lineup and VIP).
+- Preferred route: Monuments. It says theme park, festival and night in one picture, sits closest to the painted structures the park already has, and each giant can be built as a stage or a photo spot. People in front of the giant give the size (the `big-*` pictures).
+- Patterns has people too: the `lit-*` pictures throw each pattern on the crowd with a projector (backs, hands and hair, never a face). Keep the headline low so the pattern on the bodies stays visible.
+- One line carries the countdown because a single ribbon can draw any number. The glow is one soft layer, never stacked strokes, so the dark has no steps.
 - Why Monuments leads: it reads as theme park, festival and night in one picture, it is the closest to the real painted structures, and each giant can become a stage or a photo spot.
 - Pictures come from ChatGPT (through Codex), always without words. Lines, light, floodlit words and patterns are drawn in code, so they can change and move.
 - Words are Anton only. The headline may stand behind a giant, but every letter stays readable.

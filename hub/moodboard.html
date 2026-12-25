@@ -77,6 +77,6 @@ if (tall) { b.classList.add('tall');
 Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.complete ? 1 : new Promise((r) => { i.onload = i.onerror = r; }))]).then(() => document.documentElement.classList.add('ready'));
 </script>
 <script type="module" src="page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=7"></script>
+<script type="module" src="../brand/nav.js?r=8"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // Every clean picture made for Thrill City, in one list, without words or logo. Add a file to pictures/all (and a 640 px copy in all/t) and a line here.
 // [id, name, width, height, extension, 1 if there is a cut-out <id>-cut.webp]
 export const GROUPS = [
-  { id: 'giants', name: 'Monuments', line: 'Painted giants, one for each thrill.', use: 'For: the lead look, stages and photo spots.', items: [
+  { id: 'giants', name: 'Monuments', line: 'Painted giants, one for each thrill, and what it feels like to stand under them.', use: 'For: the lead look, stages and photo spots.', items: [
     ["mon-drop", "The drop tower", 1122, 1402, "jpg", 1],
     ["mon-loop", "The loop", 1122, 1402, "jpg", 1],
     ["mon-spin", "The pinwheel", 1122, 1402, "jpg", 1],
@@ -13,6 +13,18 @@ export const GROUPS = [
     ["mon-city", "The whole park", 1672, 941, "jpg"],
     ["mon-below", "From below", 1052, 1495, "jpg"],
     ["mon-tower", "The castle", 1173, 1341, "jpg", 1],
+    ["big-drop", "Under the drop", 1122, 1402, "jpg"],
+    ["big-loop", "Through the loop", 1122, 1402, "jpg"],
+    ["big-spin", "Full spin", 1122, 1402, "jpg"],
+    ["big-climb", "The way up", 1122, 1402, "jpg"],
+    ["big-float", "Bubbles", 1122, 1402, "jpg"],
+    ["big-crash", "Through the wings", 1122, 1402, "jpg"],
+    ["big-scream", "Inside the mouth", 1122, 1402, "jpg"],
+    ["big-loud", "Front row", 1122, 1402, "jpg"],
+    ["big-build", "Up close", 1122, 1402, "jpg"],
+    ["big-avenue", "The avenue", 1672, 941, "jpg"],
+    ["big-aerial", "From above", 1672, 941, "jpg"],
+    ["big-parade", "The parade", 1672, 941, "jpg"],
   ] },
   { id: 'toys', name: 'Toys and icons', line: 'Blown-up rides and one icon for each thrill. Most icons come cut out.', use: 'For: paid posts, stickers and signs.', items: [
     ["toy-cars", "Bumper cars, falling", 1122, 1402, "jpg"],
@@ -72,6 +84,15 @@ export const GROUPS = [
     ["tnt-tower", "The drop, at night", 941, 1672, "jpg"],
   ] },
   { id: 'people', name: 'People', line: 'Faces, hands and friends. Generated, nobody real.', use: 'For: posts that ask someone to come.', items: [
+    ["lit-drop", "Dancing in stripes", 1122, 1402, "jpg"],
+    ["lit-loop", "Back to back in rings", 1122, 1402, "jpg"],
+    ["lit-spin", "Turning in pinwheels", 1122, 1402, "jpg"],
+    ["lit-climb", "On shoulders in chevrons", 1122, 1402, "jpg"],
+    ["lit-float", "Carried in discs", 1122, 1402, "jpg"],
+    ["lit-crash", "Jumping in diamonds", 1122, 1402, "jpg"],
+    ["lit-scream", "Shouting in arches", 1122, 1402, "jpg"],
+    ["lit-loud", "Hands in speakers", 1122, 1402, "jpg"],
+    ["lit-crowd", "The crowd as a patchwork", 1122, 1402, "jpg"],
     ["run", "Take my hand", 1122, 1402, "jpg"],
     ["lens", "Look up", 1122, 1402, "jpg"],
     ["bar", "Hold on", 1122, 1402, "jpg"],

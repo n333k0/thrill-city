@@ -1,5 +1,5 @@
 // The front page, drawn from items.js: the path of a ticket, the eight sections, what is still needed, and the list of links to copy.
-import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=10';
+import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=11';
 import '../brand/fit.js?r=1';
 const $ = (id) => document.getElementById(id);
 $('steps').innerHTML = PATH.map(([t, l, h, n, p], i) => `<li><a href="${h}"><span class="f-ph"><img src="${p}" alt="" loading="lazy"></span><h3 class="t-poster"><i>${i + 1}</i>${t}</h3><p>${l}</p><b>${n}</b></a></li>`).join('');

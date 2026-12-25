@@ -149,6 +149,6 @@ document.fonts.ready.then(() => Promise.all([...document.images].map((im) => im.
 fetch('../brand/logo/rasa-logo.svg').then((r) => r.text()).then((t) => { const d = new DOMParser().parseFromString(t, 'image/svg+xml').documentElement; const sym = document.getElementById('rasa'); [...d.childNodes].forEach((n) => sym.appendChild(document.importNode(n, true))); document.querySelectorAll('.rasa').forEach((s) => (s.style.color = '#fff')); });
 </script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=7"></script>
+<script type="module" src="../brand/nav.js?r=8"></script>
 </body>
 </html>

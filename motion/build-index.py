@@ -1,6 +1,7 @@
 # Writes motion/films.json from what is really in motion/out/, so the films page and the hub never show a missing file.
 # python3 motion/build-index.py   (run from thrill-city/; needs ffprobe)
 import json, os, subprocess, glob
+# NOTE (2026-12-25): films.json also holds films and groups added by hand. Do not run this over it, add new films to films.json.
 FILMS = [
     # id, name, kind, one line, how it was made, sound note
     ('rush', 'Rush', 'Picture film', 'Fifteen seconds cut on a 124 bpm house beat: eighteen campaign pictures, whip cuts, zoom punches on the kick, four commands, a break where the kick drops out, then the logo and the presale button. This cut has no strobe passage.',

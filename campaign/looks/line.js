@@ -15,7 +15,7 @@ export const PATHS = {
   2: [[-.35, .3, 0], [0, .33, 0], [.2, .33, 0], ...ring(.5, .33, .28, 180, 385, .1, .4, 12, .24), [.55, .66, .5], [.24, .88, .6], [.5, .9, .7], [.8, .9, .8], [1.3, .9, .8]],
   3: [[-.4, .12, 0], [0, .12, 0], [.36, .12, 0], [.66, .14, 0], [.77, .28, .1], [.66, .43, .2], [.44, .47, .3], [.42, .5, .35], [.62, .53, .4], [.8, .68, .5], [.68, .87, .6], [.4, .9, .7], [0, .9, .8], [-.4, .9, .9]],
   4: [[.66, 1.8, 1], [.66, 1.35, 1], [.66, 1, 1], [.66, .6, 1], [.66, .2, 1], [.6, .08, .8], [.5, .14, .7], [.34, .42, .5], [.16, .66, .3], [.3, .72, .1], [.6, .72, 0], [.9, .72, 0], [1.35, .72, 0]],
-  5: [[1.35, .12, 0], [1, .12, 0], [.7, .12, 0], [.36, .12, .1], [.3, .2, .1], [.29, .42, .2], [.42, .42, .3], ...ring(.48, .66, .27, 285, 500, .4, .8, 11, .24), [0, .84, .9], [-.35, .84, .9]],
+  5: [[1.35, .12, 0], [1, .12, 0], [.7, .12, 0], [.52, .12, 0], [.4, .135, .1], [.32, .19, .1], [.29, .28, .15], [.29, .42, .2], [.42, .42, .3], ...ring(.48, .66, .27, 285, 500, .4, .8, 11, .24), [0, .84, .9], [-.35, .84, .9]],
   6: [[1.5, .06, 1], [1.15, .05, 1], [.86, .08, 1], [.6, .19, 1], [.38, .38, 1], [.25, .6, 1], ...ring(.5, .69, .255, 172, -150, .9, 0, 18, .22)],
   7: [[-.35, .12, 0], [0, .12, 0], [.3, .12, 0], [.62, .12, 0], [.76, .16, 0], [.72, .32, 0], [.56, .6, 0], [.44, .9, 0], [.36, 1.1, 0], [.28, 1.35, 0], [.16, 1.8, 0]],
   tiles: [[-.12, .3, 0], [.04, .25, 0], [.14, .13, 0], [.24, .1, 0], [.33, .2, 0], [.4, .33, 0], ...ring(.53, .23, .13, 100, -260, .1, .5, 14, .15), [.68, .37, .5], [.82, .36, .5], [.94, .4, .5], [.96, .52, .5], [.84, .58, .5], [.66, .52, .6], [.48, .47, .6], [.3, .5, .6], [.13, .5, .6], [.07, .6, .6], [.12, .73, .6], ...ring(.27, .7, .12, 80, -260, .7, 1.1, 14, .13), [.42, .84, 1.1], [.53, .7, 1.1], [.62, .66, 1.1], [.7, .78, 1.1], [.8, .92, 1.1], [.93, .88, 1.1], [1.12, .74, 1.1]],
@@ -29,20 +29,23 @@ export function route(path, W, H, box = [0, 0, 1, 1], step = 5) {
   for (let k = 0; k < 4; k++) { const N = o.map((p) => [p.nx, p.ny]); o.forEach((p, i) => { let x = 0, y = 0; for (let j = -3; j <= 3; j++) { const q = N[Math.max(0, Math.min(N.length - 1, i + j))]; x += q[0]; y += q[1]; } const l = Math.hypot(x, y) || 1; p.nx = x / l; p.ny = y / l; }); }
   o.L = L; return o;
 }
-export function line(cv, { path = 'loop', c = ['#17e08a', '#2fd6e6', CREAM, '#063a3c'], n = 13, w = .2, box = [0, 0, 1, 1], gap = .34, t = 0, turns = 1.2, bg = INK, glow = .5, train = -1, flow = .5, clear = true } = {}) {
+export function line(cv, { path = 'loop', c = ['#17e08a', '#2fd6e6', CREAM, '#063a3c'], n = 13, w = .2, box = [0, 0, 1, 1], gap = .34, t = 0, turns = 1.2, bg = INK, glow = .5, train = -1, flow = .5, clear = true, upto = 1 } = {}) {
   const W = cv.width, H = cv.height, x = cv.getContext('2d'); if (clear) { x.fillStyle = bg; x.fillRect(0, 0, W, H); }
   const R = route(path, W, H, box, Math.max(4, W / 260)), M = R.length, wd = w * Math.min(W, H * .8), pitch = wd / n, sw = pitch * (1 - gap), cols = [c[0], c[1], c[2], c[1]];
   const col = (k) => { k = ((k % 1) + 1) % 1 * 4; const i = Math.floor(k), f = k - i; return mix(cols[i], cols[(i + 1) % 4], f * f * (3 - 2 * f)); };
-  const pal = Array.from({ length: 128 }, (_, i) => col(i / 128)); const RUN = 5, runs = []; for (let i = 0; i < M - 1; i += RUN) runs.push([i, Math.min(M - 1, i + RUN)]); runs.sort((a, b) => (R[a[0]][2] - R[b[0]][2]) || a[0] - b[0]);
+  const pal = Array.from({ length: 128 }, (_, i) => col(i / 128)); const RUN = 5, runs = [], END = upto >= 1 ? M : Math.max(2, R.findIndex((q) => q.s > upto * R.L)); for (let i = 0; i < END - 1; i += RUN) runs.push([i, Math.min(END - 1, i + RUN)]); runs.sort((a, b) => (R[a[0]][2] - R[b[0]][2]) || a[0] - b[0]);
   x.lineCap = 'butt'; x.lineJoin = 'round';
   const off = (p, d) => [p[0] + p.nx * d, p[1] + p.ny * d];
   const band = (i, e, d0, d1) => { x.beginPath(); x.moveTo(...off(R[i], d0)); for (let j = i + 1; j <= e; j++) x.lineTo(...off(R[j], d0)); for (let j = e; j >= i; j--) x.lineTo(...off(R[j], d1)); x.closePath(); x.fill(); };
-  if (glow) { x.save(); x.filter = `blur(${wd * .42}px)`; x.globalAlpha = glow; x.lineWidth = wd * .9; x.lineCap = 'round'; for (let i = 0; i < M - 1; i += 6) { x.strokeStyle = pal[Math.floor((((R[i].s / R.L * turns * .6 + t * flow) % 1) + 1) % 1 * 127)]; x.beginPath(); x.moveTo(R[i][0], R[i][1]); const q = R[Math.min(M - 1, i + 7)]; x.lineTo(q[0], q[1]); x.stroke(); } x.restore(); }
+  // the glow: every stroke on one spare canvas, blurred once in one go (blurring stroke by stroke left visible steps in the dark)
+  if (glow) { const g = line.g ||= document.createElement('canvas'), k = .25; g.width = Math.ceil(cv.width * k); g.height = Math.ceil(cv.height * k); const y = g.getContext('2d'); y.setTransform(k, 0, 0, k, 0, 0); y.lineWidth = wd * 1.05; y.lineCap = 'round';
+    for (let i = 0; i < END - 1; i += 6) { y.strokeStyle = pal[Math.floor((((R[i].s / R.L * turns * .6 + t * flow) % 1) + 1) % 1 * 127)]; y.beginPath(); y.moveTo(R[i][0], R[i][1]); const q = R[Math.min(END - 1, i + 7)]; y.lineTo(q[0], q[1]); y.stroke(); }
+    x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.imageSmoothingQuality = 'high'; const a = Math.min(1, glow * 2); for (const [b, o] of [[.62, .55], [.3, .6]]) { x.filter = `blur(${wd * b}px)`; x.globalAlpha = a * o; x.drawImage(g, 0, 0, cv.width, cv.height); } x.restore(); }
   // drawn in short runs, back to front. Strands reach further than their dark bed, so neighbours join without a seam
   for (const [i, e] of runs) {
-    x.fillStyle = bg; band(Math.max(0, i - 1), Math.min(M - 1, e + 1), -wd / 2 - pitch * .75, wd / 2 + pitch * .75);
-    for (let k = 0; k < n; k++) { const d = -wd / 2 + pitch * (k + .5), f = k / (n - 1), p = R[i].s / R.L * turns + f * .34 + t * flow; x.fillStyle = pal[Math.floor(((p % 1) + 1) % 1 * 127)]; band(Math.max(0, i - 3), Math.min(M - 1, e + 3), d - sw / 2, d + sw / 2); }
+    x.fillStyle = bg; band(Math.max(0, i - 1), Math.min(END - 1, e + 1), -wd / 2 - pitch * .75, wd / 2 + pitch * .75);
+    for (let k = 0; k < n; k++) { const d = -wd / 2 + pitch * (k + .5), f = k / (n - 1), p = R[i].s / R.L * turns + f * .34 + t * flow; x.fillStyle = pal[Math.floor(((p % 1) + 1) % 1 * 127)]; band(Math.max(0, i - 3), Math.min(END - 1, e + 3), d - sw / 2, d + sw / 2); }
   }
-  if (train >= 0) { const s = train * R.L, len = wd * 1.5; x.save(); x.lineCap = 'round'; for (const q of [[1, CREAM, .5, 0], [.4, '#ffffff', 1, 0]]) { x.globalAlpha = q[2]; x.strokeStyle = q[1]; x.lineWidth = wd * q[0]; x.filter = q[0] === 1 ? `blur(${wd * .25}px)` : 'none'; x.beginPath(); let on = 0; for (const p of R) if (p.s > s - len && p.s < s) { on ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); on = 1; } x.stroke(); } x.restore(); }
+  if (train >= 0) { const s = train * R.L, len = wd * 1.5; x.save(); x.lineCap = 'round'; for (const q of [[1, CREAM, .55, .25], [.3, '#ffffff', .85, .09]]) { x.globalAlpha = q[2]; x.strokeStyle = q[1]; x.lineWidth = wd * q[0]; x.filter = `blur(${wd * q[3]}px)`; x.beginPath(); let on = 0; for (const p of R) if (p.s > s - len && p.s < s) { on ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]); on = 1; } x.stroke(); } x.restore(); }
   return R;
 }

@@ -24,6 +24,7 @@
 @media (max-width: 1100px) { .fg, .fg.six, .fg.four { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .fg, .fg.six, .fg.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sw3 { grid-template-columns: minmax(0, 1fr); } .p-idx { overflow-x: auto; scrollbar-width: none; justify-content: flex-start; } .p-idx a { flex: none; } .face { flex: 1 0 100%; justify-content: center; } .face > span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fg img { transition: none; } }
+  .swp-r { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(220px, 21vw, 380px); overflow-x: auto; border-radius: 12px; margin-bottom: clamp(24px, 3vw, 56px); scrollbar-color: rgba(255, 244, 226, .4) transparent; } .swp-r a, .swp-r img { display: block; width: 100%; height: auto; }
 </style>
 </head>
 <body class="tc">
@@ -39,8 +40,8 @@
 <script type="module">
 import { SETS, FACES } from './posters.js?r=2';
 import { SWIPES } from './swipe.js?r=1';
-import { LOOKS } from '../campaign/looks/looks.js?r=1';
-import { PIECES } from '../campaign/looks/pieces.js?r=1';
+import { LOOKS } from '../campaign/looks/looks.js?r=3';
+import { PIECES } from '../campaign/looks/pieces.js?r=3';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;'), $ = (i) => document.getElementById(i);
 // the flyers that sell, one per moment (they come from the flyer studio, campaign/): [file, title, what it is for, sizes besides the post]
 const SALE = [['p-loop', 'Presale', 'The lead presale flyer: the neon loop.'], ['p-marq', 'Presale', 'Los Angeles as the headline.'], ['p-hold', 'Presale', 'Hold tight, the chrome hand.'], ['o-live', 'Presale is live', 'The morning presale opens.'], ['o-24', '24 hours left', 'The last day of presale.'], ['o-tier', 'Tier 1 is gone', 'When the first price sells out.'], ['o-sale', 'On sale now', 'When tickets open to everyone.'], ['o-low', 'Last tickets', 'The last week.'], ['o-out', 'Sold out', 'Thanks people and keeps the list open.'], ['l-az', 'Lineup, A to Z', 'Placeholder names. For one day or two.', '-1day'], ['l-marq', 'Lineup, big names first', 'Placeholder names. For one day or two.', '-1day'], ['l-stg', 'Lineup by stage', 'Placeholder names. For one day or two.', '-1day']];
@@ -50,15 +51,15 @@ function card(p, s) {
   const f = p.lay === 'bill' && !p.words ? face : face, a = [['Post 4:5', `out/${p.id}-${f}-feed.jpg`]]; if (f === 'anton') a.push(['Story 9:16', `out/${p.id}-anton-story.jpg`]); if (p.pic) a.push(['See the picture', `../pictures/#${p.pic}`]);
   return `<a id="${p.id}" href="out/${p.id}-${f}-feed.jpg" data-view="out/${p.id}-${f}-feed.jpg" data-w="${s.name}" data-t="${esc(title(p))}" data-l="${s.line}" data-a="${esc(JSON.stringify(a))}"><img loading="lazy" src="t/${p.id}-${f}-feed.webp" width="540" height="675" alt="${esc(title(p))}"></a>`;
 }
-const flat = (p) => !['story', 'ad', 'size'].includes(p.set) && !p.grid; let look = new URLSearchParams(location.search).get('look'); if (!LOOKS.some((l) => l.id === look)) look = 'mon';
+const flat = (p) => !['story', 'ad', 'size', 'slide'].includes(p.set) && !p.grid; let look = new URLSearchParams(location.search).get('look'); if (!LOOKS.some((l) => l.id === look)) look = 'mon';
 const head = (n, name, line, more = '') => `<header class="p-h"><span class="p-n" aria-hidden="true">${n}</span><div><h2 class="t-wide">${name}</h2><p>${line}</p></div>${more}</header>`;
 $('face').innerHTML = FACES.map(([id, n]) => `<button type="button" data-f="${id}">${n}</button>`).join('');
-$('idx').innerHTML = [['sale', 'The sale', SALE.length], ['looks', 'Eight looks', PIECES.filter(flat).length], ...SETS.map((s) => [s.id, s.name, s.items.length]), ['swipe', 'Swipe posts', SWIPES.length]].map(([h, n, c]) => `<a href="#${h}"><b>${c}</b>${n}</a>`).join('');
+$('idx').innerHTML = [['sale', 'The sale', SALE.length], ['looks', 'Eight looks', PIECES.filter(flat).length], ...SETS.map((s) => [s.id, s.name, s.items.length]), ['swipe', 'Swipe posts', SWIPES.length + 1]].map(([h, n, c]) => `<a href="#${h}"><b>${c}</b>${n}</a>`).join('');
 $('m').innerHTML = `<section class="p-sec" id="sale">${head(1, 'The sale, step by step', 'One flyer for each moment, from presale to sold out, and three lineup layouts. Change the date and words in the studio.', '<a class="p-btn" href="../campaign/?set=presale">Open the flyer studio</a>')}
   <div class="fg six">${SALE.map(([id, t, l, x = '']) => `<a href="../campaign/out/${id}-feed${x}.jpg" data-view="../campaign/out/${id}-feed${x}.jpg" data-w="The sale" data-t="${t}" data-l="${l}" data-a="${esc(JSON.stringify([['Post 4:5', `../campaign/out/${id}-feed${x}.jpg`], ['Story 9:16', `../campaign/out/${id}-story${x}.jpg`]]))}"><img loading="lazy" src="t/c-${id}-feed${x}.webp" width="540" height="675" alt="${t}"></a>`).join('')}</div></section>`
   + `<section class="p-sec" id="looks">${head(2, 'Eight looks', 'New graphic directions for the same night. Monuments leads. See each one as a profile, Stories and ads in Social.', '<div class="p-row"><a class="p-btn" href="../social/feeds.html">See the feeds</a><a class="p-btn" href="../campaign/looks/">Open the shape maker</a></div>')}<div class="lkp"><div class="seg"><div class="sw" id="lk" role="group" aria-label="Look"></div></div><p id="lkl"></p></div><div class="fg" id="lkg"></div></section>`
   + SETS.map((s, k) => `<section class="p-sec" id="${s.id}">${head(k + 3, s.name, s.line)}<div class="fg${{ 6: ' six', 16: ' four', 4: ' four', 18: ' six', 22: ' mix' }[s.items.length] || ''}" data-set="${s.id}"></div></section>`).join('')
-  + `<section class="p-sec" id="swipe">${head(SETS.length + 3, 'Swipe posts', 'One wide picture cut into three slides. The headline finishes when you swipe.')}<div class="sw3">${SWIPES.map((s) => `<figure><div class="s">${[1, 2, 3].map((n) => `<a href="out/swipe-${s.id}-${n}.jpg" data-view="out/swipe-${s.id}-${n}.jpg" data-w="Swipe post" data-t="${s.words.join(' ')}" data-l="Slide ${n} of 3" data-a="${esc(JSON.stringify([1, 2, 3].map((x) => [`Slide ${x}`, `out/swipe-${s.id}-${x}.jpg`])))}"><img loading="lazy" src="t/swipe-${s.id}-${n}.webp" width="540" height="675" alt="${s.words.join(' ')}, slide ${n}"></a>`).join('')}</div></figure>`).join('')}</div></section>
+  + `<section class="p-sec" id="swipe">${head(SETS.length + 3, 'Swipe posts', 'One wide picture cut into slides. The headline finishes when you swipe. The first one runs for ten.')}<div class="swp-r" tabindex="0" aria-label="Pick your thrill, ten slides">${PIECES.filter((p) => p.set === 'slide').map((p, i) => `<a href="../campaign/looks/out/${p.id}.jpg" data-view="../campaign/looks/out/${p.id}.jpg" data-w="Swipe post" data-t="Pick your thrill" data-l="Slide ${i + 1} of 10"><img loading="lazy" src="../campaign/looks/t/${p.id}.webp" width="540" height="675" alt="Pick your thrill, slide ${i + 1}"></a>`).join('')}</div><div class="sw3">${SWIPES.map((s) => `<figure><div class="s">${[1, 2, 3].map((n) => `<a href="out/swipe-${s.id}-${n}.jpg" data-view="out/swipe-${s.id}-${n}.jpg" data-w="Swipe post" data-t="${s.words.join(' ')}" data-l="Slide ${n} of 3" data-a="${esc(JSON.stringify([1, 2, 3].map((x) => [`Slide ${x}`, `out/swipe-${s.id}-${x}.jpg`])))}"><img loading="lazy" src="t/swipe-${s.id}-${n}.webp" width="540" height="675" alt="${s.words.join(' ')}, slide ${n}"></a>`).join('')}</div></figure>`).join('')}</div></section>
   <p class="p-how"><a href="first.html" style="color:inherit">See where the flyers started</a></p>`;
 function draw() { SETS.forEach((s) => { document.querySelector(`[data-set=${s.id}]`).innerHTML = s.items.map((p) => card(p, s)).join(''); }); $('face').querySelectorAll('button').forEach((b) => { const on = b.dataset.f === face; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
 draw();
@@ -71,6 +72,6 @@ const h = location.hash.slice(1); if (h) { const el = $(h); el?.scrollIntoView({
 </script>
 <script>document.fonts.ready.then(() => document.documentElement.classList.add('ready'));</script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=7"></script>
+<script type="module" src="../brand/nav.js?r=8"></script>
 </body>
 </html>

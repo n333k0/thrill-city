@@ -3,7 +3,7 @@
 // It adds a small pill (bottom left): back to the section (or the front page), the menu of every section, previous and next in this section.
 // Not shown inside a frame, in film mode (?film=1), or with ?bare=1 (clean screenshots and screen recordings).
 // Optional on the script tag: data-side="right" or data-lift="80" (px up; data-lift-m for phones) where the corner is taken on that page.
-import { GROUPS } from '../home/items.js?r=10';
+import { GROUPS } from '../home/items.js?r=11';
 import './fit.js?r=1';
 const me = document.querySelector('script[src*="brand/nav.js"]');
 const q = new URLSearchParams(location.search);

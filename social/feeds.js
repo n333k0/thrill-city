@@ -1,6 +1,6 @@
 // The feeds: every look as people will meet it. Pieces come from campaign/looks (pieces.js draws them, shot.mjs exports them).
-import { LOOKS } from '../campaign/looks/looks.js?r=1';
-import { PIECES, SIZE } from '../campaign/looks/pieces.js?r=1';
+import { LOOKS } from '../campaign/looks/looks.js?r=3';
+import { PIECES, SIZE } from '../campaign/looks/pieces.js?r=3';
 import { THRILLS, BY } from '../campaign/looks/codes.js?r=1';
 import { pattern } from '../campaign/looks/shape.js?r=1';
 const O = '../campaign/looks/out/', T = '../campaign/looks/t/', $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
@@ -18,6 +18,13 @@ const cap = (s) => s;
 const feedAd = (p, l, text) => `<div class="ad" style="--k:${key(p)}"><div class="ah"><i class="av"></i><div><b>thrillcity</b><span>Sponsored</span></div></div><a ${view(p, l, `Ad text: ${text}`)}>${pic(p)}</a><div class="ac"><span>${p.cta === 'Get tickets' ? 'Get tickets' : 'Sign up'}</span><span aria-hidden="true">›</span></div><p class="ap"><b>thrillcity</b>${cap(text)}</p></div>`;
 const PARK = [['tnt-tents', 'Eight tents, eight patterns', 1], ['tnt-gate', 'The way in'], ['tnt-stage', 'A stage'], ['tnt-bands', 'Wristbands'], ['tnt-train', 'The train'], ['tnt-street', 'Street posters', 1], ['tnt-flags', 'Flags'], ['tnt-tent-climb', 'The Climb tent'], ['tnt-wheel', 'The wheel'], ['tnt-carousel', 'The carousel']];
 
+// the ten-slide swipe post, and the films made from a look
+const swipe = (l) => { const p = of(l.id, 'slide'); if (!p.length) return ''; const a = esc(JSON.stringify(p.map((q, i) => [String(i + 1), O + q.id + '.jpg'])));
+  return `<div class="swp"><h3 class="sub">Swipe post <span>Ten slides. One track runs behind them all, so people keep going.</span></h3><div class="swp-r" tabindex="0" aria-label="The ten slides, side by side">${p.map((q, i) => `<a href="${O + q.id}.jpg" data-view="${O + q.id}.jpg" data-w="Swipe post" data-t="Pick your thrill" data-l="Slide ${i + 1} of ${p.length}" data-a="${a}">${pic(q, `Slide ${i + 1}`)}</a>`).join('')}</div></div>`; };
+const FILMS = { mon: ['giants', 'Eight giants', 'Eleven seconds: every giant stands up on the beat, its word behind it.'], line: ['one-line', 'One line', 'Eleven seconds: the ribbon draws seven to one, then lets go down the hill.'] };
+const films = (l) => { const f = FILMS[l.id]; if (!f) return ''; const M = `../motion/out/${f[0]}-`;
+  return `<div class="flm"><div class="flm-t"><h3 class="sub">Film</h3><p class="t-poster">${f[1]}</p><p>${f[2]} With its own sound. For Reels, Story ads and the feed.</p></div>${[['story', 1080, 1920, 'Reel and Story'], ['feed', 1080, 1350, 'Feed 4:5']].map(([k, w, h, n]) => `<a class="fv ${k}" href="${M + k}.mp4" data-view="${M + k}.jpg" data-video="${M + k}.mp4" data-w="Film" data-t="${f[1]}" data-l="${n}"><video muted loop playsinline preload="none" poster="${M + k}.jpg" data-src="${M + k}.mp4" width="${w}" height="${h}"></video><span>Play with sound</span></a>`).join('')}</div>`; };
+
 $('idx').innerHTML = `<a href="#code">The code</a>` + LOOKS.map((l) => `<a href="#${l.id}">${l.name}</a>`).join('');
 $('m').innerHTML = `<div class="fd-sw">${[['ui', 'Instagram buttons'], ['zn', 'No-text zones']].map(([k, n]) => `<div class="seg" data-k="${k}"><span>${n}</span><div class="sw"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div>`).join('')}</div>
 <section class="p-sec" id="all"><div class="ov">${LOOKS.map((l) => `<a href="#${l.id}"><p class="ro">${l.role}</p><h3>${l.name}</h3>${phone(l)}<p>${l.line}</p></a>`).join('')}</div></section>
@@ -28,7 +35,8 @@ ${LOOKS.map((l) => { const st = of(l.id, 'story'), ads = of(l.id, 'ad'), bill = 
   return `<section class="p-sec lk" id="${l.id}"><div class="lk-h"><p class="ro">${l.role}</p><h2 class="t-poster" data-w="1">${l.name}</h2><p>${l.line} ${l.job}</p></div>
   <div class="lk-g"><div><h3 class="sub">Profile <span>The first nine posts</span></h3>${phone(l, 1)}</div><div><h3 class="sub">Stories <span>Words stay between Instagram’s buttons</span></h3><div class="sts">${st.map((p, i) => story(p, l, i, st.length)).join('')}</div>
   <h3 class="sub" style="margin-top:clamp(28px,3vw,52px)">Ads <span>Feed square, feed 4:5 and Story</span></h3><div class="adr" style="margin-top:0">${feedAd(flat.find((p) => p.fmt === 'square'), l, l.ads[0])}${feedAd(flat.find((p) => p.fmt !== 'square'), l, l.ads[1])}${story(sa, l, 0, 1, 1)}</div></div></div>
-  ${bill.length ? `<div class="p-g" style="--n:${Math.min(6, Math.max(4, bill.length))};margin-top:var(--gap);display:${bill.length < 4 ? 'none' : 'grid'}">${bill.map((p) => `<a class="one" ${view(p, l, p.set === 'bill' ? 'The lineup poster. Names are stand-ins.' : 'A single post.')}>${pic(p)}</a>`).join('')}</div>` : ''}</section>`; }).join('')}`;
+  ${swipe(l)}${films(l)}
+  ${bill.length ? `<div class="p-g" style="--n:${[6, 5, 4].find((n) => bill.length % n === 0) || 6};margin-top:var(--gap);display:${bill.length < 4 ? 'none' : 'grid'}">${bill.map((p) => `<a class="one" ${view(p, l, p.set === 'bill' ? 'The lineup poster. Names are stand-ins.' : 'A single post, 4:5.')}>${pic(p)}</a>`).join('')}</div>` : ''}</section>`; }).join('')}`;
 const sz = (l, f) => PIECES.find((p) => p.id === `${l}-size-${f}`), WH = { land: '1200 x 628', board: '1920 x 560', shelter: '1080 x 1620', mpu: '300 x 250', leader: '728 x 90', sky: '160 x 600' };
 $('m').insertAdjacentHTML('beforeend', `<section class="p-sec lk" id="sizes"><div class="lk-h"><p class="ro">Everywhere else</p><h2 class="t-poster" data-w="1">Every ad size</h2><p>The three looks that travel best, cut for billboards, bus shelters, link ads and web banners.</p></div>${['mon', 'line', 'pat'].map((l, i) => `<div class="xp">${[['board', 12], ['land', 5], ['shelter', 2], ['mpu', 3], ['sky', 2], ['leader', 12]].map(([f, c]) => { const p = sz(l, f), L = LOOKS.find((x) => x.id === l); return `<figure style="--c:${c}"><a href="${O + p.id}.jpg" data-view="${O + p.id}.jpg" data-w="${L.name}" data-t="${p.name}" data-l="${WH[f]}" data-a="${esc(JSON.stringify([['Download', O + p.id + '.jpg']]))}"><img loading="lazy" ${dim(p)} src="${O + p.id}.jpg" alt="${L.name}, ${p.name}"></a><figcaption>${p.name}, ${WH[f]}</figcaption></figure>`; }).join('')}</div>`).join('')}</section>`);
 $('idx').insertAdjacentHTML('beforeend', '<a href="#sizes">Ad sizes</a>');
@@ -37,5 +45,7 @@ const fit = () => document.querySelectorAll('.lk-h h2[data-w]').forEach((h) => {
 document.fonts.load('400 100px Anton').then(fit); addEventListener('resize', fit);
 const set = (k, v) => { document.body.dataset[k] = v; document.querySelectorAll(`.seg[data-k=${k}] button`).forEach((b) => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-pressed', b.dataset.v === v); }); };
 set('ui', '1'); set('zn', '0'); document.querySelectorAll('.seg[data-k]').forEach((s) => s.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) set(s.dataset.k, b.dataset.v); }));
+// films play, without sound, only while they are on screen
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 }); document.querySelectorAll('video[data-src]').forEach((v) => io.observe(v)); }
 if (location.hash.length > 1) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
 document.documentElement.classList.add('ready');

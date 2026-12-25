@@ -346,6 +346,80 @@
   "group": "scene"
  },
  {
+  "id": "giants",
+  "name": "Eight giants",
+  "kind": "Drawn film",
+  "line": "Eight painted giants stand up one after another, each with its word behind it. The cuts are walls of their patterns, and it ends on the button.",
+  "how": "the ChatGPT giants cut out, moved and lit in code",
+  "sound": "Own sound: the 124 bpm groove, a thud for each giant and a drop on the logo.",
+  "live": "giants/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/giants-story.mp4",
+    "poster": "out/giants-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 10.6,
+    "mb": 4.4,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/giants-feed.mp4",
+    "poster": "out/giants-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 10.6,
+    "mb": 3.5,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sell"
+ },
+ {
+  "id": "one-line",
+  "name": "One line",
+  "kind": "Drawn film",
+  "line": "A ribbon of light draws seven, six, five, down to one. Then presale opens and it lets go down the hill, into the logo.",
+  "how": "drawn in code, no pictures",
+  "sound": "Own sound: a riser through the countdown, then the 124 bpm groove and a drop.",
+  "live": "one-line/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/one-line-story.mp4",
+    "poster": "out/one-line-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 10.6,
+    "mb": 4.3,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/one-line-feed.mp4",
+    "poster": "out/one-line-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 10.6,
+    "mb": 3.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sell"
+ },
+ {
   "id": "presale-ad",
   "name": "Presale ad",
   "kind": "Edit",

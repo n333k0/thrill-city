@@ -1,6 +1,6 @@
 // Shape maker. One state, one draw(): the screen and the saved picture come from the same function, only the size changes.
 import { THRILLS, BY, INK, CREAM } from './codes.js?r=1';
-import { line, PATHS } from './line.js?r=1'; import { light } from './light.js?r=1'; import { beam } from './beam.js?r=1'; import { pattern, tile } from './shape.js?r=1';
+import { line, PATHS } from './line.js?r=2'; import { light } from './light.js?r=1'; import { beam } from './beam.js?r=1'; import { pattern, tile } from './shape.js?r=1';
 const $ = (i) => document.getElementById(i), R = (a, b) => a + Math.random() * (b - a), pick = (l) => l[Math.floor(Math.random() * l.length)];
 const KINDS = [['line', 'Track'], ['pattern', 'Pattern'], ['light', 'Light'], ['beam', 'Floodlight']], SIZES = { screen: ['Screen'], post: ['Post', 1080, 1350], story: ['Story', 1080, 1920], square: ['Square', 1080, 1080] };
 const ROADS = [['loop', 'Loop'], ['double', 'Double'], ['drop', 'Drop'], ['hill', 'Hill'], ['knot', 'Knot'], ['screw', 'Screw'], ['heart', 'Heart'], ['7', '7'], ['5', '5'], ['4', '4'], ['3', '3'], ['1', '1']].filter(([k]) => PATHS[k]);

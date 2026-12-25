@@ -32,7 +32,7 @@
 <main id="pics"></main>
 <footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. Nothing here is announced. The 2027 date, venue, lineup and prices are to be confirmed.</p></footer>
 <script type="module">
-import { GROUPS } from './list.js?r=2';
+import { GROUPS } from './list.js?r=4';
 import { ALL } from '../posters/posters.js?r=2';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 document.getElementById('idx').innerHTML = GROUPS.map((g) => `<a href="#${g.id}"><b>${g.items.length}</b>${g.name}</a>`).join('');
@@ -43,6 +43,6 @@ const h = location.hash.slice(1); if (h) { const el = document.getElementById(h)
 </script>
 <script>document.fonts.ready.then(() => document.documentElement.classList.add('ready'));</script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=7"></script>
+<script type="module" src="../brand/nav.js?r=8"></script>
 </body>
 </html>
