@@ -44,7 +44,7 @@
       </div>
       <div class="set">
         <h3 class="t-wide">Goes out with it</h3>
-        <ul>${t.set.map(([kind, name, href, th]) => `<li><a href="${href}"><span class="th"><span class="pic${kind === 'Film' ? ' film' : ''}"><img src="thumbs/${th}.jpg" alt="" loading="lazy" decoding="async"></span></span><b>${kind}</b><span class="nm">${name}</span></a></li>`).join('')}</ul>
+        <ul>${t.set.map(([kind, name, href, th]) => `<li><a href="${href}"><span class="th"><span class="pic${kind === 'Film' ? ' film' : ''}"><img src="thumbs/${th}.jpg?r=2" alt="" loading="lazy" decoding="async"></span></span><b>${kind}</b><span class="nm">${name}</span></a></li>`).join('')}</ul>
         ${note ? `<p class="gap">${note}</p>` : ''}
       </div>
     </section>`; }).join('');

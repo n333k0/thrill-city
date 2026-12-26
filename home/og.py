@@ -7,6 +7,7 @@ import json, os, re, sys, urllib.parse
 LIVE = 'https://n333k0.github.io/thrill-city/'
 P = [
  ('index.html','The launch campaign','Everything RASA needs to launch Thrill City 2027 and sell it out, in eight sections.','gate-loop','The 2027|launch','home'),
+ ('tour/index.html','The run-through','The campaign in thirteen screens, from the idea to the ticket.','mon-city','Pick your|thrill','tour'),
  ('websites/index.html','Websites','','loop-stage','Websites','websites'),
  ('tickets/index.html','Selling tickets','','half-ticket','Selling|tickets','tickets'),
  ('pictures/index.html','Pictures','','panther','Pictures','pictures'),
