@@ -16,6 +16,8 @@
 @media (min-width: 761px) { .two .f-card { flex-direction: row; } .two .f-media { flex: 0 0 48%; height: min(56vh, 460px); } .two .f-tx { min-width: 0; } }
 @media (max-width: 1000px) and (min-width: 761px) { .two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) { .p-g { grid-template-columns: minmax(0, 1fr); } }
+.spg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(22px, 2.4vw, 42px) var(--gap); } .sp { display: block; color: inherit; text-decoration: none; text-align: center; font-size: 15px; line-height: 1.35; text-wrap: balance; } .sp b { display: block; margin: 14px 0 4px; font: 400 clamp(24px, 1.9vw, 36px)/1 var(--poster); text-transform: uppercase; } .sv { display: block; aspect-ratio: 4 / 5; border-radius: var(--rad); overflow: hidden; background: #000; } .sv video { width: 100%; height: 100%; object-fit: cover; } .sp:hover b { color: var(--hot); } #ruby-circuit video, #blackout video { object-fit: contain; }
+@media (max-width: 1000px) { .spg { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body class="tc">
@@ -23,7 +25,7 @@
 <header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, everything"></a><span class="p-tag">Internal preview</span></header>
 <section class="p-hero">
   <h1 class="t-poster" style="--h:10vw;--hp:13.6vw">Logo loops <br>and first reels</h1>
-  <p class="p-lede">Two silent logo loops and the first three vertical reels, before the films with sound. Those are on the <a href="../motion/">films page</a>.</p>
+  <p class="p-lede">The sign lighting up, the logo turning and the first three reels. The films with sound are on the <a href="../motion/">films page</a>.</p>
 </section>
 <main>
 <section class="p-sec first" id="logo-loops">
@@ -41,8 +43,12 @@
     </article>
   </div>
 </section>
+<section class="p-sec" id="spins">
+  <header class="p-h"><span class="p-n" aria-hidden="true">2</span><div><h2 class="t-wide">The logo turning</h2><p>Ten silent loops for screens, Stories and the profile. Tap one to download it.</p></div><a class="p-btn" href="../brand/logo-studio.html">Make your own in the logo studio</a></header>
+  <div class="spg"><a class="sp" id="cloud-nine" href="spin/cloud-nine.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/cloud-nine.jpg" src="spin/cloud-nine.mp4" aria-label="Cloud nine"></video></span><b>Cloud nine</b><span>Turning over the clouds, with real sparkle on the edges.</span></a><a class="sp" id="neon-express" href="spin/neon-express.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/neon-express.jpg" src="spin/neon-express.mp4" aria-label="Neon express"></video></span><b>Neon express</b><span>Red tubes and a gold hat on deep wine.</span></a><a class="sp" id="blue-orbit" href="spin/blue-orbit.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/blue-orbit.jpg" src="spin/blue-orbit.mp4" aria-label="Blue orbit"></video></span><b>Blue orbit</b><span>Chrome in blue light.</span></a><a class="sp" id="blue-shift" href="spin/blue-shift.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/blue-shift.jpg" src="spin/blue-shift.mp4" aria-label="Blue shift"></video></span><b>Blue shift</b><span>Chrome, with tracks passing behind it.</span></a><a class="sp" id="ruby-circuit" href="spin/ruby-circuit.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/ruby-circuit.jpg" src="spin/ruby-circuit.mp4" aria-label="Ruby circuit"></video></span><b>Ruby circuit</b><span>Red on red, wide, for stage screens.</span></a><a class="sp" id="coin-blue" href="spin/coin-blue.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/coin-blue.jpg" src="spin/coin-blue.mp4" aria-label="Blue coin"></video></span><b>Blue coin</b><span>Square, for the profile picture.</span></a><a class="sp" id="coin-copper" href="spin/coin-copper.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/coin-copper.jpg" src="spin/coin-copper.mp4" aria-label="Copper coin"></video></span><b>Copper coin</b><span>Square, warm metal.</span></a><a class="sp" id="token" href="spin/token.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/token.jpg" src="spin/token.mp4" aria-label="Token"></video></span><b>Token</b><span>A coin with one more ride on the back.</span></a><a class="sp" id="liquid-chrome" href="spin/liquid-chrome.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/liquid-chrome.jpg" src="spin/liquid-chrome.mp4" aria-label="Liquid chrome"></video></span><b>Liquid chrome</b><span>An early drawing of the name. Kept for the record.</span></a><a class="sp" id="blackout" href="spin/blackout.mp4" download><span class="sv"><video muted loop playsinline preload="none" poster="spin/blackout.jpg" src="spin/blackout.mp4" aria-label="Blackout"></video></span><b>Blackout</b><span>The same early drawing, on black.</span></a></div>
+</section>
 <section class="p-sec" id="first-reels">
-  <header class="p-h"><span class="p-n" aria-hidden="true">2</span><div><h2 class="t-wide">First reels</h2><p>Three vertical videos cut to 124 bpm. Silent: add the track in the edit. 1080 × 1920.</p></div></header>
+  <header class="p-h"><span class="p-n" aria-hidden="true">3</span><div><h2 class="t-wide">First reels</h2><p>Three vertical videos cut to 124 bpm. Silent: add the track in the edit. 1080 × 1920.</p></div></header>
   <div class="p-g" style="--n:3">
     <article class="p-card f-card" id="reel-presale">
       <div class="f-media"><video muted loop playsinline preload="none" poster="assets/poster/reel-presale.jpg" src="out/reel-presale.mp4" aria-label="Presale teaser"></video></div>
@@ -66,7 +72,7 @@
 <script>
 // Videos start when they come into view and stop when they leave. Without this script the stills and links still work.
 (() => {
-  const vids = [...document.querySelectorAll('.f-media video')];
+  const vids = [...document.querySelectorAll('.f-media video, .sv video')];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Safari cannot show a see-through WebM, so it gets the version on black instead
   const safari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
@@ -85,6 +91,6 @@
 })();
 </script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=9"></script>
+<script type="module" src="../brand/nav.js?r=11"></script>
 </body>
 </html>

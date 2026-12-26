@@ -10,14 +10,6 @@ export async function buildLogoImage(base, o = {}) {
   map.colorSpace = glowMap.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8;
   const W = 7.6, H = W * 1076 / 1322;
   const root = new THREE.Group();
-  // o.shade (0 to 1): a soft dark shadow behind the logo, for a scene whose sky is light. "CITY" is cream and needs dark behind it;
-  // the logo itself is never changed.
-  if (o.shade) {
-    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 0, 128, 128, 128);
-    g.addColorStop(0, `rgba(7,6,13,${o.shade})`); g.addColorStop(0.5, `rgba(7,6,13,${o.shade * 0.72})`); g.addColorStop(1, 'rgba(7,6,13,0)'); x.fillStyle = g; x.fillRect(0, 0, 256, 256);
-    const shade = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.75, H * 1.6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, toneMapped: false, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
-    shade.position.y = -H * 0.1; shade.renderOrder = 1; root.add(shade);
-  }
   const mark = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false, depthTest: false, depthWrite: false, side: THREE.DoubleSide }));
   mark.renderOrder = 2; root.add(mark);
   const glow = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: glowMap, transparent: true, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, opacity: 0.55, side: THREE.DoubleSide }));

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thrill City 2027 · Artist flyer studio (internal preview)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · Flyer studio"><meta property="og:description" content="Write a name, pick a layout and a picture, save the flyer."><meta property="og:url" content="https://n333k0.github.io/thrill-city/posters/studio.html"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/flyer-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Type a name, pick a picture and a layout, save the flyer.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../brand/brand.css?r=2"><link rel="stylesheet" href="../brand/type2.css"><link rel="stylesheet" href="../hub/page.css?r=3">
+<style>
+.st { padding: 0 var(--gx); display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 4vw, 80px); align-items: start; } .pv { position: sticky; top: 16px; display: grid; justify-items: center; gap: 14px; } .pv canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: min(78vh, 900px); border-radius: 12px; background: var(--fill); }
+.fm { display: grid; gap: 22px; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend, .fm label > span { display: block; padding: 0; margin-bottom: 9px; font: 700 14px/1.2 var(--text); } .pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .pick button { min-height: 48px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: 12px; background: none; color: var(--cream); font: 600 14px/1.15 var(--text); cursor: pointer; } .pick button:hover { border-color: var(--cream); } .pick .on { background: var(--cream); color: #07060d; }
+.pics { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-height: 292px; overflow-y: auto; border-radius: 10px; scrollbar-color: rgba(255,244,226,.4) transparent; } .pics button { padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--fill); aspect-ratio: 4 / 5; cursor: pointer; } .pics img { display: block; width: 100%; height: 100%; object-fit: cover; } .pics .on { outline: 3px solid var(--hot); outline-offset: -3px; }
+.fm input[type=text] { width: 100%; height: 50px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--fill); color: var(--cream); font: 500 17px/1 var(--text); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .col { display: flex; flex-wrap: wrap; gap: 8px; } .col button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; } .col .on { outline: 2px solid var(--cream); outline-offset: 2px; } input[type=range] { width: 100%; accent-color: var(--hot); height: 30px; }
+@media (max-width: 900px) { .st { grid-template-columns: minmax(0, 1fr); } .pv { position: static; order: -1; } .pv canvas { max-height: 62vh; } .pics { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+</style>
+</head>
+<body class="tc">
+<div class="p-bar" aria-hidden="true" data-t="Artist flyer studio|Post 4:5|Story 9:16|Internal preview|Not published"></div>
+<header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, front page"></a><span class="p-tag">Internal preview</span></header>
+<section class="p-hero"><h1 class="t-poster" style="--h:12vw;--hp:22vw">Flyer studio</h1><p class="p-lede">Type a name, pick a picture and a layout, save it. <br>For the sale posts, open the <a href="../campaign/?set=presale">campaign studio</a>.</p></section>
+<main class="st">
+  <form class="fm" onsubmit="return false">
+    <label><span>Artist or title</span><input type="text" id="name" maxlength="42" value="Night Service"></label>
+    <fieldset><legend>Layout</legend><div class="pick" id="lay"></div></fieldset>
+    <fieldset><legend>Picture</legend><div class="pics" id="pics"></div><p style="margin:10px 0 0"><label class="p-btn">Use your own<input type="file" id="up" accept="image/jpeg,image/png,image/webp" style="position:absolute;width:1px;height:1px;opacity:0"></label></p></fieldset>
+    <div class="two"><fieldset><legend>Size</legend><div class="pick" id="fmt" style="grid-template-columns:1fr 1fr"></div></fieldset><fieldset><legend>Colour</legend><div class="col" id="col"></div></fieldset></div>
+    <div class="two"><label><span>Left corner</span><input type="text" id="left" maxlength="40" value="Saturday / May 1, 2027"></label><label><span>Right corner</span><input type="text" id="right" maxlength="40" value="Los Angeles / Venue TBA"></label></div>
+    <div class="two"><label><span>Zoom</span><input type="range" id="zoom" min="1" max="2" step=".01" value="1"></label><label><span>Move the picture</span><input type="range" id="pan" min="0" max="1" step=".01" value=".5"></label></div>
+  </form>
+  <div class="pv"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Flyer preview"></canvas><div class="p-row"><button class="p-btn solid" id="save" type="button">Save the flyer</button><button class="p-btn" id="mix" type="button">Surprise me</button></div></div>
+</main>
+<footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. Nothing here is announced. The date, the venue and every name are placeholders.</p></footer>
+<script type="module">
+import { GROUPS } from '../pictures/list.js?r=10';
+const $ = (i) => document.getElementById(i), Q = new URLSearchParams(location.search);
+const LAY = [['top', 'Name on top'], ['low', 'Name at the foot'], ['mid', 'Centred, with date'], ['card', 'Colour frame'], ['stub', 'Ticket stub'], ['bill', 'Full lineup']], FMT = [['feed', 'Post 4:5'], ['story', 'Story 9:16']], COL = ['#fff4e2', '#c8ff2e', '#ffd21f', '#ff4a26', '#ff9ad2', '#a8b8ff', '#6ff0c0', '#ff3f92'];
+const FIRST = ['ar-night', 'ar-sola', 'ar-luna', 'ar-circuit', 'ar-mira', 'ar-fever'], SKIP = new Set(['giants', 'site']), PICS = [...FIRST.map((id) => [id, id]), ...GROUPS.filter((g) => !SKIP.has(g.id)).flatMap((g) => g.items).filter(([id]) => !FIRST.includes(id) && !id.startsWith('p-') && !id.startsWith('r1-')).map(([id, n]) => [id, n])];
+const S = { lay: LAY.some((l) => l[0] === Q.get('lay')) ? Q.get('lay') : 'top', fmt: 'feed', col: COL[0], pic: Q.get('pic') || FIRST[0], own: null };
+const cache = {}, img = (src) => cache[src] ||= new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+const c = $('cv').getContext('2d'), TYPE = "400 100px Anton", INK = '#07060d';
+const width = (t) => { c.font = TYPE; return c.measureText(t).width / 100; };
+// a name is measured and set to fill the width; a long one breaks in two where both lines come out biggest
+function set(t, W, H) { t = t.toUpperCase().trim() || 'NAME'; const w = t.split(/\s+/), one = Math.min(W / width(t), H); let best = [[t], one]; for (let i = 1; i < w.length; i++) { const L = [w.slice(0, i).join(' '), w.slice(i).join(' ')], f = Math.min(W / Math.max(...L.map(width)), H / 1.72); if (f > best[1] * 1.12) best = [L, f]; } return { L: best[0], fs: best[1], h: best[1] * (.86 + (best[0].length - 1) * .98) }; }
+const type = (s, x, y, col) => { c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.font = `400 ${s.fs}px Anton`; s.L.forEach((l, i) => c.fillText(l, x, y + s.fs * .86 + i * s.fs * .98)); };
+const small = (t, x, y, a, col, px = 31, w = 600) => { c.fillStyle = col; c.font = `${w} ${px}px Archivo`; c.textAlign = a; c.textBaseline = 'alphabetic'; t.split('/').forEach((l, i) => c.fillText(l.trim(), x, y + i * px * 1.22)); };
+const cover = (im, x, y, w, h) => { const z = +$('zoom').value, f = Math.max(w / im.width, h / im.height) * z, iw = im.width * f, ih = im.height * f; c.save(); c.beginPath(); c.roundRect(x, y, w, h, x > 0 && w < 1080 ? 14 : 0); c.clip(); c.drawImage(im, x + (w - iw) * +$('pan').value, y + (h - ih) * (z > 1 ? .5 : .42), iw, ih); c.restore(); };
+const fade = (W, H, stops) => { const g = c.createLinearGradient(0, 0, 0, H); stops.forEach(([p, a]) => g.addColorStop(p, `rgba(7,6,13,${a})`)); c.fillStyle = g; c.fillRect(0, 0, W, H); };
+let job = 0;
+async function draw() {
+  const me = ++job, st = S.fmt === 'story', W = 1080, H = st ? 1920 : 1350, [im, lg] = await Promise.all([S.own || img(`../pictures/all/${S.pic}.jpg`), img('../brand/logo/thrill-city-900.png'), document.fonts.load(TYPE), document.fonts.load('600 31px Archivo')]); if (me !== job) return;
+  $('cv').width = W; $('cv').height = H; c.imageSmoothingQuality = 'high'; const T = st ? 290 : 62, B = st ? H - 370 : H - 62, light = ['card', 'stub'].includes(S.lay), name = $('name').value;
+  const logo = (cx, cy, w) => c.drawImage(lg, cx - w / 2, cy - w * lg.height / lg.width / 2, w, w * lg.height / lg.width), corners = (y, col) => { small($('left').value, 60, y, 'left', col); small($('right').value, W - 60, y, 'right', col); };
+  const face = S.lay === 'top' && !S.own && S.pic.startsWith('ar-') ? (st ? 430 : 215) : 0;   // a portrait sits lower, so the name never covers the face
+  if (!light) { c.fillStyle = INK; c.fillRect(0, 0, W, H); cover(im, 0, face, W, H - face); if (face) { const g = c.createLinearGradient(0, face - 2, 0, face + 170); g.addColorStop(0, INK); g.addColorStop(1, 'rgba(7,6,13,0)'); c.fillStyle = g; c.fillRect(0, face - 2, W, 174); } }
+  if (S.lay === 'top') { fade(W, H, [[0, .72], [.34, .04], [.66, .04], [.9, .8], [1, .88]]); type(set(name, 950, face ? (st ? 330 : 250) : st ? 520 : 400), W / 2, T, S.col); logo(W / 2, B - 80, 200); corners(B - 40, '#fff4e2'); }
+  if (S.lay === 'low') { fade(W, H, [[0, .66], [.26, .04], [.52, .04], [.84, .82], [1, .92]]); logo(W / 2, T + 70, 200); corners(T + 28, '#fff4e2'); const s = set(name, 950, st ? 520 : 400); type(s, W / 2, B - 74 - s.h, S.col); small('SIGN UP FOR PRESALE', W / 2, B, 'center', '#fff4e2', 28, 700); }
+  if (S.lay === 'mid') { fade(W, H, [[0, .5], [.3, .3], [.6, .42], [1, .62]]); const s = set(name, 850, st ? 480 : 380), lw = 330, lh = lw * .814, all = lh + 44 + s.h + 90, y = (T + B - all) / 2; logo(W / 2, y + lh / 2, lw); type(s, W / 2, y + lh + 44, S.col); small($('left').value.split('/').pop().trim() + '   ' + $('right').value.split('/')[0].trim(), W / 2, y + lh + 44 + s.h + 72, 'center', '#fff4e2', 36, 700); }
+  if (S.lay === 'card') { const bg = S.col === '#fff4e2' ? '#ff9ad2' : S.col; c.fillStyle = bg; c.fillRect(0, 0, W, H); const s = set(name, 960, st ? 470 : 330), foot = 150; cover(im, 60, T, 960, B - T - s.h - foot - 40); type(s, W / 2, B - foot - s.h, INK); c.fillStyle = INK; c.fillRect(0, B - foot + 36, W, H); logo(W / 2, B - foot + 36 + (st ? 100 : 88), st ? 170 : 148); small($('right').value.split('/')[0], 60, B - foot + 134, 'left', '#fff4e2'); small($('left').value.split('/').pop(), W - 60, B - foot + 134, 'right', '#fff4e2'); }
+  if (S.lay === 'stub') { const bg = S.col === '#fff4e2' ? '#6ff0c0' : S.col; c.fillStyle = bg; c.fillRect(0, 0, W, H); const s = set(name, 960, st ? 400 : 290), h = B - T - s.h - 130, w = Math.min(820, h * .84); c.save(); c.translate(W / 2, T + h / 2); c.rotate(-.06); c.fillStyle = '#fff4e2'; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 14); c.fill(); c.save(); c.translate(-W / 2, -(T + h / 2)); cover(im, W / 2 - w / 2 + 24, T + 24, w - 48, h - 190); c.restore(); c.fillStyle = INK; c.beginPath(); c.roundRect(-w / 2 + 24, h / 2 - 150, w - 48, 126, 10); c.fill(); logo(-w / 2 + 110, h / 2 - 87, 116); small($('left').value.split('/').pop() + '/' + $('right').value.split('/')[0], -w / 2 + 190, h / 2 - 94, 'left', '#fff4e2', 27); c.fillStyle = '#fff4e2'; let x = w / 2 - 210; [6, 3, 9, 3, 5, 3, 12, 4, 3, 8, 3, 6, 10, 3, 5].forEach((b, i) => { c.fillRect(x, h / 2 - 128, b, 82); x += b + 5; }); c.fillStyle = bg; for (const y of [-h / 2, h / 2]) for (let i = 0; i < 15; i++) { c.beginPath(); c.arc(-w / 2 + (i + .5) * w / 15, y, 9, 0, 7); c.fill(); } c.restore(); type(s, W / 2, B - 74 - s.h, INK); small('ADMIT ONE', 60, B, 'left', INK, 27, 700); small('SIGN UP FOR PRESALE', W - 60, B, 'right', INK, 27, 700); }
+  if (S.lay === 'bill') { fade(W, H, [[0, .5], [.3, .5], [.7, .62], [1, .8]]); logo(W / 2, T + 110, 280); const N = [name, 'Sola Raye', 'Luna Vista', 'Open Circuit', 'Mira Motion', 'High Fever'], y0 = T + 262, rh = (B - 90 - y0) / 6; N.forEach((n, i) => { const s = { L: [n.toUpperCase()], fs: Math.min(rh * .92, 900 / width(n.toUpperCase())) }; type(s, W / 2, y0 + i * rh, i % 2 ? '#fff4e2' : S.col); }); small($('left').value.split('/').pop().trim() + '   ' + $('right').value.split('/')[0].trim(), W / 2, B, 'center', '#fff4e2', 32, 700); }
+  document.documentElement.classList.add('ready');
+}
+const seg = (id, L, key) => { $(id).innerHTML = L.map(([v, n]) => `<button type="button" data-v="${v}" class="${S[key] === v ? 'on' : ''}" aria-pressed="${S[key] === v}">${n}</button>`).join(''); };
+function ui() { seg('lay', LAY, 'lay'); seg('fmt', FMT, 'fmt'); $('col').innerHTML = COL.map((k) => `<button type="button" data-v="${k}" class="${S.col === k ? 'on' : ''}" style="background:${k}" aria-label="Colour ${k}" aria-pressed="${S.col === k}"></button>`).join(''); document.querySelectorAll('#pics button').forEach((b) => b.classList.toggle('on', !S.own && b.dataset.v === S.pic)); draw(); }
+$('pics').innerHTML = PICS.map(([id, n]) => `<button type="button" data-v="${id}" aria-label="${FIRST.includes(id) ? 'Portrait' : n}"><img loading="lazy" src="../pictures/all/t/${id}.webp" alt=""></button>`).join('');
+for (const [id, k] of [['lay', 'lay'], ['fmt', 'fmt'], ['col', 'col'], ['pics', 'pic']]) $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S[k] = b.dataset.v; if (k === 'pic') S.own = null; ui(); });
+document.querySelectorAll('.fm input:not([type=file])').forEach((i) => i.addEventListener('input', draw));
+$('up').onchange = (e) => { const f = e.target.files[0]; if (!f) return; const i = new Image(); i.onload = () => { S.own = i; ui(); }; i.src = URL.createObjectURL(f); };
+const NAMES = ['Night Service', 'Sola Raye', 'Luna Vista', 'Open Circuit', 'Mira Motion', 'High Fever'], any = (a) => a[Math.floor(Math.random() * a.length)]; $('mix').onclick = () => { $('name').value = any(NAMES); S.lay = any(LAY)[0]; S.col = any(COL); S.pic = any(PICS)[0]; S.own = null; ui(); };
+$('save').onclick = () => $('cv').toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `Thrill-City-${$('name').value.trim().replace(/[^a-z0-9]+/gi, '-') || 'flyer'}-${S.fmt}.jpg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }, 'image/jpeg', .94);
+if (Q.get('fmt') === 'story') S.fmt = 'story'; if (Q.get('col')) S.col = '#' + Q.get('col'); if (Q.get('name')) $('name').value = Q.get('name'); ui();
+</script>
+<script type="module" src="../hub/page.js?r=2"></script>
+<script type="module" src="../brand/nav.js?r=11"></script>
+</body>
+</html>

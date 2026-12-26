@@ -436,10 +436,10 @@ const flash = (() => { const c = document.createElement('canvas'); c.width = c.h
 const maps = await loadLogo();
 const over = new THREE.Scene(), ortho = new THREE.OrthographicCamera(0, 1, 1, 0, -10, 10);
 const logo = logoMesh(maps, 1); over.add(logo);
-// a soft dark shade behind it so the cream "CITY" always reads
+// the whole picture goes a little darker so the logo reads; never a shadow behind it alone
 const shade = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { uA: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: 'uniform float uA; varying vec2 vUv; void main() { float d = length(vUv - .5) * 2.; gl_FragColor = vec4(.027, .024, .051, uA * smoothstep(1., .25, d)); }' }));
+  fragmentShader: 'uniform float uA; varying vec2 vUv; void main() { gl_FragColor = vec4(.022, .018, .035, uA); }' }));
 shade.renderOrder = 1; over.add(shade);
 
 // ---------- the finish ----------
@@ -553,7 +553,7 @@ function seek(t) {
     V.copy(C).project(camera); const lx = (V.x * 0.5 + 0.5) * W, ly = (V.y * 0.5 + 0.5) * H;
     const lw = (FILM ? F.logoW * W : Math.min(W * 0.72, liveLayout().free * 0.74 * LOGO.aspect)) * (0.84 + 0.16 * out5(tl / 0.5));
     logo.position.set(lx, ly, 0); logo.scale.setScalar(lw);
-    shade.position.set(lx, ly, -1); shade.scale.set(lw * 1.9, lw * 1.9 / LOGO.aspect * 1.25, 1); shade.material.uniforms.uA.value = 0.34 * out3(tl / 0.4);
+    shade.position.set(W / 2, H / 2, -1); shade.scale.set(W, H, 1); shade.material.uniforms.uA.value = 0.34 * out3(tl / 0.4);
     renderer.autoClear = false; renderer.clearDepth(); renderer.render(over, ortho); renderer.autoClear = true;
   }
   // words (film only)

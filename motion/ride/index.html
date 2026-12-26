@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thrill City: The ride (film)</title>
+<!-- A film page (motion-studio contract). ?fmt=story|feed|wide  ?t=3.2 one moment. Built from src/film.js by ../../in-the-loop/build.sh -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../brand/brand.css"><link rel="stylesheet" href="../../brand/type2.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  #stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: #07060d; }
+  #sky { position: absolute; inset: -18%; } #sky img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #track, #veil, #dark, #flash { position: absolute; inset: 0; width: 100%; height: 100%; } #veil { background: linear-gradient(#05040955, transparent 30%, transparent 58%, #07060dd0); } #dark { background: #07060d; } #flash { background: #fff4e2; opacity: 0; }
+  .w { position: absolute; left: 0; right: 0; text-align: center; font: 400 100px/.92 var(--poster); text-transform: uppercase; color: #fff4e2; white-space: nowrap; visibility: hidden; } .w span { display: block; }
+  #logo, #place, #cta { position: absolute; left: 50%; visibility: hidden; white-space: nowrap; } #place { font: 400 90px/1 var(--poster); text-transform: uppercase; color: #fff4e2; } #cta { background: #fff4e2; color: #07060d; font: 700 34px/1 var(--text); padding: 30px 52px; border-radius: 99em; }
+</style></head>
+<body><div id="stage"><div id="sky"><img src="../../pictures/all/saturn.jpg" alt=""><img src="../../pictures/all/jungle.jpg" alt=""><img src="../../pictures/all/ocean.jpg" alt=""><img src="../../pictures/all/red-valley.jpg" alt=""><img src="../../pictures/all/lilac.jpg" alt=""></div><canvas id="track"></canvas><div id="veil"></div><div id="words"></div><div id="dark"></div><img id="logo" src="../../brand/logo/thrill-city.png" alt=""><div id="place">Los Angeles</div><div id="cta">Sign up for presale</div><div id="flash"></div></div>
+<script type="module" src="./film.js"></script></body></html>

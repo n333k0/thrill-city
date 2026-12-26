@@ -54,8 +54,8 @@
       <details><summary>About the sound</summary><p>${f.sound ? esc(f.sound) : 'No sound.'}</p></details>${seg}<div class="f-links">${links}</div></div></article>`;
   };
   // the groups, by what the films are for
-  const G = [['show', 'Show the night', 'For Reels and Stories while nobody knows the lineup yet.'], ['sell', 'Ask for the sign-up', 'For paid ads and the day presale opens. They end on the button.'], ['scene', 'The rides in 3D', 'One picture from the campaign, turned into a ride.'], ['edit', 'Colour cuts', 'Fast edits for a feed that needs a change of pace.'], ['loop', 'Loops for screens', 'For stage screens, Story backgrounds and the door. <a href="../loops/" style="color:inherit">The logo loops</a> are next to them.']];
-  document.getElementById('grid').innerHTML = G.map(([id, name, line], k) => { const l = films.filter((f) => f.group === id); return `<section class="p-sec" id="${id}"><header class="p-h"><span class="p-n" aria-hidden="true">${k + 1}</span><div><h2 class="t-wide">${name}</h2><p>${line}</p></div></header><div class="p-g films${l.length === 4 ? ' four' : ''}" style="${l.length === 4 ? '' : '--n:3'}">${l.map(card).join('')}</div></section>`; }).join('');
+  const G = [['show', 'Show the night', 'Start with these. The 2025 film first: nothing sells the night better than the night.'], ['scene', 'The rides in 3D', 'One picture from the campaign, turned into a ride. <a href="../lab/" style="color:inherit">Turn them yourself</a>.'], ['sell', 'Ask for the sign-up', 'For paid ads and the day presale opens. They end on the button.'], ['edit', 'Colour cuts', 'Fast edits for a feed that needs a change of pace.'], ['loop', 'Loops for screens', 'For stage screens, Story backgrounds and the door. <a href="../loops/" style="color:inherit">The logo loops</a> are next to them.'], ['first', 'The first round', 'Early tests and first cuts, kept for the record. Silent where the music is not ours.']];
+  document.getElementById('grid').innerHTML = G.map(([id, name, line], k) => { const l = films.filter((f) => f.group === id); return `<section class="p-sec" id="${id}"><header class="p-h"><span class="p-n" aria-hidden="true">${k + 1}</span><div><h2 class="t-wide">${name}</h2><p>${line}</p></div></header><div class="p-g films${l.length % 4 === 0 ? ' four' : ''}" style="${l.length % 4 === 0 ? '' : '--n:3'}">${l.map(card).join('')}</div></section>`; }).join('');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const vids = [...document.querySelectorAll('.f-media video')];
   if (!still && 'IntersectionObserver' in window) {
@@ -72,6 +72,6 @@
 })();
 </script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=9"></script>
+<script type="module" src="../brand/nav.js?r=11"></script>
 </body>
 </html>

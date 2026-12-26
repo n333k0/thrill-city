@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thrill City 2027 · Complete archive (internal preview)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · Early archive"><meta property="og:description" content="Every early flyer, lineup, artist post and Story."><meta property="og:url" content="https://n333k0.github.io/thrill-city/posters/archive.html"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/archive.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Every early flyer, Story, ticket stub and swipe post, sorted.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../brand/brand.css?r=2">
+<link rel="stylesheet" href="../brand/type2.css">
+<link rel="stylesheet" href="../hub/page.css?r=3">
+<style>
+.p-stick { justify-content: center; } #flt { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; } #flt a { display: inline-flex; gap: .5em; align-items: center; min-height: 44px; padding: 0 13px; border-radius: 99px; color: var(--cream); font: 600 13px/1 var(--text); text-decoration: none; white-space: nowrap; } #flt b { font: 400 18px/1 var(--poster); color: var(--hot); } #flt a:hover { color: var(--hot); } #flt .on { background: var(--cream); color: #07060d; } #flt .on b { color: inherit; }
+.rw { display: grid; gap: var(--gap); margin-bottom: var(--gap); } .rw a, .cs a { display: block; border-radius: 10px; overflow: hidden; background: var(--fill); } .rw img, .cs img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s cubic-bezier(.2,.8,.2,1); } .rw a:hover img, .cs a:hover img { transform: scale(1.03); } .rw a { aspect-ratio: 4 / 5; } .rw.tall a { aspect-ratio: 9 / 16; } .rw.free a { aspect-ratio: auto; } .rw.free img { object-fit: contain; }
+.cs { margin-bottom: clamp(26px, 3vw, 50px); } .cs h3 { margin: 0 0 12px; font: 400 clamp(26px, 2.6vw, 44px)/1 var(--poster); text-transform: uppercase; } .cs div { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(150px, 15vw, 270px); overflow-x: auto; border-radius: 10px; scrollbar-color: rgba(255,244,226,.4) transparent; } .cs a { border-radius: 0; aspect-ratio: 4 / 5; }
+@media (max-width: 760px) { .p-stick { padding: 8px 0; } #flt { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 0 16px; } #flt a { flex: none; } .cs div { grid-auto-columns: 44vw; } }
+</style>
+</head>
+<body class="tc">
+<div class="p-bar" aria-hidden="true" data-t="Complete archive|Covers|Artists|Ticket stubs|Lineups|Stories|Swipe posts|Internal preview"></div>
+<header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, front page"></a><span class="p-tag">Internal preview</span></header>
+<section class="p-hero">
+  <h1 class="t-poster" style="--h:14vw;--hp:24vw">Complete <br>archive</h1>
+  <p class="p-lede">Every early flyer, Story, stub and swipe post, sorted. Many carry the 2025 date and names. The ones ready for 2027 are on the <a href="./">Flyers page</a>.</p>
+</section>
+<div class="p-stick"><nav id="flt" aria-label="Kind of piece"></nav></div>
+<main id="m"></main>
+<footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. 2025 names and dates belong to the past edition. Nothing about 2027 is announced.</p></footer>
+<script type="module">
+import { GROUPS, SWIPES } from './archive/list.js?r=2';
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;'), $ = (i) => document.getElementById(i), src = (n) => n.startsWith('../') ? [`${n.slice(3)}.webp`, `${n.slice(3)}.webp`] : [`archive/${n}.webp`, `archive/t/${n}.webp`];
+const TABS = [['all', 'Everything', GROUPS.reduce((a, g) => a + g.items.length, 0)], ...GROUPS.map((g) => [g.id, { la: 'LA presale', bills: '2027 lineups', posts: 'Questions', first: 'First round', artists: 'Artists' }[g.id] || g.name, g.items.length]), ['swipes', 'Swipe posts', SWIPES.length]];
+let on = location.hash.slice(1); if (!TABS.some((t) => t[0] === on)) on = 'all';
+const card = (t, n, w) => { const [f, s] = src(n); return `<a href="${f}" data-view="${f}" data-w="${esc(w)}" data-t="${esc(t)}" data-a="${esc(JSON.stringify([['Download', f]]))}"><img loading="lazy" src="${s}" alt="${esc(t)}"></a>`; };
+// every row is full: the pieces are shared out so no row is left with a gap
+const rows = (g) => { const phone = innerWidth <= 760, max = phone ? 3 : g.id === 'objects' ? 6 : g.tall ? 10 : 8, N = g.items.length, r = Math.ceil(N / max); let k = 0, h = ''; for (let i = 0; i < r; i++) { const c = Math.floor(N / r) + (i < N % r ? 1 : 0); h += `<div class="rw${g.tall ? ' tall' : ''}" style="grid-template-columns:repeat(${c},minmax(0,1fr))">${g.items.slice(k, k += c).map(([t, n]) => card(t, n, g.name)).join('')}</div>`; } return h; };
+function draw() {
+  $('flt').innerHTML = TABS.map(([id, n, c]) => `<a href="#${id}" class="${id === on ? 'on' : ''}"${id === on ? ' aria-current="true"' : ''}><b>${c}</b>${n}</a>`).join('');
+  let n = 0; const head = (name, line) => `<header class="p-h"><span class="p-n" aria-hidden="true">${++n}</span><div><h2 class="t-wide">${name}</h2><p>${line}</p></div></header>`;
+  $('m').innerHTML = GROUPS.filter((g) => on === 'all' || on === g.id).map((g) => `<section class="p-sec">${head(g.name, g.line)}${rows(g)}</section>`).join('') + (on === 'all' || on === 'swipes' ? `<section class="p-sec">${head('Swipe posts', 'Cover, artists and lineup in one post. Scroll each one sideways.')}${SWIPES.map(([t, L]) => `<div class="cs"><h3>${esc(t)}</h3><div tabindex="0" aria-label="${esc(t)}, slides">${L.map((f, i) => card(t, f, `Slide ${i + 1} of ${L.length}`)).join('')}</div></div>`).join('')}</section>` : '');
+}
+draw(); let ph = innerWidth <= 760; addEventListener('resize', () => { if ((innerWidth <= 760) !== ph) { ph = !ph; draw(); } });
+$('flt').addEventListener('click', (e) => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); on = a.hash.slice(1); history.replaceState(history.state, '', on === 'all' ? location.pathname : '#' + on); draw(); const y = document.querySelector('.p-stick').offsetTop; if (scrollY > y) scrollTo(0, y); $('flt').querySelector('.on').scrollIntoView({ block: 'nearest', inline: 'center' }); });
+</script>
+<script>document.fonts.ready.then(() => document.documentElement.classList.add('ready'));</script>
+<script type="module" src="../hub/page.js?r=2"></script>
+<script type="module" src="../brand/nav.js?r=11"></script>
+</body>
+</html>

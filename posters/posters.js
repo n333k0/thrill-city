@@ -1,9 +1,48 @@
 // Every campaign poster, in one list. The words and pictures come from the Codex rounds; the type is set again here in the house faces.
 // id: also the file name. pic: a picture from pictures/all. words: headline lines. lay: full (picture edge to edge), card (colour field with the picture in a frame),
-// type (words only), bill (sample lineup). at: where the headline sits on a full picture. pos: which part of the picture stays. c: headline colour. bg: field colour.
+// type (words only), bill (sample lineup by stage), names (sample lineup as a list), cover (date left, logo centre, city right, headline at the foot),
+// act (an artist: at top, low or mid), stub (a ticket stub on colour), split, stack, half, both, inset (the Los Angeles presale posts). at: where the headline sits on a full picture. pos: which part of the picture stays. c: headline colour. bg: field colour.
 const INK = '#0b0912', CREAM = '#fff4e2', LIME = '#c8ff2e', PINK = '#ff9ad2', RED = '#ff3f24', SUN = '#ffd21f', BLUE = '#2f3dff', LILAC = '#b9a2ff';
 export const SETS = [
-  { id: 'night', name: 'One word for the night', line: 'A picture edge to edge, two or three words, the logo.', items: [
+  { id: 'artists', name: 'Artist flyers', line: 'Three structures: the name on top, the name at the foot and the name in the middle. The artists here are invented.', lay: 'act', items: [
+    ...[['night', 'Night', 'Service', 'record', LIME, 'gat-violet'], ['sola', 'Sola', 'Raye', 'poppy', SUN, 'gat-gold'], ['luna', 'Luna', 'Vista', 'moth', '#a9c8ff', 'gat-diamond'], ['circuit', 'Open', 'Circuit', 'speaker', '#ff6a3d', 'gat-red'], ['mira', 'Mira', 'Motion', 'headphones', '#6ff0e6', 'gat-jungle'], ['fever', 'High', 'Fever', 'cherries', PINK, 'gat-stairs']].flatMap(([id, a, b, thing, c, gate]) => [
+      { id: `act-${id}-top`, pic: `ar-${id}`, words: [`${a} ${b}`], at: 'top', dy: 170 }, { id: `act-${id}-low`, pic: thing, words: [`${a} ${b}`], at: 'low', c }, { id: `act-${id}-mid`, pic: gate, words: [a, b], at: 'mid' }]),
+  ].sort((a, b) => ['top', 'low', 'mid'].indexOf(a.at) - ['top', 'low', 'mid'].indexOf(b.at)) },
+  { id: 'tiles', name: 'Fourteen pictures', line: 'One picture for each act, the name across the top. Date, logo and city sit at the foot. The artists here are invented.', lay: 'act', own: 1, items: [
+    ['rae', 'Rae Vale', 'bear', 150], ['jet', 'Jet Capri', 'star', 0], ['ari', 'Ari Lane', 'crystal', 0], ['zero', 'Zero Hours', 'eclipse', 0], ['salt', 'Salt Choir', 'grip', 120], ['june', 'June Fox', 'dogs', 150], ['crash', 'Soft Crash', 'rainbow', 0], ['lou', 'Lou Wax', 'horse', 170],
+    ['noon', 'Noon Drive', 'galaxy', 0], ['ivy', 'Ivy Ray', 'prism-rider', 150], ['leo', 'Leo Serra', 'lilac', 0], ['swim', 'Free Swim', 'poppy-track', 150], ['mae', 'Mae Rui', 'red-valley', 0, '16% 50%'], ['lucid', 'Lucid Motel', 'panther', 170],
+  ].map(([id, n, pic, dy, pos]) => ({ id: `tile-${id}`, pic, words: [n], at: 'top', ...(dy ? { dy } : {}), ...(pos ? { pos } : {}) })) },
+  { id: 'stubs', name: 'Ticket stubs', line: 'A torn ticket on a flat colour. One for each date in the sale, then one for each artist.', lay: 'stub', items: [
+    { id: 'stub-save', pic: 'gate-loop', words: ['Save the date'], bg: LIME },
+    { id: 'stub-early', pic: 'bumper', words: ['Early bird'], bg: '#9fb8ff' },
+    { id: 'stub-presale', pic: 'loop-stage', words: ['Presale'], bg: '#ff5a36' },
+    { id: 'stub-sale', pic: 'wheel', words: ['On sale now'], bg: '#a8f5e0' },
+    { id: 'stub-plus', pic: 'cherries-pink', words: ['Plus one'], bg: '#ff7d78' },
+    { id: 'stub-front', pic: 'scream', words: ['Front row'], bg: SUN },
+    { id: 'stub-last', pic: 'bubble', words: ['Last tickets'], bg: LILAC },
+    { id: 'stub-again', pic: 'red-boots', words: ['One more ride'], bg: PINK },
+    { id: 'stub-night', pic: 'record', words: ['Night Service'], bg: '#ff5a36' },
+    { id: 'stub-sola', pic: 'poppy', words: ['Sola Raye'], bg: '#c9c2ff' },
+    { id: 'stub-luna', pic: 'moth', words: ['Luna Vista'], bg: '#a5ecff' },
+    { id: 'stub-circuit', pic: 'speaker', words: ['Open Circuit'], bg: SUN },
+    { id: 'stub-mira', pic: 'snake', words: ['Mira Motion'], bg: '#a9ff9c' },
+    { id: 'stub-fever', pic: 'eye', words: ['High Fever'], bg: '#ffd45c' },
+  ] },
+  { id: 'la', name: 'Los Angeles, sign up for presale', line: 'The presale posts: short, bright and made to be sent on. Four of them move.', items: [
+    { id: 'la-city', lay: 'both', pic: 'gate', words: ['Thrill City', 'Los Angeles'] },
+    { id: 'la-keep', lay: 'full', pic: 'stamp', words: ['Keep', 'this on'], c: LIME, pos: '50% 60%', lx: .18, ly: .115, lw: 240 },
+    { id: 'la-hold', lay: 'half', pic: 'bar', words: ['Hold', 'tight'], c: PINK, pos: '50% 60%', move: 1 },
+    { id: 'la-again', lay: 'stack', pic: 'front-seat', words: ['Again'], bg: '#ff5a36', move: 1 },
+    { id: 'la-last', lay: 'full', pic: 'run', words: ['Last one', 'there'], c: LIME, lx: .18, ly: .115, lw: 240, pos: '50% 20%' },
+    { id: 'la-youme', lay: 'split', pic: 'half-ticket', words: ['You', '+ me'], bg: PINK, pos: '50% 62%', move: 1 },
+    { id: 'la-yes', lay: 'full', pic: 'photobooth', words: ['Yes', 'or yes?'], c: LIME, pos: '50% 10%', lx: .84, ly: .095, lw: 210 },
+    { id: 'la-thrill', lay: 'inset', pic: 'again', words: ['Thrill', 'City'], bg: LIME, pos: '50% 20%', move: 1 },
+    { id: 'la-meet', lay: 'split', pic: 'swing-hands', words: ['Meet me', 'in the air'], bg: PINK, pos: '50% 40%' },
+    { id: 'la-hands', lay: 'half', pic: 'rainbow', words: ['Hands', 'up'], c: SUN },
+    { id: 'la-take', lay: 'split', pic: 'plush', words: ['Take', 'me'], bg: SUN, pos: '50% 26%' },
+    { id: 'la-one', lay: 'full', pic: 'sky', words: ['One more?'], pos: '40% 50%', ly: .3, lw: 420 },
+  ] },
+  { id: 'night', name: 'One word for the night', lay: 'cover', line: 'Date on the left, logo in the middle, city on the right and the headline at the foot.', items: [
     { id: 'round-again', pic: 'horse', words: ['Round', 'again'], pos: '50% 20%', lx: .81, ly: .115, lw: 260 },
     { id: 'wide-awake', pic: 'bear', words: ['Thrill', 'seekers'], at: 'top', ly: .855, lw: 250 },
     { id: 'last-call', pic: 'dogs', words: ['Last call'], lx: .17, ly: .115, lw: 250 },
@@ -27,7 +66,7 @@ export const SETS = [
     { id: 'get-in-early', pic: 'dots', words: ['Get in', 'early'], c: SUN },
     { id: 'hot-hands', pic: 'grip', words: ['Hot', 'hands'], lx: .19, ly: .12, lw: 260 },
   ] },
-  { id: 'loud', name: 'What you came for', line: 'The music, the rides and the people, said out loud.', items: [
+  { id: 'loud', name: 'What you came for', lay: 'cover', line: 'The same structure for the music, the rides and the people.', items: [
     { id: 'superbloom', pic: 'poppy', words: ['Super', 'bloom'], lx: .18, ly: .105, lw: 230 },
     { id: 'night-bloom', pic: 'poppy-track', words: ['Night', 'bloom'], c: RED, lx: .19, ly: .12, lw: 250 },
     { id: 'bass-drop', pic: 'speaker', words: ['Bass', 'drop'], lw: 240, ly: .1, c: SUN },
@@ -43,9 +82,9 @@ export const SETS = [
     { id: 'no-inside-voices', pic: 'p-blue', words: ['No inside', 'voices'], c: LILAC, pos: '45% 50%' },
     { id: 'louder', pic: 'p-red', words: ['Louder'], c: SUN, pos: '55% 50%' },
     { id: 'lost-voice', pic: 'p-lights', words: ['We lost', 'our voices'], pos: '40% 50%' },
-    { id: 'take-it-slow', pic: 'd-swing', words: ['Take it', 'slow'], pos: '50% 30%' },
-    { id: 'spin', pic: 'd-swing-close', words: ['Spin'], c: SUN, lw: 250, max: .34 },
-    { id: 'front-row', pic: 'd-city', words: ['Front', 'row'], c: LIME, pos: '50% 60%' },
+    { id: 'take-it-slow', pic: 'tnt-swing', words: ['Take it', 'slow'], pos: '50% 30%' },
+    { id: 'spin', pic: 'tnt-carousel', words: ['Spin'], c: SUN, max: .34 },
+    { id: 'front-row', pic: 'tnt-stage', words: ['Front', 'row'], c: LIME },
   ] },
   { id: 'plus', name: 'Bring someone', line: 'Colour fields, made to be sent to one person.', items: [
     { id: 'plus-one', pic: 'plush', lay: 'card', words: ['Plus one'], bg: SUN },
@@ -73,11 +112,15 @@ export const SETS = [
     { id: 'just-one-ride', lay: 'type', words: ['We said', 'just one', 'ride'], bg: CREAM, hot: 2, hc: RED },
     { id: 'front-row-or', lay: 'type', words: ['Front row', 'or last', 'car?'], bg: BLUE, c: CREAM, hot: 2, hc: LIME },
   ] },
-  { id: 'bill', name: 'Lineup looks', line: 'Four ways to set a lineup. Every name is a placeholder.', items: [
+  { id: 'bill', name: 'Lineup looks', line: 'Eight ways to set a lineup: by stage, as one list, on a picture or on colour. Every name is a placeholder.', items: [
     { id: 'bill-arc', lay: 'bill', pic: 'arc', c: LIME },
-    { id: 'bill-swirl', lay: 'bill', pic: 'g-swirl', pt: 'g-swirl-tall', c: INK, light: 1 },
-    { id: 'bill-sun', lay: 'bill', pic: 'g-sun', pt: 'g-sun-tall', c: CREAM, shade: .46 },
-    { id: 'bill-ride', lay: 'bill', pic: 'd-lift', c: SUN },
+    { id: 'bill-moon', lay: 'bill', pic: 'r1-pov', c: SUN, shade: .58 },
+    { id: 'bill-gate', lay: 'names', pic: 'gate-loop', c: CREAM, hc: LIME, shade: .5 },
+    { id: 'bill-record', lay: 'names', pic: 'record', c: CREAM, hc: '#ff6a3d', shade: .6 },
+    { id: 'bill-wheel', lay: 'names', pic: 'wheel', c: CREAM, hc: '#6ff0e6', shade: .62 },
+    { id: 'bill-ocean', lay: 'names', pic: 'ocean', c: CREAM, hc: SUN, shade: .46, pos: '16% 50%' },
+    { id: 'bill-cherry', lay: 'names', pic: 'cherries', bg: PINK, c: INK, hc: RED, pos: '50% 30%' },
+    { id: 'bill-sky', lay: 'names', pic: 'sky', bg: '#ffb469', c: INK, hc: RED, pos: '50% 30%' },
   ] },
 ];
 // The Take my hand posts (hand/feed.html), in posting order. File names are the post number and the frame.
@@ -87,7 +130,7 @@ export const HAND = [
   { id: '02b', pic: 'bar', words: ['You can have', 'the outside'], c: SUN, pos: '50% 60%' },
   { id: '02c', lay: 'type', words: ['I saved', 'you a', 'seat'], bg: SUN, hot: 2, hc: RED },
   { id: '03a', pic: 'lens', words: ['See you', 'there'], c: SUN, lx: .84, ly: .1, lw: 230 },
-  { id: '04a', pic: 'd-swing', words: ['After', 'hours'], pos: '50% 30%' },
+  { id: '04a', pic: 'dots', words: ['After', 'hours'], pos: '50% 30%' },
   { id: '05a', pic: 'swing-hands', words: ['Meet me', 'at the top'], dusk: 1, ly: .13, lw: 300 },
   { id: '06a', pic: 'p-artist', words: ['Out past', 'midnight'], pos: '50% 30%', ly: .11, lw: 250 },
   { id: '06b', pic: 'p-cups', lay: 'card', words: ['New best', 'friends'], bg: LIME, pos: '50% 0%' },
@@ -96,11 +139,11 @@ export const HAND = [
   { id: '08a', lay: 'type', words: ['We said', 'just one', 'ride'], bg: CREAM, hot: 2, hc: RED },
   { id: '09a', pic: 'p-blue', words: ['The floor', 'moved'], pos: '45% 50%' },
   { id: '10a', lay: 'type', words: ['Again?', 'Again?', 'Again!', 'Again?'], bg: PINK, hot: 2, hc: RED },
-  { id: '10b', pic: 'd-swing-close', words: ['Spin'], c: SUN, lw: 250, max: .34 },
-  { id: '10c', pic: 'd-lift', words: ['Drop'], c: SUN, lw: 250, max: .34 },
+  { id: '10b', pic: 'tnt-swing', words: ['Spin'], c: SUN, lw: 250, max: .34 },
+  { id: '10c', pic: 'arc', words: ['Drop'], c: SUN, lw: 250, max: .34 },
   { id: '11a', pic: 'p-red', words: ['We lost', 'our voices'], pos: '55% 50%' },
   { id: '12a', pic: 'gate-loop', words: ['Los Angeles'], ly: .37, lw: 460 },
 ].map((i) => ({ lay: 'full', ...i, set: 'hand' }));
-export const ALL = SETS.flatMap((s) => s.items.map((i) => ({ lay: 'full', ...i, set: s.id })));
+export const ALL = SETS.flatMap((s) => s.items.map((i) => ({ lay: s.lay || 'full', ...i, set: s.id })));
 export const FACES = [['anton', 'Condensed', 'Anton. The main one.'], ['wide', 'Wide', 'Archivo, at its widest.'], ['serif', 'Serif', 'Instrument Serif, the first round.']];
 export const INKC = INK;

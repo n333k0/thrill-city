@@ -113,7 +113,7 @@ a.link:hover, button.link:hover { color: var(--acc); }
 .hero-nav a { color: var(--cream); transition: color .25s; } .hero-nav a:hover { color: var(--acc); }
 .hero-main { margin-top: auto; max-width: 760px; }
 .hero-logo { margin-bottom: clamp(6px, 1.6vh, 18px); }
-.hero-logo img { width: min(27vw, 42vh, 400px); min-width: 210px; height: auto; margin-left: -1.5%; filter: drop-shadow(0 4px 18px rgba(7, 6, 13, .6)); }   /* a soft dark shadow only: the logo keeps its own colours over the neon ring */
+.hero-logo img { width: min(27vw, 42vh, 400px); min-width: 210px; height: auto; margin-left: -1.5%; }   /* a soft dark shadow only: the logo keeps its own colours over the neon ring */
 .hero-h { font: 400 clamp(44px, 6.3vw, 98px)/.94 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; }
 .hero-h .ln:nth-child(1) { --i: 1; } .hero-h .ln:nth-child(2) { --i: 2; }
 .hero-meta { margin-top: clamp(14px, 2.2vh, 22px); --i: 3; font-size: 12px; }

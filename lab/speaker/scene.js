@@ -322,7 +322,7 @@ const over = new THREE.Scene(), ortho = new THREE.OrthographicCamera(0, 1, 1, 0,
 const logo = logoMesh(maps, 1); over.add(logo); setLogo(logo, { track: 1, script: 1, city: 1, power: 1, boost: 1, train: -1 });
 const shade = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, uniforms: { uA: { value: 0 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-  fragmentShader: 'uniform float uA; varying vec2 vUv; void main() { float d = length(vUv - .5) * 2.; gl_FragColor = vec4(.012, .006, .008, uA * smoothstep(1., .3, d)); }' }));
+  fragmentShader: 'uniform float uA; varying vec2 vUv; void main() { gl_FragColor = vec4(.022, .018, .035, uA); }' }));
 shade.renderOrder = 1; over.add(shade);
 
 // ---------- the finish ----------
@@ -466,7 +466,7 @@ function seek(t) {
     const free = LIVE ? LIVE.free : 1, lw = (FILM ? F.logoW * W : Math.min(W * 0.7, free * H * 0.6 * LOGO.aspect)) * (0.86 + 0.14 * out5(tl / 0.45));
     const lx = W / 2, ly = H * (1 - (FILM ? F.logoY : free * 0.47));
     logo.position.set(lx, ly, 0); logo.scale.setScalar(lw);
-    shade.position.set(lx, ly, -1); shade.scale.set(lw * 2.1, lw * 2.1 / LOGO.aspect * 1.3, 1); shade.material.uniforms.uA.value = 0.74 * out3(tl / 0.3);
+    shade.position.set(W / 2, H / 2, -1); shade.scale.set(W, H, 1); shade.material.uniforms.uA.value = 0.56 * out3(tl / 0.3);
     renderer.autoClear = false; renderer.clearDepth(); renderer.render(over, ortho); renderer.autoClear = true;
   }
   if (FILM) {

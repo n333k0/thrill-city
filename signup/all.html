@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thrill City 2027 · Sign-up pages (internal preview)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · Sign-up pages"><meta property="og:description" content="Fourteen ways to ask for the same email."><meta property="og:url" content="https://n333k0.github.io/thrill-city/signup/all.html"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/signups.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Fourteen ways to ask for the same email, side by side.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../brand/brand.css?r=2"><link rel="stylesheet" href="../brand/type2.css"><link rel="stylesheet" href="../hub/page.css?r=3">
+<style>
+.og { padding: 0 var(--gx); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(30px, 3.4vw, 64px) var(--gap); } .og a { color: inherit; text-decoration: none; display: block; } .og .v { display: grid; grid-template-columns: minmax(0, 1fr) 24.2%; gap: 8px; } .og img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--fill); } .og h2 { margin: 16px 0 6px; font: 400 clamp(30px, 3vw, 54px)/1 var(--poster); text-transform: uppercase; } .og a:hover h2 { color: var(--hot); } .og p { margin: 0; opacity: .84; text-wrap: balance; }
+.lk { margin: clamp(50px, 6vw, 100px) var(--gx) 0; padding: clamp(22px, 3vw, 52px); background: var(--fill); border-radius: var(--rad); display: grid; justify-items: center; gap: 18px; text-align: center; } .lk h2 { margin: 0; font: 400 clamp(40px, 5vw, 92px)/.95 var(--poster); text-transform: uppercase; } .lk p { margin: 0; max-width: 60ch; text-wrap: balance; } .lk .p-row { width: 100%; } .lk select, .lk input { height: 50px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 99px; background: var(--bg); color: var(--cream); font: 600 15px/1 var(--text); min-width: 0; max-width: 100%; } .lk output { font: 600 15px/1.4 var(--text); overflow-wrap: anywhere; }
+@media (max-width: 860px) { .og { grid-template-columns: minmax(0, 1fr); } .lk .p-row > * { width: 100%; } }
+</style>
+</head>
+<body class="tc">
+<div class="p-bar" aria-hidden="true" data-t="Sign-up pages|One email|Fourteen ways in|Internal preview|Not published"></div>
+<header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, front page"></a><span class="p-tag">Internal preview</span></header>
+<section class="p-hero"><h1 class="t-poster" style="--h:13vw;--hp:22vw">Sign up <br>for presale</h1><p class="p-lede">Fourteen ways to ask for the same email. Start with the first one and test one other against it at a time.</p></section>
+<main><div class="og" id="g"></div>
+<section class="lk"><h2>Make a test link</h2><p>Pick a page and where it will be posted. The link carries both, so the sign-ups can be compared by page and by place.</p><div class="p-row"><select id="pg" aria-label="Page"></select><select id="pl" aria-label="Where it is posted"><option>Instagram bio</option><option>Instagram Story</option><option>Instagram Reel</option><option>Paid social</option><option>Email</option><option>Partner</option></select><input id="nm" value="first-post" aria-label="Name of the post"><button class="p-btn solid" type="button" id="cp">Copy link</button></div><output id="ou"></output></section></main>
+<footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. The forms send nothing. The real sign-up link goes in once it is approved and tested.</p></footer>
+<script type="module">
+import { OPTIONS, MORE } from './options.js?r=1';
+const $ = (i) => document.getElementById(i), A = [MORE[0], ...OPTIONS.map((o) => [o.id, o.name, o.job, `./?v=${o.id}`, `su-${o.id}`]), ...MORE.slice(1)].map((x) => x.length === 5 ? x : x);
+$('g').innerHTML = A.map(([id, n, l, h, s]) => `<a href="${h}"><span class="v"><img loading="lazy" src="t/${s}-d.webp" width="1080" height="675" alt="${n}, on a computer"><img loading="lazy" src="t/${s}-m.webp" width="312" height="675" alt="${n}, on a phone"></span><h2>${n}</h2><p>${l}</p></a>`).join('');
+$('pg').innerHTML = A.map(([, n, , h]) => `<option value="${h}">${n}</option>`).join('');
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), link = () => { const u = new URL($('pg').value, location.href); u.searchParams.set('utm_source', slug($('pl').value)); u.searchParams.set('utm_campaign', 'presale'); u.searchParams.set('utm_content', slug($('nm').value) || 'post'); return u.href; }, show = () => { $('ou').textContent = link(); };
+for (const i of ['pg', 'pl', 'nm']) $(i).addEventListener('input', show); show(); $('cp').onclick = async () => { try { await navigator.clipboard.writeText(link()); $('cp').textContent = 'Copied'; setTimeout(() => ($('cp').textContent = 'Copy link'), 1500); } catch {} };
+document.fonts.ready.then(() => document.documentElement.classList.add('ready'));
+</script>
+<script type="module" src="../hub/page.js?r=2"></script>
+<script type="module" src="../brand/nav.js?r=11"></script>
+</body>
+</html>

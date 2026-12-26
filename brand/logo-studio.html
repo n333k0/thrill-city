@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thrill City 2027 · Logo studio (internal preview)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · Logo studio"><meta property="og:description" content="The logo in 3D. Turn it, change its finish, save it."><meta property="og:url" content="https://n333k0.github.io/thrill-city/brand/logo-studio.html"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/logo-studio.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Turn the sign, change what it is made of, save it.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="brand.css?r=2"><link rel="stylesheet" href="type2.css"><link rel="stylesheet" href="../hub/page.css?r=3">
+<style>
+.ls { padding: 0 var(--gx); display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: clamp(18px, 2.4vw, 44px); align-items: stretch; } #stage { border-radius: var(--rad); background: #000 center / cover no-repeat; overflow: hidden; height: min(76vh, 820px); } #c { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; } #c:active { cursor: grabbing; }
+aside { display: grid; align-content: center; gap: 28px; } aside h2 { margin: 0 0 12px; font: 700 15px/1.2 var(--text); } #fn { color: var(--hot); } #fi { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; } #fi button { aspect-ratio: 1; border-radius: 50%; border: 0; cursor: pointer; padding: 0; } #fi .on { outline: 2px solid var(--cream); outline-offset: 3px; } #pl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #pl button { min-height: 46px; border: 1px solid var(--edge); border-radius: 99px; background: none; color: var(--cream); font: 600 14px/1.1 var(--text); cursor: pointer; } #pl button:hover { border-color: var(--cream); } #pl .on { background: var(--cream); color: #07060d; } aside .p-row { justify-content: flex-start; }
+@media (max-width: 860px) { .ls { grid-template-columns: minmax(0, 1fr); } #stage { height: 52vh; } #fi button { width: 46px; } aside .p-row, aside h2 { justify-content: center; text-align: center; } #fi { justify-items: center; } }
+@media (max-width: 760px) { body { padding-bottom: 96px; } }
+</style>
+</head>
+<body class="tc">
+<div class="p-bar" aria-hidden="true" data-t="Logo studio|Drag to turn|Ten finishes|Internal preview|Not published"></div>
+<header class="p-top"><a href="../"><img src="logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, front page"></a><span class="p-tag">Internal preview</span></header>
+<section class="p-hero"><h1 class="t-poster" style="--h:12vw;--hp:22vw">Logo studio</h1><p class="p-lede">The sign as a solid object. Drag to turn it, change what it is made of, save it with no background. The finishes are for screens, stages and merch.</p></section>
+<main class="ls">
+  <div id="stage"><canvas id="c" tabindex="0" role="img" aria-label="The Thrill City logo in 3D. Drag, or use the left and right keys, to turn it"></canvas></div>
+  <aside><div><h2>Finish: <span id="fn">Original</span></h2><div id="fi" role="group" aria-label="Finish"></div></div><div><h2>Place</h2><div id="pl" role="group" aria-label="Place"></div></div><div class="p-row"><button class="p-btn solid" id="save" type="button">Save PNG</button><button class="p-btn" id="spin" type="button">Spin</button><button class="p-btn" id="front" type="button">Front</button></div><div class="p-row"><a class="p-btn" href="logo3d/thrill-city.glb" download>3D file (GLB)</a><a class="p-btn" href="../loops/">Logo loops</a></div></aside>
+</main>
+<footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. On flyers, posts and pages the logo keeps its own colours.</p></footer>
+<script type="module" src="logo3d/studio.js?r=1"></script>
+<script type="module" src="../hub/page.js?r=2"></script>
+<script type="module" src="nav.js?r=11"></script>
+</body>
+</html>

@@ -8,7 +8,7 @@ export const F = {
 };
 
 export const SETS = [
-  { k: 'c1', n: 'Carousel 01', name: 'What is Thrill City', note: 'Eight slides, 4:5. One neon track runs through all of them, so swiping feels like riding one strip. The venue is named on the “last time” slide only.' },
+  { k: 'c1', n: 'Carousel 01', name: 'What is Thrill City', note: 'Eight slides, 4:5. One picture per slide, from the gate to the sign-up. The venue is named on the “last time” slide only.' },
   { k: 'c2', n: 'Carousel 02', name: 'The rides after dark', note: 'Six rides that ran in 2025, one true number each. Every ride slide is tagged “Ran in 2025”; the 2027 ride list is not promised.' },
   { k: 'c3', n: 'Carousel 03', name: 'The art', note: 'The five verified installation artists of 2025, one per slide. Type over campaign skies: the pictures are ours and do not show the artists or their work. Mr Dallars is left out until RASA confirms the name.' },
   { k: 'c4', n: 'Carousel 04', name: 'Three stages', note: 'A cover and one slide per stage in its colour. For the weeks between presale and the lineup: the names stay under the bars.' },
@@ -31,9 +31,9 @@ export const PIECES = [
   { ...C1, i: 3, t: 'word', name: 'Dance', img: 'w-loop-stage', head: 'Dance', lede: 'House and techno on stages built between the rides.' },
   { ...C1, i: 4, t: 'word', name: 'Wander', img: 'poppy-track', head: 'Wander', lede: 'Art installations, hidden corners and side quests. Go looking.' },
   { ...C1, i: 5, t: 'word', name: 'One more', img: 'cherries-red', head: 'One more', tag: 'As in 2025', lede: 'A full bar, cocktails, mocktails and food trucks.', v: { '--pos': '50% 20%' } },
-  { ...C1, i: 6, t: 'last', name: 'Last time', head: 'Sold out' },
+  { ...C1, i: 6, t: 'last', name: 'Last time', img: 'ferris-vinyl', head: 'Sold out' },
   { ...C1, i: 7, t: 'back', name: 'We’re back', img: 'poppy-la', head: 'We’re back', k: 'Thrill seekers', lede: 'Next stop: Los Angeles.' },
-  { ...C1, i: 8, t: 'close', name: 'Sign up', head: 'Hold tight' },
+  { ...C1, i: 8, t: 'close', name: 'Sign up', img: 'chrome-grip', head: 'Hold tight' },
   // ---------- carousel 2: the rides after dark ----------
   { ...C2, i: 1, t: 'cover', name: 'Cover', img: 'scream', head: 'No brakes', k: 'The rides after dark', line: 'Six that ran in 2025 · Swipe', v: { '--pos': '50% 30%' } },
   { ...C2, i: 2, t: 'ride', name: 'Viper', img: 'snake', head: 'Viper', stat: '188 ft · seven inversions', lede: 'Seven times upside down before you get your breath back.', v: { '--bgt': 'translateY(7%) scale(1.14)' } },
@@ -42,7 +42,7 @@ export const PIECES = [
   { ...C2, i: 5, t: 'ride', name: 'The New Revolution', img: 'ferris-vinyl', head: 'The New <br>Revolution', stat: 'The first modern vertical loop', lede: 'Every loop since owes it one.', v: { '--hs': '14cqw' } },
   { ...C2, i: 6, t: 'ride', name: 'Ninja', img: 'red-boots', head: 'Ninja', stat: 'Suspended on the hillside', lede: 'The train hangs under the track and swings out on every turn.' },
   { ...C2, i: 7, t: 'ride', name: 'The Grand Carousel', img: 'carousel-horse', head: 'The Grand <br>Carousel', stat: '0 inversions', lede: 'For when your stomach calls a time-out.', v: { '--hs': '14cqw', '--pos': '50% 20%' } },
-  { ...C2, i: 8, t: 'close', name: 'Sign up', head: 'Hands up', fine: '2027 ride list to be announced' },
+  { ...C2, i: 8, t: 'close', name: 'Sign up', img: 'crowd-rainbow', head: 'Hands up', fine: '2027 ride list to be announced' },
   // ---------- carousel 3: the art ----------
   { ...C3, i: 1, t: 'cover', name: 'Cover', img: 'w-lilac-clouds', head: 'Eyes open', k: 'The art of Thrill City', line: 'Five installation artists from 2025 · Swipe', b: 'of Thrill City' },
   { ...C3, i: 2, t: 'art', name: 'Olivia Steele', img: 'w-crystal-moon', who: 'Olivia <br>Steele', kind: 'Neon text art', lede: 'Handwritten phrases, bent into neon.', hd: '@steeleism' },
@@ -50,10 +50,10 @@ export const PIECES = [
   { ...C3, i: 4, t: 'art', name: 'Maejor', img: 'w-ocean', who: 'Maejor', kind: 'Sound', lede: 'The Vibration Forest of 2025: sound tuned to healing frequencies.', v: { '--ns': '17cqw', '--pos': '8% 50%' } },
   { ...C3, i: 5, t: 'art', name: 'Secular Sabbath', img: 'star-sky', cls: 'pale', who: 'Secular <br>Sabbath', kind: 'Ambient music · Los Angeles', lede: 'The calm corner. Ambient sound for when the park gets loud.', hd: '@secularsabbath', v: { '--pos': '50% 40%' } },
   { ...C3, i: 6, t: 'art', name: 'Punkmetender', img: 'w-saturn', who: 'Punkmetender', kind: 'Street art', lede: 'Street art and butterfly murals in 3D.', v: { '--ns': '9.4cqw', '--pos': '86% 50%' } },
-  { ...C3, i: 7, t: 'quest', name: 'Side quests', head: 'Go looking', tag: 'As in 2025', lede: 'Hidden art and side quests, scattered between the rides. Finding them is your job.' },
-  { ...C3, i: 8, t: 'close', name: 'Sign up', head: 'Let go', fine: '2027 artists to be announced' },
+  { ...C3, i: 7, t: 'quest', name: 'Side quests', img: 'island-pink', head: 'Go looking', tag: 'As in 2025', lede: 'Hidden art and side quests, scattered between the rides. Finding them is your job.' },
+  { ...C3, i: 8, t: 'close', name: 'Sign up', img: 'prism-rider', head: 'Let go', fine: '2027 artists to be announced' },
   // ---------- carousel 4: three stages ----------
-  { ...C4, i: 1, t: 'stagec', name: 'Cover', head: 'Triple drop', k: 'Three stages', line: 'Lineup drops soon · Swipe' },
+  { ...C4, i: 1, t: 'stagec', name: 'Cover', img: 'speaker-coaster', head: 'Triple drop', k: 'Three stages', line: 'Lineup drops soon · Swipe' },
   { ...C4, i: 2, t: 'stage', name: 'Stage 01', img: 'w-jungle', sc: 1, head: 'Stage 01', world: 'Neon Jungle', v: { '--pos': '22% 50%' } },
   { ...C4, i: 3, t: 'stage', name: 'Stage 02', img: 'w-eclipse-red', sc: 2, head: 'Stage 02', world: 'Gold Rush', v: { '--pos': '70% 50%' } },
   { ...C4, i: 4, t: 'stage', name: 'Stage 03', img: 'bumper-car', sc: 3, head: 'Stage 03', world: 'Ultraviolet', v: { '--pos': '50% 30%' } },

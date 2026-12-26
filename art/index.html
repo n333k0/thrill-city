@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thrill City 2027 · Art program (internal preview)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · Art program"><meta property="og:description" content="Six artists to talk to and nine ideas for the park after dark."><meta property="og:url" content="https://n333k0.github.io/thrill-city/art/"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/art.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Six artists to talk to and nine ideas for the park after dark.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../brand/brand.css?r=2"><link rel="stylesheet" href="../brand/type2.css"><link rel="stylesheet" href="../hub/page.css?r=3">
+<style>
+.at { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(34px, 4vw, 72px) var(--gap); } .at article { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; } .at img, .q6 img { display: block; width: 100%; height: auto; border-radius: var(--rad); } .at .im { width: 100%; } .at h3 { margin: 10px 0 0; font: 400 clamp(36px, 3.7vw, 70px)/.95 var(--poster); text-transform: uppercase; } .at p { margin: 0; max-width: 40ch; text-wrap: balance; } .at .st { color: var(--hot); font-weight: 700; } .at .ask { opacity: .8; font-size: .94em; } .at .p-btn { margin-top: auto; }
+.q6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); }
+@media (max-width: 1000px) { .at { grid-template-columns: repeat(2, minmax(0, 1fr)); } .q6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } } @media (max-width: 640px) { .at { grid-template-columns: minmax(0, 1fr); } .at h3 { font-size: 46px; } .q6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body class="tc">
+<div class="p-bar" aria-hidden="true" data-t="Art program|Six artists|Nine ideas|Internal preview|Nobody is booked"></div>
+<header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, front page"></a><span class="p-tag">Internal preview</span></header>
+<section class="p-hero"><h1 class="t-poster" style="--h:14vw;--hp:24vw">Who lit <br>the night</h1><p class="p-lede">Six artists to talk to for 2027, with one idea for each. Nobody is booked. Availability, budget and credits are still to confirm.</p></section>
+<main id="m"></main>
+<footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. The pictures are our own sketches of each idea. They do not show the artists’ work.</p></footer>
+<script type="module">
+const A = [
+  ['volume', 'Squidsoup', 'United Kingdom. The Four Tet reference', 'A cloud of hanging lights over the dance floor that answers the music and the crowd.', 'First question: rigging, sightlines and lead time, before we design around it.', 'https://www.squidsoup.org/'],
+  ['arches', 'Liquid PXL', 'Los Angeles. Credited in 2025', 'A line of arches from the gate to the wheel. One pulse of light walks in with you.', 'First question: which existing pieces can come back. Start here, they know the park.', 'https://liquidpxl.com/about/'],
+  ['portrait', 'Dyan Jong', 'Los Angeles', 'A booth that draws your portrait in moving light. You leave with a short clip.', 'First question: consent, how long the line gets, and a version with no camera.', 'https://studiodyanjong.com/'],
+  ['poppy', 'FoldHaus', 'San Francisco Bay Area', 'A folding sculpture that opens like a California poppy as people gather.', 'First question: an existing work, its footprint and its wind limits.', 'https://www.foldhaus.com/about'],
+  ['wave', 'Refik Anadol Studio', 'Los Angeles', 'A giant screen driven by one coaster: the climb, the drop, the climb again.', 'First question: what an existing work needs, the screen distance and the budget.', 'https://refikanadolstudio.com/studio/'],
+  ['neon', 'Olivia Steele', 'Neon. Credited in 2025', 'One line of handwritten light where friends find each other. The artist writes it.', 'First question: which works can travel, and whether guests can photograph them.', 'https://www.oliviasteele.com/neon-art/'],
+], I = [['in-tunnel', 'Walk in', 'A tunnel of rings that light up over your head.'], ['in-mirror', 'Look up', 'A mirror ball three storeys high in the middle of the park.'], ['in-words', 'Get lost', 'A small forest of coloured light between two rides.']];
+const pic = (id, t, w, l) => `<a class="im" href="../pictures/all/${id}.jpg" data-view="../pictures/all/${id}.jpg" data-w="${w}" data-t="${t}" data-l="${l}"><img loading="lazy" src="../pictures/all/${id}.jpg" width="1122" height="1402" alt="${l}"></a>`, head = (n, t, l, b = '') => `<header class="p-h"><span class="p-n" aria-hidden="true">${n}</span><div><h2 class="t-wide">${t}</h2><p>${l}</p></div>${b}</header>`;
+document.getElementById('m').innerHTML = `<section class="p-sec">${head(1, 'Six artists to talk to', 'Two of them were credited in 2025. Start with those.')}<div class="at">${A.map(([p, n, s, i, q, u]) => `<article>${pic('am-' + p, n, 'Our sketch of the idea', i)}<h3>${n}</h3><p class="st">${s}</p><p>${i}</p><p class="ask">${q}</p><a class="p-btn" href="${u}" target="_blank" rel="noopener">See their work</a></article>`).join('')}</div></section>
+<section class="p-sec">${head(2, 'Three ideas with no name yet', 'They can go to any of the six, or to someone local.')}<div class="at">${I.map(([p, n, l]) => `<article>${pic(p, n, 'Our sketch of the idea', l)}<h3>${n}</h3><p>${l}</p></article>`).join('')}</div></section>
+<section class="p-sec">${head(3, 'Six posts about the 2025 artists', 'One question each. Check names and credits with RASA before they go out.', '<a class="p-btn" href="../posters/archive.html#posts">See all the question posts</a>')}<div class="q6">${['Olivia Steele', 'Liquid PXL', 'Maejor', 'Secular Sabbath', 'Mr Dallars', 'Punkmetender'].map((n, i) => `<a href="../posters/archive/q-makers${i}.webp" data-view="../posters/archive/q-makers${i}.webp" data-w="2025 artist" data-t="${n}"><img loading="lazy" src="../posters/archive/t/q-makers${i}.webp" width="432" height="540" alt="${n}"></a>`).join('')}</div></section>`;
+document.fonts.ready.then(() => document.documentElement.classList.add('ready'));
+</script>
+<script type="module" src="../hub/page.js?r=2"></script>
+<script type="module" src="../brand/nav.js?r=11"></script>
+</body>
+</html>

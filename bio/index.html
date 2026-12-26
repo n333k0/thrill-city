@@ -35,7 +35,7 @@ ul{list-style:none}
 .col{width:100%;max-width:480px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));text-align:center}
 .tag{color:var(--amber)}
 .lock{font:inherit;margin-top:12px}
-.lg{width:142px;height:auto;margin:0 auto;filter:drop-shadow(0 3px 12px rgba(7,6,13,.5))}   /* a soft dark shadow only: the logo is never tinted */
+.lg{width:142px;height:auto;margin:0 auto;}   /* no shadow, never tinted */
 .city{display:block;font: 400 44px/1 var(--head); text-transform: var(--head-case);letter-spacing: -.005em;overflow:clip;padding:.08em 0 .22em;margin:.04em 0 -.22em}
 .city span{display:block}
 .sub{color:rgba(255,244,226,.72);margin-top:8px}
@@ -213,6 +213,6 @@ ul{list-style:none}
   ]).then(() => { root.classList.add('ready'); go(); });
 })();
 </script>
-<script type="module" src="../brand/nav.js?r=9"></script>
+<script type="module" src="../brand/nav.js?r=11"></script>
 </body>
 </html>

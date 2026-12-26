@@ -38,11 +38,11 @@ body.only.guide .ab.story .sticker { display: flex; }
 /* every text box scales with the artboard (a 16px default would set a fixed line height in small previews) */
 .ab > * { font-size: 2cqw; }
 .m { font: 500 2.1cqw/1.42 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
-.c { position: absolute; z-index: 2; text-shadow: 0 0 2cqw rgba(7,6,13,.6); }
+.c { position: absolute; z-index: 2; }
 .tl { left: var(--sx); top: var(--st); } .tr { right: var(--sx); top: var(--st); text-align: right; }
 .bl { left: var(--sx); bottom: var(--sb); } .br { right: var(--sx); bottom: var(--sb); text-align: right; }
 .lg { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); top: var(--lt, 6cqw); width: var(--lw, 44cqw); height: auto;
-  filter: drop-shadow(0 .4cqw 1.8cqw rgba(7,6,13,.55)); }   /* a soft dark shadow only: the logo keeps its own colours */
+  }   /* no shadow: the logo sits plain on the picture */
 .rasa { display: inline-block; width: 6.6cqw; aspect-ratio: 434 / 264; background: currentColor; vertical-align: middle;
   -webkit-mask: url(../brand/logo/rasa-logo.svg) center / contain no-repeat; mask: url(../brand/logo/rasa-logo.svg) center / contain no-repeat; }
 .pres { position: absolute; z-index: 2; left: 0; right: 0; bottom: var(--sb); display: flex; justify-content: center; align-items: center; gap: 1.8cqw; }
@@ -54,13 +54,13 @@ body.only.guide .ab.story .sticker { display: flex; }
 .ab.story.guide .sticker { display: flex; }
 
 /* P1 Loop: the logo sits inside the coaster loop, as on the 2025 flyer */
-.loop .city { position: absolute; z-index: 2; left: 0; right: 0; top: var(--ct, 60cqw); text-align: center; font: 400 var(--cs, 13.5cqw)/.93 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; text-shadow: 0 .3cqw 3cqw rgba(7,6,13,.7); }
+.loop .city { position: absolute; z-index: 2; left: 0; right: 0; top: var(--ct, 60cqw); text-align: center; font: 400 var(--cs, 13.5cqw)/.93 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; }
 .loop .foot .rl { margin-top: 2.6cqw; display: flex; justify-content: center; align-items: center; gap: 1.6cqw; opacity: .9; }
 /* Story with the whole picture kept: the credit goes to the top, between the corners, so it never sits on the neon ring */
 .ab.story.band.loop .foot .rl { position: absolute; left: 0; right: 0; margin: 0; bottom: calc(177.78cqw - var(--sb) - var(--st) - 4.7cqw); }
 
 /* P2 Marquee: a wall-to-wall serif word on top, details in the bottom corners, mark bottom centre (High Life layout) */
-.marq .word { position: absolute; z-index: 2; left: 0; right: 0; top: var(--wt, 3.2cqw); text-align: center; font: 400 var(--ws, 21cqw)/.93 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; white-space: nowrap; text-shadow: 0 .3cqw 3cqw rgba(7,6,13,.45); }
+.marq .word { position: absolute; z-index: 2; left: 0; right: 0; top: var(--wt, 3.2cqw); text-align: center; font: 400 var(--ws, 21cqw)/.93 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; white-space: nowrap; }
 .marq .lg { top: auto; bottom: var(--sb); width: var(--lw, 30cqw); }
 .marq .bl { max-width: 30cqw; }
 .marq .br b { display: inline-block; white-space: nowrap; font-weight: 600; letter-spacing: .08em; color: var(--ink); background: var(--cream); padding: .7cqw 1.4cqw; text-shadow: none; }
@@ -68,7 +68,7 @@ body.only.guide .ab.story .sticker { display: flex; }
 
 /* P3 Command: details top corners, small mark top centre, one ride command in big serif */
 .cmd .lg { top: calc(var(--st) - 1.6cqw); width: var(--lw, 29cqw); }
-.cmd .head { position: absolute; z-index: 2; left: 0; right: 0; bottom: var(--hb, 27cqw); text-align: center; font: 400 var(--hs, 19cqw)/.93 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; text-shadow: 0 .3cqw 3cqw rgba(7,6,13,.55); }
+.cmd .head { position: absolute; z-index: 2; left: 0; right: 0; bottom: var(--hb, 27cqw); text-align: center; font: 400 var(--hs, 19cqw)/.93 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; }
 .cmd.nocta .head { bottom: var(--hb, 15cqw); }
 .cmd .line { position: absolute; z-index: 2; left: 0; right: 0; bottom: var(--sb); text-align: center; opacity: .9; }
 .ab.story.cmd .head { bottom: calc(var(--sb) + var(--hlift, 22cqw)); }
@@ -86,7 +86,7 @@ body.only.guide .ab.story .sticker { display: flex; }
 
 /* P4 Original: the 2025 stack, redrawn with the new type */
 .orig .lg { top: var(--lt, 7cqw); width: var(--lw, 60cqw); }
-.orig .stack { position: absolute; z-index: 2; left: 0; right: 0; top: var(--kt, 68cqw); text-align: center; text-shadow: 0 .3cqw 2.4cqw rgba(7,6,13,.6); }
+.orig .stack { position: absolute; z-index: 2; left: 0; right: 0; top: var(--kt, 68cqw); text-align: center; }
 .orig .k1 { font: 800 5.4cqw/1 var(--caps); letter-spacing: .02em; text-transform: uppercase; }
 .orig .k2 { font: 300 3.9cqw/1.2 var(--caps); letter-spacing: .34em; padding-left: .34em; text-transform: uppercase; margin-top: 1.1cqw; }
 .orig .k3 { font: 400 7cqw/1 var(--head); text-transform: var(--head-case); margin-top: 2.6cqw; }
@@ -165,10 +165,10 @@ body.only.guide .ab.story .sticker { display: flex; }
 .stg.one .col li + li + li::before { content: '•'; font-weight: 400; opacity: .7; margin: 0 1cqw; }
 
 /* L3 Marquee lineup: headliners in big serif, everyone else in caps, High Life corners */
-.lmq .heads { position: absolute; z-index: 2; left: 0; right: 0; top: var(--ht, 5cqw); text-align: center; font: 400 var(--hs, 12.6cqw)/.93 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; text-shadow: 0 .3cqw 3cqw rgba(7,6,13,.5); }
+.lmq .heads { position: absolute; z-index: 2; left: 0; right: 0; top: var(--ht, 5cqw); text-align: center; font: 400 var(--hs, 12.6cqw)/.93 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; }
 .lmq .heads small { display: block; font: 500 1.9cqw/1 var(--mono); letter-spacing: .15em; text-transform: uppercase; margin: 2.2cqw 0 1.4cqw; text-shadow: none; }
 .lmq .heads small:first-child { margin-top: 0; }
-.lmq .rest { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); width: 74cqw; bottom: calc(var(--sb) + 24cqw); text-align: center; font: 600 2.3cqw/1.5 var(--caps); letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; text-shadow: 0 0 2cqw rgba(7,6,13,.8); }
+.lmq .rest { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); width: 74cqw; bottom: calc(var(--sb) + 24cqw); text-align: center; font: 600 2.3cqw/1.5 var(--caps); letter-spacing: .04em; text-transform: uppercase; text-wrap: balance; }
 .lmq .rest i { font-style: normal; font-weight: 400; opacity: .7; margin: 0 .9cqw; }
 .lmq .rest .sn { display: block; font: 500 1.7cqw/1 var(--mono); letter-spacing: .15em; color: var(--sc); margin: 1.6cqw 0 .5cqw; }
 .lmq .rest .sn:first-child { margin-top: 0; }

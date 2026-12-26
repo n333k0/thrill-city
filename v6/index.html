@@ -87,7 +87,7 @@ button, input { font: inherit; color: inherit; }
 .z-rail path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .z-rail .glow { stroke-width: 8; opacity: .2; }
 
-.lab { display: flex; align-items: center; gap: 10px; color: rgba(255, 244, 226, .78); text-shadow: 0 1px 10px rgba(7, 6, 13, .8); }
+.lab { display: flex; align-items: center; gap: 10px; color: rgba(255, 244, 226, .78); }
 .lab b { font-weight: 500; color: var(--cream); }
 .lab i { width: 26px; height: 2px; border-radius: 2px; background: var(--acc); }
 .lab span { color: var(--cream); }
@@ -109,11 +109,11 @@ button, input { font: inherit; color: inherit; }
 .z-gate .z-far::after { background: radial-gradient(ellipse 34% 40% at 50% 43%, rgba(7, 6, 13, .5), rgba(7, 6, 13, 0) 72%), linear-gradient(0deg, var(--ink) 0, rgba(7, 6, 13, 0) 30%); }
 .z-gate .z-body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 9vh 20px 25vh; }
 .gate-lock { display: flex; flex-direction: column; align-items: center; }
-.gate-logo { width: min(36vh, 60vw); height: auto; filter: drop-shadow(0 4px 20px rgba(7, 6, 13, .55)); }   /* a soft dark shadow only: the logo keeps its own colours */
-.gate-city { font: 400 min(10.5vh, 17vw)/1 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; margin-top: .06em; text-shadow: 0 2px 24px rgba(7, 6, 13, .7); }
-.gate-date { margin-top: 12px; font-size: 12px; text-shadow: 0 1px 12px rgba(7, 6, 13, .9); }
+.gate-logo { width: min(36vh, 60vw); height: auto; }   /* no shadow: the logo sits plain on the picture */
+.gate-city { font: 400 min(10.5vh, 17vw)/1 var(--head); text-transform: var(--head-case); letter-spacing: -.005em; margin-top: .06em; }
+.gate-date { margin-top: 12px; font-size: 12px; }
 .z-gate .btn { margin-top: 20px; }
-.gate-hint { margin-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 10px; color: rgba(255, 244, 226, .8); text-shadow: 0 1px 12px rgba(7, 6, 13, .9); }
+.gate-hint { margin-top: 18px; display: flex; align-items: center; gap: 10px; font-size: 10px; color: rgba(255, 244, 226, .8); }
 .gate-hint i { display: block; width: 30px; height: 1px; background: currentColor; transform-origin: 0 50%; animation: hint 2.2s var(--ease) infinite; }
 @keyframes hint { 0% { transform: scaleX(0); } 55%, 100% { transform: scaleX(1); } }
 .gate-tag { margin-top: 16px; }
@@ -142,7 +142,7 @@ button, input { font: inherit; color: inherit; }
   border: 2px solid var(--c); background: rgba(7, 6, 13, .55); box-shadow: 0 0 20px -3px var(--c), inset 0 0 22px -8px var(--c); }
 .door::before { content: ""; position: absolute; inset: 6px; border-radius: inherit; border: 1px solid var(--c); opacity: .4; pointer-events: none; }
 .door .ds { font-size: 9px; color: var(--c); }
-.door .dn { font: 400 54px/1 var(--head); text-transform: var(--head-case); color: var(--c); text-shadow: 0 0 18px var(--c); }
+.door .dn { font: 400 54px/1 var(--head); text-transform: var(--head-case); color: var(--c); }
 .door .dd { font-size: 8.5px; letter-spacing: .1em; line-height: 1.45; margin-top: 4px; }
 .door .dl { margin-top: auto; font-size: 8px; letter-spacing: .1em; color: rgba(255, 244, 226, .62); }
 .door .dw { font: 600 8.5px/1.25 var(--caps); letter-spacing: .02em; text-transform: uppercase; margin-top: 3px; white-space: nowrap; }
@@ -286,7 +286,7 @@ button, input { font: inherit; color: inherit; }
 .rail .g1 { stroke: url(#rg); stroke-width: 5; opacity: .32; }
 .rail .core { stroke: url(#rg); stroke-width: 2; }
 .side .cart { display: block; position: absolute; z-index: 5; left: 0; top: 0; width: 0; height: 0; color: var(--cream); pointer-events: none; will-change: transform; }
-.cart svg { position: absolute; left: -17px; top: -19px; width: 34px; height: 18px; max-width: none; filter: drop-shadow(0 0 5px var(--now)) drop-shadow(0 0 13px var(--now)); }
+.cart svg { position: absolute; left: -17px; top: -19px; width: 34px; height: 18px; max-width: none; }
 
 .side .count { display: block; position: fixed; z-index: 40; left: 24px; bottom: 18px; padding: 6px 10px; border-radius: 99px; background: rgba(7, 6, 13, .7); font-size: 11px; line-height: 1; color: rgba(255, 244, 226, .7); }
 .side .count b { font-weight: 500; color: var(--now); transition: color .4s; }
@@ -861,6 +861,6 @@ button, input { font: inherit; color: inherit; }
   d.classList.add('ready');
 })();
 </script>
-<script type="module" src="../brand/nav.js?r=9"></script>
+<script type="module" src="../brand/nav.js?r=11"></script>
 </body>
 </html>

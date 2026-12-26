@@ -69,13 +69,8 @@ const LINES = {
 const D = Object.fromEntries(Object.entries(LINES).map(([k, v]) => [k, spline(v)]));
 const TRI = [['--teal', wave(42, 9, 0)], ['--amber', wave(48, 8, 2.1)], ['--violet', wave(54, 9, 4.2)]].map(([c, p]) => [c, spline(p)]);
 const svg = (i, cls, tc, inner) => `<svg class="trk ${cls}" viewBox="${(i - 1) * 100} 0 100 125" preserveAspectRatio="none" style="${tc ? `--tc:var(${tc})` : ''}">${inner}</svg>`;
-const track = (p) => {
-  if (p.set === 'c1') return svg(p.i, 'neon', '', `<path class="ties" d="${D.c1}"/><path class="tube" d="${D.c1}"/><path class="core" d="${D.c1}"/>`);
-  if (p.set === 'c2') return svg(p.i, 'neon', '--cherry', `<path class="ties" d="${D.c2}"/><path class="tube" d="${D.c2}"/><path class="core" d="${D.c2}"/>`);
-  if (p.set === 'c3') return svg(p.i, 'dots', '', `<path d="${D.c3}"/>`);
-  if (p.set === 'c4') return TRI.map(([c, d]) => svg(p.i, 'neon tri', c, `<path class="tube" d="${d}"/><path class="core" d="${d}"/>`)).join('');
-  return '';
-};
+// The drawn track that used to run through the carousels was retired (owner, 2026-12-26): the pictures carry them now.
+const track = () => '';
 
 // ---------- templates ----------
 const T = {

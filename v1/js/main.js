@@ -5,7 +5,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildLogoImage } from './logo.js?r=2';
+import { buildLogoImage } from './logo.js?r=3';
 import { buildTrack, frameFn } from './track.js';
 
 const Q = new URLSearchParams(location.search);
@@ -25,10 +25,10 @@ function fbm(x, y) { let s = 0, a = 0.5; for (let i = 0; i < 5; i++) { s += a * 
 
 // ---------- palettes: "pick your night" ----------
 export const PALETTES = {
-  jungle: { name: 'Neon Jungle', top: '#030a26', mid: '#0a4f9c', hor: '#33dcea', fog: '#0a2f52', accent: '#ff3d9e', petalA: '#ff3fd0', petalB: '#7b5cff', fly: '#9ff7ff', moon: '#e9fbff', rock: '#0c1f2e', moss: '#0f4a46' },
-  moon: { name: 'Moonrise', top: '#01030b', mid: '#14244f', hor: '#9cc0ff', fog: '#0d1631', accent: '#cfe0ff', petalA: '#e8eeff', petalB: '#6f8cff', fly: '#ffffff', moon: '#ffffff', rock: '#0d1424', moss: '#1b2c4a' },
-  uv: { name: 'Ultraviolet', top: '#07010f', mid: '#36096a', hor: '#d44cff', fog: '#1b0733', accent: '#ff2bd6', petalA: '#ff3bd2', petalB: '#3b7bff', fly: '#ffb3f5', moon: '#ffe0ff', rock: '#160b24', moss: '#2c1050' },
-  gold: { name: 'Gold Rush', top: '#080402', mid: '#4a2108', hor: '#ffb257', fog: '#26130a', accent: '#ffc861', petalA: '#ff6a3d', petalB: '#ffcf6b', fly: '#ffe6a8', moon: '#fff1d6', rock: '#1d120b', moss: '#3a2a10' },
+  jungle: { name: 'Neon Jungle', top: '#030a26', mid: '#062c62', hor: '#0d5f78', fog: '#07233c', accent: '#ff3d9e', petalA: '#ff3fd0', petalB: '#7b5cff', fly: '#9ff7ff', moon: '#e9fbff', rock: '#0c1f2e', moss: '#0f4a46' },
+  moon: { name: 'Moonrise', top: '#01030b', mid: '#0d1838', hor: '#33497c', fog: '#0d1631', accent: '#cfe0ff', petalA: '#e8eeff', petalB: '#6f8cff', fly: '#ffffff', moon: '#ffffff', rock: '#0d1424', moss: '#1b2c4a' },
+  uv: { name: 'Ultraviolet', top: '#07010f', mid: '#25064a', hor: '#5e1580', fog: '#1b0733', accent: '#ff2bd6', petalA: '#ff3bd2', petalB: '#3b7bff', fly: '#ffb3f5', moon: '#ffe0ff', rock: '#160b24', moss: '#2c1050' },
+  gold: { name: 'Gold Rush', top: '#080402', mid: '#331605', hor: '#7c4112', fog: '#26130a', accent: '#ffc861', petalA: '#ff6a3d', petalB: '#ffcf6b', fly: '#ffe6a8', moon: '#fff1d6', rock: '#1d120b', moss: '#3a2a10' },
 };
 const cur = {}; const target = {};
 for (const k of Object.keys(PALETTES.jungle)) if (k !== 'name') { cur[k] = new THREE.Color(PALETTES.jungle[k]); target[k] = new THREE.Color(PALETTES.jungle[k]); }
@@ -448,7 +448,7 @@ function frame() {
 
 export async function start(onProgress) {
   onProgress(0.25);
-  logo = await buildLogoImage(new URL('../../', import.meta.url).href, { shade: 0.62 });
+  logo = await buildLogoImage(new URL('../../', import.meta.url).href);
   logoHolder.add(logo); scene.add(logo.userData.glow);
   onProgress(0.7);
   renderer.compile(scene, camera);

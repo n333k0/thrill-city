@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Thrill City 2027 · Lineup studio (internal preview)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · Lineup studio"><meta property="og:description" content="Type the names once and see them in six designs."><meta property="og:url" content="https://n333k0.github.io/thrill-city/posters/lineup.html"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/lineup.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Type the names once and see them in six designs, for one day or two.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../brand/brand.css?r=2"><link rel="stylesheet" href="../brand/type2.css"><link rel="stylesheet" href="../hub/page.css?r=3">
+<link rel="stylesheet" href="lineup.css?r=1">
+<style>
+.st { padding: 0 var(--gx); display: grid; grid-template-columns: minmax(320px, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 4vw, 80px); align-items: start; } .pv { position: sticky; top: 16px; display: grid; justify-items: center; gap: 14px; } .pv canvas { display: block; width: auto; height: auto; max-width: 100%; max-height: min(78vh, 900px); border-radius: 12px; background: var(--fill); }
+.fm { display: grid; gap: 22px; } fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend, .fm label > span { display: block; padding: 0; margin-bottom: 9px; font: 700 14px/1.2 var(--text); } .pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .pick button { min-height: 48px; padding: 6px 10px; border: 1px solid var(--edge); border-radius: 12px; background: none; color: var(--cream); font: 600 14px/1.15 var(--text); cursor: pointer; } .pick button:hover { border-color: var(--cream); } .pick .on { background: var(--cream); color: #07060d; }
+.pics { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; max-height: 292px; overflow-y: auto; border-radius: 10px; scrollbar-color: rgba(255,244,226,.4) transparent; } .pics button { padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--fill); aspect-ratio: 4 / 5; cursor: pointer; } .pics img { display: block; width: 100%; height: 100%; object-fit: cover; } .pics .on { outline: 3px solid var(--hot); outline-offset: -3px; }
+.fm input[type=text] { width: 100%; height: 50px; padding: 0 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--fill); color: var(--cream); font: 500 17px/1 var(--text); } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .col { display: flex; flex-wrap: wrap; gap: 8px; } .col button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; } .col .on { outline: 2px solid var(--cream); outline-offset: 2px; } input[type=range] { width: 100%; accent-color: var(--hot); height: 30px; }
+@media (max-width: 900px) { .st { grid-template-columns: minmax(0, 1fr); } .pv { position: static; order: -1; } .pv canvas { max-height: 62vh; } .pics { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.dz { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; } .dz button { padding: 0; border: 0; background: none; color: var(--cream); font: 600 13px/1.2 var(--text); cursor: pointer; display: grid; gap: 7px; } .dz canvas { display: block; width: 100%; height: auto; border-radius: 8px; } .dz .on canvas { outline: 3px solid var(--hot); outline-offset: -3px; } .dz .on { color: var(--hot); }
+.sg { display: grid; gap: 8px; } .sg .r { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } .fm .sg input { height: 44px; padding: 0 12px; font-size: 15px; } .fm .sg .hd { font: 400 22px/1 var(--poster); text-transform: uppercase; letter-spacing: .01em; }
+@media (max-width: 900px) { .dz { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sg .r { grid-template-columns: 1fr 1fr; } .fm .sg input { font-size: 16px; } }
+</style>
+</head>
+<body class="tc">
+<div class="p-bar" aria-hidden="true" data-t="Lineup studio|One day|Two days|Post 4:5|Story 9:16|Internal preview|Not published"></div>
+<header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, front page"></a><span class="p-tag">Internal preview</span></header>
+<section class="p-hero"><h1 class="t-poster" style="--h:12vw;--hp:22vw">Lineup studio</h1><p class="p-lede">Type the names once and see them in six designs. <br>One day or two, post or Story.</p></section>
+<main class="st">
+  <form class="fm" onsubmit="return false">
+    <fieldset><legend>Design</legend><div class="dz" id="dz"></div></fieldset>
+    <div class="two"><fieldset><legend>Days</legend><div class="pick" id="days" style="grid-template-columns:1fr 1fr"></div></fieldset><fieldset><legend>Size</legend><div class="pick" id="fmt" style="grid-template-columns:1fr 1fr"></div></fieldset></div>
+    <div class="two"><label><span>Date</span><input type="text" id="date" maxlength="30"></label><label><span>Venue</span><input type="text" id="venue" maxlength="40"></label></div>
+    <div id="bill" style="display:grid;gap:22px"></div>
+  </form>
+  <div class="pv"><canvas id="cv" width="1080" height="1350" role="img" aria-label="Lineup preview"></canvas><div class="p-row"><button class="p-btn solid" id="save" type="button">Save the lineup</button><button class="p-btn" id="reset" type="button">Start again</button></div></div>
+</main>
+<footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. Nothing here is announced. The date, the venue and every name are placeholders. What you type stays on this computer.</p></footer>
+<script type="module">
+import { design, paint, names, initial } from './lineup.js?r=2';
+const $ = (i) => document.getElementById(i), P = (n) => `../pictures/all/${n}.jpg`, Q = new URLSearchParams(location.search), KEY = 'tc-lineup';
+const SRC = { mark: '../brand/logo/thrill-city-900.png', arc: P('arc'), blackpaper: P('hero'), blue: P('p-blue'), artist: P('p-artist'), arcade: P('bumper'), cups: P('p-cups'), sea: P('p-sea'), show: P('p-show'), red: P('p-red'), booth: P('p-stage'), lights: P('p-lights'), heat0: P('gat-violet'), riders: P('halftone'), paper0: P('tnt-tents') };
+const ORDER = [5, 3, 1, 0, 4, 2], copy = (o) => JSON.parse(JSON.stringify(o)), imgs = {};
+let data = copy(initial); try { const d = JSON.parse(localStorage.getItem(KEY)); if (d?.sets?.length === 2 && d.stages?.length === 3) data = d; } catch {}
+const S = { id: ORDER.includes(+Q.get('design')) && Q.has('design') ? +Q.get('design') : 5, days: Q.get('days') === '2' ? 2 : 1, story: Q.get('size') === 'story' };
+const show = () => { const b = design(S.id, S.days, S.story, data), c = $('cv'); c.height = b.h; paint(c.getContext('2d'), b, imgs); document.querySelectorAll('#dz canvas').forEach((t, i) => { const x = design(ORDER[i], S.days, false, data); paint(t.getContext('2d'), x, imgs, .25); }); try { localStorage.setItem(KEY, JSON.stringify(data)); } catch {} };
+const pick = (id, L, key) => { $(id).innerHTML = L.map(([v, n]) => `<button type="button" data-v="${v}">${n}</button>`).join(''); const mark = () => $(id).querySelectorAll('button').forEach((b) => { const on = JSON.parse(b.dataset.v) === S[key]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); mark(); $(id).addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; S[key] = JSON.parse(b.dataset.v); mark(); if (key === 'days') form(); show(); }); };
+const input = (label, get, set, cls = '') => { const i = document.createElement('input'); i.type = 'text'; i.maxLength = 34; i.autocomplete = 'off'; i.className = cls; i.setAttribute('aria-label', label); i.placeholder = label; i.value = get(); i.oninput = () => { set(i.value); show(); }; return i; };
+function form() { const box = $('bill'); box.replaceChildren(); for (let s = 0; s < 3; s++) { const f = document.createElement('fieldset'), l = document.createElement('legend'), g = document.createElement('div'); l.textContent = `Stage ${s + 1}`; g.className = 'sg'; g.append(input('Stage name', () => data.stages[s], (v) => (data.stages[s] = v)));
+  for (let d = 0; d < S.days; d++) { const row = data.sets[d][s], r = document.createElement('div'); r.className = 'r'; g.append(input(S.days > 1 ? `Headliner, day ${d + 1}` : 'Headliner', () => row[0], (v) => (row[0] = v), 'hd')); for (let k = 1; k < 5; k++) r.append(input(`Artist ${k}`, () => row[k], (v) => (row[k] = v))); g.append(r); } f.append(l, g); box.append(f); } }
+$('dz').innerHTML = ORDER.map((i) => `<button type="button" data-v="${i}"><canvas width="270" height="338"></canvas>${names[i]}</button>`).join(''); const dz = () => document.querySelectorAll('#dz button').forEach((b) => { const on = +b.dataset.v === S.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); dz();
+$('dz').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { S.id = +b.dataset.v; dz(); show(); } });
+pick('days', [[1, 'One day'], [2, 'Two days']], 'days'); pick('fmt', [[false, 'Post 4:5'], [true, 'Story 9:16']], 'story');
+for (const k of ['date', 'venue']) { $(k).value = data[k]; $(k).oninput = () => { data[k] = $(k).value; show(); }; } form();
+$('reset').onclick = () => { data = copy(initial); $('date').value = data.date; $('venue').value = data.venue; form(); show(); };
+$('save').onclick = () => $('cv').toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `thrill-city-lineup-${names[S.id].toLowerCase().replaceAll(' ', '-')}-${S.days}day-${S.story ? 'story' : 'post'}.jpg`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }, 'image/jpeg', .92);
+await Promise.all([...Object.entries(SRC).map(([k, u]) => { const i = new Image(); imgs[k] = i; i.src = u; return i.decode(); }), ...[...'ABMCUH'].map((k) => document.fonts.load(`${k === 'U' ? 800 : k === 'B' || k === 'C' ? 700 : 400} 100px TC${k}`))]); show();
+</script>
+<script type="module" src="../hub/page.js?r=2"></script>
+<script type="module" src="../brand/nav.js?r=11"></script>
+</body>
+</html>

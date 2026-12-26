@@ -194,12 +194,12 @@ export async function lab(o) {
   let pass = null; const bl = o.bloom ?? {}, blF = { ...bl, ...o.bloomFin }, bloom = new UnrealBloomPass(new THREE.Vector2(view.w, view.h), bl.strength ?? 0.6, bl.radius ?? 0.5, bl.threshold ?? 0.85);
   const G = o.grade ?? {}, grade = new ShaderPass(GRADE), gu = grade.uniforms; gu.uCon.value = G.con ?? 1.1; gu.uSat.value = G.sat ?? 1; gu.uLow.value = new THREE.Color(...(G.low ?? [1, 1, 1])); gu.uHigh.value = new THREE.Color(...(G.high ?? [1, 1, 1])); gu.uVig.value = G.vig ?? 0.3; gu.uGrain.value = G.grain ?? 0.02;
 
-  // the end card, in screen pixels: a soft dark scrim, then the logo. Drawn straight to the screen after the bloom.
+  // the end card, in screen pixels: the whole picture goes darker (never a shadow behind the logo alone), then the logo. Drawn straight to the screen after the bloom.
   const overlay = new THREE.Scene(), ocam = new THREE.OrthographicCamera(-1, 1, 1, -1, -10, 10);
   const scrim = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
     uniforms: { uK: { value: 0 }, uEdge: { value: 0.3 }, uC: { value: new THREE.Vector2(0.5, 0.5) }, uR: { value: new THREE.Vector2(0.6, 0.4) } },
     vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'uniform float uK, uEdge; uniform vec2 uC, uR; varying vec2 vUv; void main() { float d = length((vUv - uC) / uR); gl_FragColor = vec4(0.027, 0.024, 0.051, uK * mix(1.0, uEdge, smoothstep(0.5, 1.3, d))); }' }));
+    fragmentShader: 'uniform float uK, uEdge; uniform vec2 uC, uR; varying vec2 vUv; void main() { gl_FragColor = vec4(0.027, 0.024, 0.051, uK * 0.78); }' }));
   scrim.renderOrder = 1; overlay.add(scrim);
   const maps = await loadLogo();
   const logo = logoMesh(maps, 1, { off: 0.016 }); logo.visible = false; overlay.add(logo);

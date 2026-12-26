@@ -1,0 +1,102 @@
+[
+ {
+  "id": "cloud-nine",
+  "name": "Cloud nine",
+  "line": "Turning over the clouds, with real sparkle on the edges.",
+  "w": 1080,
+  "h": 1920,
+  "dur": 5.0,
+  "mb": 5.6,
+  "audio": false
+ },
+ {
+  "id": "neon-express",
+  "name": "Neon express",
+  "line": "Red tubes and a gold hat on deep wine.",
+  "w": 1080,
+  "h": 1920,
+  "dur": 5.0,
+  "mb": 5.4,
+  "audio": false
+ },
+ {
+  "id": "blue-orbit",
+  "name": "Blue orbit",
+  "line": "Chrome in blue light.",
+  "w": 1080,
+  "h": 1920,
+  "dur": 5.0,
+  "mb": 5.9,
+  "audio": false
+ },
+ {
+  "id": "blue-shift",
+  "name": "Blue shift",
+  "line": "Chrome, with tracks passing behind it.",
+  "w": 720,
+  "h": 1280,
+  "dur": 6.0,
+  "mb": 3.3,
+  "audio": false
+ },
+ {
+  "id": "ruby-circuit",
+  "name": "Ruby circuit",
+  "line": "Red on red, wide, for stage screens.",
+  "w": 1280,
+  "h": 720,
+  "dur": 6.0,
+  "mb": 3.0,
+  "audio": false
+ },
+ {
+  "id": "coin-blue",
+  "name": "Blue coin",
+  "line": "Square, for the profile picture.",
+  "w": 560,
+  "h": 560,
+  "dur": 6.0,
+  "mb": 0.3,
+  "audio": false
+ },
+ {
+  "id": "coin-copper",
+  "name": "Copper coin",
+  "line": "Square, warm metal.",
+  "w": 560,
+  "h": 560,
+  "dur": 6.0,
+  "mb": 0.5,
+  "audio": false
+ },
+ {
+  "id": "token",
+  "name": "Token",
+  "line": "A coin with one more ride on the back.",
+  "w": 540,
+  "h": 540,
+  "dur": 4.0,
+  "mb": 0.6,
+  "audio": false
+ },
+ {
+  "id": "liquid-chrome",
+  "name": "Liquid chrome",
+  "line": "An early drawing of the name. Kept for the record.",
+  "w": 1080,
+  "h": 1920,
+  "dur": 5.0,
+  "mb": 5.7,
+  "audio": false
+ },
+ {
+  "id": "blackout",
+  "name": "Blackout",
+  "line": "The same early drawing, on black.",
+  "w": 1280,
+  "h": 720,
+  "dur": 6.0,
+  "mb": 1.5,
+  "audio": false
+ }
+]

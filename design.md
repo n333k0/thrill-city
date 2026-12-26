@@ -159,7 +159,7 @@ Same rule in The Drop (Hold tight and Let go), the two flyer films, the three re
 ## Eight looks (2026-12-25, graphic exploration)
 Asked: as much development as the photographic route, in geometric, monumental, abstract and 3D directions, inspired by the painted park structures, everything at night, added to the sections that already exist.
 - One system under all of them, the eight thrills (`campaign/looks/codes.js`). Each thrill has a word, a pattern, an icon, a giant and its colours, so a tent, a ride or a stage can wear one.
-- The looks, in order: Monuments (the lead), One line (the countdown), Patterns (the signs), Floodlight (the sale), Night toys (paid posts), Gates (areas), Light (screens), Glass (lineup and VIP).
+- The looks, in order: Monuments (the lead), One line (retired on 2026-12-26), Patterns (the signs), Floodlight (the sale), Night toys (paid posts), Gates (areas), Light (screens), Glass (lineup and VIP).
 - Preferred route: Monuments. It says theme park, festival and night in one picture, sits closest to the painted structures the park already has, and each giant can be built as a stage or a photo spot. People in front of the giant give the size (the `big-*` pictures).
 - Stages: one giant per stage (`mon-stage-1..3`: Speakers, Mouth, Rings), so the stage, its poster and its photo spot are the same thing. Names stay stand-ins until RASA sends the lineup.
 - Patterns has people too: the `lit-*` pictures throw each pattern on the crowd with a projector (backs, hands and hair, never a face). Keep the headline low so the pattern on the bodies stays visible.
@@ -167,3 +167,13 @@ Asked: as much development as the photographic route, in geometric, monumental, 
 - Why Monuments leads: it reads as theme park, festival and night in one picture, it is the closest to the real painted structures, and each giant can become a stage or a photo spot.
 - Pictures come from ChatGPT (through Codex), always without words. Lines, light, floodlit words and patterns are drawn in code, so they can change and move.
 - Words are Anton only. The headline may stand behind a giant, but every letter stays readable.
+
+## Real feeds, one lead site, no shadows (2026-12-26)
+Asked: no shadows behind logos or words; no words on the three-picture posts; drop the line graphics; better 3D; feeds with dates, early bird, tickets, artists and videos; everything from the two earlier sites included and in its place.
+- Lead site: In the loop. The front seat rides through five of our pictures, then the 2025 film at full width.
+- Feeds: two whole accounts, 27 and 24 posts in the order they go out, each post with a job, a caption and a kind you can filter.
+- Artist flyers: the name fills one end, the logo holds the other, date left, venue right. Kept as the standard.
+- Sign-up: fourteen options in one gallery, with a link maker to test two of them.
+- Archive: every early piece, sorted by kind. 2025 names stay with their 2025 date. Portraits of real DJs made by an image model are held back until RASA has their approval.
+- Films: The ride is new. Bubble, Speaker, Record wheel and Infinity snake were rendered again from their finished scenes. The first tests moved to the last group.
+- One line is no longer a look, so there are seven. The countdown uses the picture Stories.

@@ -6,27 +6,37 @@
 #a{position:relative;width:1080px;height:1350px;overflow:hidden;color:#fff4e2;background:#0b0912}#a.story{height:1920px}
 .p{position:absolute;inset:0;overflow:hidden}.p img{width:100%;height:100%;object-fit:cover;display:block}
 .dusk img{filter:brightness(.8) saturate(1.15)}.dusk::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--dx,50%) var(--dy,12%),#0b0912d0,#0b091200 var(--dr,46%))}
-.g{position:absolute;left:0;right:0}.g.t{top:0;height:36%;background:linear-gradient(#0b0912c4,#0b091200)}.g.b{bottom:0;height:58%;background:linear-gradient(#0b091200,#0b0912d9 78%,#0b0912f2)}
-.l{position:absolute;height:auto;filter:drop-shadow(0 3px 18px rgba(0,0,0,.7))}
+.g{position:absolute;left:0;right:0}.g.t{top:0;height:30%;background:linear-gradient(#0b0912a8,#0b091200)}.g.b{bottom:0;height:58%;background:linear-gradient(#0b091200,#0b0912d9 78%,#0b0912f2)}
+.l{position:absolute;height:auto;}
 h1{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;font-weight:400}
 h1 span{display:block}
 .anton h1{font-family:var(--poster);text-transform:uppercase;line-height:.93}
 .wide h1{font-family:var(--wide);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.045em;line-height:.84}
 .serif h1{font-family:var(--serif);letter-spacing:-.035em;line-height:.86}
 .f{position:absolute;left:58px;right:58px;bottom:44px;display:flex;justify-content:space-between;font:700 25px/1 var(--text);letter-spacing:.05em;text-transform:uppercase}
-.story .f{bottom:150px}.story.block .f{bottom:120px}
+.story .f{bottom:360px}   /* Stories: nothing to read in the first 270 px or the last 350 */
+.f.one{justify-content:center}
+.c{position:absolute;left:58px;right:58px;display:flex;justify-content:space-between;font:700 27px/1.24 var(--text)}.c span:last-child{text-align:right}.c.up{top:52px}.story .c.up{top:300px}.c.down{bottom:58px}.story .c.down{bottom:366px}
+.when{position:absolute;left:0;right:0;text-align:center;font:700 34px/1.3 var(--text)}
+.tk{position:absolute;left:50%;transform:translate(-50%,-50%) rotate(-5deg);width:830px;background:#fff4e2;padding:18px 18px 0;border-radius:10px}.tk>img{display:block;width:100%;height:var(--ph);object-fit:cover}
+.tk .st{display:flex;align-items:center;gap:26px;background:#0b0912;color:#fff4e2;margin:18px -18px 0;padding:0 30px;height:150px;border-radius:0 0 10px 10px;font:700 27px/1.3 var(--text)}.tk .st img{height:104px;width:auto}.tk .st i{margin-left:auto;width:176px;height:84px;background:repeating-linear-gradient(90deg,#fff4e2 0 4px,transparent 4px 9px,#fff4e2 9px 11px,transparent 11px 18px,#fff4e2 18px 25px,transparent 25px 29px)}
+.nm{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}.nm span{display:block}.anton .nm{font:400 62px/1.2 var(--poster);text-transform:uppercase}.wide .nm{font:800 38px/1.62 var(--wide);font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}.serif .nm{font:400 62px/1.16 var(--serif)}
+.nm b{font-weight:inherit}.nm i{font-style:normal;opacity:.55;padding:0 .3em}
 .band{position:absolute;left:0;right:0;bottom:0;background:#0b0912;display:flex;align-items:center;justify-content:space-between;padding:0 58px;font:700 25px/1.2 var(--text);letter-spacing:.05em;text-transform:uppercase}
-.band img{height:78%;width:auto}.band span{flex:1}.band span:last-child{text-align:right}
+.band img{height:164px;width:auto}.band span{flex:1}.band span:last-child{text-align:right}
 .day{position:absolute;left:58px;right:58px;text-align:center}.day b{display:inline-block;font:700 24px/1 var(--text);letter-spacing:.05em;text-transform:uppercase;padding:10px 18px;border-radius:99px;background:currentColor}.day b i{font-style:normal;color:#0b0912}.light .day b i{color:#fff4e2}
 .day h2{font-weight:400;margin:14px 0 12px;white-space:nowrap}.anton .day h2{font:400 128px/.95 var(--poster);text-transform:uppercase}.wide .day h2{font:900 82px/1 var(--wide);font-stretch:125%;letter-spacing:-.045em;text-transform:uppercase}.serif .day h2{font:400 136px/.9 var(--serif);letter-spacing:-.035em}
 .day p{font:600 31px/1.25 var(--text)}
 </style></head><body><div id="a"></div>
 <script type="module">
-import { ALL, HAND, INKC } from './posters.js?r=2';
+import { ALL, HAND, INKC } from './posters.js?r=5';
 const q = new URLSearchParams(location.search), P = [...ALL, ...HAND].find((x) => x.id === q.get('i')) || ALL[0], story = q.get('f') === 'story', face = q.get('t') || 'anton';
 const p = { ...P, ...(story ? P.story : {}) }, W = 1080, H = story ? 1920 : 1350, a = document.getElementById('a');
 a.className = `${story ? 'story' : 'feed'} ${face} ${p.light ? 'light' : ''} ${p.lay === 'full' || p.lay === 'bill' ? '' : 'block'}`;
+function fitNames(top) { const n = a.querySelector('.nm'), w = a.querySelector('.when'), bot = H - BOT - 25 - 40 - 50, room = bot - top; let m = 0; const r = document.createRange(); for (const x of n.children) { r.selectNodeContents(x); m = Math.max(m, r.getBoundingClientRect().width); }
+  const f = parseFloat(getComputedStyle(n).fontSize), k = Math.min(964 / m, room / n.offsetHeight); n.style.fontSize = f * k + 'px'; n.style.top = top + (room - n.offsetHeight) / 2 + 'px'; w.style.top = bot + 2 + 'px'; }
 const LOGO = '../brand/logo/thrill-city.png', LR = 1076 / 1322, src = (id) => `../pictures/all/${id}.jpg`;
+const TOP = story ? 290 : 52, BOT = story ? 360 : 44, DAY = ['Saturday', 'May 1, 2027'], CITY = ['Los Angeles', 'Venue TBA'];   // stand-ins until RASA confirms them
 const FOOT = '<p class="f"><span>Los Angeles</span><span>Sign up for presale</span></p>';
 await Promise.all(['100px Anton', '900 100px Archivo', '100px "Instrument Serif"', '700 20px Archivo'].map((f) => document.fonts.load(f)));
 // the faces differ in height: cap = height of a capital, up = space above the capital inside a line, both in em; desc: room for g, y, p in the serif
@@ -34,8 +44,8 @@ const M = { anton: { lh: .93, cap: .73 }, wide: { lh: .84, cap: .69 }, serif: { 
 const cv = document.createElement('canvas').getContext('2d');
 // split long lines for the wide face: at the space nearest the middle
 const lines = (w) => face === 'wide' ? w.flatMap((l) => { if (l.length < 12) return [l]; const c = [...l].flatMap((x, i) => x === ' ' ? [i] : []).sort((m, n) => Math.abs(m - l.length / 2) - Math.abs(n - l.length / 2))[0]; return c ? [l.slice(0, c), l.slice(c + 1)] : [l]; }) : w;
-function head(words, { w, maxH, color, hot, hc }) {
-  const h = document.createElement('h1'); h.style.color = color; h.innerHTML = lines(words).map((t, i) => `<span${hot === i && face !== 'wide' ? ` style="color:${hc}"` : ''}>${t}</span>`).join(''); a.append(h);
+function head(words, { w, maxH, color, hot, hc, x = 0, col = W }) {
+  const h = document.createElement('h1'); h.style.color = color; h.style.left = x + 'px'; h.style.right = W - x - col + 'px'; h.innerHTML = lines(words).map((t, i) => `<span${hot === i && face !== 'wide' ? ` style="color:${hc}"` : ''}>${t}</span>`).join(''); a.append(h);
   h.style.fontSize = '200px'; const r = document.createRange(); let mw = 0; for (const s of h.children) { r.selectNodeContents(s); mw = Math.max(mw, r.getBoundingClientRect().width); }
   // the real ink of the letters at 200px
   const cs = getComputedStyle(h); cv.font = `${cs.fontWeight} 200px ${cs.fontFamily}`; const ms = [...h.children].map((s) => cv.measureText(face === 'serif' ? s.textContent : s.textContent.toUpperCase()));
@@ -50,22 +60,51 @@ const pic = (id, css = '', cls = '') => `<div class="p ${cls}" style="${css}"><i
 const logo = (w, cx, cy) => { const i = new Image(); i.src = LOGO; i.className = 'l'; i.style.cssText = `width:${w}px;left:${cx * W - w / 2}px;top:${cy - w * LR / 2}px`; a.append(i); return i; };
 if (p.lay === 'full') {
   a.innerHTML = pic(p.pic, '', p.dusk ? 'dusk' : '') + '<div class="g t"></div><div class="g b"></div>' + FOOT;
-  const foot = H - (story ? 150 : 44) - 25 - (story ? 54 : 46), t = head(p.words, { w: 964, maxH: H * (p.max || (p.words.length > 1 ? .37 : .3)), color: p.c || '#fff4e2' }); t.put(p.at === 'top' ? (story ? 210 : 62) : foot - t.ink);
-  const lw = (p.lw || 290) * (story ? 1.12 : 1), cy = p.ly ? p.ly * H : (story ? 230 : 150); logo(lw, p.lx || .5, story && (p.ly || .11) < .16 ? 240 : cy);
+  const foot = H - BOT - 25 - 46, t = head(p.words, { w: 964, maxH: H * (p.max || (p.words.length > 1 ? .37 : .3)), color: p.c || '#fff4e2' }); t.put(p.at === 'top' ? (story ? 290 : 62) : foot - t.ink);
+  const lw = (p.lw || 290) * (story ? 1.12 : 1), cy = p.ly ? p.ly * H : (story ? 400 : 150); logo(lw, p.lx || .5, story && (p.ly || .11) < .22 ? 400 : cy);
 } else if (p.lay === 'card') {
-  a.style.background = p.bg; const c = p.c || INKC, m = 48, footH = story ? 200 : 100; a.innerHTML = FOOT; a.querySelector('.f').style.color = c;
-  const t = head(p.words, { w: W - 2 * m - 8, maxH: H * (p.words.length > 1 ? .36 : .25), color: c }), y0 = story ? 150 : m, y1 = H - footH - t.ink - 40; t.put(H - footH - t.ink);
+  a.style.background = p.bg; const c = p.c || INKC, m = 48, footH = story ? 420 : 100; a.innerHTML = FOOT; a.querySelector('.f').style.color = c;
+  const t = head(p.words, { w: W - 2 * m - 8, maxH: H * (p.words.length > 1 ? .36 : .25), color: c }), y0 = story ? 280 : m, y1 = H - footH - t.ink - 40; t.put(H - footH - t.ink);
   a.insertAdjacentHTML('afterbegin', pic(p.pic, `inset:auto;left:${m}px;top:${y0}px;width:${W - 2 * m}px;height:${y1 - y0}px;border-radius:34px`, p.dusk ? 'dusk' : ''));
   a.querySelector('.p').style.cssText += ';--dx:16%;--dy:14%;--dr:52%'; const lw = 210; logo(lw, (m + 34 + lw / 2) / W, y0 + 34 + lw * LR / 2);
 } else if (p.lay === 'type') {
-  a.style.background = p.bg; const bh = story ? 300 : 210, top = story ? 150 : 52, room = H - bh - top - 52;
+  a.style.background = p.bg; const bh = story ? 560 : 210, top = story ? 290 : 52, room = H - bh - top - 52;
   const t = head(p.words, { w: 976, maxH: room, color: p.c || INKC, hot: p.hot, hc: p.hc }); t.put(top + (room - t.ink) / 2);
-  a.insertAdjacentHTML('beforeend', `<div class="band" style="height:${bh}px"><span>Los Angeles</span><img src="${LOGO}" alt=""><span>Sign up for presale</span></div>`);
+  a.insertAdjacentHTML('beforeend', `<div class="band" style="height:${bh}px${story ? ';padding-bottom:350px' : ''}"><span>Los Angeles</span><img src="${LOGO}" alt=""><span>Sign up for presale</span></div>`);
+} else if (p.lay === 'cover' || p.lay === 'act') {
+  // corners: the date on the left, the logo in the middle, the city on the right. act at top turns it upside down: the name first, the corners at the foot
+  const row = (k) => `<div class="c ${k}"><span>${DAY.join('<br>')}</span><span>${CITY.join('<br>')}</span></div>`, LW = 236, up = p.at === 'top', mid = p.at === 'mid';
+  const dy = p.dy ? p.dy + (story ? 250 : 0) : 0;   // portraits start lower, so the name never sits on a face
+  a.innerHTML = pic(p.pic, dy ? `inset:${dy}px 0 auto 0;height:${story ? 1500 : 1350}px;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 ${story ? 74 : 100}%,transparent)` : '', p.dusk ? 'dusk' : '') + `${up ? '' : '<div class="g t"></div>'}<div class="g b"></div>` + (mid ? '' : row(up ? 'down' : 'up')) + (up ? '' : FOOT.replace('<span>Los Angeles</span>', '').replace('"f"', '"f one"'));
+  if (mid) { const t = head(p.words, { w: 900, maxH: H * .36, color: p.c || '#fff4e2' }), y = H * .53 - t.ink / 2; t.put(y); a.insertAdjacentHTML('beforeend', `<p class="when" style="top:${y + t.ink + 24}px">${DAY[0]}, ${DAY[1]}<br>${CITY[0]}</p>`); logo(320, .5, TOP + 130); }
+  else { const t = head(p.words, { w: 968, maxH: H * (p.max || (p.words.length > 1 ? .37 : .3)), color: p.c || '#fff4e2' }); t.put(up ? TOP + 6 : H - BOT - 25 - 44 - t.ink); logo(LW, .5, up ? H - BOT - LW * LR / 2 + 6 : TOP + LW * LR / 2 - 14); }
+} else if (p.lay === 'stub') {
+  a.style.background = p.bg; a.style.color = INKC; a.innerHTML = FOOT.replace('Los Angeles', 'Admit one');
+  const t = head(p.words, { w: 968, maxH: H * .24, color: INKC }), y1 = H - BOT - 25 - 44 - t.ink; t.put(y1); const y0 = story ? 270 : 40, ph = Math.min(story ? 760 : 660, y1 - y0 - 300);
+  a.insertAdjacentHTML('afterbegin', `<div class="tk" style="top:${(y0 + y1) / 2 - 4}px;--ph:${ph}px"><img src="${src(p.pic)}" alt="" style="object-position:${p.pos || '50% 50%'}"><div class="st"><img src="${LOGO}" alt=""><span>${DAY.join(', ')}<br>${CITY[0]}</span><i></i></div></div>`);
+} else if (p.lay === 'names') {
+  const N = [['Headliner one', 'Headliner two'], ['Headliner three'], ['Artist name', 'Artist name', 'Artist name'], ['Artist name b2b Artist name'], ['Artist name', 'Artist name', 'Artist name'], ['Artist name (live)', 'Artist name'], ['Artist name', 'Artist name', 'Artist name']];
+  const list = `<div class="nm" style="color:${p.c}">${N.map((l) => `<span>${l.map((x) => `<b>${x}</b>`).join('<i>/</i>')}</span>`).join('')}</div>`, when = `<p class="when" style="color:${p.hc}">${DAY.join(', ')}</p>`, foot = `<p class="f" style="color:${p.c}"><span>Los Angeles</span><span>Sample lineup</span></p>`;
+  if (p.bg) { a.style.background = p.bg; const y0 = story ? 280 : 48, hh = story ? 560 : 470; a.innerHTML = pic(p.pic, `inset:auto;left:48px;top:${y0}px;width:984px;height:${hh}px;border-radius:34px`) + `<div class="p" style="inset:auto;left:48px;top:${y0}px;width:984px;height:${hh}px;border-radius:34px;background:#0b091259"></div>` + list + when + foot; logo(story ? 460 : 400, .5, y0 + hh / 2); fitNames(y0 + hh + 36); }
+  else { a.innerHTML = pic(p.pic) + `<div class="p" style="background:rgba(11,9,18,${p.shade || .5})"></div>` + list + when + foot; const w = story ? 460 : 400, y = story ? 290 : 60; logo(w, .5, y + w * LR / 2); fitNames(y + w * LR + 40); }
+} else if (['split', 'stack', 'inset', 'half', 'both'].includes(p.lay)) {
+  const bh = story ? 560 : 196, y1 = H - bh, y0 = story ? 290 : 48, c = p.c || INKC, box = (x, y, w, h, r = 34) => `inset:auto;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${r}px`, put = (h) => a.insertAdjacentHTML('beforeend', h);
+  if (p.lay === 'both') { a.innerHTML = pic(p.pic) + '<div class="g t"></div><div class="g b"></div>' + FOOT.replace('<span>Los Angeles</span>', '').replace('"f"', '"f one"'); head([p.words[0]], { w: 968, maxH: 300, color: '#fff4e2' }).put(y0 + 8); const t = head([p.words[1]], { w: 968, maxH: 300, color: p.c || '#fff4e2' }); t.put(H - BOT - 25 - 44 - t.ink); logo(440, .5, H * .5); }
+  else {
+    a.style.background = p.lay === 'half' ? INKC : p.bg;
+    if (p.lay === 'half') { const t = head(p.words, { w: 968, maxH: H * .44, color: c }); const y = H - BOT - 25 - 44 - t.ink; t.put(y); a.insertAdjacentHTML('afterbegin', pic(p.pic, `inset:0 0 auto 0;height:${y - 40}px`)); put(FOOT); logo(230, .17, story ? 400 : 140); }
+    else {
+      put(`<div class="band" style="height:${bh}px${story ? ';padding-bottom:350px' : ''}"><span>Los Angeles</span><img src="${LOGO}" alt=""><span>Sign up for presale</span></div>`);
+      if (p.lay === 'split') { const t1 = head([p.words[0]], { w: 984, maxH: story ? 280 : 270, color: c }), t2 = head([p.words[1]], { w: 984, maxH: story ? 280 : 270, color: c }); t1.put(y0); t2.put(y1 - 44 - t2.ink); const py = y0 + t1.ink + 32; put(pic(p.pic, box(48, py, 984, y1 - 44 - t2.ink - 32 - py))); }
+      if (p.lay === 'stack') { const n = story ? 6 : 5, gap = 20, one = (y1 - y0 - 40 - gap * (n - 1)) / n; for (let i = 0; i < n; i++) { const t = head(p.words, { w: 984, maxH: 9999, color: c }); t.h.style.transformOrigin = '50% 0'; t.put(0); const s = one / t.ink; t.h.style.transform = `translateY(${y0 + i * (one + gap)}px) scaleY(${s})`; } put(pic(p.pic, box(100, y0 + (one + gap) + one * .3, 880, (one + gap) * (n - 2) - gap - one * .3 + one * .3, 34))); }
+      if (p.lay === 'inset') { const t1 = head([p.words[0]], { w: 984, maxH: 400, color: c }), t2 = head([p.words[1]], { w: 984, maxH: 400, color: c }), k = story ? .72 : .74; for (const t of [t1, t2]) t.h.style.transformOrigin = '50% 0'; const i1 = t1.ink * k, i2 = t2.ink * k; t1.put(0); t2.put(0); t1.h.style.transform = `translateY(${y0}px) scaleY(${k})`; t2.h.style.transform = `translateY(${y1 - 40 - i2}px) scaleY(${k})`; const py = y0 + i1 + 28, ph = y1 - 40 - i2 - 28 - py; put(pic(p.pic, box(48, py, 700, ph))); const la = head(['L', 'A'], { w: 250, maxH: 9999, color: c, x: 776, col: 256 }); la.h.style.transformOrigin = '50% 0'; la.put(0); la.h.style.transform = `translateY(${py}px) scaleY(${ph / la.ink})`; }
+    }
+  }
 } else {
   const L = [['Day one', 'Headliner one', 'Artist name / Artist name', 'Artist name / Artist name'], ['Day two', 'Headliner two', 'Artist name / Artist name', 'Artist name / Artist name'], ['Day three', 'Headliner three', 'Artist name / Artist name', 'Artist name / Artist name']].map((x, i) => [`Stage 0${i + 1}`, ...x.slice(1)]);
   a.innerHTML = pic(story && p.pt ? p.pt : p.pic) + (p.light ? '' : `<div class="p" style="background:rgba(11,9,18,${p.shade || .52})"></div>`) + `<p class="f" style="${p.light ? 'color:#0b0912' : ''}"><span>Los Angeles</span><span>Sample lineup</span></p>`;
-  const y0 = story ? 560 : 372, st = story ? 380 : 292; if (p.light) { a.insertAdjacentHTML('beforeend', `<div class="p" style="inset:auto;left:50%;top:${story ? 150 : 40}px;width:330px;height:300px;margin-left:-165px;border-radius:34px;background:#0b0912"></div>`); }
-  logo(p.light ? 270 : story ? 420 : 350, .5, (story ? 150 : 40) + 150);
+  const y0 = story ? 640 : 372, st = story ? 300 : 292; if (p.light) { a.insertAdjacentHTML('beforeend', `<div class="p" style="inset:auto;left:50%;top:${story ? 150 : 40}px;width:330px;height:300px;margin-left:-165px;border-radius:34px;background:#0b0912"></div>`); }
+  logo(p.light ? 270 : 350, .5, (story ? 290 : 40) + 150);
   L.forEach((d, i) => a.insertAdjacentHTML('beforeend', `<div class="day" style="top:${y0 + i * st}px;color:${p.c}"><b><i>${d[0]}</i></b><h2>${d[1]}</h2><p>${d[2]}<br>${d[3]}</p></div>`));
 }
 await Promise.all([...a.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))); document.documentElement.classList.add('ready');
