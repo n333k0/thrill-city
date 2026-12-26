@@ -4,7 +4,7 @@
 .t-top a { pointer-events: auto; } .t-top img { display: block; height: 62px; width: auto; } .t-top .p-tag { position: absolute; left: var(--gx); top: 50%; translate: 0 -50%; }
 .sl { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(18px, 3vh, 34px); padding: 44px var(--gx); text-align: center; overflow: clip; }
 .sl a { color: inherit; text-decoration: none; } .sl img { display: block; }
-.hd { position: relative; z-index: 2; display: grid; gap: 14px; justify-items: center; width: 100%; } .mk { overflow-y: clip; overflow-x: visible; width: 100%; padding-top: .04em; }
+.hd { position: relative; z-index: 2; display: grid; gap: 14px; justify-items: center; width: 100%; } .mk { overflow-y: clip; overflow-x: visible; width: 100%; padding: .04em 0 .08em; margin-bottom: -.08em; }
 .hd h1 { margin: 0; font-size: 15vw; } .ln { margin: 0; max-width: 62ch; font-size: clamp(16px, 1.35vw, 25px); line-height: 1.32; text-wrap: balance; }
 .sl .cp { margin: 0; font-size: 15px; line-height: 1.3; text-wrap: balance; } .cp b { display: block; font-weight: 700; color: var(--hot); }
 .pc img { width: 100%; height: auto; border-radius: 10px; }
@@ -33,7 +33,7 @@
 body.deck { height: 100dvh; overflow: hidden; } html:has(body.deck) { overflow: hidden; }
 .deck .t-top { position: fixed; }
 .deck #deck { position: fixed; inset: 0; }
-.deck .sl { --from: 100vh; --av: calc(100vh - 170px); --hh: calc(var(--av) * .64); position: absolute; inset: 0; padding: 92px var(--gx) 78px; visibility: hidden; gap: 2.6vh; } .deck .sl.on { visibility: visible; }
+.deck .sl { --from: 100vh; --av: calc(100vh - 170px); --sq: 1; --hh: calc(var(--av) * .64 * var(--sq)); position: absolute; inset: 0; padding: 92px var(--gx) 78px; visibility: hidden; gap: 2.6vh; } .deck .sl.on { visibility: visible; }
 .deck .scene { justify-content: flex-start; } .deck .scene .hd { gap: 1.6vh; } .deck .scene .bg { bottom: -9vh; }
 .row { display: flex; justify-content: center; align-items: flex-start; gap: clamp(12px, 1.5vw, 28px); }
 .deck #stages .rs { width: calc(var(--hh) * 1.1 * .8); }
@@ -44,7 +44,7 @@ body.deck { height: 100dvh; overflow: hidden; } html:has(body.deck) { overflow: 
 .deck .cd { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); width: 100vw; } .deck .cd img { border-radius: 0; }
 .deck .ad-g { display: flex; gap: 1vw; width: min(100%, calc(var(--hh) * 1.04 * 2.6)); align-items: flex-start; } .deck .a1 { flex: .667; } .deck .a5 { flex: .267; } .deck .a2 { flex: 1.632; min-width: 0; } .deck .a2 > div { display: flex; gap: 1vw; margin-top: 1vw; } .deck .a3 { flex: 1.911; } .deck .a4 { flex: 1.2; }
 .deck .lo { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.2vw; width: min(100%, 168vh); } .deck .lo .cp { margin-top: 12px; }
-.deck .ti { gap: 5.8vw; } .deck .ti > .rs { width: calc(var(--hh) * .7 * .462); } .deck .ti .cp { margin: 12px -24% 0; }
+.deck .ti { gap: 1vw; } .deck .ti > .rs { width: 18vw; } .deck .ti .ph { width: calc(var(--hh) * .88 * .462); margin: 0 auto; } .deck .ti .cp { margin-top: 12px; }
 .deck .si { display: flex; justify-content: center; align-items: center; gap: 2.4vw; } .deck .dk { width: calc(var(--hh) * 1.38); } .deck .mb { width: calc(var(--hh) * .405); }
 .deck .nd { width: min(100%, 170vh); } .deck .nd li { padding: 3vh clamp(16px, 1.8vw, 36px); }
 
@@ -66,4 +66,4 @@ body:not(.deck) .si { display: grid; gap: 16px; justify-items: center; } body:no
 body:not(.deck) .nd { width: 100%; } body:not(.deck) .sl:last-child { padding-bottom: 72px; }
 
 /* artist flyers and the art program: four posts, as tall as the screen allows */
-.deck .fe { align-items: center; } .deck .fe > .pc { width: min(21vw, calc(var(--s) * .76)); } .deck .ar > .rs { width: min(22vw, 50vh); } .ar .pc img { display: block; width: 100%; height: auto; border-radius: 10px; } .ar .cp { margin-top: 12px; }
+.deck .fe { align-items: center; } .deck .fe > .pc { width: min(21vw, calc(var(--s) * .76)); } .deck .ar > .rs { width: calc(min(22vw, 50vh) * var(--sq)); } .ar .pc img { display: block; width: 100%; height: auto; border-radius: 10px; } .ar .cp { margin-top: 12px; }

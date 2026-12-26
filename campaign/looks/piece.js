@@ -39,7 +39,7 @@ const BILL = [['Headliner One', 'Headliner Two', 'Headliner Three'], ['Artist Na
 export async function piece(p) {
   if (p.set === 'ad' && p.fmt === 'story' && p.foot === undefined) p = { ...p, foot: 'plain' }; // Instagram puts its own button on a Story ad
   const [W, H] = SIZE[p.fmt || 'post'], st = p.fmt === 'story', q = el('div', 'pc'); q.style.setProperty('--W', W + 'px'); q.style.setProperty('--H', H + 'px'); if (p.bg) q.style.setProperty('--bg', p.bg);
-  const k = p.k || (p.th ? BY[p.th].c[1] : CREAM); q.style.setProperty('--k', k);
+  const k = p.k || (p.th ? BY[p.th].c[1] : CREAM); q.style.setProperty('--k', k); if (k === '#d8263c') q.style.setProperty('--ki', CREAM); // the red is the one colour dark words get lost on
   // Stories: Instagram covers the first 250 px and the last 340 px. Nothing you have to read goes there.
   const T = st ? 270 : 60, B = st ? H - 350 : H - 60, out = []; document.body.replaceChildren(q);
   for (const a of [].concat(p.art || [])) { const e = await art(a, W, H); q.append(e); }

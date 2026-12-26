@@ -80,6 +80,6 @@ export const NEEDS = [
   ['Lineup', 'The lineup layouts are ready with placeholder names.'],
   ['Prices and tiers', 'They go on the ticket pages and in the presale email.'],
   ['The sign-up form', 'The forms are drawn. They need your list or ticketing account behind them.'],
-  ['Music and photo rights', 'For the final films, and for the 2025 photos in paid ads.'],
+  ['Music and photo rights', 'For the song in the 2025 film, and for the 2025 footage in paid ads.'],
   ['Marketing approval', 'Nothing here has been posted.'],
 ];
