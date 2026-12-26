@@ -54,6 +54,18 @@
     "dur": 14.5,
     "mb": 7.4,
     "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "16:9",
+    "use": "Site and screens",
+    "file": "out/ride-wide.mp4",
+    "poster": "out/ride-wide.jpg",
+    "w": 1920,
+    "h": 1080,
+    "dur": 14.5,
+    "mb": 7.8,
+    "audio": true
    }
   ],
   "stills": [],
