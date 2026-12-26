@@ -47,7 +47,7 @@ export const GROUPS = [
     { id: 'feeds', name: 'The feeds', line: 'Dates, early bird, tickets, artists, films and questions, in posting order. Then seven looks.', h: 'social/feeds.html' },
     { id: 'feed', name: 'Take my hand posts', line: 'Twelve posts with captions.', h: 'hand/feed.html' },
   ] },
-  { id: 'films', name: 'Films', h: 'motion/', line: 'Short vertical films for Reels, Stories and paid ads.', job: 'Stops the scroll and ends on the sign-up.', pics: ['motion/out/ride-feed.jpg', 'motion/out/bubble-feed.jpg'], items: [
+  { id: 'films', name: 'Films', h: 'motion/', line: 'Short vertical films for Reels, Stories and paid ads.', job: 'Stops the scroll and ends on the sign-up.', pics: ['motion/out/be-in-it-feed.jpg', 'motion/out/at-the-gate-feed.jpg'], items: [
     { id: 'loops', name: 'Logo loops', line: 'The sign lighting up and the logo turning, for screens and profiles.', h: 'loops/' },
   ] },
   { id: 'pictures', name: 'Pictures', h: 'pictures/', line: 'Every picture in one place, clean, without words or logo.', job: 'The material for any new flyer, page, screen or print.', pics: ['pictures/all/t/panther.webp', 'pictures/all/t/run.webp', 'pictures/all/t/big-loop.webp', 'pictures/all/t/am-arches.webp'], items: [

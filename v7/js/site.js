@@ -17,10 +17,10 @@
   var set3 = function (id) { return { wide: [M + id + '-wide.mp4', M + id + '-wide.jpg'], feed: [M + id + '-feed.mp4', M + id + '-feed.jpg'], story: [M + id + '-story.mp4', M + id + '-story.jpg'] }; };
   var set2 = function (id) { return { feed: [M + id + '-feed.mp4', M + id + '-feed.jpg'], story: [M + id + '-story.mp4', M + id + '-story.jpg'] }; };
   var FILMS = {
-    'the-drop': { name: 'The drop', kind: 'Ride film', dur: '0:10', line: 'Front seat at night. The chain lift clacks, the train hangs at the top, then three neon rings and the brakes.', f: set3('the-drop') },
-    'ticket-drop': { name: 'Ticket drop', kind: 'Physics film', dur: '0:09', line: 'Presale tickets land at your feet until the sign strikes on above the pile.', f: set3('ticket-drop') },
+    'rides': { name: 'The rides, 2025', kind: '2025 footage', dur: '0:03', line: 'Coasters and the carousel at night.', f: { wide: [M + 'rides-wide.mp4', M + 'rides-wide.jpg'] } },
+    'floor': { name: 'The dance floor, 2025', kind: '2025 footage', dur: '0:04', line: 'Lasers, smoke and hands up.', f: { wide: [M + 'floor-wide.mp4', M + 'floor-wide.jpg'] } },
     'power-on': { name: 'Power on', kind: 'Logo film', dur: '0:09', line: 'A dead neon sign on a wet lot gets its spark back, letter by letter.', f: set3('power-on') },
-    'presale-ad': { name: 'Presale ad', kind: 'Edit', dur: '0:13', line: 'Thirteen seconds for paid social, cut on the beat of its own score.', f: set2('presale-ad') },
+    'be-in-it': { name: 'Be in it', kind: '2025 footage', dur: '0:13', line: 'Last time sold out. This time, be in the video.', f: set2('be-in-it') },
     'after-hours': { name: 'After hours', kind: '3D scene', dur: '0:06', line: 'The station after closing. An empty car on wet concrete and the sign coming on.', f: { story: [M + 'after-hours-story.mp4', M + 'after-hours-story.jpg'] } },
     'pick-loop': { name: 'Loop', kind: 'Flyer in motion', dur: '0:08', line: 'The track lights, the sign strikes, the park follows. The last frame is the flyer.', f: set2('pick-loop') },
     'pick-marq': { name: 'Marquee', kind: 'Flyer in motion', dur: '0:08', line: 'Los Angeles lands first, then the sign comes on under the eclipse.', f: set2('pick-marq') },

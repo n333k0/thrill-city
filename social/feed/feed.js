@@ -1,5 +1,5 @@
 // Draws the accounts of accounts.js: the phone (scrolls inside), four Stories, three posts in the feed, and every post in order with its job.
-import { ACCOUNTS, TYPES } from './accounts.js?r=1';
+import { ACCOUNTS, TYPES } from './accounts.js?r=3';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;'), I = (d, f = 'none') => `<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:${f}"><path d="${d}"/></svg>`;
 const G = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="#fff" stroke="none"/></svg>', many: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h12v12H8z" fill="#fff" stroke="none"/><path d="M4 8v12h12" fill="none" stroke="#fff" stroke-width="2"/></svg>', heart: I('M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z'), talk: I('M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.4A8 8 0 1 1 20 11.5z'), send: I('M21 4 10.5 13.5M21 4l-6.5 17-4-7.5L3 9.5z'), save: I('M6 4h12v17l-6-4.5L6 21z') };
 const Av = (n = '') => `<i class="av2">${n ? `<img src="../pictures/all/t/${n}.webp" alt="">` : '<img src="../brand/logo/thrill-city-480.png" alt="">'}</i>`;

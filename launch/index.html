@@ -10,15 +10,15 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="../brand/brand.css">
 <link rel="stylesheet" href="../brand/type2.css">
-<link rel="stylesheet" href="launch.css?r=5">
+<link rel="stylesheet" href="launch.css?r=6">
 </head>
 <body>
 
-<!-- ============ First screen: film, headline, one button, one giant word. Words come from moments.js ============ -->
+<!-- ============ First screen: picture, headline, one button, one giant word. Words come from moments.js ============ -->
 <div class="first" id="top">
-  <!-- The film: one of our finished films, cropped to a part with no words in it. Set per moment in launch.js. -->
+  <!-- The picture behind it is set per moment in launch.js. -->
   <div class="film" aria-hidden="true">
-    <video muted playsinline preload="metadata" poster="posters/lift-wide.jpg" tabindex="-1"></video>
+    <img id="back" alt="">
     <div class="shade"></div>
   </div>
 
@@ -133,8 +133,8 @@
 <div class="cur-ring" aria-hidden="true"></div>
 <div class="cur-pill" aria-hidden="true"><span id="cur-a">Sign</span><span id="cur-b">up</span></div>
 
-<script src="moments.js?r=4"></script>
-<script src="launch.js?r=3"></script>
+<script src="moments.js?r=5"></script>
+<script src="launch.js?r=4"></script>
 <script type="module" src="../brand/nav.js?r=11"></script>
 </body>
 </html>

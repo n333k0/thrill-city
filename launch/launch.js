@@ -1,40 +1,14 @@
 // Thrill City launch pages. One page, eight moments: index.html?p=presale|live|24h|tier|sale|last|out|lineup
-// Every word lives in moments.js; this file draws it, fits the first screen and runs the film.
-// Extras: ?date=1 shows the tentative date, ?end=2027-01-01T20:00 sets the countdown, ?still=1 keeps the film on its poster.
+// Every word lives in moments.js; this file draws it and fits the first screen.
+// Extras: ?date=1 shows the tentative date, ?end=2027-01-01T20:00 sets the countdown, ?still=1 holds the picture still.
 (() => {
   const qs = new URLSearchParams(location.search);
   const $ = (s) => document.querySelector(s);
-  const MO = '../motion/out/', LO = '../loops/out/';
   const { M: P, STOPS, NIGHT, TIERS, DATE, WHAT } = window.TC_SALE;
 
-  // Films. Every film has words and the logo baked in somewhere, so each entry is a part of a film with neither,
-  // framed with zoom (from an anchor) so the centre stays readable. wide = landscape screens, tall = phones.
-  const F = {
-    lift: {   // The drop: the climb up the lift hill
-      wide: { src: MO + 'the-drop-wide.mp4', poster: 'posters/lift-wide.jpg', from: .1, to: 2.25, rate: .55, zoom: 1.42, dip: 1 },
-      tall: { src: MO + 'the-drop-story.mp4', poster: 'posters/lift-tall.jpg', from: .1, to: 2.25, rate: .55, zoom: 1.4, dip: 1 } },
-    rings: {  // The drop: through the three rings
-      wide: { src: MO + 'the-drop-wide.mp4', poster: 'posters/rings-wide.jpg', from: 2.7, to: 5.3, rate: .8, zoom: 1.42, dip: 1 },
-      tall: { src: MO + 'the-drop-story.mp4', poster: 'posters/rings-tall.jpg', from: 2.7, to: 5.1, rate: .8, zoom: 1.4, dip: 1, dim: .5 } },
-    ride: {   // The drop: the whole ride, faster
-      wide: { src: MO + 'the-drop-wide.mp4', poster: 'posters/rings-wide.jpg', from: .1, to: 5.3, rate: 1.3, zoom: 1.42, dip: 1 },
-      tall: { src: MO + 'the-drop-story.mp4', poster: 'posters/rings-tall.jpg', from: .1, to: 5.1, rate: 1.3, zoom: 1.4, dip: 1 } },
-    eclipse: { // The Marquee flyer in motion: only the band with the eclipse and the coaster (its words and logo sit above and below)
-      wide: { src: MO + 'pick-marq-story.mp4', poster: 'posters/eclipse.jpg', py: '40.5%', oy: '50%', zoom: 1.2, from: .2, to: 7.8, dip: 1, dim: .4, solid: '8%', fade: '60%' },
-      tall: { src: MO + 'pick-marq-story.mp4', poster: 'posters/eclipse.jpg', py: '50%', ox: '76.5%', oy: '41.4%', zoom: 3.33, from: .2, to: 7.8, dip: 1, dim: .36, solid: '12%', fade: '64%' } },
-    moon: {   // The Loop flyer in motion: only the band with the moon and the lower arc of the ring, before its words arrive
-      wide: { src: MO + 'pick-loop-story.mp4', poster: 'posters/moon.jpg', py: '74%', oy: '50%', zoom: 1.2, from: 1.8, to: 4.0, rate: .7, dip: 1, dim: .3 },
-      tall: { src: MO + 'pick-loop-story.mp4', poster: 'posters/moon.jpg', py: '50%', ox: '54%', oy: '73%', zoom: 3.4, from: 1.8, to: 4.0, rate: .7, dip: 1, dim: .26 } },
-    station: { // After hours: the light strikes on over the waiting car (the sign itself is out of frame)
-      wide: { src: MO + 'after-hours-story-clean.mp4', poster: 'posters/station-lit.jpg', py: '66%', zoom: 1 },
-      tall: { src: MO + 'after-hours-story-clean.mp4', poster: 'posters/station-lit.jpg', zoom: 1.55, ox: '43%', solid: '6%' } },
-    dark: {   // After hours: the dark station, the light catches twice and fails
-      wide: { src: MO + 'after-hours-story-clean.mp4', poster: 'posters/station-dark.jpg', py: '66%', zoom: 1, from: 0, to: 1.32, rate: .5, grade: 'saturate(.7)', dim: .3 },
-      tall: { src: MO + 'after-hours-story-clean.mp4', poster: 'posters/station-dark.jpg', zoom: 1.55, ox: '43%', solid: '6%', from: 0, to: 1.32, rate: .5, grade: 'saturate(.7)', dim: .25 } },
-    streaks: { // Heartbeat loop: the light above the logo
-      wide: { src: LO + 'heartbeat.mp4', poster: 'posters/streaks.jpg', py: '0%', oy: '0%', zoom: 2.25, dim: .46, tint: .72, grade: 'blur(8px) brightness(2)' },
-      tall: { src: LO + 'heartbeat.mp4', poster: 'posters/streaks.jpg', py: '0%', oy: '0%', zoom: 3.9, dim: .46, tint: .72, solid: '10%', fade: '60%', grade: 'blur(5px) brightness(2)' } },
-  };
+  // The picture behind the first screen, one per moment, and where a phone and a wide screen crop it.
+  // Always a clean picture: a film has its own words and logo in it, and they would show through behind these.
+  const BACK = { lineup: ['50%', '50%'], presale: ['64%', '60%'], live: ['20%', '60%'], '24h': ['58%', '55%'], tier: ['12%', '50%'], sale: ['50%', '50%'], last: ['58%', '60%'], out: ['50%', '60%'] };
 
   // where the subject sits in each picture when a phone crops it wide (percent from the top)
   const CROP = { scream: 38, helmet: 38, couple: 30, 'chrome-grip': 40, 'bumper-car': 40, 'red-boots': 40, 'fairy-swing': 45, 'prism-rider': 26, 'speaker-coaster': 66, 'ferris-vinyl': 44, headphones: 45, 'crowd-rainbow': 40, moth: 42, snake: 16, 'poppy-la': 30, bubble: 42, 'carousel-horse': 24, 'cherries-red': 66, 'poppy-track': 26 };
@@ -139,7 +113,7 @@
     let nat = 0; for (const el of giant.children) nat += el.getBoundingClientRect().width;
     const byWidth = room / (nat / 100 - metrics.lsb - metrics.rsb);
     const byHeight = H() * share / metrics.cap;
-    giant.style.fontSize = Math.min(byWidth, byHeight).toFixed(2) + 'px';   // if height wins, the letters spread out to keep the full width
+    giant.style.fontSize = Math.min(byWidth, byHeight).toFixed(2) + 'px';   // if height wins, the word is a little narrower than the screen and sits in the middle; the letters are never pulled apart
     return byWidth * metrics.cap / H();              // the share the word would take at its natural width
   }
   function fit() {
@@ -156,58 +130,14 @@
     let n = 0;
     for (; n < 2 && bad(); n++) { share -= .02; fitGiant(share); }   // a slightly lower big word first
     if (bad()) { hero.classList.add('tight'); fitHead(); }          // then a tighter headline block
-    for (n = 0; n < 16 && bad(); n++) { share -= .02; fitGiant(share); }   // then let the letters spread instead of growing taller
+    for (n = 0; n < 16 && bad(); n++) { share -= .02; fitGiant(share); }   // then a smaller big word
   }
 
-  // ---------- film ----------
-  const film = $('.film'), v = film.querySelector('video');
+  // ---------- the picture ----------
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const still = qs.get('still') === '1';
-  const hold = qs.has('t') ? Math.max(0, parseFloat(qs.get('t')) || 0) : null;   // ?t=1.5 holds the film on that second (for checks)
-  let cur = null, seen = true, raf = 0, blob = '';
-  function setFilm() {
-    const f = F[p.film][tall() ? 'tall' : 'wide'];
-    if (f === cur) return; cur = f;
-    const set = (k, val) => val == null ? film.style.removeProperty(k) : film.style.setProperty(k, val);
-    set('--zoom', f.zoom); set('--ox', f.ox); set('--oy', f.oy); set('--px', f.px); set('--py', f.py); set('--grade', f.grade);
-    set('--dim', f.dim); set('--solid', f.solid); set('--fade', f.fade); set('--tint', f.tint);
-    v.poster = f.poster;
-    v.loop = f.to == null;
-    if (calm.matches || still) { v.removeAttribute('src'); v.load(); return; }   // motion off: the poster is the picture
-    const at = hold != null ? hold : f.from || 0;
-    const open = (url, last) => {
-      v.src = url + '#t=' + at;   // start at the part we use
-      v.addEventListener('loadedmetadata', () => {
-        if (cur !== f) return;
-        const n = v.seekable.length, canSeek = n > 0 && v.seekable.end(n - 1) > 1;
-        if (!canSeek && !last) {  // a plain file server without byte ranges: the film cannot jump, so take the whole file first
-          fetch(f.src).then((r) => r.blob()).then((b) => { if (cur !== f) return; if (blob) URL.revokeObjectURL(blob); blob = URL.createObjectURL(b); open(blob, true); }).catch(() => {});
-          return;
-        }
-        v.defaultPlaybackRate = v.playbackRate = f.rate || 1;
-        if (Math.abs(v.currentTime - at) > .15) v.currentTime = at;
-        sync();
-      }, { once: true });
-    };
-    open(f.src, false);
-  }
-  function check() {   // loop only the part we use; dip through black at the seam so the cut is soft
-    if (!cur || cur.to == null || v.seeking) return;
-    const t = v.currentTime;
-    if (t >= cur.to || t < (cur.from || 0) - .25) v.currentTime = cur.from || 0;
-    else if (cur.dip && t >= cur.to - .3 * v.playbackRate) film.classList.add('dip');
-  }
-  function watch() { raf = 0; if (v.paused) return; check(); raf = requestAnimationFrame(watch); }
-  v.addEventListener('timeupdate', check);   // still runs where animation frames are held back (background frames)
-  v.addEventListener('seeked', () => film.classList.remove('dip'));
-  v.addEventListener('playing', () => { if (!raf) raf = requestAnimationFrame(watch); });
-  function sync() {
-    const go = !calm.matches && !still && hold == null && !document.hidden && seen && v.getAttribute('src');
-    if (go) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause();
-  }
-  document.addEventListener('visibilitychange', sync);
-  calm.addEventListener('change', () => { cur = null; setFilm(); sync(); });
-  if ('IntersectionObserver' in window) new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; sync(); }).observe(film);
+  const back = $('#back');
+  back.src = `img/h-${key}.jpg`; back.style.setProperty('--px', BACK[key][0]); back.style.setProperty('--py', BACK[key][1]);
+  if (qs.get('still') === '1') back.style.animation = 'none';
 
   // ---------- sign-up sheet: a demo, nothing leaves the page ----------
   const sheet = $('#sheet'), cta = $('#cta'), openers = document.querySelectorAll('[data-sheet]'); let from = cta;
@@ -268,10 +198,9 @@
 
   // ---------- go ----------
   let rt = 0, started = false, size = '';
-  const refit = () => { const k = page.clientWidth + 'x' + H(); if (k === size) return; size = k; setFilm(); fit(); };   // a phone's address bar sliding away changes nothing here
+  const refit = () => { const k = page.clientWidth + 'x' + H(); if (k === size) return; size = k; fit(); };   // a phone's address bar sliding away changes nothing here
   addEventListener('resize', () => { pin(); clearTimeout(rt); rt = setTimeout(refit, 60); });
   if ('ResizeObserver' in window) new ResizeObserver(() => { if (started) { clearTimeout(rt); rt = setTimeout(refit, 60); } }).observe(page);
-  setFilm();
   const fonts = document.fonts ? Promise.all([document.fonts.load('400 80px Anton'), document.fonts.load('900 40px Archivo'), document.fonts.load('500 12px Archivo'), document.fonts.ready]) : Promise.resolve();
   const start = () => { if (started) { metrics = null; fit(); return; } started = true; fit(); size = page.clientWidth + 'x' + H(); root.classList.add('ready'); if (location.hash.length > 1) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); } };
   fonts.then(start, start);

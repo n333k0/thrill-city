@@ -18,7 +18,7 @@
   // stops: words that change on a stop for this moment. panel: the block only this moment needs.
   // c in the first screen: text, or { clock: 1 }, or { ladder: 1 }. pics: rides, music, art. close: picture and headline.
   const M = {
-    lineup: { name: 'Lineup soon', h: ['Lineup', 'soon'], giant: 'WHO PLAYS', cta: 'Tell me first', small: 'Sign up', acc: '--teal', cur: ['Who', 'plays'], film: 'moon',
+    lineup: { name: 'Lineup soon', h: ['Lineup', 'soon'], giant: 'WHO PLAYS', cta: 'Tell me first', small: 'Sign up', acc: '--teal', cur: ['Who', 'plays'],
       why: 'The list gets the names before anyone else.',
       l: 'RASA presents', r: '21+ · After dark', a: DATE, c: 'Names to be announced', b: 'Los Angeles',
       sheet: ['Hear it first', 'Leave your email and you get the lineup the moment it drops.', 'Tell me first', 'You hear it first', 'The lineup lands in your inbox the moment it drops. The same list gets presale, so you are sorted for tickets too.'],
@@ -32,7 +32,7 @@
       faq: [['When does the lineup drop?', 'To be announced. We email the list first and post it after.'], Q.what, Q.when, Q.age],
       close: ['w-jungle', 'Ears first'], also: ['Came for tickets? Sign up for presale', '?p=presale'] },
 
-    presale: { name: 'Presale sign-up open', h: ['Presale', 'sign-up open'], giant: 'PRESALE', cta: 'Sign up for presale', small: 'Sign up', acc: '--pink', cur: ['Sign', 'up'], film: 'lift',
+    presale: { name: 'Presale sign-up open', h: ['Presale', 'sign-up open'], giant: 'GET IN FIRST', cta: 'Sign up for presale', small: 'Sign up', acc: '--pink', cur: ['Sign', 'up'],
       why: 'The list buys first, at the lowest price.',
       l: 'RASA presents', r: '21+ · After dark', a: DATE, c: 'Last edition sold out', b: 'Los Angeles',
       sheet: ['Sign up for presale', 'Leave your email and you hear first when presale opens.', 'Sign me up', 'You are on the list', 'One email the moment presale opens, with your link in it. Nothing to do until then.'],
@@ -44,7 +44,7 @@
       faq: [Q.what, ['What is presale?', 'A head start. People on the list buy before tickets go on sale to everyone else.'], Q.when, Q.age],
       close: ['w-saturn', 'First in line'], also: ['Want to know who is playing?', '?p=lineup'] },
 
-    live: { name: 'Presale is live', h: ['Presale', 'is live'], giant: 'LIVE NOW', cta: 'Get presale access', small: 'Get access', acc: '--teal', cur: ['Go', 'now'], film: 'rings',
+    live: { name: 'Presale is live', h: ['Presale', 'is live'], giant: 'LIVE NOW', cta: 'Get presale access', small: 'Get access', acc: '--teal', cur: ['Go', 'now'],
       why: 'The list is buying now, at the lowest price.',
       l: 'Presale is open', r: 'Los Angeles', a: '21+ · After dark', c: 'Prices to be announced', b: DATE,
       sheet: ['Get presale access', 'Leave your email and we send your presale link. The ticket link is to be announced.', 'Send my link', 'Check your inbox', 'Your presale link is in the email. Open it, pick your tickets, tell the group chat.'],
@@ -56,9 +56,9 @@
       faq: [['I never signed up. Can I still buy?', 'Yes. Leave your email now and the link comes to you.'], ['How many tickets can I buy?', 'The limit per person is to be announced. It will be in your presale email.'], Q.price, Q.age],
       close: ['w-ocean', 'The gate is open'], also: ['Want to know who is playing?', '?p=lineup'] },
 
-    '24h': { name: '24 hours left', h: ['24 hours', 'left'], giant: '24 HOURS', cta: 'Sign up before it closes', small: 'Sign up', acc: '--amber', cur: ['Last', 'day'], film: 'ride',
+    '24h': { name: '24 hours left', h: ['Presale', 'is closing'], giant: '24 HOURS', cta: 'Sign up before it closes', small: 'Sign up', acc: '--amber', cur: ['Last', 'day'],
       why: 'When the clock stops, so does the presale price.',
-      l: 'Presale closes in', r: 'Los Angeles', a: '21+ · After dark', c: { clock: 1 }, b: 'Sample clock',
+      l: 'It closes in', r: 'Los Angeles', a: '21+ · After dark', c: { clock: 1 }, b: 'Sample clock',
       sheet: ['Sign up before it closes', 'Leave your email to get in before presale closes. The closing time is to be announced.', 'Sign me up', 'You made it', 'Your presale link is in the email. Use it before the clock stops.'],
       how: { t: 'What to do today', steps: [
         ['Beat the clock', 'Leave your email while it is still running.'],
@@ -70,9 +70,9 @@
       faq: [['What if I miss it?', 'Tickets go on general sale to everyone, at a higher tier. The day is to be announced.'], ['I am on the list already. Now what?', 'Use the link in your presale email. It stops with the clock.'], Q.price, Q.age],
       close: ['w-eclipse-red', 'Do it today'], also: ['New here? See what presale gets you', '../presale/'] },
 
-    tier: { name: 'Tier 1 is gone', h: ['Tier 1', 'is gone'], giant: 'TIER TWO', cta: 'Get tier 2', small: 'Get tier 2', acc: '--violet', cur: ['Tier', 'two'], film: 'streaks',
+    tier: { name: 'Tier 1 is gone', h: ['Tier 1', 'is gone'], giant: 'TIER 2 OPEN', cta: 'Get tier 2', small: 'Get tier 2', acc: '--violet', cur: ['Tier', 'two'],
       why: 'Tier 2 is open, and it is the lowest price left.',
-      l: 'Tier 2 is open', r: 'Los Angeles', a: '21+ · After dark', c: { ladder: 1 }, b: 'Prices to be announced',
+      l: 'Next price up', r: 'Los Angeles', a: '21+ · After dark', c: { ladder: 1 }, b: 'Prices to be announced',
       sheet: ['Get tier 2', 'Leave your email and we send the tier 2 link. Prices are to be announced.', 'Send my link', 'Check your inbox', 'Your tier 2 link is in the email. The price holds until the tier runs out.'],
       how: { t: 'How to get tier 2', steps: [
         ['Ask for the link', 'Leave your email and we send it over.'],
@@ -83,7 +83,7 @@
       faq: [['What is a tier?', 'A batch of tickets at one price. When the batch is gone, the next one costs a bit more.'], ['Does tier 2 get me less?', 'No. The tier only sets the price you pay.'], Q.when, Q.age],
       close: ['w-galaxy', 'Two beats three'], also: ['Want to know who is playing?', '?p=lineup'] },
 
-    sale: { name: 'On sale now', h: ['On sale', 'now'], giant: 'ON SALE', cta: 'Get tickets', small: 'Tickets', acc: '--lilac', cur: ['Get', 'in'], film: 'station',
+    sale: { name: 'On sale now', h: ['General', 'sale'], giant: 'ON SALE NOW', cta: 'Get tickets', small: 'Tickets', acc: '--lilac', cur: ['Get', 'in'],
       why: 'Tickets are open to everyone. No list needed.',
       l: 'Tickets are out', r: 'Los Angeles', a: '21+ · After dark', c: 'Ticket link to be announced', b: DATE,
       sheet: ['Get tickets', 'The ticket link is to be announced. Leave your email and we send it when it is ready.', 'Send my link', 'Check your inbox', 'Your ticket link comes by email as soon as it is ready.'],
@@ -95,7 +95,7 @@
       faq: [Q.what, Q.price, Q.when, Q.age],
       close: ['w-lilac-clouds', 'See you after dark'], also: ['Want to know who is playing?', '?p=lineup'] },
 
-    last: { name: 'Last tickets', h: ['Last', 'tickets'], giant: 'LAST CALL', cta: 'Get the last tickets', small: 'Tickets', acc: '--cherry', cur: ['Last', 'call'], film: 'eclipse',
+    last: { name: 'Last tickets', h: ['Last', 'tickets'], giant: 'LAST CALL', cta: 'Get the last tickets', small: 'Tickets', acc: '--cherry', cur: ['Last', 'call'],
       why: 'This is the final release. After it comes the waitlist.',
       l: 'Almost gone', r: 'Los Angeles', a: '21+ · After dark', c: 'Final release', b: 'Sample status',
       sheet: ['Get the last tickets', 'The ticket link is to be announced. Leave your email and we send it when it is ready.', 'Send my link', 'Check your inbox', 'Your ticket link comes by email. Use it the minute you see it.'],
@@ -107,7 +107,7 @@
       faq: [['How many are left?', 'The count is to be announced. This is the final batch.'], ['Will there be more?', 'Only if someone returns one, and those go to the waitlist first.'], Q.when, Q.age],
       close: ['w-loop-stage', 'Last ones in'], also: ['Too late? See how the waitlist works', '?p=out'] },
 
-    out: { name: 'Sold out', h: ['We are', 'sold out'], giant: 'SOLD OUT', cta: 'Join the waitlist', small: 'Waitlist', acc: '--cream', hover: '--pink', cur: ['Wait', 'list'], film: 'dark',
+    out: { name: 'Sold out', h: ['We are', 'sold out'], giant: 'SOLD OUT', cta: 'Join the waitlist', small: 'Waitlist', acc: '--cream', hover: '--pink', cur: ['Wait', 'list'],
       why: 'Returned tickets go to the waitlist first.',
       l: 'Every ticket is gone', r: 'Los Angeles', a: '21+ · After dark', c: 'The waitlist is open', b: 'Sample status',
       sheet: ['Join the waitlist', 'Leave your email and we write to you if tickets come back.', 'Join the waitlist', 'You are on the waitlist', 'If a ticket comes back, you get an email with a link to buy it. Keep an eye on your inbox up to show night.'],

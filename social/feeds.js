@@ -3,7 +3,7 @@ import { LOOKS } from '../campaign/looks/looks.js?r=4';
 import { PIECES, SIZE } from '../campaign/looks/pieces.js?r=6';
 import { THRILLS, BY } from '../campaign/looks/codes.js?r=1';
 import { pattern } from '../campaign/looks/shape.js?r=1';
-import { accounts, wire } from './feed/feed.js?r=1';
+import { accounts, wire } from './feed/feed.js?r=3';
 const O = '../campaign/looks/out/', T = '../campaign/looks/t/', $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const S = { link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>', heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>', send: '<svg viewBox="0 0 24 24"><path d="M21 4 10.5 13.5M21 4l-6.5 17-4-7.5L3 9.5z"/></svg>', x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>', note: '<svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v11"/><circle cx="7" cy="18" r="2.4"/><circle cx="17" cy="15" r="2.4"/></svg>' };
 const of = (l, ...sets) => PIECES.filter((p) => p.look === l && sets.includes(p.set)), key = (p) => p.k || (p.th ? BY[p.th].c[1] : '#ff3f92');

@@ -6,3 +6,4 @@ motion/ad/work/
 .playwright-mcp/
 node_modules/
 motion/out/*.tmp.mp4
+__pycache__/

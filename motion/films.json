@@ -21,62 +21,50 @@
    }
   ],
   "stills": [],
-  "group": "show"
+  "group": "night"
  },
  {
-  "id": "ride",
-  "name": "The ride",
-  "kind": "3D over the campaign pictures",
-  "line": "The front seat, through five places, one command in each. The track is painted steel with real wear, bolts and soft shadows.",
-  "sound": "Own sound: our house track at 124 beats a minute.",
+  "id": "be-in-it",
+  "name": "Be in it",
+  "kind": "2025 night",
+  "line": "Last time sold out and most people saw it on a phone. This one asks them to be in the next video.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
   "live": "",
   "files": [
    {
     "fmt": "story",
     "ratio": "9:16",
     "use": "Story and Reels",
-    "file": "out/ride-story.mp4",
-    "poster": "out/ride-story.jpg",
+    "file": "out/be-in-it-story.mp4",
+    "poster": "out/be-in-it-story.jpg",
     "w": 1080,
     "h": 1920,
-    "dur": 14.5,
-    "mb": 9.7,
+    "dur": 12.6,
+    "mb": 5.0,
     "audio": true
    },
    {
     "fmt": "feed",
     "ratio": "4:5",
     "use": "Feed",
-    "file": "out/ride-feed.mp4",
-    "poster": "out/ride-feed.jpg",
+    "file": "out/be-in-it-feed.mp4",
+    "poster": "out/be-in-it-feed.jpg",
     "w": 1080,
     "h": 1350,
-    "dur": 14.5,
-    "mb": 7.4,
-    "audio": true
-   },
-   {
-    "fmt": "wide",
-    "ratio": "16:9",
-    "use": "Site and screens",
-    "file": "out/ride-wide.mp4",
-    "poster": "out/ride-wide.jpg",
-    "w": 1920,
-    "h": 1080,
-    "dur": 14.5,
-    "mb": 7.8,
+    "dur": 12.6,
+    "mb": 4.4,
     "audio": true
    }
   ],
   "stills": [],
-  "group": "show"
+  "group": "night"
  },
  {
   "id": "after-dark",
   "name": "After dark",
-  "kind": "2025 footage",
-  "line": "Real moments from the 2025 night, with one word at a time in the condensed face. It shows what the party is in fifteen seconds.",
-  "sound": "Own sound: the house track from Rush.",
+  "kind": "2025 night",
+  "line": "The night in order: the park closes, the lights go out, and then coasters, house, techno and art.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
   "live": "",
   "files": [
    {
@@ -87,8 +75,8 @@
     "poster": "out/after-dark-story.jpg",
     "w": 1080,
     "h": 1920,
-    "dur": 15.5,
-    "mb": 7.2,
+    "dur": 12.6,
+    "mb": 5.2,
     "audio": true
    },
    {
@@ -99,13 +87,409 @@
     "poster": "out/after-dark-feed.jpg",
     "w": 1080,
     "h": 1350,
-    "dur": 15.5,
-    "mb": 6.1,
+    "dur": 12.6,
+    "mb": 4.4,
     "audio": true
    }
   ],
   "stills": [],
-  "group": "show"
+  "group": "night"
+ },
+ {
+  "id": "one-more",
+  "name": "One more",
+  "kind": "2025 night",
+  "line": "Ride, dance, ride again. Three strips that keep swapping, like the group that never goes home.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/one-more-story.mp4",
+    "poster": "out/one-more-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 12.6,
+    "mb": 4.7,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/one-more-feed.mp4",
+    "poster": "out/one-more-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 12.6,
+    "mb": 3.8,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "night"
+ },
+ {
+  "id": "dress-code",
+  "name": "Dress code",
+  "kind": "2025 night",
+  "line": "What to wear: something that glows, something with wings, shades at midnight and shoes that stay on.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/dress-code-story.mp4",
+    "poster": "out/dress-code-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 12.6,
+    "mb": 3.5,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/dress-code-feed.mp4",
+    "poster": "out/dress-code-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 12.6,
+    "mb": 3.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "night"
+ },
+ {
+  "id": "at-the-gate",
+  "name": "You at the gate",
+  "kind": "2025 night",
+  "line": "The painted giant from 2025, serious at the gate and grinning after one ride. Made to be sent to a friend.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/at-the-gate-story.mp4",
+    "poster": "out/at-the-gate-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 2.0,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/at-the-gate-feed.mp4",
+    "poster": "out/at-the-gate-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 1.8,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "night"
+ },
+ {
+  "id": "get-in-first",
+  "name": "How to get in first",
+  "kind": "2025 night",
+  "line": "The presale in four counts: join the list, get the link, pay the lowest price, pick your seat.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/get-in-first-story.mp4",
+    "poster": "out/get-in-first-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 14.5,
+    "mb": 5.9,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/get-in-first-feed.mp4",
+    "poster": "out/get-in-first-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 14.5,
+    "mb": 4.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "night"
+ },
+ {
+  "id": "los-angeles",
+  "name": "Los Angeles after dark",
+  "kind": "2025 night",
+  "line": "The night seen through the letters. Ride fast, dance hard, sleep later.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/los-angeles-story.mp4",
+    "poster": "out/los-angeles-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 12.6,
+    "mb": 4.7,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/los-angeles-feed.mp4",
+    "poster": "out/los-angeles-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 12.6,
+    "mb": 4.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "night"
+ },
+ {
+  "id": "m-live",
+  "name": "Presale is live",
+  "kind": "Sale moment",
+  "line": "The minute presale opens. Ends on “Get presale access”.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/m-live-story.mp4",
+    "poster": "out/m-live-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 7.3,
+    "mb": 2.5,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/m-live-feed.mp4",
+    "poster": "out/m-live-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 7.3,
+    "mb": 2.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sale"
+ },
+ {
+  "id": "m-24h",
+  "name": "24 hours left",
+  "kind": "Sale moment",
+  "line": "The last full day of presale. Ends on “Sign up before it closes”.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/m-24h-story.mp4",
+    "poster": "out/m-24h-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 7.3,
+    "mb": 2.0,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/m-24h-feed.mp4",
+    "poster": "out/m-24h-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 7.3,
+    "mb": 1.6,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sale"
+ },
+ {
+  "id": "m-tier",
+  "name": "Tier 2 is open",
+  "kind": "Sale moment",
+  "line": "The day tier 1 sells out. Ends on “Get tier 2”.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/m-tier-story.mp4",
+    "poster": "out/m-tier-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 7.3,
+    "mb": 2.6,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/m-tier-feed.mp4",
+    "poster": "out/m-tier-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 7.3,
+    "mb": 2.1,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sale"
+ },
+ {
+  "id": "m-sale",
+  "name": "On sale now",
+  "kind": "Sale moment",
+  "line": "General sale, no list needed. Ends on “Get tickets”.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/m-sale-story.mp4",
+    "poster": "out/m-sale-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 7.3,
+    "mb": 1.4,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/m-sale-feed.mp4",
+    "poster": "out/m-sale-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 7.3,
+    "mb": 1.1,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sale"
+ },
+ {
+  "id": "m-last",
+  "name": "Last tickets",
+  "kind": "Sale moment",
+  "line": "The final release. Ends on “Get the last tickets”.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/m-last-story.mp4",
+    "poster": "out/m-last-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 7.3,
+    "mb": 2.1,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/m-last-feed.mp4",
+    "poster": "out/m-last-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 7.3,
+    "mb": 1.6,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sale"
+ },
+ {
+  "id": "m-out",
+  "name": "Sold out",
+  "kind": "Sale moment",
+  "line": "Returned tickets find a buyer. Ends on “Join the waitlist”.",
+  "sound": "Own sound: a house track at 124 beats a minute, made for this film.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/m-out-story.mp4",
+    "poster": "out/m-out-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 7.3,
+    "mb": 2.4,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/m-out-feed.mp4",
+    "poster": "out/m-out-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 7.3,
+    "mb": 1.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "sale"
  },
  {
   "id": "rush",
@@ -141,199 +525,7 @@
    }
   ],
   "stills": [],
-  "group": "show"
- },
- {
-  "id": "bubble",
-  "name": "Bubble",
-  "kind": "3D scene",
-  "line": "A lit park inside a soap bubble over a violet ocean. The camera pushes in to the rides, the bubble bursts on the drop and the logo comes on over the night sea.",
-  "sound": "Own sound: 124 bpm groove, a riser and a drop.",
-  "live": "../lab/bubble/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/bubble-story.mp4",
-    "poster": "out/bubble-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 9.7,
-    "mb": 10.9,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/bubble-feed.mp4",
-    "poster": "out/bubble-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 9.7,
-    "mb": 8.3,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "scene"
- },
- {
-  "id": "speaker",
-  "name": "Speaker",
-  "kind": "3D scene",
-  "line": "A tower of speakers pumping on the kick with a track spiralling up it. You ride behind the train, the lasers cross, and the logo lands on the drop.",
-  "sound": "Own sound: 124 bpm groove, a break and a drop.",
-  "live": "../lab/speaker/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/speaker-story.mp4",
-    "poster": "out/speaker-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 9.7,
-    "mb": 7.3,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/speaker-feed.mp4",
-    "poster": "out/speaker-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 9.7,
-    "mb": 5.6,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "scene"
- },
- {
-  "id": "wheel",
-  "name": "Record wheel",
-  "kind": "3D scene",
-  "line": "It opens close on the grooves of a teal record. The camera pulls back: the record is the disc of a ferris wheel, the tone arm is a crane, and an aurora hangs over it.",
-  "sound": "Own sound: 124 bpm groove and a drop.",
-  "live": "../lab/wheel/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/wheel-story.mp4",
-    "poster": "out/wheel-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 9.7,
-    "mb": 9.1,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/wheel-feed.mp4",
-    "poster": "out/wheel-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 9.7,
-    "mb": 6.7,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "scene"
- },
- {
-  "id": "snake",
-  "name": "Infinity snake",
-  "kind": "3D scene",
-  "line": "A cherry train rides a figure-eight track covered in emerald scales. The camera follows through both crossings, pulls out, and the eight turns on its side above the logo.",
-  "sound": "Own sound: 124 bpm groove and a drop.",
-  "live": "../lab/snake/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/snake-story.mp4",
-    "poster": "out/snake-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 9.7,
-    "mb": 11.5,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/snake-feed.mp4",
-    "poster": "out/snake-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 9.7,
-    "mb": 7.9,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "scene"
- },
- {
-  "id": "take-my-hand",
-  "name": "Take my hand",
-  "kind": "Campaign film",
-  "line": "The invitation: someone holds out a hand and the night starts. It opens the “bring someone” posts.",
-  "sound": "Own sound: an original electronic track with ride ambience.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "../hand/films/take-my-hand.mp4",
-    "poster": "../hand/films/take-my-hand.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 16,
-    "mb": 7.3,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "sell"
- },
- {
-  "id": "saved-you-a-seat",
-  "name": "I saved you a seat",
-  "kind": "Campaign film",
-  "line": "Ten seconds to send to one person.",
-  "sound": "Own sound: an original electronic track with ride ambience.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "../hand/films/saved-you-a-seat.mp4",
-    "poster": "../hand/films/saved-you-a-seat.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 10,
-    "mb": 5.9,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "sell"
+  "group": "pictures"
  },
  {
   "id": "eclipse",
@@ -369,7 +561,7 @@
    }
   ],
   "stills": [],
-  "group": "sell"
+  "group": "pictures"
  },
  {
   "id": "prism",
@@ -405,7 +597,7 @@
    }
   ],
   "stills": [],
-  "group": "sell"
+  "group": "pictures"
  },
  {
   "id": "patterns",
@@ -441,7 +633,7 @@
    }
   ],
   "stills": [],
-  "group": "sell"
+  "group": "pictures"
  },
  {
   "id": "giants",
@@ -477,43 +669,7 @@
    }
   ],
   "stills": [],
-  "group": "sell"
- },
- {
-  "id": "presale-ad",
-  "name": "Presale ad",
-  "kind": "Edit",
-  "line": "Thirteen seconds for paid social, cut on the beat: the drop, tickets landing, the sign striking on, and the Loop flyer with the presale button to finish.",
-  "sound": "Own sound: one 124 bpm score written for the cut.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/presale-ad-story.mp4",
-    "poster": "out/presale-ad-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 13.1,
-    "mb": 9.0,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/presale-ad-feed.mp4",
-    "poster": "out/presale-ad-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 13.1,
-    "mb": 7.6,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "sell"
+  "group": "pictures"
  },
  {
   "id": "pick-loop",
@@ -549,7 +705,7 @@
    }
   ],
   "stills": [],
-  "group": "sell"
+  "group": "pictures"
  },
  {
   "id": "pick-marq",
@@ -585,247 +741,43 @@
    }
   ],
   "stills": [],
-  "group": "sell"
+  "group": "pictures"
  },
  {
-  "id": "again",
-  "name": "Again",
-  "kind": "Colour edit",
-  "line": "Up, down, around, one more. Colour fields cut against the ride.",
-  "sound": "No sound yet: the track on the first cut could not be cleared.",
-  "live": "",
+  "id": "bubble",
+  "name": "Bubble",
+  "kind": "3D scene",
+  "line": "A lit park inside a soap bubble over a violet ocean. The camera pushes in to the rides, the bubble bursts on the drop and the logo comes on over the night sea.",
+  "sound": "Own sound: 124 bpm groove, a riser and a drop.",
+  "live": "../lab/bubble/",
   "files": [
    {
     "fmt": "story",
     "ratio": "9:16",
     "use": "Story and Reels",
-    "file": "codex/again.mp4",
-    "poster": "codex/again.jpg",
-    "w": 720,
-    "h": 1280,
-    "dur": 11,
-    "mb": 4.5,
-    "audio": false
-   }
-  ],
-  "stills": [],
-  "group": "edit"
- },
- {
-  "id": "pick-your-ride",
-  "name": "Pick your ride",
-  "kind": "Colour edit",
-  "line": "Seven seconds of rides, tape and tickets.",
-  "sound": "No sound yet: the track on the first cut could not be cleared.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "codex/pick-your-ride.mp4",
-    "poster": "codex/pick-your-ride.jpg",
-    "w": 540,
-    "h": 960,
-    "dur": 7.5,
-    "mb": 3.4,
-    "audio": false
-   }
-  ],
-  "stills": [],
-  "group": "edit"
- },
- {
-  "id": "all-the-way-round",
-  "name": "All the way round",
-  "kind": "Colour edit",
-  "line": "The long cut: tickets, the climb, the drop and the 2025 crowd.",
-  "sound": "No sound yet: the track on the first cut could not be cleared.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "codex/all-the-way-round.mp4",
-    "poster": "codex/all-the-way-round.jpg",
-    "w": 540,
-    "h": 960,
-    "dur": 22.5,
-    "mb": 7.0,
-    "audio": false
-   }
-  ],
-  "stills": [],
-  "group": "edit"
- },
- {
-  "id": "swing-loop",
-  "name": "Swing ride",
-  "kind": "Loop",
-  "line": "The swing ride turning at dusk. A background for Stories and screens.",
-  "sound": "Silent loop.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "../hand/films/swing-loop.mp4",
-    "poster": "../hand/films/swing-loop.jpg",
-    "w": 720,
-    "h": 1280,
-    "dur": 6,
-    "mb": 2.6,
-    "audio": false
-   }
-  ],
-  "stills": [],
-  "group": "loop"
- },
- {
-  "id": "big-wheel",
-  "name": "Big wheel",
-  "kind": "Loop",
-  "line": "The wheel turning around the logo, six seconds, no end.",
-  "sound": "Silent loop, for screens.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Screens",
-    "file": "codex/big-wheel.mp4",
-    "poster": "codex/big-wheel.jpg",
-    "w": 540,
-    "h": 680,
-    "dur": 6,
-    "mb": 2.1,
-    "audio": false
-   }
-  ],
-  "stills": [],
-  "group": "loop"
- },
- {
-  "id": "first-night",
-  "name": "The night",
-  "kind": "2025 footage",
-  "line": "Fourteen seconds with no words, for screens and backgrounds.",
-  "sound": "",
-  "live": "",
-  "files": [
-   {
-    "fmt": "wide",
-    "ratio": "16:9",
-    "use": "Screens",
-    "file": "first/night.mp4",
-    "poster": "first/night.jpg",
-    "w": 1120,
-    "h": 630,
-    "dur": 14.0,
-    "mb": 5.0,
-    "audio": false
-   }
-  ],
-  "stills": [],
-  "group": "loop"
- },
- {
-  "id": "the-drop",
-  "name": "The drop",
-  "kind": "Ride film",
-  "line": "You ride the front seat at night: the chain lift clacks up, the train hangs at the top, drops through three neon rings and brakes in front of the sign, with the presale button under it.",
-  "sound": "Own sound: chain lift, wind, the rings and the brake.",
-  "live": "the-drop/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/the-drop-story.mp4",
-    "poster": "out/the-drop-story.jpg",
+    "file": "out/bubble-story.mp4",
+    "poster": "out/bubble-story.jpg",
     "w": 1080,
     "h": 1920,
-    "dur": 10.0,
-    "mb": 5.5,
+    "dur": 9.7,
+    "mb": 10.9,
     "audio": true
    },
    {
     "fmt": "feed",
     "ratio": "4:5",
     "use": "Feed",
-    "file": "out/the-drop-feed.mp4",
-    "poster": "out/the-drop-feed.jpg",
+    "file": "out/bubble-feed.mp4",
+    "poster": "out/bubble-feed.jpg",
     "w": 1080,
     "h": 1350,
-    "dur": 10.0,
-    "mb": 4.4,
-    "audio": true
-   },
-   {
-    "fmt": "wide",
-    "ratio": "16:9",
-    "use": "Screens and YouTube",
-    "file": "out/the-drop-wide.mp4",
-    "poster": "out/the-drop-wide.jpg",
-    "w": 1920,
-    "h": 1080,
-    "dur": 10.0,
-    "mb": 5.4,
+    "dur": 9.7,
+    "mb": 8.3,
     "audio": true
    }
   ],
   "stills": [],
-  "group": "first"
- },
- {
-  "id": "ticket-drop",
-  "name": "Ticket drop",
-  "kind": "Physics film",
-  "line": "Presale tickets start landing at your feet. The camera rises, the pile grows, and the sign strikes on over it with the presale button.",
-  "sound": "Own sound: a tap for every ticket that lands, a strike, then a 124 bpm kick.",
-  "live": "ticket-drop/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/ticket-drop-story.mp4",
-    "poster": "out/ticket-drop-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 9.0,
-    "mb": 7.9,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/ticket-drop-feed.mp4",
-    "poster": "out/ticket-drop-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 9.0,
-    "mb": 6.8,
-    "audio": true
-   },
-   {
-    "fmt": "wide",
-    "ratio": "16:9",
-    "use": "Screens and YouTube",
-    "file": "out/ticket-drop-wide.mp4",
-    "poster": "out/ticket-drop-wide.jpg",
-    "w": 1920,
-    "h": 1080,
-    "dur": 9.0,
-    "mb": 8.4,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "first"
+  "group": "pictures"
  },
  {
   "id": "power-on",
@@ -873,7 +825,7 @@
    }
   ],
   "stills": [],
-  "group": "first"
+  "group": "pictures"
  },
  {
   "id": "after-hours",
@@ -906,7 +858,487 @@
     "w": 0
    }
   ],
-  "group": "first"
+  "group": "pictures"
+ },
+ {
+  "id": "swing-loop",
+  "name": "Swing ride",
+  "kind": "Loop",
+  "line": "The swing ride turning at dusk. A background for Stories and screens.",
+  "sound": "Silent loop.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "../hand/films/swing-loop.mp4",
+    "poster": "../hand/films/swing-loop.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 6,
+    "mb": 2.6,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "pictures"
+ },
+ {
+  "id": "big-wheel",
+  "name": "Big wheel",
+  "kind": "Loop",
+  "line": "The wheel turning around the logo, six seconds, no end.",
+  "sound": "Silent loop, for screens.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Screens",
+    "file": "codex/big-wheel.mp4",
+    "poster": "codex/big-wheel.jpg",
+    "w": 540,
+    "h": 680,
+    "dur": 6,
+    "mb": 2.1,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "pictures"
+ },
+ {
+  "id": "ride",
+  "name": "The ride",
+  "kind": "3D over the campaign pictures",
+  "line": "The front seat, through five places, one command in each. The track is painted steel with real wear, bolts and soft shadows.",
+  "sound": "Own sound: our house track at 124 beats a minute.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/ride-story.mp4",
+    "poster": "out/ride-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 14.5,
+    "mb": 9.7,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/ride-feed.mp4",
+    "poster": "out/ride-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 14.5,
+    "mb": 7.4,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "16:9",
+    "use": "Site and screens",
+    "file": "out/ride-wide.mp4",
+    "poster": "out/ride-wide.jpg",
+    "w": 1920,
+    "h": 1080,
+    "dur": 14.5,
+    "mb": 7.8,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "speaker",
+  "name": "Speaker",
+  "kind": "3D scene",
+  "line": "A tower of speakers pumping on the kick with a track spiralling up it. You ride behind the train, the lasers cross, and the logo lands on the drop.",
+  "sound": "Own sound: 124 bpm groove, a break and a drop.",
+  "live": "../lab/speaker/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/speaker-story.mp4",
+    "poster": "out/speaker-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 7.3,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/speaker-feed.mp4",
+    "poster": "out/speaker-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 5.6,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "wheel",
+  "name": "Record wheel",
+  "kind": "3D scene",
+  "line": "It opens close on the grooves of a teal record. The camera pulls back: the record is the disc of a ferris wheel, the tone arm is a crane, and an aurora hangs over it.",
+  "sound": "Own sound: 124 bpm groove and a drop.",
+  "live": "../lab/wheel/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/wheel-story.mp4",
+    "poster": "out/wheel-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 9.1,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/wheel-feed.mp4",
+    "poster": "out/wheel-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 6.7,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "snake",
+  "name": "Infinity snake",
+  "kind": "3D scene",
+  "line": "A cherry train rides a figure-eight track covered in emerald scales. The camera follows through both crossings, pulls out, and the eight turns on its side above the logo.",
+  "sound": "Own sound: 124 bpm groove and a drop.",
+  "live": "../lab/snake/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/snake-story.mp4",
+    "poster": "out/snake-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 11.5,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/snake-feed.mp4",
+    "poster": "out/snake-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 7.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "take-my-hand",
+  "name": "Take my hand",
+  "kind": "Campaign film",
+  "line": "The invitation: someone holds out a hand and the night starts. It opens the “bring someone” posts.",
+  "sound": "Own sound: an original electronic track with ride ambience.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "../hand/films/take-my-hand.mp4",
+    "poster": "../hand/films/take-my-hand.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 16,
+    "mb": 7.3,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "saved-you-a-seat",
+  "name": "I saved you a seat",
+  "kind": "Campaign film",
+  "line": "Ten seconds to send to one person.",
+  "sound": "Own sound: an original electronic track with ride ambience.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "../hand/films/saved-you-a-seat.mp4",
+    "poster": "../hand/films/saved-you-a-seat.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 10,
+    "mb": 5.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "presale-ad",
+  "name": "Presale ad",
+  "kind": "Edit",
+  "line": "Thirteen seconds for paid social, cut on the beat: the drop, tickets landing, the sign striking on, and the Loop flyer with the presale button to finish.",
+  "sound": "Own sound: one 124 bpm score written for the cut.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/presale-ad-story.mp4",
+    "poster": "out/presale-ad-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 13.1,
+    "mb": 9.0,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/presale-ad-feed.mp4",
+    "poster": "out/presale-ad-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 13.1,
+    "mb": 7.6,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "again",
+  "name": "Again",
+  "kind": "Colour edit",
+  "line": "Up, down, around, one more. Colour fields cut against the ride.",
+  "sound": "No sound yet: the track on the first cut could not be cleared.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "codex/again.mp4",
+    "poster": "codex/again.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 11,
+    "mb": 4.5,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "pick-your-ride",
+  "name": "Pick your ride",
+  "kind": "Colour edit",
+  "line": "Seven seconds of rides, tape and tickets.",
+  "sound": "No sound yet: the track on the first cut could not be cleared.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "codex/pick-your-ride.mp4",
+    "poster": "codex/pick-your-ride.jpg",
+    "w": 540,
+    "h": 960,
+    "dur": 7.5,
+    "mb": 3.4,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "all-the-way-round",
+  "name": "All the way round",
+  "kind": "Colour edit",
+  "line": "The long cut: tickets, the climb, the drop and the 2025 crowd.",
+  "sound": "No sound yet: the track on the first cut could not be cleared.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "codex/all-the-way-round.mp4",
+    "poster": "codex/all-the-way-round.jpg",
+    "w": 540,
+    "h": 960,
+    "dur": 22.5,
+    "mb": 7.0,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "first-night",
+  "name": "The night",
+  "kind": "2025 footage",
+  "line": "Fourteen seconds with no words, for screens and backgrounds.",
+  "sound": "",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "16:9",
+    "use": "Screens",
+    "file": "first/night.mp4",
+    "poster": "first/night.jpg",
+    "w": 1120,
+    "h": 630,
+    "dur": 14.0,
+    "mb": 5.0,
+    "audio": false
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "the-drop",
+  "name": "The drop",
+  "kind": "Ride film",
+  "line": "You ride the front seat at night: the chain lift clacks up, the train hangs at the top, drops through three neon rings and brakes in front of the sign, with the presale button under it.",
+  "sound": "Own sound: chain lift, wind, the rings and the brake.",
+  "live": "the-drop/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/the-drop-story.mp4",
+    "poster": "out/the-drop-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 10.0,
+    "mb": 5.5,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/the-drop-feed.mp4",
+    "poster": "out/the-drop-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 10.0,
+    "mb": 4.4,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "16:9",
+    "use": "Screens and YouTube",
+    "file": "out/the-drop-wide.mp4",
+    "poster": "out/the-drop-wide.jpg",
+    "w": 1920,
+    "h": 1080,
+    "dur": 10.0,
+    "mb": 5.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
+ },
+ {
+  "id": "ticket-drop",
+  "name": "Ticket drop",
+  "kind": "Physics film",
+  "line": "Presale tickets start landing at your feet. The camera rises, the pile grows, and the sign strikes on over it with the presale button.",
+  "sound": "Own sound: a tap for every ticket that lands, a strike, then a 124 bpm kick.",
+  "live": "ticket-drop/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/ticket-drop-story.mp4",
+    "poster": "out/ticket-drop-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.0,
+    "mb": 7.9,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/ticket-drop-feed.mp4",
+    "poster": "out/ticket-drop-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.0,
+    "mb": 6.8,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "16:9",
+    "use": "Screens and YouTube",
+    "file": "out/ticket-drop-wide.mp4",
+    "poster": "out/ticket-drop-wide.jpg",
+    "w": 1920,
+    "h": 1080,
+    "dur": 9.0,
+    "mb": 8.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "earlier"
  },
  {
   "id": "first-after-dark",
@@ -930,7 +1362,7 @@
    }
   ],
   "stills": [],
-  "group": "first"
+  "group": "earlier"
  },
  {
   "id": "first-one-more",
@@ -954,7 +1386,7 @@
    }
   ],
   "stills": [],
-  "group": "first"
+  "group": "earlier"
  },
  {
   "id": "first-look-up",
@@ -978,7 +1410,7 @@
    }
   ],
   "stills": [],
-  "group": "first"
+  "group": "earlier"
  },
  {
   "id": "first-free-fall",
@@ -1002,6 +1434,6 @@
    }
   ],
   "stills": [],
-  "group": "first"
+  "group": "earlier"
  }
 ]
