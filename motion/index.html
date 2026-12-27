@@ -13,9 +13,10 @@
 <link rel="stylesheet" href="../hub/page.css?r=3">
 <style>
 .films.four { --n: 4; }
+.f-say { display: flex; gap: 6px; } .f-say .p-btn { flex: 1; }
 .after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .after .p-card { padding: clamp(16px, 2vw, 38px); } .after h2 { margin: 0 0 12px; font-size: clamp(22px, 2.4vw, 44px); } .after p { margin: 0; max-width: 56ch; opacity: .84; text-wrap: balance; } .after a { color: inherit; text-underline-offset: 3px; } .after a:hover { color: var(--hot); }
-@media (max-width: 760px) { .films, .after { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 760px) { .films, .after { grid-template-columns: minmax(0, 1fr) !important; } .f-say .p-btn { padding-inline: 8px; min-width: 0; letter-spacing: .04em; } .films h3 { font-size: 19px; } }
 </style>
 </head>
 <body class="tc">
@@ -23,15 +24,16 @@
 <header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, everything"></a><span class="p-tag">Internal preview</span></header>
 <section class="p-hero">
   <h1 class="t-poster" style="--h:18vw;--hp:34vw">Films</h1>
-  <p class="p-lede">Short vertical films for Stories, Reels and the feed. Most are cut from the real night in 2025.</p>
+  <p class="p-lede">Party promos and short films for Stories, Reels and the feed. <br>Reject what you do not like, or leave a note on it.</p>
+  <div class="p-row"><a class="p-btn solid" id="room" target="_blank" rel="noopener">Review all the films</a></div>
 </section>
 <main>
 <p class="p-how" id="count"></p>
 <div id="grid"></div>
 <noscript><p class="p-how">The list of films needs JavaScript.</p></noscript>
 <section class="p-sec after">
-  <div class="p-card"><h2 class="t-wide">Before you post</h2><p>Most tracks were made for these films and are free to use. Listen first, and swap in a licensed track if the edit calls for one.</p></div>
-  <div class="p-card"><h2 class="t-wide">The silent ones</h2><p>The logo loops for screens and the first three reels have their own page: <a href="../loops/">logo loops and first reels</a>.</p></div>
+  <div class="p-card"><h2 class="t-wide">Before you post</h2><p>The new films carry no words, so you can add your own. Their music comes from the 2025 event page and reels: clear the rights before running one as a paid ad.</p></div>
+  <div class="p-card"><h2 class="t-wide">The silent ones</h2><p>The logo loops for screens and the first three reels have <a href="../loops/">their own page</a>. Older cuts are kept in <a href="?all=1#earlier">earlier films</a>.</p></div>
 </section>
 </main>
 <footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview, not published. These are drafts for review: the date, venue and lineup are not confirmed, so none of the films shows any.</p></footer>
@@ -52,11 +54,15 @@
     const links = [f.live && (local || f.live.startsWith('../lab/')) ? `<a class="p-btn solid" href="${f.live}">Open live</a>` : '', ...f.files.map((x) => `<a class="p-btn" href="${x.file}" download>MP4 ${x.ratio}<i>${x.mb} MB</i></a>`), ...f.stills.map((s) => `<a class="p-btn" href="${s.file}" download>Still <i>${esc(s.file.split('-').pop().replace('.jpg', ''))}</i></a>`)].join('');
     return `<article class="p-card f-card" id="${f.id}" data-files='${esc(JSON.stringify(f.files))}'>${media}
       <div class="f-tx"><h3 class="t-wide">${esc(f.name)}</h3><p class="f-kind">${esc(f.kind)} · ${a ? a.dur + ' seconds' : 'stills'}</p><p>${esc(f.line)}</p>
-      <details><summary>About the sound</summary><p>${f.sound ? esc(f.sound) : 'No sound.'}</p></details>${seg}<div class="f-links">${links}</div></div></article>`;
+      <details><summary>About the sound</summary><p>${f.sound ? esc(f.sound) : 'No sound.'}</p></details>${seg}${say(f)}<div class="f-links">${links}</div></div></article>`;
   };
+  // comments live in the review room: this site has no storage of its own. The room reads #film, #note-film and #reject-film
+  const ROOM = 'https://claude.ai/artifact/8ST3xir52c8yQmbR3h8Nac';
+  document.getElementById('room').href = ROOM;
+  const say = (f) => f.group === 'earlier' ? '' : `<div class="f-say"><a class="p-btn" href="${ROOM}#note-${f.id}" target="_blank" rel="noopener">Comment</a><a class="p-btn" href="${ROOM}#reject-${f.id}" target="_blank" rel="noopener">Reject</a></div>`;
   // the groups, by what the films are for
-  const G = [['night', 'The real night', 'Start with these. The 2025 film first, then short ones cut from the same night, each with one thing to say.'], ['sale', 'Every moment of the sale', 'Seven seconds each, from presale opening to sold out. Every film ends on the button of <a href="../launch/all.html" style="color:inherit">its own page</a>.'], ['pictures', 'The campaign pictures, moving', 'Flyers, giants and signs that switch on, for feeds, ads and screens.']];
-  if (new URLSearchParams(location.search).has('all')) G.push(['earlier', 'Earlier cuts', 'First tests and older edits, kept for the record.']);
+  const G = [['story', 'Party promos with a story', 'Start with these. Each one opens on a small scene, then drops into the party.'], ['party', 'Party promos', 'Straight into the music. The real night, the rides and the horses.'], ['short', 'Short films', 'The longer ones, for the launch and the front page.'], ['night', 'The real night', 'The 2025 film, all of it real.'], ['sale', 'Every moment of the sale', 'Seven seconds each, from presale opening to sold out. Every film ends on the button of <a href="../launch/all.html" style="color:inherit">its own page</a>.']];
+  if (new URLSearchParams(location.search).has('all')) G.push(['earlier', 'Earlier films', 'Older edits and tests, kept for the record.']);
   document.getElementById('grid').innerHTML = G.map(([id, name, line], k) => { const l = films.filter((f) => f.group === id); return `<section class="p-sec" id="${id}"><header class="p-h"><span class="p-n" aria-hidden="true">${k + 1}</span><div><h2 class="t-wide">${name}</h2><p>${line}</p></div></header><div class="p-g films${l.length % 4 === 0 ? ' four' : ''}" style="${l.length % 4 === 0 ? '' : '--n:3'}">${l.map(card).join('')}</div></section>`; }).join('');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const vids = [...document.querySelectorAll('.f-media video')];
