@@ -30,6 +30,16 @@ Learned from the owner's reviews. Read this and `REJECTED.md` before an edit, an
 - Party promos matter most: vertical, 20 to 30 seconds, no text, a small story and then real footage of the night. They go first on every page.
 - Every short film has a long and a short version, wide and vertical. A correction goes into all of them.
 
+## The second look (Thrill Seekers)
+A separate path, as if another director had made it. It never mixes with the look above inside one film.
+- Portraits of a people. One person or animal per shot, dressed for a night nobody else was told about: feathers, pearls, bulbs, chrome, a carousel horse. No brands on anybody.
+- Played completely straight. They look at the lens, they hold it, nobody explains the joke.
+- Shots of three to five seconds, a slow push, focus that breathes, and a crash zoom kept for the end of the shot.
+- Violet dusk outside, amber inside, soft print, colors that bleed a little, fine grain.
+- The name opens the film in chrome over a real place. The ending uses the logo in its own colors, with RASA and Six Flags below, and no light streaks across it. Each film also exists without logos and ends on black.
+- One real track from the first portrait to the last. If somebody talks, the voice comes first and the track lands when the voice is done.
+- The drawn films use the same stories in a few night inks, twelve drawings a second, with grain in the shadows and a pencil line.
+
 ## Before showing a film
 1. No take from `REJECTED.md`.
 2. Look at one frame per shot, side by side: same black, same tint, nothing jumps out.
