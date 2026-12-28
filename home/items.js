@@ -52,7 +52,7 @@ export const GROUPS = [
     { id: 'feed', name: 'Take my hand posts', line: 'Twelve posts with captions.', h: 'hand/feed.html' },
   ] },
   { id: 'pictures', name: 'Pictures', h: 'pictures/', line: 'Every picture in one place, clean, without words or logo.', job: 'The material for any new flyer, page, screen or print.', pics: ['pictures/all/t/dk-scream.webp', 'pictures/all/t/dk-white.webp', 'pictures/all/t/om-vinyl.webp', 'pictures/all/t/cp-voltage.webp'], items: [
-    { id: 'art', name: 'Art program', line: 'Six artists to talk to and nine ideas for the park after dark.', h: 'art/' },
+    { id: 'art', name: 'Installations and artists', line: 'Six artists to talk to and nine ideas for the park after dark.', h: 'art/' },
   ] },
   { id: 'lab', name: '3D scenes', h: 'lab/', line: 'Four campaign pictures you can turn with your finger.', job: 'For the site, stage screens and new films from any angle.', pics: ['lab/bubble/still.jpg'], items: [
     { id: 'lab-bubble', name: 'Bubble', line: 'The park inside a soap bubble over the ocean.', h: 'lab/bubble/' },
