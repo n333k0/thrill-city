@@ -146,6 +146,8 @@ export const GROUPS = [
     ["r1-prism", "Prism", 832, 1040, "jpg"],
   ] },
   { id: 'animals', name: 'Animals', line: 'Night creatures made of ride and light.', use: 'For: one-word posters.', items: [
+    ["cp-crowd", "Horse over the crowd", 1024, 1536, "jpg", 0, 1],
+    ["cp-ghost", "Ghost horse", 1024, 1536, "jpg", 0, 1],
     ["dk-white", "White noise", 1024, 1536, "jpg", 0, 1],
     ["dk-faceoff", "Face-off", 1024, 1536, "jpg", 0, 1],
     ["om-horse", "Horse in the clouds", 1024, 1536, "jpg", 0, 1],
@@ -160,6 +162,9 @@ export const GROUPS = [
     ["snake", "Infinity snake", 1122, 1402, "jpg"],
   ] },
   { id: 'rides', name: 'Rides and gates', line: 'Loops, tracks and lights at night.', use: 'For: headers, flyers and Story backgrounds.', items: [
+    ["cp-voltage", "High voltage", 1024, 1536, "jpg", 0, 1],
+    ["cp-blue", "Blue loop", 1024, 1536, "jpg", 0, 1],
+    ["cp-valley", "Red valley", 1024, 1536, "jpg", 0, 1],
     ["dk-loop", "Under the loop", 1024, 1536, "jpg", 0, 1],
     ["om-moon", "Moon loop", 1024, 1536, "jpg", 0, 1],
     ["dk-drop", "Down the drop", 1024, 1536, "jpg", 0, 1],
@@ -188,6 +193,8 @@ export const GROUPS = [
     ["heartbeat", "Heartbeat", 1200, 1500, "jpg"],
   ] },
   { id: 'worlds', name: 'Worlds', line: 'Wide skies and places that do not exist.', use: 'For: swipe posts, screens and site backgrounds.', items: [
+    ["cp-island", "City on a record", 1024, 1536, "jpg", 0, 1],
+    ["cp-flowers", "Night flowers", 1024, 1536, "jpg", 0, 1],
     ["dk-cloud", "Cloud city", 1024, 1536, "jpg", 0, 1],
     ["om-float", "Floating city", 1024, 1536, "jpg", 0, 1],
     ["lilac", "Lilac clouds", 1672, 941, "jpg"],
@@ -204,6 +211,7 @@ export const GROUPS = [
     ["r1-lotus", "Lotus", 1024, 1280, "jpg"],
   ] },
   { id: 'things', name: 'Objects', line: 'One object that is a ride and a piece of music.', use: 'For: posters and merch.', items: [
+    ["cp-turntable", "Carousel on a record", 1024, 1536, "jpg", 0, 1],
     ["om-vinyl", "Vinyl city", 1024, 1536, "jpg", 0, 1],
     ["om-grooves", "Grooves", 1024, 1536, "jpg", 0, 1],
     ["om-sub", "Sub bass", 1024, 1536, "jpg", 0, 1],

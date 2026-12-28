@@ -39,7 +39,7 @@ export const GROUPS = [
   { id: 'flyers', name: 'Flyers', h: 'posters/', line: 'The sale step by step, artist flyers, seven looks and everything from the first round.', job: 'Ready to post. Tap one to see it whole and download it.', pics: ['posters/t/c-p-loop-feed.webp', 'posters/t/act-sola-top-anton-feed.webp'], items: [
     { id: 'artists', name: 'Artist tiles', line: 'Seven ways to announce an act: five for 2027, then the 2025 set.', h: 'posters/artists.html' },
     { id: 'maker-artist', name: 'Flyer studio', line: 'Write a name, pick one of six layouts and a picture, save the post or the Story.', h: 'posters/studio.html' },
-    { id: 'lineup', name: 'Lineup studio', line: 'Type the names once and see them in six designs, one day or two.', h: 'posters/lineup.html' },
+    { id: 'lineup', name: 'Lineup studio', line: 'Type the names once and see them in ten designs, one day or two.', h: 'posters/lineup.html' },
     { id: 'studio', name: 'Campaign flyers', line: 'Change the words, the date and the picture, then save it.', h: 'campaign/?set=presale' },
     { id: 'maker', name: 'Shape maker', line: 'Pick a thrill, shuffle, save. Makes new patterns, lights and floodlights.', h: 'campaign/looks/' },
     { id: 'archive', name: 'Early archive', line: 'Every early flyer, lineup, artist post, Story and object, sorted and searchable by kind.', h: 'posters/archive.html' },

@@ -14,7 +14,7 @@ P = [
  ('posters/index.html','Flyers','','run','Flyers','posters'),
  ('posters/archive.html','Early archive','Every early flyer, lineup, artist post and Story.','horse','Early|archive','archive'),
  ('posters/artists.html','Artist tiles','Seven ways to announce an artist, with every tile made so far.','dogs','Artist|tiles','artists'),
- ('posters/lineup.html','Lineup studio','Type the names once and see them in six designs.','galaxy','Lineup|studio','lineup'),
+ ('posters/lineup.html','Lineup studio','Type the names once and see them in ten designs.','galaxy','Lineup|studio','lineup'),
  ('posters/studio.html','Flyer studio','Write a name, pick a layout and a picture, save the flyer.','ar-sola','Flyer|studio','flyer-studio'),
  ('in-the-loop/index.html','In the loop','Take the front seat. Los Angeles, 21 and over.','saturn','In the|loop','in-the-loop'),
  ('signup/index.html','Sign up for presale','First word on tickets. Los Angeles, 21 and over.','scream','Sign up for|presale','signup'),

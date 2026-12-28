@@ -1,5 +1,5 @@
-// The lineup studio: six designs, one or two days, post or Story. design() lists what goes where, paint() draws it on a canvas.
-export const names=['Lift Hill','Contact Sheet','Heat Wave','Joyride','Midway','Free Fall'],themes=['#ff6338','#ff3833','#fe8ac6','#ffd521','#ff5720','#efff5a']
+// The lineup studio: ten designs, one or two days, post or Story. design() lists what goes where, paint() draws it on a canvas.
+export const names=['Lift Hill','Contact Sheet','Heat Wave','Joyride','Midway','Free Fall','Blue Loop','Ghost Horse','Red Valley','Night Flowers'],themes=['#ff6338','#ff3833','#fe8ac6','#ffd521','#ff5720','#efff5a','#7ff0ff','#ffffff','#ffb27a','#f0ff5a']
 export const initial={city:'Los Angeles',date:'May 1, 2027',venue:'Venue TBA',stages:['High Dive','Sky Ride','Wild Cat'],sets:[
 [['Night Service','Rae Vale','Lucid Motel','Jet Capri','Ari Lane'],['Sola Raye','Zero Hours','Salt Choir','June Fox','Fleur 86'],['Luna Vista','Soft Crash','Lou Wax','Noon Drive','Ivy Ray']],
 [['Open Circuit','Leo Serra','Free Swim','Dual Love','Sol Cruz'],['Mira Motion','Lila Deep','Jack North','Zen Club','Onda Bay'],['High Fever','Pacific FM','Two Eight','Mae Rui','Lev Orion']]]}
@@ -116,6 +116,14 @@ for(let d=0;d<days;d++){if(days===2)label('DAY 0'+(d+1),130,28,'M');let lines=ro
 for(let j=0;j<5;j++){let k=lines[j],w=j===0?315:Math.min(313,99+k.length*17),ht=(j===0?n+34:n)+(story?13:0)
 label(k,w,ht,j>0?'C':'A')}if(d===0&&days>1)y+=10}}
 let y=h-(story?368:265);tx(city,21,y,1038,story?191:143,'H',cream,'center',-.064,'raw');warn(y+(story?230:184),cream)}
+if(id>5){ // a scene across the top, the names on the dark below it
+pic(['blue','ghost','valley','flowers'][id-6]+'Scene',0,0,w,h);logo(540,28,206)
+let top=716,step=165
+for(let s=0;s<3;s++){let y=top+s*step
+if(days===1){tx(hd(s,0),60,y,960,96,'A',milk,'center',-.02);tx(support(s,0),60,y+113,960,23,'B',primary,'center',-.03)}
+else for(let d=0;d<2;d++){let x=60+d*490;tx(hd(s,d),x,y+(s?0:0),470,64,'A',milk,'center',-.02);let v=row(s,d).slice(1);tx(v.slice(0,2).filter(Boolean).join('  ·  '),x,y+80,470,20,'B',primary,'center',-.03);tx(v.slice(2).filter(Boolean).join('  ·  '),x,y+108,470,20,'B',primary,'center',-.03)}}
+if(days===2){rect(539,top,2,step*3-40,primary,0,.5);mono('day 01',60,top-38,470,19,primary);mono('day 02',550,top-38,470,19,primary)}
+let y=1226;tx(city,60,y,330,40,'A',milk,'left',-.01);tx(date,390,y,300,40,'A',milk,'center',-.01);tx(venue,690,y,330,40,'A',milk,'right',-.01);warn(1298,milk)}
 return {id,story,days,w,h,items,name:names[id]+' • '+days+'D • '+(story?'Story':'Feed')}}
 export function paint(c,b,imgs,amount=1){
 let tx=[];c.save();c.scale(amount,amount)
@@ -133,7 +141,7 @@ c.restore()}c.restore();return tx}
 export function design(id, days, story, data = initial) {
   const b = feed(id, days, false, data); if (!story) return b;
   const k = .96, X = (x) => 540 + (x - 540) * k, Y = (y) => 270 + y * k;
-  const items = b.items.map((it) => { const o = it[0] === 'i' || it[0] === 't' ? 2 : 1, x = it[o], y = it[o + 1], w = it[o + 2], h = it[o + 3], full = x === 0 && w === 1080, n = [...it];
+  const items = b.items.map((it) => { const o = it[0] === 'i' || it[0] === 't' ? 2 : 1, x = it[o], y = it[o + 1], w = it[o + 2], h = it[o + 3], full = x === 0 && w === 1080, n = [...it]; if (o === 2 && /Scene$/.test(n[1])) n[1] += 'S';
     const top = full && y === 0 ? 0 : Y(y), bot = full && y + h === 1350 ? 1920 : Y(y + h); n[o] = full ? 0 : X(x); n[o + 1] = top; n[o + 2] = full ? 1080 : w * k; n[o + 3] = bot - top; return n; });
   return { ...b, story: true, h: 1920, items };
 }

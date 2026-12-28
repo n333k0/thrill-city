@@ -1,5 +1,5 @@
 // The front page, drawn from items.js: the path of a ticket, the eight sections, what is still needed, and the list of links to copy.
-import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=19';
+import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=20';
 import { LONG, PROMOS, tile } from './films.js?r=2';
 import '../brand/fit.js?r=1';
 const $ = (id) => document.getElementById(id);

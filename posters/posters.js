@@ -28,7 +28,7 @@ export const SETS = [
     { id: 'stub-mira', pic: 'snake', words: ['Mira Motion'], bg: '#a9ff9c' },
     { id: 'stub-fever', pic: 'eye', words: ['High Fever'], bg: '#ffd45c' },
   ] },
-  { id: 'la', name: 'Los Angeles, sign up for presale', line: 'The presale posts: short, bright and made to be sent on. Four of them move.', items: [
+  { id: 'la', name: 'Los Angeles presale', line: 'The presale posts: short, bright and made to be sent on. Four of them move.', items: [
     { id: 'la-city', lay: 'both', pic: 'gate', words: ['Thrill City', 'Los Angeles'] },
     { id: 'la-keep', lay: 'full', pic: 'stamp', words: ['Keep', 'this on'], c: LIME, pos: '50% 60%', lx: .18, ly: .115, lw: 240 },
     { id: 'la-hold', lay: 'half', pic: 'bar', words: ['Hold', 'tight'], c: PINK, pos: '50% 60%', move: 1 },

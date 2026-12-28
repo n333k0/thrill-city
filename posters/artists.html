@@ -31,7 +31,7 @@
 <main id="m"></main>
 <footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. The 2027 artists here are invented. 2025 names and dates belong to the past edition.</p></footer>
 <script type="module">
-import { SETS } from './posters.js?r=5';
+import { SETS } from './posters.js?r=6';
 import { GROUPS } from './archive/list.js?r=2';
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;'), $ = (i) => document.getElementById(i), set = (id) => SETS.find((s) => s.id === id).items, old = (id) => GROUPS.find((g) => g.id === id).items;
 const now = (L) => L.map((p) => ({ t: p.words.join(' '), f: `out/${p.id}-anton-feed.jpg`, s: `t/${p.id}-anton-feed.webp`, a: [['Post 4:5', `out/${p.id}-anton-feed.jpg`], ['Story 9:16', `out/${p.id}-anton-story.jpg`]] })), was = (L) => L.map(([t, n]) => ({ t, f: `archive/${n}.webp`, s: `archive/t/${n}.webp`, a: [['Download', `archive/${n}.webp`]] }));
