@@ -23,5 +23,9 @@ The owner rejected these. No new edit uses them, in any film. When a take is rej
 | ES | Horses in the sea by day | Too colorful next to night shots |
 | WD2 in One Night | She sits up in bed in the morning | Washed out there. Only in Wide Awake |
 | L1 to L9 | The care home | Set aside |
+| Front Row, The Whole Night | Fisheye selfies on the coaster with pulled faces | Exaggerated and strange, little movement. Remade as Minute Thirty-One |
+| The Hat, Wait For Me, Pass It On | First tries of the floating camera | Odd takes, faces off. In the archive |
+| Somebody Left the Gate Open, Inside That Second, Awake at the Same Time | Shorts made from still pictures | The pictures stay still and the colours jump. In the archive |
+| q09 | People walk to the gates | They walk backwards. Replaced in Still Awake |
 
 The rules for every edit are in `CRITERIA.md`.

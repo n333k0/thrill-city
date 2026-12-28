@@ -1,5 +1,473 @@
 [
  {
+  "id": "v-still3",
+  "name": "Still Awake",
+  "kind": "Film with a voice, in HD",
+  "line": "The world is asleep. One of us hears a chain pulling a train up a hill, and walks towards it.",
+  "sound": "A woman’s voice over a bed made from the event track, stretched nine times. You hear the wings, the hooves and the chain. In the main cut the party stays far away; the other endings are on the card. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "look": "Natural",
+    "cap": "Off",
+    "end": "Far away",
+    "file": "../../thrill-city-films/still-awake-hd-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 39.2,
+    "mb": 7.7,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "label": "Long 9:16",
+    "look": "Natural",
+    "cap": "Off",
+    "end": "Far away",
+    "file": "../../thrill-city-films/still-awake-hd-v.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-v.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 39.2,
+    "mb": 9.6,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Short 4:3",
+    "look": "Natural",
+    "cap": "Off",
+    "end": "Far away",
+    "file": "../../thrill-city-films/still-awake-hd-s-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-s-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 28.8,
+    "mb": 4.2,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "label": "Short 9:16",
+    "look": "Natural",
+    "cap": "Off",
+    "end": "Far away",
+    "file": "../../thrill-city-films/still-awake-hd-s-v.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-s-v.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 28.8,
+    "mb": 5.0,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "look": "Blue",
+    "cap": "Off",
+    "end": "Far away",
+    "file": "../../thrill-city-films/still-awake-hd-blue-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-blue-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 39.2,
+    "mb": 5.2,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "look": "Warm",
+    "cap": "Off",
+    "end": "Far away",
+    "file": "../../thrill-city-films/still-awake-hd-warm-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-warm-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 39.2,
+    "mb": 5.1,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "look": "Silver",
+    "cap": "Off",
+    "end": "Far away",
+    "file": "../../thrill-city-films/still-awake-hd-silver-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-silver-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 39.2,
+    "mb": 5.1,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "look": "Natural",
+    "cap": "On",
+    "end": "Far away",
+    "file": "../../thrill-city-films/still-awake-hd-cap-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-cap-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 39.2,
+    "mb": 5.4,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "label": "Long 9:16",
+    "look": "Natural",
+    "cap": "On",
+    "end": "Far away",
+    "file": "../../thrill-city-films/still-awake-hd-cap-v.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-cap-v.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 39.2,
+    "mb": 6.6,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "look": "Natural",
+    "cap": "Off",
+    "end": "No music",
+    "file": "../../thrill-city-films/still-awake-hd-quiet-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-quiet-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 39.2,
+    "mb": 5.2,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "look": "Natural",
+    "cap": "Off",
+    "end": "Music starts",
+    "file": "../../thrill-city-films/still-awake-hd-start-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-start-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 39.2,
+    "mb": 5.2,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "look": "Natural",
+    "cap": "Off",
+    "end": "Full party",
+    "file": "../../thrill-city-films/still-awake-hd-full-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-hd-full-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 39.2,
+    "mb": 5.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "hour",
+  "script": [
+   "Have you ever been awake when everyone else is asleep?",
+   "There's an hour nobody talks about.",
+   "The roads go empty. Even the birds go quiet.",
+   "Most people sleep through it.",
+   "Some of us hear something.",
+   "A chain, pulling a train up a hill.",
+   "In a park that should be closed.",
+   "It only wakes up for the ones who come looking.",
+   "Thrill seekers.",
+   "When the world sleeps, the park awakens."
+  ],
+  "idea": "What if the music never comes"
+ },
+ {
+  "id": "s-horse",
+  "name": "The Missing Horse",
+  "kind": "Short film",
+  "line": "A carousel horse gets off its pole and follows her home. It wants her to walk with her eyes closed, and it knows the way.",
+  "sound": "A woman’s voice, close and quiet, over the sounds of the night. The track of the event comes in when the park does, and stops dead in the morning. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "cap": "Off",
+    "file": "../../thrill-city-films/missing-horse-h.mp4",
+    "poster": "../../thrill-city-films/missing-horse-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 43.3,
+    "mb": 9.7,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "label": "Long 9:16",
+    "cap": "Off",
+    "file": "../../thrill-city-films/missing-horse-v.mp4",
+    "poster": "../../thrill-city-films/missing-horse-v.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 43.3,
+    "mb": 10.5,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "cap": "On",
+    "file": "../../thrill-city-films/missing-horse-cap-h.mp4",
+    "poster": "../../thrill-city-films/missing-horse-cap-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 43.3,
+    "mb": 6.6,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "label": "Long 9:16",
+    "cap": "On",
+    "file": "../../thrill-city-films/missing-horse-cap-v.mp4",
+    "poster": "../../thrill-city-films/missing-horse-cap-v.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 43.3,
+    "mb": 8.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "hour",
+  "script": [
+   "There's a horse missing from the carousel.",
+   "It never moves while you're looking.",
+   "So I stopped looking.",
+   "It followed me for eleven blocks.",
+   "I asked it what it wanted.",
+   "It just kept facing the hill.",
+   "You have to walk with your eyes closed.",
+   "That's the trick.",
+   "When the world sleeps,",
+   "the park awakens.",
+   "In the morning, it's back on its pole.",
+   "Only the hooves are wet."
+  ],
+  "idea": "It followed me for eleven blocks"
+ },
+ {
+  "id": "s-lamp",
+  "name": "The Last Light On",
+  "kind": "Short film",
+  "line": "One lamp never goes off. She walks out to switch it off, and finds out who left it on.",
+  "sound": "A woman’s voice, close and quiet, over the wind and the hum of the lamp. The track comes in when everybody runs. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "cap": "Off",
+    "file": "../../thrill-city-films/last-light-h.mp4",
+    "poster": "../../thrill-city-films/last-light-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 46.4,
+    "mb": 8.1,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "label": "Long 9:16",
+    "cap": "Off",
+    "file": "../../thrill-city-films/last-light-v.mp4",
+    "poster": "../../thrill-city-films/last-light-v.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 46.4,
+    "mb": 9.4,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "cap": "On",
+    "file": "../../thrill-city-films/last-light-cap-h.mp4",
+    "poster": "../../thrill-city-films/last-light-cap-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 46.4,
+    "mb": 5.4,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "label": "Long 9:16",
+    "cap": "On",
+    "file": "../../thrill-city-films/last-light-cap-v.mp4",
+    "poster": "../../thrill-city-films/last-light-cap-v.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 46.4,
+    "mb": 6.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "hour",
+  "script": [
+   "Every city has one light that never goes off.",
+   "I always thought somebody forgot it.",
+   "So one night, I went to turn it off.",
+   "There was no switch.",
+   "And far away, somebody else was standing under another one.",
+   "Then ten.",
+   "Then hundreds.",
+   "Nobody forgot it.",
+   "It was left on for us.",
+   "When the world sleeps,",
+   "the park awakens.",
+   "If you can see it from your window,",
+   "come."
+  ],
+  "idea": "Nobody forgot it"
+ },
+ {
+  "id": "s-tape",
+  "name": "Minute Thirty-One",
+  "kind": "Short film",
+  "line": "He finds a camera on the last train and watches the tape to find out whose it was. He is on it, in a place he has never been.",
+  "sound": "A man’s voice, close and dry. Inside the tape the party sounds small, like a small speaker. It opens up when he gets there. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "cap": "Off",
+    "file": "../../thrill-city-films/minute-31-h.mp4",
+    "poster": "../../thrill-city-films/minute-31-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 48.0,
+    "mb": 11.8,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "label": "Long 9:16",
+    "cap": "Off",
+    "file": "../../thrill-city-films/minute-31-v.mp4",
+    "poster": "../../thrill-city-films/minute-31-v.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 48.0,
+    "mb": 12.6,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "use": "Film",
+    "label": "Long 4:3",
+    "cap": "On",
+    "file": "../../thrill-city-films/minute-31-cap-h.mp4",
+    "poster": "../../thrill-city-films/minute-31-cap-h.jpg",
+    "w": 1440,
+    "h": 1080,
+    "dur": 48.0,
+    "mb": 8.2,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "label": "Long 9:16",
+    "cap": "On",
+    "file": "../../thrill-city-films/minute-31-cap-v.mp4",
+    "poster": "../../thrill-city-films/minute-31-cap-v.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 48.0,
+    "mb": 9.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "hour",
+  "script": [
+   "Somebody left a camera on the last train.",
+   "I only watched the tape to find out whose it was.",
+   "Nobody says a name.",
+   "They just pass it to whoever's next.",
+   "There's a hill.",
+   "Everybody goes quiet on the hill.",
+   "And at minute thirty-one,",
+   "there's me.",
+   "I've never been there.",
+   "So tonight, I'm taking it back.",
+   "When the world sleeps,",
+   "the park awakens.",
+   "Minute thirty-one."
+  ],
+  "idea": "Somebody left a camera on the last train"
+ },
+ {
   "id": "h-teal",
   "name": "The Halo",
   "kind": "One scene, night teal",
@@ -472,7 +940,7 @@
  {
   "id": "v-gate",
   "name": "Somebody Left the Gate Open",
-  "kind": "Short with a voice",
+  "kind": "Made from still pictures",
   "line": "A carousel horse tells it: forty years in a circle, then one open gate. Black and white, with a fast run of pictures when the track opens.",
   "sound": "A woman’s voice, close and quiet, over the sound of the place. The event track opens with the run of pictures and stays until the end. Clear the rights to the track before you run it as a paid ad.",
   "live": "",
@@ -513,12 +981,13 @@
    "Turns out, I have legs.",
    "Now I only run toward things."
   ],
-  "idea": "Turns out, I have legs"
+  "idea": "Turns out, I have legs",
+  "archive": true
  },
  {
   "id": "v-inside",
   "name": "Inside That Second",
-  "kind": "Short with a voice",
+  "kind": "Made from still pictures",
   "line": "The second before the drop, held. Then everything at once. One blue tone, and the sign is the logo.",
   "sound": "A woman’s voice, close and quiet, over the sound of the place. The event track opens with the run of pictures and stays until the end. Clear the rights to the track before you run it as a paid ad.",
   "live": "",
@@ -558,12 +1027,13 @@
    "We built a city inside that second.",
    "Come in, thrill seeker."
   ],
-  "idea": "We built a city inside that second"
+  "idea": "We built a city inside that second",
+  "archive": true
  },
  {
   "id": "v-same",
   "name": "Awake at the Same Time",
-  "kind": "Short with a voice",
+  "kind": "Made from still pictures",
   "line": "From above, the park looks like a sun that forgot to set. It is only people. One warm tone, and the sign is the logo.",
   "sound": "A woman’s voice, close and quiet, over the sound of the place. The event track opens with the run of pictures and stays until the end. Clear the rights to the track before you run it as a paid ad.",
   "live": "",
@@ -603,12 +1073,13 @@
    "Come down.",
    "When the world sleeps, the park awakens."
   ],
-  "idea": "It’s only people"
+  "idea": "It’s only people",
+  "archive": true
  },
  {
   "id": "v-still2",
   "name": "Still Awake",
-  "kind": "Film with a voice",
+  "kind": "First cut, one blue tone",
   "line": "The world is asleep and blue. One of us hears a chain pulling a train up a hill, and walks towards it.",
   "sound": "A woman’s voice, close and quiet, over a bed made from the event track stretched nine times. The track itself comes in when the lights do. Clear the rights to both before you run it as a paid ad.",
   "live": "",
@@ -667,12 +1138,13 @@
    "Thrill seekers.",
    "When the world sleeps, the park awakens."
   ],
-  "idea": "Some of us hear something"
+  "idea": "Some of us hear something",
+  "archive": true
  },
  {
   "id": "v-still2-s",
   "name": "Still Awake, the short",
-  "kind": "Film with a voice",
+  "kind": "First cut, short",
   "line": "The same night in 28 seconds, the length of a reel. Seven lines, and the park lights up on the last one.",
   "sound": "A woman’s voice, close and quiet, over a bed made from the event track stretched nine times. The track itself comes in when the lights do. Clear the rights to both before you run it as a paid ad.",
   "live": "",
@@ -715,12 +1187,13 @@
    "Thrill seekers.",
    "When the world sleeps, the park awakens."
   ],
-  "idea": "The ones who come looking"
+  "idea": "The ones who come looking",
+  "archive": true
  },
  {
   "id": "v-still2-ends",
   "name": "Still Awake, the quiet endings",
-  "kind": "Three other endings",
+  "kind": "First cut, three endings",
   "line": "The same film with three ways out: the party heard through a wall, the track starting on the last picture, and no music at all.",
   "sound": "The same voice and bed. In the first the party stays behind a wall and never opens. In the second the track starts only when the sign lights up. In the third there is no track at all. Clear the rights before you run it as a paid ad.",
   "live": "",
@@ -767,7 +1240,8 @@
   ],
   "stills": [],
   "group": "hour",
-  "idea": "What if the music never comes"
+  "idea": "What if the music never comes",
+  "archive": true
  },
  {
   "id": "fl-balloon",
@@ -810,7 +1284,7 @@
  {
   "id": "fl-hat",
   "name": "The Hat",
-  "kind": "Floating camera film",
+  "kind": "First try",
   "line": "A drone hooks his hat and takes it across the whole park. He runs after it, and finds out who is flying.",
   "sound": "It opens on the sound of the place, with the track far away. The full track comes in at the turn of the story and stays to the end. The track is from a 2025 reel. Clear the rights before you run it as a paid ad.",
   "live": "",
@@ -843,12 +1317,13 @@
    }
   ],
   "stills": [],
-  "group": "float"
+  "group": "float",
+  "archive": true
  },
  {
   "id": "fl-wait",
   "name": "Wait For Me",
-  "kind": "Floating camera film",
+  "kind": "First try",
   "line": "He looks for his friends on every ride and every dance floor. They were in the quiet tent all along.",
   "sound": "It opens on the sound of the place, with the track far away. The full track comes in at the turn of the story and stays to the end. The track is from a 2025 reel. Clear the rights before you run it as a paid ad.",
   "live": "",
@@ -881,12 +1356,13 @@
    }
   ],
   "stills": [],
-  "group": "float"
+  "group": "float",
+  "archive": true
  },
  {
   "id": "fl-front",
   "name": "Front Row",
-  "kind": "Floating camera film",
+  "kind": "First try",
   "line": "She is the one who is afraid. One drop later, she is the one who wants to go again.",
   "sound": "It opens on the sound of the place, with the track far away. The full track comes in at the turn of the story and stays to the end. The track is from a 2025 reel. Clear the rights before you run it as a paid ad.",
   "live": "",
@@ -919,7 +1395,8 @@
    }
   ],
   "stills": [],
-  "group": "float"
+  "group": "float",
+  "archive": true
  },
  {
   "id": "v-still",
@@ -1038,7 +1515,7 @@
  {
   "id": "fl-allnight",
   "name": "The Whole Night",
-  "kind": "Party promo",
+  "kind": "First try",
   "line": "Four small stories in one cut. Then the camera goes up, and the park writes the name.",
   "sound": "One track from the 2025 reels, from the first frame to the last. Clear the rights before you run it as a paid ad.",
   "live": "",
@@ -1058,12 +1535,13 @@
    }
   ],
   "stills": [],
-  "group": "story"
+  "group": "story",
+  "archive": true
  },
  {
   "id": "fl-pass",
   "name": "Pass It On",
-  "kind": "Party promo",
+  "kind": "First try",
   "line": "One small camera goes from hand to hand all night, from the gate to the last loop.",
   "sound": "One track from the 2025 reels, from the first frame to the last. Clear the rights before you run it as a paid ad.",
   "live": "",
@@ -1083,7 +1561,8 @@
    }
   ],
   "stills": [],
-  "group": "story"
+  "group": "story",
+  "archive": true
  },
  {
   "id": "s-awake",

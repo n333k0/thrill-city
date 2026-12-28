@@ -101,3 +101,16 @@ Each film lives in one look from its first frame to its logo. Two looks never me
 ## Voices
 - The woman's half whisper and the man's voice note are preset voices, recorded through the video tool. Check each take word by word against the script before it is cut in: a repeated or changed word means a new take or a cut.
 
+
+## Short films with a script (owner, 2026-12-28, second review)
+- The bar is a short film festival: a closed story, one strange thing inside an ordinary night, and an ending that changes how you read the start. Write and close the script before the first picture.
+- Every line of the voice opens a question that the next one answers. Every shot answers its line and has one small piece of magic in it: a light that turns green, a second person who waves back, wet hooves.
+- Far shots first. The figure is small and the place is big. One close-up at most, and it has to earn it. Some shots move, some hold; something always moves inside them.
+- People are never generic and never pose. Skin has pores. A wide lens may bend the edges of the picture, never a face.
+- A picture somebody sends is a colour and a world to learn from. It never appears in the film as a moving still.
+- Finish in HD (1440 x 1080 and 1080 x 1920). Grain like the references: almost none.
+- A film can exist in several colours, but each version keeps one from the first frame to the logo. Natural is the first: teal night and amber lights, never one flat tone.
+- Whatever moves is heard: wings, hooves, steps, the chain. Quiet, and on the frame where it happens.
+- When people walk, check the strip frame by frame: feet, direction, nobody going backwards.
+- A tall version has its own takes, framed tall. Bring them to the same tint as the wide ones.
+- A cut to the party is allowed when the story takes us there, once, with the full track. It never flickers between unrelated scenes.
