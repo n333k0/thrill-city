@@ -6,6 +6,7 @@
 // rails on the body, a dark glossy floor with the eight in it, and a key light you can see in the air, with the eight's shadow cut out of it.
 // The curve, the scales (drawn into textures here) and the train are our own geometry. Everything is a function of t (see kit.js).
 import { lab, mirror, roughSwitch, rng, THREE, B, beat, clamp, smooth, smoother, out4, lerp, rad } from './kit.js';
+import { place } from '../place.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const DUR = 9.7;
@@ -33,7 +34,7 @@ function layout(v) {
 }
 
 const kit = await lab({ duration: DUR, fov: 30, near: 0.05, far: 400, exposure: 1, toneMapping: THREE.NeutralToneMapping, bloom: { strength: 0.3, radius: 0.45, threshold: 0.95 }, bloomFin: { strength: 0.22, radius: 0.55, threshold: 1.25 },
-  look: [{ id: 'shadow', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'fog', name: 'Volumetric fog' },
+  look: [{ id: 'place', name: 'A place behind it' }, { id: 'shadow', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'fog', name: 'Volumetric fog' },
     { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'sss', name: 'Subsurface scattering' }, { id: 'rim', name: 'Fresnel rim light' }],
   toneName: 'Filmic tone mapping', spread: 9, grade: { con: 1.09, sat: 1.05, low: [0.9, 1.04, 1.02], high: [1.03, 1, 0.97], vig: 0.3, grain: 0.02 }, card: { drop: T.drop, place: T.place, cta: T.cta, layout } });
 const { scene, camera, renderer, view, LIGHT } = kit;
@@ -68,6 +69,9 @@ function sweep(offU, offL, radius, nrad, nseg, vr = 1) {      // a tube along th
   for (let i = 0; i < nseg; i++) for (let j = 0; j < nrad; j++) { const a = i * (nrad + 1) + j, b = a + nrad + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); return g;
 }
+
+const PL = await place('w-jungle.jpg', { yaw: 0.12, horizon: 0.42, wide: 116, gain: 0.9, glow: 2.2 });
+const NEON = [0.62, 1, 0.12];                      // the tubes under the rails: the jungle's lime
 
 // ---------- scales, drawn into four small textures: colour, normal, roughness and film thickness (each scale its own) ----------
 function scaleMaps() {
@@ -112,9 +116,9 @@ const skin = new THREE.MeshPhysicalMaterial({ map: skinMaps[0], normalMap: skinM
   clearcoat: 1, clearcoatRoughness: 0.1, clearcoatNormalMap: skinMaps[1], clearcoatNormalScale: new THREE.Vector2(0.6, 0.6), iridescence: 1, iridescenceIOR: 1.75, iridescenceThicknessRange: [190, 640], iridescenceThicknessMap: skinMaps[3] });
 // light through the scales: where a scale is thin (its tip and its edge) some of the light that falls on its far side comes out toward you, green-gold;
 // the rest of the flesh carries a little light round the corner into the shade. The rim is the studio's edge light, strongest where the body turns away.
-const FX = { uSss: { value: 1 }, uRimK: { value: 1 }, uLvl: { value: 1 } };
+const FX = { uNeo: { value: 1 }, uSss: { value: 1 }, uRimK: { value: 1 }, uLvl: { value: 1 } };
 const RIM = `outgoingLight += uRimK * uLvl * pow(1. - saturate(dot(normalize(normal + nonPerturbedNormal), geometryViewDir)), 3.5) * smoothstep(-.35, .75, dot(inverseTransformDirection(nonPerturbedNormal, viewMatrix), normalize(vec3(.75, .45, -.35)))) * vec3(.1, .75, .7);`;
-roughSwitch(skin, { key: 'skin', uniforms: FX, pars: 'uniform float uSss, uRimK, uLvl;\n', rough: 'roughnessFactor = mix(roughnessFactor, texelRoughness.g, uRough);', patch: (s) => {
+roughSwitch(skin, { key: 'skin', uniforms: FX, pars: 'uniform float uSss, uRimK, uLvl, uNeo;\n', rough: 'roughnessFactor = mix(roughnessFactor, texelRoughness.g, uRough);', patch: (s) => {
   s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', /* glsl */`
     { float thin = texelRoughness.b; vec3 through = vec3(0.), sap = mix(diffuseColor.rgb * 1.6, vec3(.42, .85, .16), .55);
       #if NUM_DIR_LIGHTS > 0
@@ -125,7 +129,9 @@ roughSwitch(skin, { key: 'skin', uniforms: FX, pars: 'uniform float uSss, uRimK,
       #ifdef USE_ENVMAP
       through += getIBLIrradiance(-normal) * thin * .08;
       #endif
-      outgoingLight += uSss * sap * through; ${RIM} }
+      outgoingLight += uSss * sap * through; ${RIM}
+      // the two tubes light the back of the snake: strong between the rails, gone a third of the way round
+      float ring = abs(fract(vMapUv.y / 4. + .5) - .5); outgoingLight += uNeo * vec3(${NEON.join(', ')}) * (exp(-ring * ring * 170.) * 1.5 + exp(-ring * 13.) * .28) * (diffuseColor.rgb * 5. + .03) * (.35 + .65 * texelRoughness.r); }
     #include <opaque_fragment>`); } });
 // used metal: fine scratches one way, and duller patches where hands and wheels have been
 function wornMaps() {
@@ -141,13 +147,16 @@ const chrome = metal({ color: 0xffffff, metalness: 1, roughness: 0.06 }, 0.04, 0
 const brushed = metal({ color: 0xd9dee2, metalness: 1, roughness: 0.3, normalMap: wN }, 0.2, 0.62);
 const dark = metal({ color: 0x0b0d10, metalness: 0.7, roughness: 0.4 }, 0.25, 0.75);
 
+const ENV = {};
 // what the metal and the scales see: a dark green studio with a tall key box, a teal rim strip, a soft top and a few hard pin lights
 {
   const env = new THREE.Scene(), box = (w, h, x, y, z, r, g, b) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(r, g, b), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
   env.add(new THREE.Mesh(new THREE.SphereGeometry(60, 24, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.006, 0.03, 0.02), side: THREE.BackSide })));
   box(9, 26, -20, 12, 22, 9, 9, 8.5); box(5, 30, 26, 2, -14, 1.2, 5, 4); box(30, 10, 0, 30, 6, 2.2, 2.4, 2.2); box(26, 8, 4, -28, 10, 0.1, 0.5, 0.3); box(4, 14, 22, 8, 20, 3.2, 3.2, 3);
   for (const [x, y, z] of [[-8, 20, 24], [14, 16, 22], [-22, -4, 16], [6, -14, 26], [24, 14, -6], [-16, 24, -12]]) box(1.4, 1.4, x, y, z, 40, 40, 38);
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.01).texture; pm.dispose();
+  const plain0 = new THREE.PMREMGenerator(renderer); ENV.flat = plain0.fromScene(env, 0.01).texture; plain0.dispose();
+  if (PL.ok) { const d = PL.dome(1.5, 2); env.add(d); }
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = ENV.fin = pm.fromScene(env, 0.01).texture; pm.dispose();
 }
 const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-5, 7, 9); scene.add(key);
 key.castShadow = true; { const S = key.shadow, c = S.camera; key.position.multiplyScalar(2); S.mapSize.setScalar(LIGHT ? 1024 : 2048); c.left = c.bottom = -7.4; c.right = c.top = 7.4; c.near = 8; c.far = 60; S.bias = -0.0004; S.normalBias = 0.02; S.radius = LIGHT ? 14 : 30; }
@@ -169,6 +178,12 @@ const plain = skin.clone(); plain.onBeforeCompile = () => {}; plain.customProgra
 const stand = new THREE.Mesh(sweep(0, 0, RB, 32, 400), plain); stand.layers.set(1); model.add(body, stand);
 skin.displacementMap = skinMaps[4];
 for (const sgn of [-1, 1]) model.add(new THREE.Mesh(sweep(HR, sgn * G, 0.065, 12, 800), rail));
+// two glass tubes of light under the rails: a white core, lime glass, and pulses that run the way the train goes
+const tubeU = { uT: { value: 0 }, uG: { value: 1 } }, tubes = new THREE.Group(); model.add(tubes);
+{ const m = new THREE.ShaderMaterial({ uniforms: tubeU, vertexShader: 'varying vec2 vUv; varying vec3 vN, vV; void main() { vUv = uv; vec4 p = modelViewMatrix * vec4(position, 1.); vN = normalMatrix * normal; vV = -p.xyz; gl_Position = projectionMatrix * p; }',
+    fragmentShader: `uniform float uT, uG; varying vec2 vUv; varying vec3 vN, vV; void main() { float c = clamp(dot(normalize(vN), normalize(vV)), 0., 1.), ph = fract(vUv.x * 14. - uT * 1.1), p = smoothstep(0., .05, ph) * smoothstep(.5, .05, ph);
+      gl_FragColor = vec4((vec3(${NEON.join(', ')}) * 2.1 + vec3(.9, 1., .6) * pow(c, 5.) * 1.5) * (.9 + 1.5 * p) * uG, 1.); }` });
+  for (const sgn of [-1, 1]) { const t = new THREE.Mesh(sweep(RB + 0.075, sgn * 0.3, 0.045, 8, 800), m); t.userData.tube = true; tubes.add(t); } }
 {
   const NT = Math.round(LEN / 0.4), F = mk(), M = new THREE.Matrix4(), P = V3();
   const ties = new THREE.InstancedMesh(new RoundedBoxGeometry(2 * G + 0.3, 0.085, 0.17, 2, 0.025), brushed, NT), posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.2, 0.12), dark, NT),
@@ -202,11 +217,13 @@ for (let i = 0; i < NCAR; i++) {
 // ---------- the space round it (finished): a glossy black-green floor that shows the eight, and air you can see the key light in ----------
 scene.traverse((m) => { if (m.isMesh && m.material.isMeshStandardMaterial) { m.castShadow = m !== body; m.receiveShadow = true; } });
 const MIR = mirror({ y: -6.0, scale: kit.FILM ? 0.5 : LIGHT ? 0.33 : 0.42, layers: [0, 1] });
-const AIR = { uMid: { value: new THREE.Vector2(0.5, 0.5) }, uK: { value: 1 }, uT: { value: 0 }, uFade: { value: 1 }, uFy: { value: -6.0 } };
+const AIR = { ...PL.uniforms, uSee: { value: 1 }, uMid: { value: new THREE.Vector2(0.5, 0.5) }, uK: { value: 1 }, uT: { value: 0 }, uFade: { value: 1 }, uFy: { value: -6.0 } };
 // one colour for the far wall, used by the backdrop and by the floor where it meets it
-const WALL = /* glsl */`uniform vec2 uMid; uniform float uK;
+const WALL = /* glsl */`uniform vec2 uMid; uniform float uK, uSee;
+  ${PL.glsl}
   vec3 wall(vec2 q, vec3 d) { float r = length(q); vec3 c = mix(vec3(.0085, .056, .036) * uK, vec3(.0012, .0085, .0062), smoothstep(0., .72, r));
-    c += vec3(.004, .03, .024) * uK * exp(-pow((d.y + .04) / .13, 2.)) * smoothstep(.95, .1, abs(q.x)); return c; }`;
+    c += vec3(.004, .03, .024) * uK * exp(-pow((d.y + .04) / .13, 2.)) * smoothstep(.95, .1, abs(q.x));
+    if (uPlOn * uSee > .01) c = mix(c, placeAt(d, 1.1) * uK * mix(1., .5, smoothstep(.25, 1.1, r)), uSee); return c; }`;
 const room = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...AIR, uA: { value: 1 }, uInv: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, tM: { value: MIR.target.texture }, uM: { value: MIR.matrix },
   tS: { value: null }, uS: { value: new THREE.Matrix4() }, uSh: { value: 1 }, uFloor: { value: 1 } },
   vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.999, 1.0); }',
@@ -226,6 +243,7 @@ const room = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMater
           sh += (e.x < 0. || e.x > 1. || e.y < 0. || e.y > 1.) ? 1. : step(l.z - .002, unpackRGBAToDepth(texture2D(tS, e))); }
         sh = mix(1., sh / 12., uSh);
         vec3 base = vec3(.004, .024, .017) * uK * lit * (.2 + .8 * sh) * (.75 + .5 * dull) + k / w * F * mix(.9, .6, dull);
+        if (uPlOn * uSee > .01) base += placeAt(vec3(d.x, -d.y, d.z), mix(3., 4.6, dull)) * F * .75 * uSee * uK * (.35 + .65 * sh);
         c = mix(c, base, uFade * smoothstep(46., 9., r) * smoothstep(-.001, -.05, d.y));
       }
       gl_FragColor = vec4(c + (h2(gl_FragCoord.xy) - .5) * .0014, 1.); }` }));
@@ -244,11 +262,13 @@ const haze = { uniforms: hazeU, defines: { STEPS: LIGHT ? 10 : 20 }, glsl: /* gl
       float in1 = step(0., l.x) * step(l.x, 1.) * step(0., l.y) * step(l.y, 1.), v = mix(1., step(l.z - .001, unpackRGBAToDepth(texture2D(tS, clamp(l.xy, 0., 1.)))), in1 * uSh);
       float dens = .45 + 1.1 * n2(p.xy * .42 + vec2(p.z * .3 - uT * .16, uT * .05)) * n2(p.zy * .9 + uT * .1);
       sum += v * exp(-dot(off, off) * .045) * dens; }
-    float g = sum * st; return vec4(vec3(.05, .52, .3) * g * .0046 * uK, exp(-(b - a) * .006)); }` };
+    float g = sum * st; return vec4(vec3(.05, .52, .3) * g * .0052 * uK, exp(-(b - a) * .006)); }` };
 const fx = { ao: { radius: 0.42, intensity: 1.35, tint: [0.0, 0.035, 0.028] }, haze, mirror: { draw: (r, sc, cam) => { MIR.y = floorY; if (floorK > 0.01) MIR.draw(r, sc, cam); } } };
+const ON = { place: 1 };
 function look(l, fin) {
+  ON.place = l.place ? 1 : 0; FX.uNeo.value = ON.place; tubes.visible = !!l.place; scene.environment = l.place ? ENV.fin : ENV.flat;
   MOOD.env = l.shadow ? 0.6 : 1; MOOD.key = l.shadow ? 1.75 : 1;
-  key.shadow.intensity = l.shadow ? 1 : 0; hazeU.uSh.value = l.shadow ? 1 : 0; room.visible = l.fog || l.reflect; bg.visible = !room.visible; room.material.uniforms.uFloor.value = l.reflect ? 1 : 0;
+  key.shadow.intensity = l.shadow ? 1 : 0; hazeU.uSh.value = l.shadow ? 1 : 0; room.visible = l.fog || l.reflect || l.place; bg.visible = !room.visible; room.material.uniforms.uFloor.value = l.reflect ? 1 : 0;
   const n = l.normal ? 1 : 0; skin.normalScale.setScalar(1.0 * n); skin.clearcoatNormalScale.setScalar(0.5 * n); skin.displacementScale = LIFT * n; skin.displacementBias = -LIFT * 0.5 * n; brushed.normalScale.setScalar(n * 0.8);
   plain.normalScale.setScalar(n); plain.clearcoatNormalScale.setScalar(0.5 * n);
   wheel.color.set(l.rough ? 0x20262b : 0xffffff); wheel.metalness = l.rough ? 0.75 : 1;
@@ -295,6 +315,8 @@ function update(t, v) {
   bg.material.uniforms.uA.value = v.aspect; bg.material.uniforms.uK.value = 0.8 + 0.2 * lvl;
   bg.material.uniforms.uC.value.set(lerp(0.5, 0.5 - f.xi / (2 * f.Di * TH * v.aspect), e), lerp(0.5, 0.5 - f.yi / (2 * f.Di * TH), e * 0.6));
   AIR.uMid.value.copy(bg.material.uniforms.uC.value);
+  // the jungle dims as the eight becomes a sign, so the logo has a quiet wall
+  AIR.uSee.value = ON.place * lerp(1, 0.3, smooth(e * 1.6)); tubeU.uT.value = t; tubeU.uG.value = (0.8 + 0.5 * k) * lvl; FX.uNeo.value = ON.place * tubeU.uG.value;
 }
 
 // the shadow map belongs to the light, which makes it on the first frame: hand it to the floor and the air before each picture

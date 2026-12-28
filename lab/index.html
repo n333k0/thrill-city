@@ -49,11 +49,12 @@
 <header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, everything"></a><span class="p-tag">Internal preview</span></header>
 <section class="p-hero">
   <h1 class="t-poster" style="--h:18vw;--hp:36vw">3D lab</h1>
-  <p class="p-lede">Four campaign pictures rebuilt as live 3D. Open one and drag to look around. Each is also a film, with its own sound.</p>
+  <p class="p-lede">Four campaign pictures rebuilt as live 3D, each inside its own world. Open one and drag to look around.</p>
+  <p style="text-align:center;margin:22px 0 0"><a class="p-btn" href="../in-the-loop/">Ride the coaster in 3D</a></p>
 </section>
 <main class="grid" id="grid"></main>
 <section class="ba" id="finish">
-  <h2 class="t-poster">Before and after</h2>
+  <h2 class="t-poster" style="margin-bottom:.22em">Before and after</h2>
   <p class="p-lede">The same scene, the same second. Drag the line to see what the new finish adds.</p>
   <div class="ba-t" role="group" aria-label="Scene"></div>
   <div class="cmp"><img class="now" alt="" loading="lazy"><img class="was" alt="" loading="lazy"><i></i><b class="l">Before</b><b class="r">Now</b><input type="range" min="0" max="100" value="50" aria-label="Slide between before and now"></div>
@@ -66,18 +67,13 @@ const S = [['bubble', 'Bubble', 'The park inside a soap bubble over the ocean. I
   ['wheel', 'Wheel', 'A ferris wheel around a spinning record, aurora overhead.'], ['snake', 'Snake', 'A figure-eight track with emerald scales and a train riding it.']];
 document.getElementById('grid').innerHTML = S.map(([id, name, line], i) => `<a class="sc" href="${id}/">
   <img loading="lazy" src="img/${id}.jpg" alt="" onerror="this.remove()">
-  <video muted loop playsinline preload="none" data-src="../motion/out/${id}-feed.mp4" hidden></video>
   <div class="tx"><h2 class="t-poster">${name}</h2><p>${line}</p><span class="p-btn go">Open</span></div></a>`).join('');
-// the scene's film plays while the pointer is on its card, if the film exists
-if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.sc').forEach((c) => { const v = c.querySelector('video');
-  c.addEventListener('pointerenter', () => { if (!v.src) { v.src = v.dataset.src; v.addEventListener('error', () => v.remove(), { once: true }); } v.hidden = false; v.play().catch(() => {}); });
-  c.addEventListener('pointerleave', () => { v.pause(); v.hidden = true; }); });
 // before and after: two stills of the same frame, and what was added in each scene
 const T = {
-  bubble: [['Planar reflection', 'The ocean and the pool inside the bubble mirror the park.'], ['Water caustics', 'A moving web of light on the sand under clear water.'], ['Subsurface scattering', 'Light passes through lanterns, canopies and palm leaves.'], ['Volumetric fog', 'Sea mist outside, warm air over the park.'], ['Soft shadows', 'The low sun throws the park’s own shadows.'], ['Normal mapping', 'Planks and waves with real relief.'], ['Roughness map', 'Wet and dry wood catch the light differently.'], ['Ambient occlusion', 'Contact shade under the huts.'], ['Filmic tone mapping', 'Lamps glow without burning out.']],
-  speaker: [['Volumetric fog', 'Smoke lit by the lasers.'], ['Roughness map', 'Paper, rubber, lacquer and brass each catch the light their own way.'], ['Normal mapping', 'Real ribs in the paper cones.'], ['Soft shadows', 'The key light throws the tower’s own shadows.'], ['Planar reflection', 'A wet floor under the tower.'], ['Ambient occlusion', 'Depth where parts meet.'], ['Filmic tone mapping', 'The reds stay red when the drop hits.']],
-  wheel: [['Planar reflection', 'Black water mirrors the wheel and the aurora.'], ['Volumetric fog', 'The ridge and the town sink into mist.'], ['Normal mapping', 'Turned label, bolts, brushed steel, cabin windows.'], ['Roughness map', 'Each metal catches the light its own way.'], ['Soft shadows', 'The wheel shades its own legs.'], ['Ambient occlusion', 'Contact shade where parts meet.'], ['Water caustics', 'Ripples of light on the legs.'], ['Fresnel rim light', 'A thin edge of light on the silhouette.'], ['Emissive bloom', 'Bulbs glow and light the frame around them.']],
-  snake: [['Normal mapping', 'Finer scales that are really raised.'], ['Subsurface scattering', 'Light passes through the thin edge of each scale.'], ['Soft shadows', 'The train and rails shade the body.'], ['Roughness map', 'Worn metal on the rails and cars.'], ['Planar reflection', 'A dark glossy floor under the eight.'], ['Volumetric fog', 'A visible beam with the shadow of the eight in it.'], ['Ambient occlusion', 'Depth between the scales.'], ['Fresnel rim light', 'A green edge that lifts it off the dark.'], ['Emissive bloom', 'Tamed, so the rails keep their detail.']],
+  bubble: [['A place behind it', 'The lilac planet and the lit hills, which the water and the film also show.'], ['Planar reflection', 'The ocean and the pool inside the bubble mirror the park.'], ['Water caustics', 'A moving web of light on the sand under clear water.'], ['Subsurface scattering', 'Light passes through lanterns, canopies and palms.'], ['Volumetric fog', 'Sea mist outside, warm air over the park.'], ['Soft shadows', 'The low sun throws the park’s own shadows.'], ['Normal mapping', 'Planks and waves with real relief.'], ['Roughness map', 'Wet and dry wood catch the light differently.'], ['Ambient occlusion', 'Contact shade under the huts.'], ['Filmic tone mapping', 'Lamps glow without burning out.']],
+  speaker: [['A place behind it', 'The red valley, its wheel and its palms.'], ['Emissive bloom', 'A ring of light round every cone, on the kick.'], ['Volumetric fog', 'Smoke lit by the lasers.'], ['Roughness map', 'Paper, rubber, lacquer and brass each catch the light their own way.'], ['Normal mapping', 'Real ribs in the paper cones.'], ['Soft shadows', 'The key light throws the tower’s own shadows.'], ['Planar reflection', 'A wet floor under the tower.'], ['Ambient occlusion', 'Depth where parts meet.'], ['Filmic tone mapping', 'The reds stay red when the drop hits.']],
+  wheel: [['A place behind it', 'The crystal moon, mirrored in the water and the chrome.'], ['Planar reflection', 'Black water mirrors the wheel and the aurora.'], ['Volumetric fog', 'The ridge and the town sink into mist.'], ['Normal mapping', 'Turned label, bolts, brushed steel, cabin windows.'], ['Roughness map', 'Each metal catches the light its own way.'], ['Soft shadows', 'The wheel shades its own legs.'], ['Ambient occlusion', 'Contact shade where parts meet.'], ['Water caustics', 'Ripples of light on the legs.'], ['Fresnel rim light', 'A thin edge of light on the silhouette.'], ['Emissive bloom', 'Two rings of glass light run round the rim.'], ['Procedural noise', 'Drifting mist and ripples that never repeat.'], ['Filmic tone mapping', 'Bright light keeps its colour.']],
+  snake: [['A place behind it', 'The jungle at night, softened like a lens would.'], ['Normal mapping', 'Finer scales that are really raised.'], ['Subsurface scattering', 'Light passes through the thin edge of each scale.'], ['Soft shadows', 'The train and rails shade the body.'], ['Roughness map', 'Worn metal on the rails and cars.'], ['Planar reflection', 'A dark glossy floor under the eight.'], ['Volumetric fog', 'A visible beam with the shadow of the eight in it.'], ['Ambient occlusion', 'Depth between the scales.'], ['Fresnel rim light', 'A green edge that lifts it off the dark.'], ['Emissive bloom', 'Two tubes of light under the rails colour the scales.'], ['Procedural noise', 'Air that moves, and no two scales alike.']],
 };
 const cmp = document.querySelector('.cmp'), tabs = document.querySelector('.ba-t');
 tabs.innerHTML = S.map(([id, name]) => `<button type="button" data-id="${id}">${name}</button>`).join('');
@@ -87,7 +83,7 @@ const pick = (id) => { const n = S.find((s) => s[0] === id)[1];
   document.querySelector('.tq').innerHTML = T[id].map(([a, b]) => `<li>${a}<span>${b}</span></li>`).join(''); };
 tabs.onclick = (e) => { const b = e.target.closest('button'); if (b) pick(b.dataset.id); };
 cmp.querySelector('input').oninput = (e) => cmp.style.setProperty('--x', e.target.value + '%');
-pick('wheel');
+pick('speaker');
 document.documentElement.classList.add('ready');
 </script>
 <script type="module" src="../hub/page.js?r=2"></script>

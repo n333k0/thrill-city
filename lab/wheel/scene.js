@@ -5,6 +5,7 @@
 // carries the rim's light and swallows the ridge, relief on the turned label, brushed steel, glazed cabins, light moving on the legs.
 // Geometry and shaders are written here; nothing is traced from the picture. Everything is a function of t (see kit.js).
 import { lab, mirror, roughSwitch, THREE, B, beat, clamp, smooth, smoother, out4, lerp, rad, rng } from './kit.js';
+import { place } from '../place.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const DUR = 9.7, R = 10, GROUND = -14.5;
@@ -29,8 +30,9 @@ function layout(v) {
   }[v.kind];
 }
 
+const PL = await place('w-crystal-moon.jpg', { yaw: -0.36, horizon: 0.5, wide: 100, gain: 0.36, glow: 2.6 });
 const kit = await lab({ duration: DUR, fov: 40, near: 0.05, far: 8000, exposure: 1, bloom: { strength: 0.36, radius: 0.5, threshold: 0.92 }, bloomFin: { strength: 0.4, radius: 0.6, threshold: 0.95 },
-  look: [{ id: 'shadow', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'fog', name: 'Volumetric fog' },
+  look: [{ id: 'place', name: 'A place behind it' }, { id: 'shadow', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'fog', name: 'Volumetric fog' },
     { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'spill', name: 'Emissive light spill' }, { id: 'caustic', name: 'Water caustics' }],
   spread: 18, grade: { con: 1.1, sat: 1.04, low: [0.86, 0.98, 1.12], high: [1.03, 1, 0.97], vig: 0.34, grain: 0.02 }, card: { drop: T.drop, place: T.place, cta: T.cta, layout } });
 const { scene, camera, renderer, view, LIGHT } = kit;
@@ -47,10 +49,10 @@ const NOISE = /* glsl */`
   float fbm1(float x) { return n1(x) * .5 + n1(x * 2.03 + 7.) * .25 + n1(x * 4.1 + 13.) * .125 + n1(x * 8.3 + 29.) * .0625; }`;
 
 // ---------- sky: night gradient, stars, three aurora curtains (vertical sheets the view ray is cut against), a snow ridge ----------
-const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { uT: { value: 0 }, uAur: { value: 1 } },
+const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { uT: { value: 0 }, uAur: { value: 1 }, ...PL.uniforms, uSee: { value: 1 } },
   vertexShader: 'varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
   fragmentShader: NOISE + /* glsl */`
-    uniform float uT, uAur; varying vec3 vW;
+    uniform float uT, uAur, uSee; varying vec3 vW; ${PL.glsl}
     // one curtain: a vertical sheet standing on the ground line through b along u, bent by two slow waves. s runs along it.
     vec3 curtain(vec3 c, vec3 d, vec2 b, vec2 u, float amp, float kx, float ph, float h0, float hs, float seed) {
       vec2 n = vec2(-u.y, u.x); float nd = dot(n, d.xz); if (abs(nd) < .02) return vec3(0.);
@@ -87,10 +89,12 @@ const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: fals
       vec3 mc = mix(vec3(.009, .017, .04), vec3(.005, .009, .022), up) + vec3(.05, .075, .12) * snow * (.55 + .45 * uAur);
       col = mix(col, mc, 1. - smoothstep(mh - .004, mh + .002, e));
       col = mix(col, vec3(.003, .005, .01), smoothstep(0., -.02, e));
+      if (uPlOn * uSee > .5) col = placeAt(d, 0.) * (.75 + .25 * uAur) + au * uAur * .16 * smoothstep(.1, .3, e) + vec3(.75, .86, 1.) * st * smoothstep(.2, .4, e);
       gl_FragColor = vec4(col, 1.);
     }` });
 const sky = new THREE.Mesh(new THREE.SphereGeometry(5000, 48, 24), skyMat); sky.renderOrder = -10; sky.frustumCulled = false; scene.add(sky);
 
+const ENV = {};
 // what the chrome sees: a dark sky, an aurora band, one hard soft-box and the town's warm line on the horizon
 {
   const env = new THREE.Scene();
@@ -103,7 +107,9 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(5000, 48, 24), skyMat); sky.
       c += vec3(6.) * smoothstep(.93, .975, dot(d, normalize(vec3(-.55, .5, .67))));
       c += vec3(2.5, 3.2, 3.4) * smoothstep(.96, .99, dot(d, normalize(vec3(.7, .25, .65))));
       if (e < -.2) c *= .12; gl_FragColor = vec4(c, 1.); }` })));
-  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
+  const p0 = new THREE.PMREMGenerator(renderer); ENV.flat = p0.fromScene(env, 0.02).texture; p0.dispose();
+  if (PL.ok) { const d = PL.dome(1.6, 2); d.material.blending = THREE.AdditiveBlending; d.material.transparent = true; d.scale.setScalar(0.9); env.add(d); }
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = ENV.fin = pm.fromScene(env, 0.02).texture; pm.dispose();
 }
 scene.environmentIntensity = 0.55;
 scene.add(new THREE.HemisphereLight(0x3a5a8c, 0x1c140c, 0.45));
@@ -252,6 +258,12 @@ for (const z of [-ZR, ZR]) for (const [rr, tb] of [[RI, 0.05], [RO, 0.075]]) { c
 const NB = 96, bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.12, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), NB * 2);
 { const M = new THREE.Matrix4(); for (let i = 0; i < NB * 2; i++) { const a = ((i % NB) / NB) * 6.28318 + (i < NB ? 0 : 0.0327), z = i < NB ? ZR + 0.09 : -ZR - 0.09; M.makeTranslation(RO * Math.cos(a), RO * Math.sin(a), z); bulbs.setMatrixAt(i, M); bulbs.setColorAt(i, new THREE.Color(1, 1, 1)); } }
 bulbs.frustumCulled = false; ring.add(bulbs);
+// a glass tube of light on each face of the rim: white core, mint glass, and a brighter stretch that runs round with the bar
+const haloU = { uG: { value: 1 }, uC: { value: 0 } }, halo = new THREE.Group(); ring.add(halo);
+for (const z of [-ZR - 0.1, ZR + 0.1]) { const m = new THREE.Mesh(new THREE.TorusGeometry(R * 1.05, 0.085, 12, 220), new THREE.ShaderMaterial({ uniforms: haloU,
+  vertexShader: 'varying vec3 vN, vV; varying vec2 vUv; void main() { vUv = uv; vec4 p = modelViewMatrix * vec4(position, 1.); vN = normalMatrix * normal; vV = -p.xyz; gl_Position = projectionMatrix * p; }',
+  fragmentShader: `uniform float uG, uC; varying vec3 vN, vV; varying vec2 vUv; void main() { float c = clamp(dot(normalize(vN), normalize(vV)), 0., 1.), d = abs(fract(vUv.x - uC + .5) - .5);
+    gl_FragColor = vec4((vec3(.08, 1.5, 1.05) * 1.5 + vec3(.75, 1., .95) * pow(c, 4.) * 1.7) * (.7 + 1.1 * exp(-d * d * 90.)) * uG, 1.); }` })); m.position.z = z; halo.add(m); }
 const paint = worn(new THREE.MeshStandardMaterial({ color: 0x7f98a4, metalness: 0.6, roughness: 0.38, emissive: 0x0b1c20, normalMap: brN, roughnessMap: brR }));
 // finished cabins are glazed: two panes a side in a painted frame, a lamp in the ceiling, and the backs of the benches against the light
 const glass = worn(new THREE.MeshPhysicalMaterial({ color: 0x06302e, metalness: 0.5, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05, emissive: new THREE.Color(0.03, 0.55, 0.5) }), '1.', { key: 'cab', pars: 'varying vec3 vCab, vCn; uniform float uNormal;\n',
@@ -392,10 +404,11 @@ const haze = { uniforms: hazeU, glsl: NOISE + /* glsl */`
     vec3 air = mix(vec3(.012, .026, .04), vec3(.004, .034, .036), up) + vec3(.004, .05, .036) * uAur * (.4 + .6 * up) + vec3(.016, .04, .052) * exp(-abs(d.y + .01) * 14.);
     vec3 c = air * (1. - T);
     vec3 ring = vec3(0.); for (int i = 0; i < 10; i++) { float t = float(i) * .628318 + .3; ring += beam(o, d, s, vec3(cos(t), sin(t), 0.) * ${(R * 1.09).toFixed(2)}, 1.6); }
-    c += ring * uRim * .0011 * (.3 + 1.4 * nz) + vec3(1., .56, .22) * uBase * (.011 * beam(o, d, s, vec3(0., G + 1.6, 5.), .8) + .004 * beam(o, d, s, vec3(${(11.7).toFixed(1)}, G + 1.2, 3.5), .5)) * (.4 + 1.2 * nz) + vec3(1., .1, .35) * .0035 * beam(o, d, s, vec3(11.7, 9., 3.5), .3);
+    c += ring * (uRim + vec3(.02, .75, .55)) * .0011 * (.3 + 1.4 * nz) + vec3(1., .56, .22) * uBase * (.011 * beam(o, d, s, vec3(0., G + 1.6, 5.), .8) + .004 * beam(o, d, s, vec3(${(11.7).toFixed(1)}, G + 1.2, 3.5), .5)) * (.4 + 1.2 * nz) + vec3(1., .1, .35) * .0035 * beam(o, d, s, vec3(11.7, 9., 3.5), .3);
     return vec4(c, T); }` };
 const fx = { ao: { radius: 1.3, intensity: 1.1, tint: [0.02, 0.05, 0.06] }, haze, mirror: MIR };
 function look(l) {
+  skyMat.uniforms.uSee.value = l.place ? 1 : 0; halo.visible = !!l.place; scene.environment = l.place ? ENV.fin : ENV.flat;
   moon.shadow.intensity = l.shadow ? 1 : 0; wet.visible = wood.visible = l.reflect; ground.visible = flatWood.visible = !l.reflect;
   LK.uNormal.value = l.normal ? 1 : 0; LK.uSpill.value = l.spill ? 1 : 0; LK.uCaus.value = l.caustic ? 1 : 0;
   for (const m of [steel, dark, paint]) m.normalScale.setScalar(l.normal ? 0.26 : 0);
@@ -431,7 +444,7 @@ function update(t, v) {
     b *= 1 + 2.5 * Math.exp(-Math.max(0, t - T.drop) * 5) * after; b *= lerp(1, 0.75, after);
     bulbs.setColorAt(i, col.setRGB(b, b * 0.82, b * 0.55));
   }
-  bulbs.instanceColor.needsUpdate = true; LK.uT.value = t;
+  bulbs.instanceColor.needsUpdate = true; LK.uT.value = t; haloU.uG.value = (0.75 + 0.7 * k) * hush * (roll ? 0.6 + 0.8 * (sixteenth % 2) : 1) * (1 + 2 * Math.exp(-Math.max(0, t - T.drop) * 5) * after); haloU.uC.value = (t / beat(4)) % 1;
   { const b = (0.85 + 1.3 * k + 0.35) * hush * (roll ? 1.1 : 1) * (1 + 2.5 * Math.exp(-Math.max(0, t - T.drop) * 5) * after) * lerp(1, 0.75, after); LK.uRim.value.setRGB(b, b * 0.7, b * 0.36); hazeU.uBase.value = 1 + 0.3 * k; }
   glass.emissiveIntensity = 0.9 + 0.5 * k + (roll ? 0.35 : 0);
   vinyl.uniforms.uGain.value = labelMat.uniforms.uGain.value = (0.92 + 0.28 * k) * (roll ? 0.92 + 0.16 * (sixteenth % 2) : 1) * (1 + 1.2 * Math.exp(-Math.max(0, t - T.drop) * 6) * after);

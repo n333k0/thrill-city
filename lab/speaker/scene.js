@@ -12,6 +12,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { loadLogo, logoMesh, setLogo, rng, LOGO } from '../../motion/shared/logo.js';
 import { FX, G, isPhone, makeLook, softShadows, detailTexture, tileNoise, finish, wardrobe, makeDepth, makeAO, noise3D, makeFog, fogBackdrop, makeMirror, GradePass } from './finish.js';
 import { pace } from '../pace.js';
+import { place } from '../place.js';
 
 const q = new URLSearchParams(location.search);
 const FILM = q.get('film') === '1', SHOOT = q.has('shoot');
@@ -39,6 +40,7 @@ try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: fals
 catch (e) { root.classList.add('nogl', 'ready'); throw e; }
 renderer.toneMapping = THREE.NoToneMapping; renderer.setClearColor(0x020102, 1); softShadows(renderer, { open: 9 });
 const PHONE = !FILM && isPhone();
+const PL = await place('w-eclipse-red.jpg', { yaw: -0.1, horizon: 0.36, wide: 96, gain: 0.3, glow: 2.4 });
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020102); scene.fog = new THREE.FogExp2(0x050203, 0.011);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 400); camera.layers.enable(FX);
 const Rnd = rng(124);
@@ -108,8 +110,13 @@ const CONE_FRAG = /* glsl */`
     gl_FragColor = vec4(col, 1.);
     #include <fog_fragment>
   }`;
+// a glass tube of light round every cone, on the same clock as the kick
+const ringU = { uG: { value: 1 } }, rings = [], ringMat = new THREE.ShaderMaterial({ uniforms: ringU,
+  vertexShader: 'varying vec3 vN, vV; void main() { vec4 p = modelViewMatrix * vec4(position, 1.); vN = normalMatrix * normal; vV = -p.xyz; gl_Position = projectionMatrix * p; }',
+  fragmentShader: 'uniform float uG; varying vec3 vN, vV; void main() { float c = clamp(dot(normalize(vN), normalize(vV)), 0., 1.); gl_FragColor = vec4((vec3(2.6, .3, .1) + vec3(1.2, .9, .6) * pow(c, 3.) * 1.6) * uG, 1.); }' });
 function speaker(R, o = {}) {
   const g = new THREE.Group();
+  { const m = new THREE.Mesh(new THREE.TorusGeometry(R * 1.31, 0.028 * R + 0.012, 10, 96), ringMat); m.position.z = 0.05 * R; rings.push(m); g.add(m); }
   const bz = [[1.24, 0], [1.225, 0.05], [1.17, 0.085], [1.07, 0.085], [1.012, 0.05], [0.995, 0]].map(([r, y]) => new THREE.Vector2(r * R, y * R));
   const bezel = new THREE.Mesh(new THREE.LatheGeometry(bz, 72), brass); wear.add(bezel, M2.brass); bezel.rotation.x = Math.PI / 2; g.add(bezel);
   const n = o.rivets ?? 14, riv = new THREE.InstancedMesh(new THREE.SphereGeometry(0.036 * R + 0.02, 8, 6), brass, n), M = new THREE.Matrix4();
@@ -355,7 +362,7 @@ const fog = makeFog({ steps: PHONE ? 10 : 20, uniforms: fogU,
         s = max(dot(uBO[i] + uBD[i] * u - ro, rd), 0.); if (s > zEnd) continue; vec3 q = uBO[i] + uBD[i] * u; float D = length(ro + rd * s - q), n = smoke(q); L += vec3(1., .045, .025) * uBI[i] * uLas * (.02 + n) * (.05 / (D * D * 9. + .05) * .5 + .16 * exp(-D * 1.5)) * exp(-u * .02); }
       return vec4(L, T); }` });
 // flat keeps its smoke cards; the fog takes their place
-const backdrop = fogBackdrop(scene.background); scene.add(backdrop);
+const backdrop = fogBackdrop(scene.background, PL); scene.add(backdrop);
 const cards = scene.children.find((o) => o.isMesh && o.material.uniforms === smokeU);
 
 // ---------- post ----------
@@ -364,9 +371,9 @@ composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.45, 0.4, 0.92); composer.addPass(bloom);
 const flatOut = new OutputPass(), grade = new GradePass({ exposure: 0.92, hue: 0.4, sat: 1.06, contrast: 1.1, shadow: [0.004, 0.0015, 0.004], light: [1.02, 1, 0.98], vignette: 0.42, grain: 0.022 }); composer.addPass(flatOut); composer.addPass(grade);
 let lite = PHONE;      // the lighter tier: phones, and laptops that cannot keep up
-const look = makeLook([{ id: 'shadows', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'fog', name: 'Volumetric fog' }, { id: 'grade', name: 'ACES filmic tone mapping' }], () => { dress(); window.redraw?.(); });
+const look = makeLook([{ id: 'place', name: 'A place behind it' }, { id: 'shadows', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'fog', name: 'Volumetric fog' }, { id: 'grade', name: 'ACES filmic tone mapping' }], () => { dress(); window.redraw?.(); });
 function dress() { const on = look.on; wear.wear(look.any); hemi.intensity = 0.7; key.color.set(look.any ? 0xffbf94 : 0xff9c58); key.castShadow = on.shadows; G.uAOOn.value = on.ao && !lite ? 1 : 0; G.uNrmOn.value = on.normal ? 1 : 0; G.uRghOn.value = on.rough ? 1 : 0; wetU.uMirOn.value = on.reflect ? 1 : 0;
-  cards.visible = !on.fog; G.uFogOn.value = on.fog ? 1 : 0; backdrop.visible = on.fog; for (const b of beams) b.halo.visible = !on.fog; grade.enabled = on.grade; flatOut.enabled = !on.grade; fog.steps(lite ? 10 : 20); }
+  cards.visible = !on.fog; G.uFogOn.value = on.fog ? 1 : 0; backdrop.visible = on.fog || on.place; backdrop.userData.see.value = on.place ? 1 : 0; rings.forEach((r) => { r.visible = on.place; }); scene.fog.color.set(on.place && PL.ok ? 0x1c0402 : 0x050203); for (const b of beams) b.halo.visible = !on.fog; grade.enabled = on.grade; flatOut.enabled = !on.grade; fog.steps(lite ? 10 : 20); }
 
 // ---------- size ----------
 let LIVE = null;
@@ -420,6 +427,7 @@ function seek(t) {
   for (const c of cones) { c.move.position.z = c.R * c.throw * k * 1.6 - c.R * 0.02; c.mat.uniforms.uGlow.value = glow; c.mat.uniforms.uDim.value = dim; }
   throat.intensity = 26 * glow; sideL.intensity = (48 + 40 * k) * dim * (brk ? 0.5 + 0.5 * rise : 1); rimR.intensity = (16 + 18 * k) * dim * (brk ? 0.4 : 1); key.intensity = 260 * dim * (brk ? 0.55 : t >= T.cutB && t < T.cutC ? 0.6 : 1);
   scene.environmentIntensity = (0.85 + 0.25 * k + 0.3 * hit) * lerp(1, 0.5, 1 - dim) * (brk ? 0.7 : 1);
+  ringU.uG.value = (0.4 + 0.9 * k + (brk ? rise : 0) + hit) * dim; backdrop.userData.see.value = look.on.place ? (0.85 + 0.2 * k + 0.5 * hit) * lerp(0.35, 1, dim) : 0;
   poolU.uGlow.value = glow; poolU.uRing.value = dropped && td < 1.6 ? td : -1;
   stripMat.color.setRGB(2 * (0.45 + 0.55 * k + (brk ? rise : 0)) * dim, 0.09 * dim, 0.06 * dim); neonU.uTime.value = t; neonU.uGain.value = (0.7 + 0.5 * k + (brk ? rise : 0) + hit) * dim;
   smokeU.uTime.value = t; smokeU.uGlow.value = glow; smokeU.uDim.value = dim; smokeU.uAmt.value = 1 + 0.5 * rise + 0.5 * hit;

@@ -189,8 +189,9 @@ export function makeFog({ pars, body, uniforms, steps = 18 }) {
     render(r, camera) { mat.uniforms.uCam.value.copy(camera.matrixWorld); draw(r, mat, a); blur.uniforms.tMap.value = a.texture; blur.uniforms.uDir.value.set(1 / w, 0); draw(r, blur, b); blur.uniforms.tMap.value = b.texture; blur.uniforms.uDir.value.set(0, 1 / h); draw(r, blur, a); } };
 }
 /** What fills the picture where nothing solid is: the fog alone, over a flat colour. */
-export function fogBackdrop(color) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { uCol: { value: color }, uFogTex: G.uFogTex, uFogOn: G.uFogOn, uDepth: G.uDepth, uFull: G.uFull, uNF: G.uNF }, vertexShader: 'void main() { gl_Position = vec4(position.xy, 1., 1.); }',
-    fragmentShader: `uniform vec3 uCol; ${LIN}${FOG_AT} void main() { gl_FragColor = vec4(foggy(uCol, uNF.y), 1.); }` })); m.frustumCulled = false; m.renderOrder = -20; m.layers.set(FX); return m; }
+export function fogBackdrop(color, PL) { const uCam = { value: new THREE.Matrix4() }, uT2 = { value: new THREE.Vector2(1, 1) }, uSee = { value: PL ? 1 : 0 }, m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...(PL ? PL.uniforms : {}), uCam, uT2, uSee, uCol: { value: color }, uFogTex: G.uFogTex, uFogOn: G.uFogOn, uDepth: G.uDepth, uFull: G.uFull, uNF: G.uNF }, vertexShader: 'varying vec2 vP; void main() { vP = position.xy; gl_Position = vec4(position.xy, 1., 1.); }',
+    fragmentShader: `uniform vec3 uCol; uniform mat4 uCam; uniform vec2 uT2; uniform float uSee; varying vec2 vP; ${PL ? PL.glsl : ''} ${LIN}${FOG_AT} void main() { vec3 c = uCol; ${PL ? 'if (uPlOn * uSee > .001) c = placeAt(mat3(uCam) * vec3(vP * uT2, -1.), .6) * uSee;' : ''} gl_FragColor = vec4(foggy(c, uNF.y), 1.); }` }));
+  m.onBeforeRender = (r, s, c) => { uCam.value.copy(c.matrixWorld); const t = Math.tan(c.fov * Math.PI / 360); uT2.value.set(t * c.aspect, t); m.material.uniformsNeedUpdate = true; }; m.userData.see = uSee; m.frustumCulled = false; m.renderOrder = -20; m.layers.set(FX); return m; }
 
 /** The scene seen from under a flat plane at height y: what a wet floor or still water shows. Mip levels give the blur. */
 export function makeMirror() {

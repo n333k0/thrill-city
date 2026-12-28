@@ -12,6 +12,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { loadLogo, logoMesh, setLogo, rng, LOGO } from '../../motion/shared/logo.js';
 import { FX, G, FOG_AT, LIN, isPhone, makeLook, softShadows, detailTexture, tileNoise, finish, wardrobe, makeDepth, makeAO, noise3D, makeFog, makeMirror, GradePass } from '../speaker/finish.js';
 import { pace } from '../pace.js';
+import { place } from '../place.js';
 
 const q = new URLSearchParams(location.search);
 const FILM = q.get('film') === '1', SHOOT = q.has('shoot');
@@ -46,7 +47,8 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 4000); camera.layers.enable(FX);
 
 // ---------- shared shader pieces ----------
-const U = { uTime: { value: 0 }, uNight: { value: 0 } };
+const PL = await place('w-lilac-clouds.jpg', { yaw: 0.02, horizon: 0.47, wide: 92, gain: 1.15, glow: 1.6 });
+const U = { uTime: { value: 0 }, uNight: { value: 0 }, uSee: { value: 1 }, ...PL.uniforms };
 const NOISE = /* glsl */`
   float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
   float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
@@ -60,7 +62,7 @@ const NOISE = /* glsl */`
 `;
 // the dusk: indigo overhead, violet, then pink and rose at the horizon, lit cloud streaks, a far ridge in haze. The sun went down toward -z.
 const SKY = NOISE + /* glsl */`
-  uniform float uTime, uNight;
+  uniform float uTime, uNight, uSee; ${PL.glsl}
   vec3 sky(vec3 d) {
     float h = max(d.y, 0.);
     vec3 c = mix(vec3(.64, .24, .30), vec3(.45, .15, .33), smoothstep(0., .06, h));
@@ -77,13 +79,14 @@ const SKY = NOISE + /* glsl */`
     c += vec3(.9, .85, 1.) * step(.965, st) * smoothstep(.3, .0, length(sf)) * (.5 + .5 * sin(uTime * (2. + 6. * fract(st * 91.)) + st * 80.)) * smoothstep(.1, .3, h) * uNight * 3.;
     float ridge = .016 + .034 * fbm(normalize(d.xz + 1e-5) * 3.2 + 5.);
     c = mix(c, vec3(.13, .07, .20), smoothstep(ridge, ridge - .007, d.y) * .78);
-    return c * mix(vec3(1.), vec3(.2, .2, .3), uNight);
+    if (uPlOn * uSee > .5) c = placeAt(vec3(d.x, h, d.z), .4) * vec3(1.12, .92, 1.1) + vec3(.40, .12, .16) * pow(sun, 3.) * exp(-h * 14.) * .5;
+    return c * mix(vec3(1.), vec3(.3, .3, .42), uNight);
   }
 `;
 
 // ---------- sky ----------
 const sky = new THREE.Mesh(new THREE.SphereGeometry(1500, 48, 24), new THREE.ShaderMaterial({
-  side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: { uTime: U.uTime, uNight: U.uNight },
+  side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms: U,
   vertexShader: 'varying vec3 vD; void main() { vD = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
   fragmentShader: SKY + 'varying vec3 vD; void main() { gl_FragColor = vec4(sky(normalize(vD)), 1.); }',
 }));
@@ -133,7 +136,7 @@ const M2 = {
 const lit = (r, g, b, e) => std(new THREE.Color(r, g, b).multiplyScalar(0.55), { roughness: 0.3, metalness: 0.1, emissive: new THREE.Color(r, g, b), emissiveIntensity: e }, { tex: paint, scale: 9, nrm: 0.2, tone: 0.3 });
 
 // ---------- ocean ----------
-const oceanU = { uTime: U.uTime, uNight: U.uNight, uBC: { value: BC }, uBR: { value: R0 }, uBub: { value: 1 }, uPark: { value: 1 }, uLogo: { value: 0 } };
+const oceanU = { ...U, uBC: { value: BC }, uBR: { value: R0 }, uBub: { value: 1 }, uPark: { value: 1 }, uLogo: { value: 0 } };
 const ocean = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.ShaderMaterial({
   uniforms: oceanU,
   vertexShader: 'varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
@@ -355,7 +358,7 @@ const sparkSpin = new THREE.Group(); sparks.add(sparkSpin); sparkSpin.add(spinBu
 
 // ---------- the bubble ----------
 const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
-const bubU = { uTime: U.uTime, uNight: U.uNight, uScene: { value: rt.texture }, uRes: { value: new THREE.Vector2(4, 4) }, uWob: { value: 0.015 }, uHole: { value: HOLE }, uHoleA: { value: -1 } };
+const bubU = { ...U, uScene: { value: rt.texture }, uRes: { value: new THREE.Vector2(4, 4) }, uWob: { value: 0.015 }, uHole: { value: HOLE }, uHoleA: { value: -1 } };
 const bubble = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96), new THREE.ShaderMaterial({
   uniforms: bubU,
   vertexShader: /* glsl */`
@@ -466,9 +469,9 @@ const picture = new RenderPass(scene, camera); composer.addPass(picture);
 const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.46, 0.42, 0.9); composer.addPass(bloom);
 const flatOut = new OutputPass(), grade = new GradePass({ exposure: 0.9, hue: 0.12, sat: 1.2, contrast: 1.12, shadow: [0.004, 0.001, 0.014], light: [1.03, 1, 1], vignette: 0.34, grain: 0.02 }); composer.addPass(flatOut); composer.addPass(grade);
 let lite = PHONE;      // the lighter tier: phones, and laptops that cannot keep up
-const look = makeLook([{ id: 'shadows', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'sss', name: 'Subsurface scattering' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'caustics', name: 'Water caustics' }, { id: 'fog', name: 'Volumetric fog' }, { id: 'grade', name: 'ACES filmic tone mapping' }], () => { dress(); window.redraw?.(); });
+const look = makeLook([{ id: 'place', name: 'A place behind it' }, { id: 'shadows', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'sss', name: 'Subsurface scattering' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'caustics', name: 'Water caustics' }, { id: 'fog', name: 'Volumetric fog' }, { id: 'grade', name: 'ACES filmic tone mapping' }], () => { dress(); window.redraw?.(); });
 function dress() { const on = look.on, any = look.any; wear.wear(any); parkLight.visible = any; key.castShadow = on.shadows; G.uAOOn.value = on.ao && !lite ? 1 : 0; G.uNrmOn.value = on.normal ? 1 : 0; G.uRghOn.value = on.rough ? 1 : 0; G.uFogOn.value = on.fog ? 1 : 0;
-  FU.uSss.value = on.sss ? 1 : 0; FU.uCau.value = on.caustics ? 1 : 0; FU.uMirOn.value = on.reflect ? 1 : 0; ocean.material = on.reflect ? oceanFin : oceanFlat; inner.material = on.reflect || on.caustics ? innerFin : innerFlat;
+  U.uSee.value = on.place ? 1 : 0; FU.uSss.value = on.sss ? 1 : 0; FU.uCau.value = on.caustics ? 1 : 0; FU.uMirOn.value = on.reflect ? 1 : 0; ocean.material = on.reflect ? oceanFin : oceanFlat; inner.material = on.reflect || on.caustics ? innerFin : innerFlat;
   picture.scene = any ? front : scene; grade.enabled = on.grade; flatOut.enabled = !on.grade; fog.steps(lite ? 8 : 14); }
 
 // ---------- size ----------

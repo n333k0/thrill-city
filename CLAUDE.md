@@ -60,3 +60,8 @@ Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are t
 - Words over a photo are always white (the house cream). Colour words only on flat colour, patterns or cut-outs on colour. `posters/posters.js` (`white`) and the last lines of `campaign/looks/pieces.js` apply it, so a new flyer gets it too.
 - Films: the long ones first, then the music promos (Misbehave, What Is Luv...), then the 2025 night, then the promos with a story. Same order on the front page and in the run-through.
 - Pictures: the newest sets first; the geometric ones (monuments, toys, gates, in the park) and the installations last. The run-through opens on a new picture and keeps the giants for the end.
+
+## 3D (owner, 2026-12-28)
+
+- Weak 3D never ships. Every scene has a real place behind it (`lab/place.js` lays a wide campaign picture round the camera and into the reflections), tubes of light with a white core that colour what is near them, wet or mirrored ground, drifting fog, soft shadows, occlusion, relief and roughness maps, light through thin parts, rim light, caustics, bloom and filmic tone mapping.
+- After changing a scene: new `lab/<scene>/still.jpg` and `still-flat.jpg` (same second, `?look=flat`), `lab/img/<scene>.jpg`, thumbnails with `home/og.py`, and check it holds 60 frames a second.
