@@ -1,5 +1,611 @@
 [
  {
+  "id": "h-teal",
+  "name": "The Halo",
+  "kind": "One scene, night teal",
+  "line": "Closest to the reference. A huge dark plaza, one small figure, an arc of light over her, and the camera going to her.",
+  "sound": "Night air, and the party far behind the hills. The event track opens when the logo lights up. Low resolution test: the ones you approve go to HD and get a vertical take of their own.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/halo-teal-h.mp4",
+    "poster": "../../thrill-city-films/halo-teal-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 9.3,
+    "mb": 1.1,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/halo-teal-v.mp4",
+    "poster": "../../thrill-city-films/halo-teal-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 9.3,
+    "mb": 1.3,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "halo",
+  "idea": "Alone in front of the sleeping park"
+ },
+ {
+  "id": "h-wake",
+  "name": "The Park Wakes",
+  "kind": "One scene, the park wakes",
+  "line": "The same night. The camera goes to her, the bulbs come on one track at a time, and the halo gets brighter with them.",
+  "sound": "Night air, and the party far behind the hills. The event track opens on the frame where the park lights up. Low resolution test: the ones you approve go to HD and get a vertical take of their own.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/halo-wakes-h.mp4",
+    "poster": "../../thrill-city-films/halo-wakes-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 10.9,
+    "mb": 1.4,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/halo-wakes-v.mp4",
+    "poster": "../../thrill-city-films/halo-wakes-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 10.9,
+    "mb": 1.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "halo",
+  "idea": "When the world sleeps, the park awakens"
+ },
+ {
+  "id": "h-turn",
+  "name": "She Sees It First",
+  "kind": "One scene, from her face",
+  "line": "Close on her face. The camera goes around her, and by the time we are behind her the park is lit.",
+  "sound": "Night air, and the party far behind the hills. The event track opens as her eyes find the wheel. Low resolution test: the ones you approve go to HD and get a vertical take of their own.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/halo-sees-h.mp4",
+    "poster": "../../thrill-city-films/halo-sees-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 11.0,
+    "mb": 1.4,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/halo-sees-v.mp4",
+    "poster": "../../thrill-city-films/halo-sees-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 11.0,
+    "mb": 1.8,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "halo",
+  "idea": "The light reaches her before we see why"
+ },
+ {
+  "id": "h-wake-warm",
+  "name": "The Park Wakes, Warm",
+  "kind": "One scene, warm night",
+  "line": "One sodium lamp, then thousands of bulbs draw the coaster in the dark. The camera ends right behind her.",
+  "sound": "Night air, and the party far behind the hills. The event track opens on the frame where the park lights up. Low resolution test: the ones you approve go to HD and get a vertical take of their own.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/halo-wakes-warm-h.mp4",
+    "poster": "../../thrill-city-films/halo-wakes-warm-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 10.8,
+    "mb": 1.5,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/halo-wakes-warm-v.mp4",
+    "poster": "../../thrill-city-films/halo-wakes-warm-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 10.8,
+    "mb": 1.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "halo",
+  "idea": "One lamp, then all of them"
+ },
+ {
+  "id": "h-blue",
+  "name": "The Halo, Blue Hour",
+  "kind": "One scene, blue hour",
+  "line": "Just after sunset, everything one blue. The halo is a ring of mist around her.",
+  "sound": "Night air, and the party far behind the hills. The event track opens when the logo lights up. Low resolution test: the ones you approve go to HD and get a vertical take of their own.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/halo-blue-h.mp4",
+    "poster": "../../thrill-city-films/halo-blue-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 9.3,
+    "mb": 1.0,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/halo-blue-v.mp4",
+    "poster": "../../thrill-city-films/halo-blue-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 9.3,
+    "mb": 1.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "halo",
+  "idea": "The same scene in the blue hour look"
+ },
+ {
+  "id": "h-silver",
+  "name": "The Halo, Silver",
+  "kind": "One scene, black and white",
+  "line": "Black and white after rain. The halo is one floodlight behind her and its line on the wet ground.",
+  "sound": "Night air, and the party far behind the hills. The event track opens when the logo lights up. Low resolution test: the ones you approve go to HD and get a vertical take of their own.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/halo-silver-h.mp4",
+    "poster": "../../thrill-city-films/halo-silver-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 9.3,
+    "mb": 1.1,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/halo-silver-v.mp4",
+    "poster": "../../thrill-city-films/halo-silver-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 9.3,
+    "mb": 1.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "halo",
+  "idea": "The same scene in black and white"
+ },
+ {
+  "id": "h-warm",
+  "name": "The Halo, Warm",
+  "kind": "One scene, warm night",
+  "line": "Amber and deep red. She stands under the only lamp that is on.",
+  "sound": "Night air, and the party far behind the hills. The event track opens when the logo lights up. Low resolution test: the ones you approve go to HD and get a vertical take of their own.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/halo-warm-h.mp4",
+    "poster": "../../thrill-city-films/halo-warm-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 9.3,
+    "mb": 1.2,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/halo-warm-v.mp4",
+    "poster": "../../thrill-city-films/halo-warm-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 9.3,
+    "mb": 1.5,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "halo",
+  "idea": "The same scene in the warm look"
+ },
+ {
+  "id": "h-roll",
+  "name": "She Brought a Horse",
+  "kind": "One scene, old roll",
+  "line": "The look of the long films, and one impossible thing: a carousel horse standing next to her like a real animal.",
+  "sound": "Night air, and the party far behind the hills. The event track opens when the logo lights up. Low resolution test: the ones you approve go to HD and get a vertical take of their own.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/halo-horse-h.mp4",
+    "poster": "../../thrill-city-films/halo-horse-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 9.3,
+    "mb": 1.1,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/halo-horse-v.mp4",
+    "poster": "../../thrill-city-films/halo-horse-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 9.3,
+    "mb": 1.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "halo",
+  "idea": "She did not come alone"
+ },
+ {
+  "id": "h-phone",
+  "name": "The Halo, On a Phone",
+  "kind": "One scene, phone",
+  "line": "Filmed by a friend walking up to her. The halo is the flare of a floodlight in the lens.",
+  "sound": "Night air, and the party far behind the hills. The event track opens when the logo lights up. Low resolution test: the ones you approve go to HD and get a vertical take of their own.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/halo-phone-v.mp4",
+    "poster": "../../thrill-city-films/halo-phone-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 9.3,
+    "mb": 1.5,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/halo-phone-h.mp4",
+    "poster": "../../thrill-city-films/halo-phone-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 9.3,
+    "mb": 1.1,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "halo",
+  "idea": "The same scene as a phone video"
+ },
+ {
+  "id": "e-nobody",
+  "name": "Nobody Needs a Roller Coaster",
+  "kind": "Essay with a voice",
+  "line": "A man films the drive to the park and asks why we have built these for three hundred years. Old prints go by fast in the middle. The answer is the night.",
+  "sound": "A man’s voice, like a voice note, over the sound of each place: the car, the car park, the chain, the queue. The event track opens on “At night.” The old prints are in the public domain. Clear the rights to the track before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Long 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/nobody-needs-v.mp4",
+    "poster": "../../thrill-city-films/nobody-needs-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 47.8,
+    "mb": 8.3,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Long 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/nobody-needs-h.mp4",
+    "poster": "../../thrill-city-films/nobody-needs-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 47.8,
+    "mb": 8.9,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "With captions 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/nobody-needs-cap-v.mp4",
+    "poster": "../../thrill-city-films/nobody-needs-cap-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 47.8,
+    "mb": 8.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "essay",
+  "script": [
+   "Nobody needs a roller coaster.",
+   "It takes you nowhere.",
+   "It drops you exactly where you started.",
+   "And we’ve been building them for more than three hundred years.",
+   "Hills of ice in Russia.",
+   "Wheels in Paris.",
+   "A nickel a ride on Coney Island.",
+   "Every generation makes it taller.",
+   "Why?",
+   "Because for three seconds at the top, nothing else exists.",
+   "Some people hate that feeling.",
+   "The rest of us line up for it.",
+   "At night.",
+   "Thrill City.",
+   "When the world sleeps, the park awakens."
+  ],
+  "idea": "It drops you exactly where you started"
+ },
+ {
+  "id": "e-nobody-s",
+  "name": "Nobody Needs One",
+  "kind": "Essay with a voice",
+  "line": "The same essay in 32 seconds, the length of a reel.",
+  "sound": "A man’s voice, like a voice note, over the sound of each place: the car, the car park, the chain, the queue. The event track opens on “At night.” The old prints are in the public domain. Clear the rights to the track before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Short 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/nobody-needs-s-v.mp4",
+    "poster": "../../thrill-city-films/nobody-needs-s-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 31.9,
+    "mb": 5.5,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Short 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/nobody-needs-s-h.mp4",
+    "poster": "../../thrill-city-films/nobody-needs-s-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 31.9,
+    "mb": 6.0,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "essay",
+  "script": [
+   "Nobody needs a roller coaster.",
+   "It drops you exactly where you started.",
+   "And we’ve been building them for more than three hundred years.",
+   "Why?",
+   "Because for three seconds at the top, nothing else exists.",
+   "The rest of us line up for it.",
+   "At night.",
+   "Thrill City.",
+   "When the world sleeps, the park awakens."
+  ],
+  "idea": "Three seconds at the top"
+ },
+ {
+  "id": "v-gate",
+  "name": "Somebody Left the Gate Open",
+  "kind": "Short with a voice",
+  "line": "A carousel horse tells it: forty years in a circle, then one open gate. Black and white, with a fast run of pictures when the track opens.",
+  "sound": "A woman’s voice, close and quiet, over the sound of the place. The event track opens with the run of pictures and stays until the end. Clear the rights to the track before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/gate-open-v.mp4",
+    "poster": "../../thrill-city-films/gate-open-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 26.8,
+    "mb": 4.6,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/gate-open-h.mp4",
+    "poster": "../../thrill-city-films/gate-open-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 26.8,
+    "mb": 4.3,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "voice",
+  "script": [
+   "Forty years, I ran in a circle.",
+   "Same song. Same view.",
+   "Then one night, somebody left the gate open.",
+   "Turns out, I have legs.",
+   "Now I only run toward things."
+  ],
+  "idea": "Turns out, I have legs"
+ },
+ {
+  "id": "v-inside",
+  "name": "Inside That Second",
+  "kind": "Short with a voice",
+  "line": "The second before the drop, held. Then everything at once. One blue tone, and the sign is the logo.",
+  "sound": "A woman’s voice, close and quiet, over the sound of the place. The event track opens with the run of pictures and stays until the end. Clear the rights to the track before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/inside-that-second-v.mp4",
+    "poster": "../../thrill-city-films/inside-that-second-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 22.1,
+    "mb": 3.5,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/inside-that-second-h.mp4",
+    "poster": "../../thrill-city-films/inside-that-second-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 22.1,
+    "mb": 3.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "voice",
+  "script": [
+   "You know the second before the drop.",
+   "When the whole train forgets to breathe.",
+   "We built a city inside that second.",
+   "Come in, thrill seeker."
+  ],
+  "idea": "We built a city inside that second"
+ },
+ {
+  "id": "v-same",
+  "name": "Awake at the Same Time",
+  "kind": "Short with a voice",
+  "line": "From above, the park looks like a sun that forgot to set. It is only people. One warm tone, and the sign is the logo.",
+  "sound": "A woman’s voice, close and quiet, over the sound of the place. The event track opens with the run of pictures and stays until the end. Clear the rights to the track before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Vertical 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/awake-same-time-v.mp4",
+    "poster": "../../thrill-city-films/awake-same-time-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 19.5,
+    "mb": 3.2,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Wide 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/awake-same-time-h.mp4",
+    "poster": "../../thrill-city-films/awake-same-time-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 19.5,
+    "mb": 3.0,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "voice",
+  "script": [
+   "From up here, it looks like the sun forgot to set.",
+   "It’s only people. Awake at the same time.",
+   "Come down.",
+   "When the world sleeps, the park awakens."
+  ],
+  "idea": "It’s only people"
+ },
+ {
   "id": "v-still2",
   "name": "Still Awake",
   "kind": "Film with a voice",

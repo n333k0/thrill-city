@@ -39,3 +39,28 @@ q10 9a9b358d-deb0-408d-86d9-9d77455e7b33 (start Q10, end Q10b: the park lights c
 ## from the first round
 Mara reference and S02 79411530-f6ae-43d5-8313-7a3552245256  S15 the park lights that spell the name 28e456b6-890f-42f7-b73a-1622a786b69b
 H9 5f2faf18-fc3f-4314-b252-be4f6c08ffb1  H10 9c550e96-b7ef-4d46-bbbf-068ef5e8b9cc
+
+## round 4 (28 dec, night): the owner's ten pictures (thrill-city-films/src/kv/kv01..10.jpg), imported and animated
+media ids: kv01 81ad9449-bda4-4471-9e27-7451ade242d6  kv02 2c1fcea5-d062-42e9-9fdd-7a266ddd21d1  kv03 c03d0401-1648-46b6-861a-747e0921ed05  kv04 9ac624be-1197-429b-b789-752ddcbb0d7a  kv05 c95cc0d3-4acb-43c5-8986-1ac95f1693e9
+kv06 cb138168-9d63-4d2a-a897-7417e6528be7  kv07 905c43f8-c15e-40dd-849f-947324277cfc  kv08 b74db0a4-3411-48dd-93be-4de63a3cd55c  kv09 81c081db-1a11-4be0-bfe7-dd8e235641c0  kv10 717e2d16-26c3-4aa7-8456-89f42c214828
+clips (seedance_2_6_flash, start image, auto ratio, 720p): k04 cbf34476-d953-4fe0-be7f-13c35b943fd6  k05 107a4e52-1f02-4ed4-abc1-f19121232787  k06 ddc8aa51-1784-41aa-a985-e213a2c564ba  k07 c032b6ae-e27b-4a25-850f-9b564309d493
+k08 d120ed9e-bac3-44d5-b0e3-a96cfe086e96  k09 a9facd69-cea6-444f-987e-228b7f4f58ab  k10 c3504d27-337d-4193-bf25-c272457ebf14  k03 26fe241e-6769-45e2-aa34-6267f8e098c1  k01 09144a0b-2ea2-4c45-9af2-2344a1a27a12  k02 c5428d40-a4ef-4f35-86ac-cb45509d6586
+(the first ten with aspect "auto" failed: "read as a different kind of task". With a fixed ratio they run.)
+clips, second try: k05 8a2d6535-fc0b-449f-b08d-86de6e4c2a33 (9:16)  k06 7290741f-db60-49b5-a7e1-11c84b29364f (3:4)  k04 99916346-1fbf-4c9b-9ddd-c0a20cdd7130  k07 c4b14805-b122-4b72-8175-d99fa47db8ad  k08 a813abea-d6ce-4269-927d-f70843a37d42
+k09 46ae66b8-af9c-4fba-a269-9101b514fe17  k10 51f00036-053f-44bc-b65a-ebdb57ae20d7  k03 c5167976-d380-48c1-bfec-be9fec7d92f1  k01 a340ebea-324e-47ab-b2d7-ef9dff9093d7  k02 d4b18846-84f1-4b11-b4d9-4376c75518d3
+voice: the voices now come from the video tool (model elevenlabs_v4, preset voices, about 2 credits a take).
+voice auditions (elevenlabs_v4 through Higgsfield, preset voices): men Arthur, Desmond, Alistair, Sterling; women Vesper (repeats a line), Maeve, Isla, Willow, Imogen. Chosen: Willow (f878bf3f-115b-5842-8934-c789c7947733) for the shorts, Arthur (30fc8796-ceb6-4a66-b3a7-4a145ef7f346) for the essay, Desmond (563f728c-e249-5a85-97ab-8461e8c09da6) as the other voice.
+takes: gate 2b0b2d2c-2483-4831-98f9-860deb6c9d03  second db4cfa79-63f2-4bd2-bce4-d40c996f663b  awake 8753fba7-496f-4101-9e91-d5b9a87ab983  essay Arthur 91461b28-c729-4eb2-a19c-86fb7c3ae31b  essay Desmond a9804fb2-c585-4c84-a323-ac86f32a0acb
+essay stills (muse_image_2_0, 3:4, 1k): e01 7093a68d-f5e7-487d-91d3-53f1f374a3d2  e02 eb8a52b7-6894-4bf8-b109-a24484e4868d  e03 869f3d1d-05ac-4ea9-a47e-9745c2c119de  e04 e55c6eaa-8f09-4ab9-a388-a36c78431614  e05 ba4783c3-2c79-4510-8517-a3f8daf9d1c3
+e06 ace236af-f988-43cf-9634-f79bd5fd2a8e  e07 2bada8e8-a0f1-411f-a51f-9f7a28c3e3b2  e08 e92b774a-9c3d-4f9c-999b-c3b2df12d581  e09 72336c6f-9b44-4afa-9640-72b79b12c657  e10 e17978ba-375d-4c10-b6ef-fd2a02b7796f
+sounds of place (mirelo_text_to_sfx_2): rain d974e984-12a3-4e07-9607-31c3a090892f  chain 67ad8ea3-fcb3-46b5-94b9-37cf8ce9553a  air ccb9b8c1-7fb7-4d28-bc56-4fe6058ac94d  car 23f1c935-9579-4f72-9c40-830ba7c4dc50  queue 99c99384-b8d0-4dcc-9ae0-833e6ceac83a  pass f127b9b3-5b82-49b6-9807-25253961e2c6
+essay clips (seedance_2_6_flash, start image, 3:4, 720p, 4 s): e01 243753c4-aee3-4723-973d-06bf657f93af  e02 de501a59-23c5-4507-812a-721917eeed69  e03 1209cff9-5b21-4902-ae9b-664ec1ed99f2  e04 cff240c4-5a3b-478a-8a98-0e1b935106fc
+e05 17a9857b-6212-440a-a3a6-18e37260ba8b  e06 8e1f7320-555b-48a2-af74-6cf2d5d999ce  e07 75b816f2-7e31-4bc7-b4e7-e50bffcb2714  e08 6d4e03e4-34ea-40d9-8b2c-3c79b078bcb3
+essay clips 2: e09 6600e724-fcfb-4c91-babc-316cb66d3b56  e10 a45beca3-c2ce-4ac3-8d8b-cbd7c3b9cac5
+
+## Halo test (one scene in every look), reference reel DhbhhCFxi9G (only its cover frame could be seen)
+stills (muse_image_2_0, 1k): h1 solitude 156dbb59-0a63-47f3-bb56-42be1785d373  h2 blue hour 41c41e63-5bc4-4282-b262-7b97a587e5a6  h3 silver 628e44e9-24b8-46e5-9837-68381a514bfa
+h4 warm 8163723b-1cc8-4cfd-93f2-88f90e4a8e2b  h5 phone daf11428-c651-4cb8-8337-bfd495378c74  h6 old roll with the horse 23a433c1-836a-4121-be88-f569834205fb  h7 close-up 18d5b6a5-efdf-44cb-beb8-748db0d8413c
+clips (seedance_2_6_flash, start image, 720p): a1 solitude 5 s ed198ee8-62d0-4405-9571-9f8b196dcbc3  a2 blue 2091dc45-ff10-4ff9-abd4-914a04f6bc8f  a3 silver 3e445212-8db1-4e85-b555-83be89737b21  a4 warm 96c8f529-51ee-4ae8-a779-8fa3d6cebe9c
+a5 phone df26e940-2098-455c-bb50-bc884b97e5c9  a6 old roll 1c53af3b-24d9-43a1-bd20-34566a5386fa  b1 the park wakes (solitude, 8 s) 6cd4fcac-095b-4365-b7d8-9a901d0eb676  b4 the park wakes (warm, 8 s) 347fd6db-d42d-42ed-8e3a-0f7907e18278
+c close-up to behind (8 s) 2e56c565-44e9-4f23-99bf-5712b3662698

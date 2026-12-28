@@ -70,3 +70,34 @@ A separate path, as if another director had made it. It never mixes with the loo
 4. Listen from the first second to the last: one track, no gap, nothing on the cuts.
 5. The picture moves behind the logos.
 6. Look at it at the size people will see it, on a phone.
+
+## The looks, and the reference each one comes from (owner, 2026-12-28)
+Each film lives in one look from its first frame to its logo. Two looks never meet inside a film.
+- Old roll: the long films and the party promos. Night, soft, muted, one impossible thing filmed as if it were normal. References: the four Ibupirac films (DQAr0eeEWgt is the one to match).
+- Blue hour: one blue tone, 4:3, a tiny figure, a quiet voice. Reference: Der7UuZzG4q.
+- Silver: black and white, soft blacks, a glow around the lights. The logo is the only colour.
+- Warm night: amber lights, deep red shadows. Blue and purple are pulled into the same amber.
+- Portraits: the second look above (Thrill Seekers). References: DhbYY2_xdxe, Dg8o_uvxymL, DfQaTOPPoGt, Depgi1BPtkf.
+- Floating camera: 4:3, very wide, close to people. References: DeKRXRZI5gE and Dgxwk7PNOEq. Only their covers could be seen, so this look is on hold until the two videos are in hand.
+- Phone: handheld, real exposure, noise in the shadows, a person talking like a voice note. Reference: DhF8TJgBqcI.
+- Halo: one scene, a huge dark place, one small figure, an arc or ring of light, the camera going to them. Reference: DhbhhCFxi9G (cover only).
+
+## Shorts made from pictures (owner, 2026-12-28)
+- One palette per film: silver, blue or warm. A picture that does not sit in that palette is pulled into it or left out. Different pictures go into different films before they are mixed in one.
+- Quiet start with a voice over one or two held pictures. When the track opens, a fast run: one picture on every eighth note for two bars. Then the film lands on two or three held takes.
+- When the last picture is the neon sign, the sign is the logo. Only RASA and Six Flags come in below it, in white. In 4:3 the sign does not fit, so the logo comes over it.
+
+## The handheld essay (owner, 2026-12-28)
+- Phone footage, held by hand, of real places on the way to the park. A man talks like a voice note: short lines, plain words, one question.
+- In the middle a fast run of old prints while he lists places and years. Only public domain prints, with the source written in `motion/essay/SOURCES.md`. Every fact he says is checked first.
+- The track opens on the last line before the party. The logo comes over the party, with the tagline said once.
+- A version with small white captions is an extra. The clean one always exists.
+
+## The halo scene (owner, 2026-12-28)
+- One take. Somebody stands alone in front of the park while it is still asleep. A halo of light around or above them. The camera goes to them slowly, or starts on the face and ends behind them as the park lights up.
+- The same scene exists in every look, as a test of the look.
+- The place is heard first, the party far away. The track opens when the logo or the park lights up. No switch sound.
+
+## Voices
+- The woman's half whisper and the man's voice note are preset voices, recorded through the video tool. Check each take word by word against the script before it is cut in: a repeated or changed word means a new take or a cut.
+
