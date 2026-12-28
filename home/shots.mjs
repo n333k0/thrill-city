@@ -6,7 +6,9 @@ const only = process.argv.slice(2);
 // what to add to a page's address so the shot shows its best moment (the intro at its second phrase, a 3D scene at a fixed time)
 const N = 'intro=0&step=night&yes=coasters,techno,installations';
 const EXTRA = { enter: 'at=2.6', 'e-ticket': N, 'e-upgrade': N, 'e-drink': N, 'e-plusone': N, 'lab-bubble': 't=1.6', 'lab-speaker': 't=0.9', 'lab-wheel': 't=5.2', 'lab-snake': 't=4.9' };
+// pages that look best part of the way in
+const JS = { loop: "setTimeout(()=>{__loop.go(.56);document.body.classList.add('clean');document.getElementById('show').style.display='none'},400)", 'loop-steel': 'setTimeout(()=>__loop.go(.335),400)' };
 const jobs = GROUPS.flatMap((g) => g.items).filter((it) => !it.t && !/^https?:/.test(it.h) && (!only.length || only.includes(it.id)))
-  .map((it) => ({ url: 'http://localhost:8766/thrill-city/' + it.h + (it.h.includes('?') ? '&' : '?') + ('bare=1&' + (EXTRA[it.id] ?? 'intro=0')), w: 1440, h: 900, out: `home/shots/${it.id}.jpg`, q: 86,
+  .map((it) => ({ url: 'http://localhost:8766/thrill-city/' + it.h + (it.h.includes('?') ? '&' : '?') + ('bare=1&' + (EXTRA[it.id] ?? 'intro=0')), w: 1440, h: 900, ...(JS[it.id] ? { js: JS[it.id] } : {}), out: `home/shots/${it.id}.jpg`, q: 86,
     wait: it.id.startsWith('lab') || /^v[1-3]$/.test(it.id) ? 6000 : /^(l-|midway|front)/.test(it.id) ? 4500 : 3200 }));
 console.log(JSON.stringify(jobs));

@@ -7,7 +7,7 @@ import json, os, re, sys, urllib.parse
 LIVE = 'https://n333k0.github.io/thrill-city/'
 P = [
  ('index.html','The launch campaign','Everything RASA needs to launch Thrill City 2027 and sell it out, in eight sections.','gate-loop','The 2027|launch','home'),
- ('tour/index.html','The run-through','The campaign in seventeen screens, from the idea to the ticket.','mon-city','Pick your|thrill','tour'),
+ ('tour/index.html','The run-through','The campaign in seventeen screens, from the idea to the ticket.','cp-voltage','Pick your|thrill','tour'),
  ('websites/index.html','Websites','','loop-stage','Websites','websites'),
  ('tickets/index.html','Selling tickets','','half-ticket','Selling|tickets','tickets'),
  ('pictures/index.html','Pictures','','panther','Pictures','pictures'),
@@ -16,7 +16,8 @@ P = [
  ('posters/artists.html','Artist tiles','Seven ways to announce an artist, with every tile made so far.','dogs','Artist|tiles','artists'),
  ('posters/lineup.html','Lineup studio','Type the names once and see them in ten designs.','galaxy','Lineup|studio','lineup'),
  ('posters/studio.html','Flyer studio','Write a name, pick a layout and a picture, save the flyer.','ar-sola','Flyer|studio','flyer-studio'),
- ('in-the-loop/index.html','In the loop','Take the front seat. Los Angeles, 21 and over.','saturn','In the|loop','in-the-loop'),
+ ('in-the-loop/index.html','In the loop','Take the front seat. Los Angeles, 21 and over.','in-the-loop/media/ride.jpg','In the|loop','in-the-loop'),
+ ('loop-steel/index.html','The steel coaster','Take the front seat. Los Angeles, 21 and over.','red-valley','Steel|coaster','loop-steel'),
  ('signup/index.html','Sign up for presale','First word on tickets. Los Angeles, 21 and over.','scream','Sign up for|presale','signup'),
  ('signup/all.html','Sign-up pages','Fourteen ways to ask for the same email.','photobooth','Fourteen|sign-ups','signups'),
  ('art/index.html','Art program','Six artists to talk to and nine ideas for the park after dark.','am-arches','Who lit|the night','art'),

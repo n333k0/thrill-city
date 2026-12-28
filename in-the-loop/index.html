@@ -12,20 +12,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="../pictures/all/saturn.jpg"><link rel="preload" as="image" href="../brand/logo/thrill-city-900.png">
 <link rel="stylesheet" href="../brand/brand.css"><link rel="stylesheet" href="../brand/type2.css">
-<link rel="stylesheet" href="site.css?r=3">
+<link rel="stylesheet" href="site.css?r=4">
+<link rel="stylesheet" href="glow.css?r=1">
 </head>
-<body class="start">
+<body class="start" data-ride="glow">
 <a href="#film" class="skip">Skip the ride</a>
 <header id="bar">
-  <a class="lg" href="#top" aria-label="Thrill City, back to the start"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City"></a>
+  <a class="lg" href="#top" aria-label="Thrill City, back to the start"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City"><span class="p-rasa" aria-hidden="true"></span></a>
   <nav id="links" aria-label="Main menu"><a href="#film">Film</a><a href="#lineup">Lineup</a><a href="#park">The park</a><a href="#art">Art</a><a href="#flyers">Flyers</a><a href="#presale" class="only">Sign up</a></nav>
-  <button class="btn" id="play" type="button" aria-pressed="false">Play ride</button>
+  <button class="btn" id="play" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 19c5 0 5-12 11-12 5 0 6 5 9 5M7 19v-4M12 19V8M17 19V8.6"/></svg><span>Play ride</span></button>
   <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
 </header>
 <main>
 <section id="top" aria-label="The ride">
   <div class="win">
-    <div id="sky" aria-hidden="true"><img src="../pictures/all/saturn.jpg" alt=""><img src="../pictures/all/jungle.jpg" alt=""><img src="../pictures/all/ocean.jpg" alt=""><img src="../pictures/all/red-valley.jpg" alt=""><img src="../pictures/all/lilac.jpg" alt=""></div>
+    <div id="sky" aria-hidden="true"><img src="../pictures/all/saturn.jpg" alt=""><img src="../pictures/all/jungle.jpg" alt=""><img src="../pictures/all/ocean.jpg" alt=""><img src="../pictures/all/eye.jpg" alt=""></div>
     <div id="front" aria-hidden="true"></div>
     <div class="veil" aria-hidden="true"></div>
     <canvas id="spark" aria-hidden="true"></canvas>
@@ -43,11 +44,13 @@
       <div><h2>Last ride</h2><p>One more. Then one more.</p></div>
     </div>
     <div id="hud">
-      <div id="ticks" role="group" aria-label="Jump to a part of the ride"></div>
+      <div class="chap"><div id="ticks" role="group" aria-label="Jump to a part of the ride"></div><span id="scene">Start</span></div>
       <button id="snd" type="button" aria-pressed="false"><span>Sound off</span><i class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></button>
       <div class="foot"><p><b>Saturday, May 1, 2027</b><span>Date to be confirmed</span></p><button id="go" type="button"><i aria-hidden="true"></i>Scroll to ride</button><p><b>Los Angeles</b><span>21 and over</span></p></div>
       <button id="world" type="button" aria-label="Change the scenery"><span id="wn">Over the clouds</span> <em>Change scenery</em></button>
+      <div id="cock"><button class="pill" id="hide" type="button">Hide controls</button><button class="pill" id="next" type="button">Next scene</button><button class="pill" id="exit" type="button">Exit ride</button></div>
     </div>
+    <button class="pill" id="show" type="button">Show controls</button>
     <div class="prog" aria-hidden="true"><i></i></div>
   </div>
 </section>
@@ -89,6 +92,7 @@
     <figure><img loading="lazy" src="../pictures/all/in-words.jpg" width="1122" height="1402" alt="Tall columns of coloured light among the crowd"><figcaption><b>Get lost</b>A forest of light that changes colour with the music.</figcaption></figure>
   </div>
   <p class="cap">Ideas for the 2027 art program. Artists to be confirmed.</p>
+  <p class="cap"><a class="btn line" href="../art/">See the art program</a></p>
 </section>
 
 <section id="flyers" class="sec wide">
@@ -110,7 +114,7 @@
 </section>
 </main>
 <footer><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City"><p>Internal preview. Nothing here is announced. The date, venue, lineup and prices are to be confirmed.</p><span class="p-rasa" role="img" aria-label="RASA"></span></footer>
-<script type="module" src="site.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=12"></script>
+<script type="module" src="site.js?r=3"></script>
+<script type="module" src="../brand/nav.js?r=13"></script>
 </body>
 </html>

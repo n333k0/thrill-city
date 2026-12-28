@@ -1,0 +1,18 @@
+/* The neon ride: the floating bar, the scene label and the cockpit controls of the first version, over site.css. Nothing behind text has a shadow. */
+.pill, #world { min-height: 46px; padding: 0 22px; border-radius: 99px; border: 1px solid rgba(255, 244, 226, .38); background: rgba(9, 7, 14, .62); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); font-weight: 600; font-size: 15px; white-space: nowrap; transition: background .2s, color .2s, opacity .3s; } .pill:hover, #world:hover { background: var(--cream); color: #07060d; }
+#bar { top: clamp(14px, 2.4vh, 28px); left: 50%; right: auto; transform: translateX(-50%); width: min(820px, calc(100vw - 32px)); height: 62px; padding: 0 7px 0 22px; gap: 14px; border-radius: 99px; border: 1px solid rgba(255, 244, 226, .26); background: rgba(9, 7, 14, .72); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); pointer-events: auto; transition: opacity .3s; }
+#bar::before { display: none; } #bar .lg { position: relative; margin: 0; width: 58px; height: 48px; flex: none; } #bar .lg img { height: 48px; transition: opacity .25s .12s; } #bar .lg .p-rasa { position: absolute; left: 0; top: 50%; width: 54px; height: 24px; margin-top: -12px; opacity: 0; transition: opacity .1s; -webkit-mask-position: left; mask-position: left; }
+body.start #bar .lg { opacity: 1; transform: none; pointer-events: auto; } body.start #bar .lg img { opacity: 0; } body.start #bar .lg .p-rasa { opacity: 1; }   /* the big sign is on screen: RASA presents it, and the logo takes its place when the ride starts */
+#bar nav { flex: 1; justify-content: center; gap: clamp(18px, 2.4vw, 34px); font-size: 16px; } #play { gap: 10px; min-height: 48px; padding: 0 20px; font-size: 15px; } #play svg { width: 22px; height: 22px; }
+.chap { position: absolute; left: var(--edge); top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 15px; } .chap #ticks { position: static; transform: none; } #ticks button { height: 13px; } #ticks button::before { top: 6px; height: 1px; }
+#snd i { width: 48px; height: 48px; justify-content: center; border-radius: 50%; border: 1px solid rgba(255, 244, 226, .45); background: rgba(9, 7, 14, .4); transition: background .2s, color .2s; } #snd:hover i { background: var(--cream); color: #07060d; }
+#world { bottom: 158px; } #world:hover em { color: inherit; }
+#cock { position: absolute; left: var(--edge); right: var(--edge); bottom: 84px; display: grid; grid-template-columns: 1fr auto 1fr; } #cock > :first-child { justify-self: start; } #cock > :last-child { justify-self: end; } #show { position: absolute; right: var(--edge); bottom: 84px; z-index: 2; }
+#cock, #show { opacity: 0; visibility: hidden; transition: opacity .3s; } .riding #cock, .clean #show { opacity: 1; visibility: visible; }
+.clean #hud, .clean #stops, .clean #bar, .clean .prog, .clean #cock { opacity: 0 !important; visibility: hidden; } #hud { transition: opacity .3s; }
+#stops > div { top: calc(50% - 17vh); } #stops h2 { font-size: min(16vw, 33vh); }
+@media (max-width: 900px) {
+  #bar { padding: 0 6px 0 18px; height: 58px; } #bar .lg { margin-right: auto; } #bar nav { top: calc(100% + 8px); left: 0; right: 0; } #burger { margin-left: -6px; } #play { padding: 0 16px; }
+  .chap { display: none; } #snd { bottom: 22px; } #snd span { display: none; } #snd i { width: 46px; height: 46px; } #world { bottom: 262px; }
+  .riding #snd { bottom: 144px; } #cock { left: 14px; right: 14px; bottom: 84px; gap: 8px; } #show { right: 14px; bottom: 84px; } .pill { padding: 0 16px; font-size: 14px; } #stops > div { top: calc(22vh + 104px); } #stops h2 { font-size: min(35vw, 21vh); }
+}
