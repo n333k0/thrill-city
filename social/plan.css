@@ -11,6 +11,8 @@
 .post { background: var(--fill); border-radius: var(--rad); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
 .th { position: relative; display: block; aspect-ratio: 4 / 5; background: var(--deep); overflow: hidden; }
 .th img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+/* a Story fills the card: its words sit between the zones Instagram covers, so only empty picture is trimmed. The tap shows it whole */
+.th img[height="1920"] { object-fit: cover; object-position: 50% 35%; }
 .th:hover img, .th:focus-visible img { transform: scale(1.03); }
 .th:focus-visible { outline-offset: -4px !important; }
 .play { position: absolute; right: 14px; bottom: 14px; width: 60px; height: 60px; border-radius: 50%; background: var(--hot); }
