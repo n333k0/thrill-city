@@ -1,5 +1,319 @@
 [
  {
+  "id": "fl-balloon",
+  "name": "The Balloon",
+  "kind": "Floating camera film",
+  "line": "She ties a small camera to a balloon so her friends can find her. From the top of the lift hill, they do.",
+  "sound": "It opens on the sound of the place, with the track far away. The full track comes in at the turn of the story and stays to the end. The track is from a 2025 reel. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Long 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-balloon-v.mp4",
+    "poster": "../../thrill-city-films/float-balloon-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 36.0,
+    "mb": 6.6,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Short 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-balloon-s-v.mp4",
+    "poster": "../../thrill-city-films/float-balloon-s-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 20.4,
+    "mb": 3.8,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "float"
+ },
+ {
+  "id": "fl-hat",
+  "name": "The Hat",
+  "kind": "Floating camera film",
+  "line": "A drone hooks his hat and takes it across the whole park. He runs after it, and finds out who is flying.",
+  "sound": "It opens on the sound of the place, with the track far away. The full track comes in at the turn of the story and stays to the end. The track is from a 2025 reel. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Long 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-hat-v.mp4",
+    "poster": "../../thrill-city-films/float-hat-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 28.5,
+    "mb": 5.2,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Short 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-hat-s-v.mp4",
+    "poster": "../../thrill-city-films/float-hat-s-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 18.3,
+    "mb": 3.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "float"
+ },
+ {
+  "id": "fl-wait",
+  "name": "Wait For Me",
+  "kind": "Floating camera film",
+  "line": "He looks for his friends on every ride and every dance floor. They were in the quiet tent all along.",
+  "sound": "It opens on the sound of the place, with the track far away. The full track comes in at the turn of the story and stays to the end. The track is from a 2025 reel. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Long 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-wait-v.mp4",
+    "poster": "../../thrill-city-films/float-wait-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 28.8,
+    "mb": 5.3,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Short 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-wait-s-v.mp4",
+    "poster": "../../thrill-city-films/float-wait-s-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 21.4,
+    "mb": 4.0,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "float"
+ },
+ {
+  "id": "fl-front",
+  "name": "Front Row",
+  "kind": "Floating camera film",
+  "line": "She is the one who is afraid. One drop later, she is the one who wants to go again.",
+  "sound": "It opens on the sound of the place, with the track far away. The full track comes in at the turn of the story and stays to the end. The track is from a 2025 reel. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Long 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-front-v.mp4",
+    "poster": "../../thrill-city-films/float-front-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 26.2,
+    "mb": 4.8,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Short 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-front-s-v.mp4",
+    "poster": "../../thrill-city-films/float-front-s-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 20.9,
+    "mb": 3.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "float"
+ },
+ {
+  "id": "v-still",
+  "name": "Still Awake",
+  "kind": "Film with a voice",
+  "line": "The world is asleep and blue. One of us hears a chain pulling a train up a hill, and walks towards it.",
+  "sound": "A woman’s voice, close and quiet, over a bed made from the event track stretched nine times. The track itself comes in when the lights do. Clear the rights to both before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Long 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/still-awake-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 38.6,
+    "mb": 9.0,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Long 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/still-awake-v.mp4",
+    "poster": "../../thrill-city-films/still-awake-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 38.6,
+    "mb": 7.1,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "With captions 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/still-awake-cap-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-cap-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 38.6,
+    "mb": 9.1,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "hour",
+  "script": [
+   "Have you ever been awake when everyone else is asleep?",
+   "There’s an hour nobody talks about.",
+   "The roads go empty. Even the birds go quiet.",
+   "Most people sleep through it.",
+   "Some of us hear something.",
+   "A chain, pulling a train up a hill.",
+   "In a park that should be closed.",
+   "It only wakes up for the ones who come looking.",
+   "Thrill seekers.",
+   "When the world sleeps, the park awakens."
+  ],
+  "idea": "Some of us hear something"
+ },
+ {
+  "id": "v-still-s",
+  "name": "Still Awake, the short",
+  "kind": "Film with a voice",
+  "line": "The same night in 28 seconds, the length of a reel. Seven lines, and the park lights up on the last one.",
+  "sound": "A woman’s voice, close and quiet, over a bed made from the event track stretched nine times. The track itself comes in when the lights do. Clear the rights to both before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Short 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/still-awake-s-h.mp4",
+    "poster": "../../thrill-city-films/still-awake-s-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 28.2,
+    "mb": 6.6,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Short 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/still-awake-s-v.mp4",
+    "poster": "../../thrill-city-films/still-awake-s-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 28.2,
+    "mb": 5.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "hour",
+  "script": [
+   "Have you ever been awake when everyone else is asleep?",
+   "There’s an hour nobody talks about.",
+   "Some of us hear something.",
+   "A chain, pulling a train up a hill.",
+   "It only wakes up for the ones who come looking.",
+   "Thrill seekers.",
+   "When the world sleeps, the park awakens."
+  ],
+  "idea": "The ones who come looking"
+ },
+ {
+  "id": "fl-allnight",
+  "name": "The Whole Night",
+  "kind": "Party promo",
+  "line": "Four small stories in one cut. Then the camera goes up, and the park writes the name.",
+  "sound": "One track from the 2025 reels, from the first frame to the last. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-allnight-v.mp4",
+    "poster": "../../thrill-city-films/float-allnight-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 26.1,
+    "mb": 4.8,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "story"
+ },
+ {
+  "id": "fl-pass",
+  "name": "Pass It On",
+  "kind": "Party promo",
+  "line": "One small camera goes from hand to hand all night, from the gate to the last loop.",
+  "sound": "One track from the 2025 reels, from the first frame to the last. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/float-pass-v.mp4",
+    "poster": "../../thrill-city-films/float-pass-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 20.4,
+    "mb": 3.7,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "story"
+ },
+ {
   "id": "s-awake",
   "name": "Wide Awake",
   "kind": "Long film",

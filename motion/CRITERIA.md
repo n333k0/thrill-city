@@ -40,6 +40,21 @@ A separate path, as if another director had made it. It never mixes with the loo
 - One real track from the first portrait to the last. If somebody talks, the voice comes first and the track lands when the voice is done.
 - The drawn films use the same stories in a few night inks, twelve drawings a second, with grain in the shadows and a pencil line.
 
+## The floating camera line (owner, 2026-12-28)
+- One small camera, very wide, on a balloon, a drone hook or the front seat. It follows one person through the whole park in one go: gate, midway, coaster, dance floor, garden, quiet tent.
+- A small real worry (lost friends, a lost hat, fear of the drop) and a small real ending. People are thrilled, searching or relieved. No exaggerated faces, no stock smiles, nothing dark, no drugs, no brands.
+- Indie film, found on an old roll: neon pink and cyan are pulled back to dusty rose and dull teal.
+- Long cut: the place first, the track far away, the full track at the turn of the story. Short and promo cuts: the full track from the first frame.
+- Ending: the logo lit like a neon sign over the same take, or the park lights spelling the name from above and the real logo landing on them.
+
+## The blue hour film (owner, 2026-12-28)
+- 4:3, one blue tone, soft and grainy. Very wide and still, a tiny figure in the frame, slow moves, cutaways to birds and sky. The park lights are the only warm colour and they come last.
+- A quiet voice in short lines with air between them. Each line leaves a question the next one answers. It ends on "When the world sleeps, the park awakens."
+- The bed under the voice is the event track stretched many times, never generated music. The track itself comes in when the lights do.
+
+## Where films go
+- Every new film, test or cut goes on the Films page (`motion/`) in the same round it is made. That page is the one place where everything is shown.
+
 ## Before showing a film
 1. No take from `REJECTED.md`.
 2. Look at one frame per shot, side by side: same black, same tint, nothing jumps out.
