@@ -59,6 +59,6 @@ const TOOL = (id, days, story) => { const b = design(id, days, story, data), c =
 await Promise.all([...Object.entries(SRC).map(([k, u]) => { const i = new Image(); imgs[k] = i; i.src = u; return i.decode(); }), ...[...'ABMCUH'].map((k) => document.fonts.load(`${k === 'U' ? 800 : k === 'B' || k === 'C' ? 700 : 400} 100px TC${k}`))]); show(); document.documentElement.classList.add('ready');
 </script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=14"></script>
+<script type="module" src="../brand/nav.js?r=16"></script>
 </body>
 </html>

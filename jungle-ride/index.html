@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thrill City 2027 · The jungle ride (internal preview)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · The jungle ride"><meta property="og:description" content="Scroll the ride. Your tickets come with you."><meta property="og:url" content="https://n333k0.github.io/thrill-city/jungle-ride/"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/jungle-ride.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Scroll the ride. Your tickets come with you. Internal preview.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#06120f">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="../pictures/all/jungle.jpg">
+<link rel="stylesheet" href="../brand/brand.css"><link rel="stylesheet" href="../brand/type2.css">
+<link rel="stylesheet" href="../thrill-seekers/seek.css?r=5">
+</head>
+<body data-mode="scroll">
+<header id="bar"><p class="by"><span>by</span><i class="r" role="img" aria-label="RASA"></i><i class="s" role="img" aria-label="Six Flags Magic Mountain"></i></p><a class="lg" href="./" aria-label="Thrill City, start again"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City"></a><span class="bag">May 1, 2027<br>Los Angeles</span></header>
+<main>
+<section id="top" aria-label="The ride"><div class="win">
+  <div id="sky" aria-hidden="true"><img src="../pictures/all/jungle.jpg" alt=""></div>
+  <canvas id="track" aria-hidden="true"></canvas>
+  <div class="dim" aria-hidden="true"></div>
+  <div id="stops">
+    <div><h1 class="fit two" data-w="86,88" data-h="46,40"><span>Thrill</span> <span>seekers</span></h1><p class="lead">The gates close to everyone else. Hold on and scroll.</p></div>
+    <div><h2 class="fit two" data-w="84,88" data-h="44,30"><span>Ride in</span> <span>the dark</span></h2><p class="lead">The coasters run all night, lit up and loud.</p></div>
+    <div><h2 class="fit two" data-w="84,88" data-h="44,30"><span>Dance at</span> <span>the drop</span></h2><p class="lead">House and techno, right under the tracks.</p></div>
+    <div><h2 class="fit two" data-w="84,88" data-h="44,30"><span>Get lost</span> <span>on purpose</span></h2><p class="lead">Art made of light, hidden where the path ends.</p></div>
+    <div><h2 class="fit two" data-w="84,88" data-h="44,30"><span>Your seat</span> <span>is next</span></h2><p class="lead">Pick your ticket and hold on.</p></div>
+  </div>
+  <div id="foot"><button id="snd" type="button" aria-pressed="false"><span>Sound off</span><i class="wave" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></button></div>
+  <div class="prog" aria-hidden="true"><i></i></div>
+</div></section>
+<section id="tickets" aria-label="Tickets">
+  <div id="order">
+    <h2 class="fit" data-w="70,88" data-h="22,15">Pick your night</h2>
+    <div class="rows">
+      <button type="button" data-type="General"><b>General</b><span>The coasters, the dance floors and the art, all night.</span><em>Price to come</em></button>
+      <button type="button" data-type="VIP"><b>VIP</b><span>The same night with your own way in and your own bar.</span><em>Price to come</em></button>
+      <button type="button" data-type="Table"><b>Table</b><span>Your crew, a table by the dance floor and someone to look after it.</span><em>Price to come</em></button>
+    </div>
+    <div class="mini"><button class="rnd" type="button" data-add="-1" aria-label="One less"></button><p class="big num" aria-live="polite">2</p><button class="rnd plus" type="button" data-add="1" aria-label="One more"></button></div>
+    <p class="lead say"></p>
+    <form class="order" id="form" novalidate>
+      <label><span>First name</span><input name="who" autocomplete="off" required></label>
+      <label><span>Email</span><input name="mail" type="email" autocomplete="off" required></label>
+      <label class="age"><input name="age" type="checkbox"><span>I am 21 or over</span></label>
+      <button class="btn" type="submit">Hold my tickets</button>
+      <p id="msg" role="status">This is a preview: nothing is sent and nothing is charged.</p>
+    </form>
+  </div>
+  <div id="done" hidden>
+    <h2 tabindex="-1"><span class="fit" data-w="60,88" data-h="17,14">Hands up,</span><span class="fit" id="who" data-w="86,88" data-h="31,24">you</span></h2>
+    <p class="lead"><span class="sum"></span> on hold for Saturday, May 1, 2027.</p>
+    <div class="acts"><button class="btn" type="button" id="share">Invite your crew</button><button class="btn line" type="button" id="again">Ride again</button></div>
+    <p class="fine">Internal preview. No ticket was sold and the date is to be confirmed.</p>
+  </div>
+</section>
+<section id="ask" aria-label="Before you ride">
+  <h2 class="fit" data-w="70,88" data-h="22,15">Before you ride</h2>
+  <details open><summary>When and where</summary><p>Saturday, May 1, 2027, in Los Angeles. The date and the venue are still to be confirmed.</p></details>
+  <details><summary>What does a ticket get me?</summary><p>The rides, every dance floor and the art, for the whole night. The final list comes with the venue.</p></details>
+  <details><summary>How old do I have to be?</summary><p>21 or over, with a valid ID at the gate.</p></details>
+  <details><summary>Can I buy for my friends?</summary><p>Up to eight in one order, a full train.</p></details>
+</section>
+</main>
+<div id="buy" role="group" aria-label="Your tickets"><button id="swap" type="button" aria-label="Change the ticket"><span class="sum"></span></button><button class="rnd" type="button" data-add="-1" aria-label="One less"></button><button class="rnd plus" type="button" data-add="1" aria-label="One more"></button><button class="btn" type="button" data-buy>Get tickets</button></div>
+<footer><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City"><p class="by"><span>by</span><i class="r" role="img" aria-label="RASA"></i><i class="s" role="img" aria-label="Six Flags Magic Mountain"></i></p><p class="fine">Internal preview. Nothing here is announced. The date, venue, tickets and prices are to be confirmed.</p></footer>
+<script type="module" src="../thrill-seekers/site.js?r=4"></script>
+<script type="module" src="../brand/nav.js?r=16"></script>
+</body>
+</html>

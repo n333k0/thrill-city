@@ -38,9 +38,10 @@ function paint(p, v) {
   sky.style.opacity = into; night.style.opacity = into; track.style.opacity = smooth(.03, .1, p); spark.style.opacity = 1 - out * .6;
   if (p > .018) { ride ||= course(track, { reduce, worlds: skies, phone }); const [roll, x, y] = ride(s, ptr, v); sky.style.transform = reduce ? 'none' : `translate(${-x * 5 - ptr.x * .9}%, ${y * 7 - ptr.y * .7}%) rotate(${-roll * 10}deg) scale(${1 + s * .06})`; const g = stageOf(s); for (let i = 1; i < skies.length; i++) skies[i].style.opacity = clamp(g - i + 1); }
   let now = 0; for (let i = 1; i < MARKS.length; i++) { if (p > (MARKS[i] + MARKS[i - 1]) / 2) now = i; const d = (p - MARKS[i]) / (GLOW && i > 1 ? .099 : .078), n = stops[i - 1], o = smooth(-1, -.62, d) * (i === 5 ? 1 : 1 - smooth(.55, 1, d)); n.style.opacity = o; n.style.visibility = o < .01 ? 'hidden' : 'visible'; n.style.transform = `translateY(-50%) scale(${reduce ? 1 : 1 + clamp(d, -1, i === 5 ? .2 : 1) * .12})`; }
-  if (now !== at) { at = now; if (next) { $('#scene').textContent = NAMES[now]; next.textContent = now === 5 ? 'See the film' : 'Next scene'; } ticks.forEach((b, i) => { b.classList.toggle('on', i === now); b.setAttribute('aria-pressed', i === now); }); }
+  if (now !== at) { at = now; body.dataset.at = now; if (next) { $('#scene').textContent = NAMES[now]; next.textContent = now === 5 ? 'See the film' : 'Next scene'; } ticks.forEach((b, i) => { b.classList.toggle('on', i === now); b.setAttribute('aria-pressed', i === now); }); }
   prog.style.transform = `scaleX(${p})`;
 }
+body.dataset.at = 0;
 let last = performance.now(), lastStar = 0, lastY = -1;
 function tick(t) {
   requestAnimationFrame(tick); const dt = Math.min(.08, (t - last) / 1000); last = t; if (document.hidden) return;

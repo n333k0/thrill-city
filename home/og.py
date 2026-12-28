@@ -17,6 +17,8 @@ P = [
  ('posters/lineup.html','Lineup studio','Type the names once and see them in ten designs.','galaxy','Lineup|studio','lineup'),
  ('posters/studio.html','Flyer studio','Write a name, pick a layout and a picture, save the flyer.','ar-sola','Flyer|studio','flyer-studio'),
  ('in-the-loop/index.html','In the loop','Take the front seat. Los Angeles, 21 and over.','in-the-loop/media/ride.jpg','In the|loop','in-the-loop'),
+ ('thrill-seekers/index.html','Thrill seekers','Get your ticket on the ride. Every answer is a drop.','jungle','Thrill|seekers','thrill-seekers'),
+ ('jungle-ride/index.html','The jungle ride','Scroll the ride. Your tickets come with you.','jungle','Ride in|the dark','jungle-ride'),
  ('loop-steel/index.html','The steel coaster','Take the front seat. Los Angeles, 21 and over.','red-valley','Steel|coaster','loop-steel'),
  ('signup/index.html','Sign up for presale','First word on tickets. Los Angeles, 21 and over.','scream','Sign up for|presale','signup'),
  ('signup/all.html','Sign-up pages','Fourteen ways to ask for the same email.','photobooth','Fourteen|sign-ups','signups'),

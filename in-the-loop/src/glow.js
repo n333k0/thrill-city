@@ -33,7 +33,8 @@ float fbm(vec3 p){return vn(p)*.5+vn(p*2.03+7.)*.27+vn(p*4.1+3.)*.15+vn(p*8.3)*.
 float caus(vec2 uv,float t){vec2 p=mod(uv*6.2832,6.2832)-250.,i=p;float c=1.;for(int n=0;n<4;n++){float q=t*(1.-3.5/float(n+1));i=p+vec2(cos(q-i.x)+sin(q+i.y),sin(q-i.y)+cos(q+i.x));c+=1./length(vec2(p.x/(sin(i.x+q)/.005),p.y/(cos(i.y+q)/.005)));}c=1.17-pow(c/4.,1.4);return pow(abs(c),8.);}
 `;
 
-export function course(canvas, { reduce, worlds, phone }) {
+// only: stay in one of the worlds of LOOK for the whole ride (worlds then holds just its picture)
+export function course(canvas, { reduce, worlds, phone, only = null }) {
   const curve = new THREE.CatmullRomCurve3([[0, 28, 6], [0, 28, -24], [2, 37, -52], [14, 48, -74], [37, 45, -85], [57, 17, -117], [54, 8, -148], [26, 16, -177], [-5, 32, -193], [-22, 31, -218], [-33, 9, -238], [-64, 4, -271], [-74, 23, -295], [-67, 44, -316], [-42, 46, -331], [-26, 21, -361], [-39, 14, -387], [-49, 25, -412], [-31, 34, -438], [11, 23, -456], [44, 9, -480], [53, 18, -506], [40, 39, -524], [11, 41, -554], [-4, 18, -580], [-5, 10, -623], [-5, 8, -678]].map((a) => new V(...a)));
   curve.arcLengthDivisions = 2600; curve.updateArcLengths();
   const n = Math.floor(curve.getLength() / .77), total = n - 84, frames = [];
@@ -166,7 +167,7 @@ export function course(canvas, { reduce, worlds, phone }) {
     const eye = base.clone().addScaledVector(top, 1.46), look = curve.getPointAt((k + 7) / n).addScaledVector(top, 1.23);
     cam.up.copy(up).lerp(top, reduce ? .05 : .88).normalize(); if (!reduce) look.addScaledVector(side, pointer.x * .47).addScaledVector(top, -pointer.y * .27);
     cam.position.copy(eye); cam.lookAt(look); cam.fov = (w < h ? 78 : 67) + clamp(speed * 32) * 5; cam.updateProjectionMatrix();
-    const v = stageOf(t), near = Math.round(v); if (near !== shown && env[near]) { scene.environment = env[near]; shown = near; } scene.environmentIntensity = 1 - .5 * Math.sin(PI * (v % 1));
+    const v = only ?? stageOf(t), near = only == null ? Math.round(v) : 0; if (near !== shown && env[near]) { scene.environment = env[near]; shown = near; } scene.environmentIntensity = 1 - .5 * Math.sin(PI * (v % 1));
     U.uFx.value.copy(tone('fx', v)); U.uRim.value.copy(tone('rim', v)); U.uHaze.value.copy(tone('haze', v)); sun.color.copy(tone('sun', v)); U.uSea.value = clamp(1 - Math.abs(v - 2) * 1.6);
     sun.target.position.copy(base).addScaledVector(fwd, 9); sun.position.copy(sun.target.position).add(X.set(-13, 26, 9));
     for (const [g, d] of tubes) g.setDrawRange(Math.max(0, b - 10) * d, Math.min(n - Math.max(0, b - 10), 212) * d);
