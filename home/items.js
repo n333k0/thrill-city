@@ -5,6 +5,9 @@
 // t picture (left out: home/shots/<id>.jpg, a screenshot of the page), sec the section it sits in, sub the doors inside it.
 export const LIVE = 'https://n333k0.github.io/thrill-city/';
 export const GROUPS = [
+  { id: 'films', name: 'Films', h: 'motion/', line: 'Eight long films, then the party promos, in every size they are posted in.', job: 'Stops the scroll and makes people want to be there.', pics: ['motion/cover/nightshift.jpg', 'motion/cover/busstop.jpg'], items: [
+    { id: 'loops', name: 'Logo loops', line: 'The sign lighting up and the logo turning, for screens and profiles.', h: 'loops/' },
+  ] },
   { id: 'sites', name: 'Websites', h: 'websites/', line: 'The event site, in ten versions. In the loop is the one we would build.', job: 'Tells people what the night is and takes the sign-up.', pics: ['home/shots/loop.jpg'],
     secs: [['pick', 'The one we would build', 'You arrive on the front seat and ride through five places. The 2025 film, the lineup, the flyers and the sign-up follow.'], ['other', 'Other directions', 'Each one solves the same job another way. Parts of them can move into the pick.'], ['first', 'Where it started', 'The first studies of the park in 3D. Kept for the record.']], items: [
     { id: 'loop', sec: 'pick', tag: 'Our pick', name: 'In the loop', line: 'Scroll and the coaster carries you through five worlds, with real pictures behind the track. Then the 2025 film, full width.', job: 'The home of the event, from the first tease to the last ticket.', h: 'in-the-loop/' },
@@ -47,10 +50,7 @@ export const GROUPS = [
     { id: 'feeds', name: 'The feeds', line: 'Dates, early bird, tickets, artists, films and questions, in posting order. Then seven looks.', h: 'social/feeds.html' },
     { id: 'feed', name: 'Take my hand posts', line: 'Twelve posts with captions.', h: 'hand/feed.html' },
   ] },
-  { id: 'films', name: 'Films', h: 'motion/', line: 'Party promos and short films for Reels, Stories and the front page.', job: 'Stops the scroll and makes people want to be there.', pics: ['motion/film/pickup.jpg', 'motion/film/comehere.jpg'], items: [
-    { id: 'loops', name: 'Logo loops', line: 'The sign lighting up and the logo turning, for screens and profiles.', h: 'loops/' },
-  ] },
-  { id: 'pictures', name: 'Pictures', h: 'pictures/', line: 'Every picture in one place, clean, without words or logo.', job: 'The material for any new flyer, page, screen or print.', pics: ['pictures/all/t/panther.webp', 'pictures/all/t/run.webp', 'pictures/all/t/big-loop.webp', 'pictures/all/t/am-arches.webp'], items: [
+  { id: 'pictures', name: 'Pictures', h: 'pictures/', line: 'Every picture in one place, clean, without words or logo.', job: 'The material for any new flyer, page, screen or print.', pics: ['pictures/all/t/dk-scream.webp', 'pictures/all/t/dk-white.webp', 'pictures/all/t/om-vinyl.webp', 'pictures/all/t/big-loop.webp'], items: [
     { id: 'art', name: 'Art program', line: 'Six artists to talk to and nine ideas for the park after dark.', h: 'art/' },
   ] },
   { id: 'lab', name: '3D scenes', h: 'lab/', line: 'Four campaign pictures you can turn with your finger.', job: 'For the site, stage screens and new films from any angle.', pics: ['lab/bubble/still.jpg'], items: [

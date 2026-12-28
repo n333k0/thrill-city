@@ -1,5 +1,5 @@
 // Every clean picture made for Thrill City, in one list, without words or logo. Add a file to pictures/all (and a 640 px copy in all/t) and a line here.
-// [id, name, width, height, extension, 1 if there is a cut-out <id>-cut.webp]
+// [id, name, width, height, extension, 1 if there is a cut-out <id>-cut.webp, 1 if it also comes ready to post: feed/<id>.jpg (4:5) and story/<id>.jpg (9:16)]
 export const GROUPS = [
   { id: 'giants', name: 'Monuments', line: 'Painted giants, one for each thrill, and what it feels like to stand under them.', use: 'For: the lead look, stages and photo spots.', items: [
     ["mon-drop", "The drop tower", 1122, 1402, "jpg", 1],
@@ -103,6 +103,14 @@ export const GROUPS = [
     ["am-neon", "Two hands in neon", 1122, 1402, "jpg"],
   ] },
   { id: 'people', name: 'People', line: 'Faces, hands and friends. Generated, nobody real.', use: 'For: posts that ask someone to come.', items: [
+    ["dk-scream", "The scream", 1024, 1536, "jpg", 0, 1],
+    ["dk-come", "Come with me", 1024, 1536, "jpg", 0, 1],
+    ["dk-booth", "In the booth", 1024, 1536, "jpg", 0, 1],
+    ["dk-after", "Afterimage", 1024, 1536, "jpg", 0, 1],
+    ["dk-last", "Last ride", 1024, 1536, "jpg", 0, 1],
+    ["dk-surf", "Crowdsurf", 1024, 1536, "jpg", 0, 1],
+    ["dk-touch", "Almost touching", 1024, 1536, "jpg", 0, 1],
+    ["dk-double", "Double exposure", 1024, 1536, "jpg", 0, 1],
     ["lit-drop", "Dancing in stripes", 1122, 1402, "jpg"],
     ["lit-loop", "Back to back in rings", 1122, 1402, "jpg"],
     ["lit-spin", "Turning in pinwheels", 1122, 1402, "jpg"],
@@ -138,6 +146,12 @@ export const GROUPS = [
     ["r1-prism", "Prism", 832, 1040, "jpg"],
   ] },
   { id: 'animals', name: 'Animals', line: 'Night creatures made of ride and light.', use: 'For: one-word posters.', items: [
+    ["dk-white", "White noise", 1024, 1536, "jpg", 0, 1],
+    ["dk-faceoff", "Face-off", 1024, 1536, "jpg", 0, 1],
+    ["om-horse", "Horse in the clouds", 1024, 1536, "jpg", 0, 1],
+    ["dk-runaway", "Runaway", 1024, 1536, "jpg", 0, 1],
+    ["dk-mirror", "Mirror horse", 1024, 1536, "jpg", 0, 1],
+    ["om-orbit", "Orbit", 1024, 1536, "jpg", 0, 1],
     ["bear", "Bear", 1200, 1499, "jpg"],
     ["dogs", "Three dogs", 1200, 1499, "jpg"],
     ["horse", "Carousel horse", 1200, 1499, "jpg"],
@@ -146,6 +160,14 @@ export const GROUPS = [
     ["snake", "Infinity snake", 1122, 1402, "jpg"],
   ] },
   { id: 'rides', name: 'Rides and gates', line: 'Loops, tracks and lights at night.', use: 'For: headers, flyers and Story backgrounds.', items: [
+    ["dk-loop", "Under the loop", 1024, 1536, "jpg", 0, 1],
+    ["om-moon", "Moon loop", 1024, 1536, "jpg", 0, 1],
+    ["dk-drop", "Down the drop", 1024, 1536, "jpg", 0, 1],
+    ["om-front", "First car", 1024, 1536, "jpg", 0, 1],
+    ["dk-bloom", "Night bloom", 1024, 1536, "jpg", 0, 1],
+    ["om-carousel", "Night carousel", 1024, 1536, "jpg", 0, 1],
+    ["om-aurora", "Aurora wheel", 1024, 1536, "jpg", 0, 1],
+    ["om-twice", "Twice around", 1024, 1536, "jpg", 0, 1],
     ["gate-loop", "Neon loop and moon", 1122, 1402, "jpg"],
     ["arc", "First light", 1122, 1402, "jpg"],
     ["eclipse", "Eclipse", 1122, 1402, "jpg"],
@@ -166,6 +188,8 @@ export const GROUPS = [
     ["heartbeat", "Heartbeat", 1200, 1500, "jpg"],
   ] },
   { id: 'worlds', name: 'Worlds', line: 'Wide skies and places that do not exist.', use: 'For: swipe posts, screens and site backgrounds.', items: [
+    ["dk-cloud", "Cloud city", 1024, 1536, "jpg", 0, 1],
+    ["om-float", "Floating city", 1024, 1536, "jpg", 0, 1],
     ["lilac", "Lilac clouds", 1672, 941, "jpg"],
     ["galaxy", "Spiral galaxy", 1672, 941, "jpg"],
     ["crystal", "Crystal moon", 1672, 941, "jpg"],
@@ -180,6 +204,10 @@ export const GROUPS = [
     ["r1-lotus", "Lotus", 1024, 1280, "jpg"],
   ] },
   { id: 'things', name: 'Objects', line: 'One object that is a ride and a piece of music.', use: 'For: posters and merch.', items: [
+    ["om-vinyl", "Vinyl city", 1024, 1536, "jpg", 0, 1],
+    ["om-grooves", "Grooves", 1024, 1536, "jpg", 0, 1],
+    ["om-sub", "Sub bass", 1024, 1536, "jpg", 0, 1],
+    ["om-sphere", "The sphere", 1024, 1536, "jpg", 0, 1],
     ["hat", "The hat", 1200, 1500, "jpg"],
     ["phones-gate", "Headphone gate", 1200, 1500, "jpg"],
     ["headphones", "Headphones", 1122, 1402, "jpg"],

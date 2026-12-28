@@ -4,6 +4,12 @@
 .f-lg { width: clamp(150px, 17vw, 300px); height: auto; } .f-hero h1 { margin: 0; font-size: clamp(56px, 11.5vw, 210px); }
 .f-hero .p-lede { opacity: 1; font-size: clamp(16px, 1.3vw, 23px); max-width: 48ch; }
 .f-h { text-align: center; margin-bottom: clamp(20px, 2.4vw, 42px); } .f-h h2 { margin: 0 0 .16em; font-size: clamp(44px, 7vw, 128px); } .f-h p { margin: 0; opacity: .84; text-wrap: balance; }
+/* a film cover that opens the film (home/films.js) */
+.v-t { display: block; color: inherit; text-decoration: none; min-width: 0; } .v-p { position: relative; display: block; border-radius: var(--rad); overflow: hidden; background: var(--fill); } .v-p img { display: block; width: 100%; height: auto; transition: transform .5s cubic-bezier(.2,.8,.2,1); } .v-t:hover img { transform: scale(1.03); }
+.v-p i { position: absolute; left: 12px; bottom: 12px; padding: 9px 15px; border-radius: 99px; background: #07060d; font: 700 12px/1 var(--text); letter-spacing: .06em; text-transform: uppercase; transition: background .18s, color .18s; } .v-t:hover i { background: var(--hot); color: #07060d; }
+.v-c { display: block; margin-top: 12px; text-wrap: balance; } .v-c b { display: block; color: var(--hot); font-size: 14px; }
+.v-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 2vw, 36px) var(--gap); } .v-l .v-c { font: 400 clamp(26px, 2.7vw, 52px)/1.02 var(--poster); text-transform: uppercase; } .v-l .v-c b { margin-bottom: 8px; font: 700 15px/1.2 var(--text); text-transform: none; }
+.v-s { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); } .v-h { margin-top: clamp(50px, 6vw, 96px); } #first .p-row { margin-top: clamp(24px, 2.6vw, 44px); }
 .f-path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); }
 .f-path a { position: relative; display: block; color: inherit; text-decoration: none; } .f-ph { display: block; aspect-ratio: 4 / 5; border-radius: var(--rad); overflow: hidden; background: var(--fill); } .f-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 .f-path h3 i { font-style: normal; color: var(--hot); margin-right: .32em; }
@@ -15,7 +21,8 @@
 .f-door:hover h3, .f-path a:hover h3 { color: var(--hot); } .f-path a:hover img { transform: scale(1.03); }
 .f-needs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); } .f-needs li { display: flex; gap: 18px; align-items: flex-start; background: var(--fill); border-radius: var(--rad); padding: clamp(16px, 1.6vw, 28px); } .f-needs b { font-size: 46px; color: var(--hot); min-width: .6em; } .f-needs h3 { margin: 0 0 4px; font: 700 clamp(17px, 1.3vw, 23px)/1.15 var(--text); } .f-needs p { margin: 0; opacity: .82; text-wrap: pretty; }
 @media (max-width: 1100px) { .f-doors { grid-template-columns: repeat(2, minmax(0, 1fr)); } .f-path { grid-template-columns: repeat(3, minmax(0, 1fr)); } .f-needs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .f-hero { min-height: min(78svh, 680px); } .f-hero h1 { font-size: 19vw; } .f-h h2 { font-size: 13.5vw; } .f-doors, .f-needs { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) { .v-s { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .v-l { grid-template-columns: minmax(0, 1fr); } .v-s { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; } .v-l .v-c { font-size: 30px; } .f-hero { min-height: min(78svh, 680px); } .f-hero h1 { font-size: 19vw; } .f-h h2 { font-size: 13.5vw; } .f-doors, .f-needs { grid-template-columns: minmax(0, 1fr); }
   .f-path { grid-template-columns: minmax(0, 1fr); } .f-path a { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; align-content: center; } .f-ph { grid-row: 1 / 4; align-self: start; } .f-path h3 { margin: 2px 0 2px; } .f-path p { margin: 0 0 4px; } }
 @media (prefers-reduced-motion: reduce) { .f-ph img { transition: none; } }
 .p-foot a { color: inherit; }

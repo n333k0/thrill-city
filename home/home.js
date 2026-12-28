@@ -1,7 +1,9 @@
 // The front page, drawn from items.js: the path of a ticket, the eight sections, what is still needed, and the list of links to copy.
-import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=18';
+import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=19';
+import { LONG, PROMOS, tile } from './films.js?r=2';
 import '../brand/fit.js?r=1';
 const $ = (id) => document.getElementById(id);
+$('long').innerHTML = LONG.map((f) => tile(f)).join(''); $('promos').innerHTML = PROMOS.map((f) => tile(f)).join('');
 $('steps').innerHTML = PATH.map(([t, l, h, n, p], i) => `<li><a href="${h}"><span class="f-ph"><img src="${p}" alt="" loading="lazy"></span><h3 class="t-poster"><i>${i + 1}</i>${t}</h3><p>${l}</p><b>${n}</b></a></li>`).join('');
 $('doors').innerHTML = GROUPS.map((g) => `<a class="f-door" id="${g.id}" href="${g.h}"><span class="f-pics n${g.pics.length}">${g.pics.map((p) => `<img src="${p}" alt="" loading="lazy">`).join('')}</span><span class="f-txt"><h3 class="t-poster">${g.name}</h3><p>${g.line}</p><p class="f-job">${g.job}</p></span></a>`).join('');
 $('list').innerHTML = NEEDS.map(([t, l], i) => `<li><b class="t-poster">${i + 1}</b><div><h3>${t}</h3><p>${l}</p></div></li>`).join('');

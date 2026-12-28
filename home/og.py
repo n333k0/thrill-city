@@ -2,12 +2,12 @@
 """Link thumbnails and link tags for every page people may share.
   python3 home/og.py jobs.json   writes the screenshot jobs (then: node tools/batch.mjs jobs.json)
   python3 home/og.py --tags      writes the og and twitter tags into each page that has none
-One row per page: file, title, description, picture (id in pictures/list.js), headline of the thumbnail (| breaks the line)."""
+One row per page: file, title, description, picture (id in pictures/list.js, or a path), headline of the thumbnail (| breaks the line)."""
 import json, os, re, sys, urllib.parse
 LIVE = 'https://n333k0.github.io/thrill-city/'
 P = [
  ('index.html','The launch campaign','Everything RASA needs to launch Thrill City 2027 and sell it out, in eight sections.','gate-loop','The 2027|launch','home'),
- ('tour/index.html','The run-through','The campaign in fifteen screens, from the idea to the ticket.','mon-city','Pick your|thrill','tour'),
+ ('tour/index.html','The run-through','The campaign in seventeen screens, from the idea to the ticket.','mon-city','Pick your|thrill','tour'),
  ('websites/index.html','Websites','','loop-stage','Websites','websites'),
  ('tickets/index.html','Selling tickets','','half-ticket','Selling|tickets','tickets'),
  ('pictures/index.html','Pictures','','panther','Pictures','pictures'),
@@ -23,7 +23,7 @@ P = [
  ('brand/logo-studio.html','Logo studio','The logo in 3D. Turn it, change its finish, save it.','ocean','Logo|studio','logo-studio'),
  ('brand/index.html','Brand','','eclipse','Brand','brand'),
  ('brand/type.html','Typefaces','The condensed main face and its two alternatives.','arc','Typefaces','type'),
- ('motion/index.html','Films','Every film for the campaign, in the sizes it is posted in.','sky','Films','films'),
+ ('motion/index.html','Films','The long films first, then the party promos. Approve, reject or comment on any of them.','motion/cover/awake4-h.jpg','Films','films'),
  ('loops/index.html','Logo loops','The sign lighting up and the logo turning, for screens and profiles.','gate','Logo|loops','loops'),
  ('lab/index.html','3D scenes','Four campaign pictures you can turn with your finger.','bubble','3D|scenes','lab'),
  ('lab/bubble/index.html','Bubble','The park inside a soap bubble over the ocean.','bubble','Bubble','lab-bubble'),
