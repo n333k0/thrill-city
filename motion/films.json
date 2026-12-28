@@ -1963,6 +1963,150 @@
   "group": "party"
  },
  {
+  "id": "bubble",
+  "name": "Bubble",
+  "kind": "3D scene",
+  "line": "It only lasts one night. The words stand in a violet sea, the park floats between them inside a soap bubble, and on the drop it bursts and leaves the logo.",
+  "sound": "Own sound: 124 bpm groove, a riser and a drop.",
+  "live": "../lab/bubble/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/bubble-story.mp4",
+    "poster": "out/bubble-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 12.9,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/bubble-feed.mp4",
+    "poster": "out/bubble-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 9.1,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "feed"
+ },
+ {
+  "id": "speaker",
+  "name": "Speaker",
+  "kind": "3D scene",
+  "line": "Feel it before you hear it. The words lean on the kick behind a tower of speakers, you ride up it behind the train, and the last line lands with the drop.",
+  "sound": "Own sound: 124 bpm groove, a break and a drop.",
+  "live": "../lab/speaker/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/speaker-story.mp4",
+    "poster": "out/speaker-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 10.5,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/speaker-feed.mp4",
+    "poster": "out/speaker-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 8.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "feed"
+ },
+ {
+  "id": "snake",
+  "name": "Infinity snake",
+  "kind": "3D scene",
+  "line": "One more ride, one more song. A cherry train crosses the words on a track of emerald scales, and the eight turns on its side over the logo and never ends.",
+  "sound": "Own sound: 124 bpm groove and a drop.",
+  "live": "../lab/snake/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/snake-story.mp4",
+    "poster": "out/snake-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 11.4,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/snake-feed.mp4",
+    "poster": "out/snake-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 8.3,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "feed"
+ },
+ {
+  "id": "wheel",
+  "name": "Record wheel",
+  "kind": "3D scene",
+  "line": "Side A is coasters, side B is house music. It opens on the grooves of a teal record, then pulls back until the record is the disc of a ferris wheel at night.",
+  "sound": "Own sound: 124 bpm groove and a drop.",
+  "live": "../lab/wheel/",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "use": "Story and Reels",
+    "file": "out/wheel-story.mp4",
+    "poster": "out/wheel-story.jpg",
+    "w": 1080,
+    "h": 1920,
+    "dur": 9.7,
+    "mb": 10.3,
+    "audio": true
+   },
+   {
+    "fmt": "feed",
+    "ratio": "4:5",
+    "use": "Feed",
+    "file": "out/wheel-feed.mp4",
+    "poster": "out/wheel-feed.jpg",
+    "w": 1080,
+    "h": 1350,
+    "dur": 9.7,
+    "mb": 7.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "feed"
+ },
+ {
   "id": "onebyone",
   "name": "One by One",
   "kind": "Short film",
@@ -3283,42 +3427,6 @@
   "group": "earlier"
  },
  {
-  "id": "bubble",
-  "name": "Bubble",
-  "kind": "3D scene",
-  "line": "It only lasts one night. The words stand in a violet sea, the park floats between them inside a soap bubble, and on the drop it bursts and leaves the logo.",
-  "sound": "Own sound: 124 bpm groove, a riser and a drop.",
-  "live": "../lab/bubble/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/bubble-story.mp4",
-    "poster": "out/bubble-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 9.7,
-    "mb": 12.9,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/bubble-feed.mp4",
-    "poster": "out/bubble-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 9.7,
-    "mb": 9.1,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "earlier"
- },
- {
   "id": "power-on",
   "name": "Power on",
   "kind": "Logo film",
@@ -3489,114 +3597,6 @@
     "h": 1080,
     "dur": 14.5,
     "mb": 7.8,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "earlier"
- },
- {
-  "id": "speaker",
-  "name": "Speaker",
-  "kind": "3D scene",
-  "line": "Feel it before you hear it. The words lean on the kick behind a tower of speakers, you ride up it behind the train, and the last line lands with the drop.",
-  "sound": "Own sound: 124 bpm groove, a break and a drop.",
-  "live": "../lab/speaker/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/speaker-story.mp4",
-    "poster": "out/speaker-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 9.7,
-    "mb": 10.5,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/speaker-feed.mp4",
-    "poster": "out/speaker-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 9.7,
-    "mb": 8.2,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "earlier"
- },
- {
-  "id": "wheel",
-  "name": "Record wheel",
-  "kind": "3D scene",
-  "line": "Side A is coasters, side B is house music. It opens on the grooves of a teal record, then pulls back until the record is the disc of a ferris wheel at night.",
-  "sound": "Own sound: 124 bpm groove and a drop.",
-  "live": "../lab/wheel/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/wheel-story.mp4",
-    "poster": "out/wheel-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 9.7,
-    "mb": 10.3,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/wheel-feed.mp4",
-    "poster": "out/wheel-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 9.7,
-    "mb": 7.9,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "earlier"
- },
- {
-  "id": "snake",
-  "name": "Infinity snake",
-  "kind": "3D scene",
-  "line": "One more ride, one more song. A cherry train crosses the words on a track of emerald scales, and the eight turns on its side over the logo and never ends.",
-  "sound": "Own sound: 124 bpm groove and a drop.",
-  "live": "../lab/snake/",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "use": "Story and Reels",
-    "file": "out/snake-story.mp4",
-    "poster": "out/snake-story.jpg",
-    "w": 1080,
-    "h": 1920,
-    "dur": 9.7,
-    "mb": 11.4,
-    "audio": true
-   },
-   {
-    "fmt": "feed",
-    "ratio": "4:5",
-    "use": "Feed",
-    "file": "out/snake-feed.mp4",
-    "poster": "out/snake-feed.jpg",
-    "w": 1080,
-    "h": 1350,
-    "dur": 9.7,
-    "mb": 8.3,
     "audio": true
    }
   ],
