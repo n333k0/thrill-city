@@ -55,6 +55,14 @@ A separate path, as if another director had made it. It never mixes with the loo
 ## Where films go
 - Every new film, test or cut goes on the Films page (`motion/`) in the same round it is made. That page is the one place where everything is shown.
 
+## The page plays one film at a time (owner, 2026-12-28)
+- Nothing plays by itself. A film starts when it is pressed, with its sound, and the one that was playing stops.
+- A cut that is replaced is never deleted. It gets `"archive": true` in `films.json` and opens from the Archive button of its group. The new cut gets a new id and a new file name.
+
+## Grain (owner, 2026-12-28)
+- The measure is the Blue Hour reference: clean and soft, grain you only see when you look for it. `float/blue/grain.py` reads it from a file: the reference gives 0.35, the first Still Awake gave 2.0 and was too much, the second gives 0.7.
+- The film look comes from the light, the softness and the colour. Never from noise on top.
+
 ## Before showing a film
 1. No take from `REJECTED.md`.
 2. Look at one frame per shot, side by side: same black, same tint, nothing jumps out.

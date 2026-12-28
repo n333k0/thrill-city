@@ -12,3 +12,4 @@ How the films in the groups "The floating camera" and "When the world sleeps" on
 The scripts were written for a scratch folder: change the paths at the top (`S`, `D`) before running them. The masters go through `ffmpeg` to `thrill-city-films/<name>.mp4` and into `motion/films.json`.
 
 Not here, on purpose: the takes themselves (too heavy for this repository) and the event tracks.
+- `blue/film2.py` + `blue/defs.py`: the second look of the blue hour films (clean, the grain of the reference) and the four endings of the sound: `full` (the track opens with the carousel), `lp` (the party stays behind a wall), `start` (the track starts when the sign lights up), `none`. `blue/grain.py FILE...` measures the grain of a file.

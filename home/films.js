@@ -1,4 +1,5 @@
-// The films shown first on the front page and in the run-through: the long ones, then the music promos, the ones without a story (owner, 2026-12-28). The whole set is motion/films.json.
+// The films shown first on the front page and in the run-through: the long ones, then the party promos (owner, 2026-12-28). The whole set is motion/films.json.
+// The Invite leads the promos: the owner shows it from the front page. It took the place of The Event Track, which shares its bed scenes and stays on the Films page.
 // [id on the Films page, name, the idea, file in thrill-city-films, cover from the thrill-city folder ('' = the film's own)]
 export const LONG = [
   ['s-awake', 'Wide Awake', 'When the world sleeps, the park awakens', 'awake4-h', 'motion/cover/awake4-h.jpg'],
@@ -7,9 +8,9 @@ export const LONG = [
   ['hand-3', 'She Takes Your Hand', 'Take somebody with you', 'hand-h', ''],
 ];
 export const PROMOS = [
+  ['invite', 'The Invite', 'Her phone lights up and the bed leaves with her.', 'invite', 'motion/cover/invite.jpg'],
   ['misbehave', 'Misbehave', 'Fast, sweaty and a little rude.', 'misbehave', 'motion/cover/misbehave.jpg'],
   ['luv', 'What Is Luv', 'Horse, wheel and crowd in one breath.', 'luv', ''],
-  ['fyi', 'The Event Track', 'The longest build of them all.', 'fyi', 'motion/cover/fyi.jpg'],
   ['portal', 'Portal', 'A train out of the dark, straight at you.', 'portal', ''],
   ['handsup', 'Hands Up', 'Nothing but hands and the people under them.', 'handsup', 'motion/cover/handsup.jpg'],
   ['afterdark', 'After Dark', 'The park when it finally wakes up.', 'afterdark', 'motion/cover/afterdark.jpg'],

@@ -6,7 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = pathlib.Path(__file__).parent; FILMS = HERE.parent.parent / 'thrill-city-films'; OUT = HERE / 'cover'; OUT.mkdir(exist_ok=True)
 AT = {'awake4-h': 4.5 / 12, 'look-h': .5 / 12, 'onenight-h': 1.5 / 12, 'stray-v': .5 / 14, 'carousel-v': 1 / 14, 'aisle-v': .5 / 14, 'puddle-v': .4 / 14, 'comehere': 2.5 / 14, 'pickup': 1.5 / 14, 'horses-v': 2.5 / 14,
       'busstop': .5 / 14, 'nightshift': .5 / 14, 'laundry': .5 / 14, 'pajamas': 1.5 / 14, 'misbehave': 9.5 / 14, 'fyi': 5.5 / 14, 'afterdark': 7.5 / 14, 'look20-v': 5.5 / 14, 'really-v': 3.5 / 14, 'night25-v': 5.5 / 14,
-      'things': 6.5 / 14, 'top': .5 / 14, 'dear-v': 6.5 / 14, 'lookout-v': 3 / 14, 'horse': .5 / 14, 'handsup': 1.5 / 14}
+      'things': 6.5 / 14, 'top': .5 / 14, 'dear-v': 6.5 / 14, 'lookout-v': 3 / 14, 'horse': .5 / 14, 'handsup': 1.5 / 14, 'invite': 6 / 37.3}
 def cut(n):
     f = FILMS / f'{n}.mp4'; d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{AT[n] * d:.2f}', '-i', f, '-frames:v', '1', '-q:v', '4', OUT / f'{n}.jpg'], check=True)

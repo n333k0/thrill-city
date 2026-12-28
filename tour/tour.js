@@ -1,7 +1,7 @@
 // The run-through: the campaign in seventeen screens, for presenting. It is a way through pieces that live in the sections, never a place for new ones.
 // Wide screens: one screen at a time (arrows, space, a clicker, a click on the background). Phones: the same screens, one under the other.
 // Change the story here: SLIDES is the order, the words and the pieces.
-import { LONG, PROMOS, NIGHT, tile } from '../home/films.js?r=3';
+import { LONG, PROMOS, NIGHT, tile } from '../home/films.js?r=4';
 import { NEEDS } from '../home/items.js?r=24';
 import { LOOKS } from '../campaign/looks/looks.js?r=4';
 import { PIECES } from '../campaign/looks/pieces.js?r=7';

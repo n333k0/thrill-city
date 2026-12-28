@@ -1,5 +1,169 @@
 [
  {
+  "id": "v-still2",
+  "name": "Still Awake",
+  "kind": "Film with a voice",
+  "line": "The world is asleep and blue. One of us hears a chain pulling a train up a hill, and walks towards it.",
+  "sound": "A woman’s voice, close and quiet, over a bed made from the event track stretched nine times. The track itself comes in when the lights do. Clear the rights to both before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Long 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/still-awake2-h.mp4",
+    "poster": "../../thrill-city-films/still-awake2-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 38.6,
+    "mb": 4.2,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Long 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/still-awake2-v.mp4",
+    "poster": "../../thrill-city-films/still-awake2-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 38.6,
+    "mb": 5.3,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "With captions 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/still-awake2-cap-h.mp4",
+    "poster": "../../thrill-city-films/still-awake2-cap-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 38.6,
+    "mb": 4.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "hour",
+  "script": [
+   "Have you ever been awake when everyone else is asleep?",
+   "There’s an hour nobody talks about.",
+   "The roads go empty. Even the birds go quiet.",
+   "Most people sleep through it.",
+   "Some of us hear something.",
+   "A chain, pulling a train up a hill.",
+   "In a park that should be closed.",
+   "It only wakes up for the ones who come looking.",
+   "Thrill seekers.",
+   "When the world sleeps, the park awakens."
+  ],
+  "idea": "Some of us hear something"
+ },
+ {
+  "id": "v-still2-s",
+  "name": "Still Awake, the short",
+  "kind": "Film with a voice",
+  "line": "The same night in 28 seconds, the length of a reel. Seven lines, and the park lights up on the last one.",
+  "sound": "A woman’s voice, close and quiet, over a bed made from the event track stretched nine times. The track itself comes in when the lights do. Clear the rights to both before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Short 4:3",
+    "use": "Film",
+    "file": "../../thrill-city-films/still-awake2-s-h.mp4",
+    "poster": "../../thrill-city-films/still-awake2-s-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 28.2,
+    "mb": 3.2,
+    "audio": true
+   },
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "Short 9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/still-awake2-s-v.mp4",
+    "poster": "../../thrill-city-films/still-awake2-s-v.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 28.2,
+    "mb": 3.9,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "hour",
+  "script": [
+   "Have you ever been awake when everyone else is asleep?",
+   "There’s an hour nobody talks about.",
+   "Some of us hear something.",
+   "A chain, pulling a train up a hill.",
+   "It only wakes up for the ones who come looking.",
+   "Thrill seekers.",
+   "When the world sleeps, the park awakens."
+  ],
+  "idea": "The ones who come looking"
+ },
+ {
+  "id": "v-still2-ends",
+  "name": "Still Awake, the quiet endings",
+  "kind": "Three other endings",
+  "line": "The same film with three ways out: the party heard through a wall, the track starting on the last picture, and no music at all.",
+  "sound": "The same voice and bed. In the first the party stays behind a wall and never opens. In the second the track starts only when the sign lights up. In the third there is no track at all. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Far music",
+    "use": "Film",
+    "file": "../../thrill-city-films/still-awake2-far-h.mp4",
+    "poster": "../../thrill-city-films/still-awake2-far-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 38.6,
+    "mb": 4.2,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "Music starts",
+    "use": "Film",
+    "file": "../../thrill-city-films/still-awake2-start-h.mp4",
+    "poster": "../../thrill-city-films/still-awake2-start-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 38.6,
+    "mb": 4.2,
+    "audio": true
+   },
+   {
+    "fmt": "wide",
+    "ratio": "4:3",
+    "label": "No music",
+    "use": "Film",
+    "file": "../../thrill-city-films/still-awake2-quiet-h.mp4",
+    "poster": "../../thrill-city-films/still-awake2-quiet-h.jpg",
+    "w": 960,
+    "h": 720,
+    "dur": 38.6,
+    "mb": 4.2,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "hour",
+  "idea": "What if the music never comes"
+ },
+ {
   "id": "fl-balloon",
   "name": "The Balloon",
   "kind": "Floating camera film",
@@ -154,7 +318,7 @@
  {
   "id": "v-still",
   "name": "Still Awake",
-  "kind": "Film with a voice",
+  "kind": "First version, with more grain",
   "line": "The world is asleep and blue. One of us hears a chain pulling a train up a hill, and walks towards it.",
   "sound": "A woman’s voice, close and quiet, over a bed made from the event track stretched nine times. The track itself comes in when the lights do. Clear the rights to both before you run it as a paid ad.",
   "live": "",
@@ -213,12 +377,13 @@
    "Thrill seekers.",
    "When the world sleeps, the park awakens."
   ],
-  "idea": "Some of us hear something"
+  "idea": "Some of us hear something",
+  "archive": true
  },
  {
   "id": "v-still-s",
   "name": "Still Awake, the short",
-  "kind": "Film with a voice",
+  "kind": "First version, with more grain",
   "line": "The same night in 28 seconds, the length of a reel. Seven lines, and the park lights up on the last one.",
   "sound": "A woman’s voice, close and quiet, over a bed made from the event track stretched nine times. The track itself comes in when the lights do. Clear the rights to both before you run it as a paid ad.",
   "live": "",
@@ -261,7 +426,8 @@
    "Thrill seekers.",
    "When the world sleeps, the park awakens."
   ],
-  "idea": "The ones who come looking"
+  "idea": "The ones who come looking",
+  "archive": true
  },
  {
   "id": "fl-allnight",
@@ -1501,7 +1667,7 @@
     "label": "9:16",
     "use": "Story and Reels",
     "file": "../../thrill-city-films/invite.mp4",
-    "poster": "../../thrill-city-films/invite.jpg",
+    "poster": "cover/invite.jpg",
     "w": 720,
     "h": 1280,
     "dur": 37.3,

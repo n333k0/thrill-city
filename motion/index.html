@@ -20,6 +20,10 @@
 .f-note { display: grid; gap: 8px; justify-items: start; } .f-note[hidden] { display: none; } .f-note label { font-size: 13px; font-weight: 600; } .f-note textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--edge); border-radius: 14px; background: var(--deep); color: var(--cream); font: 400 16px/1.4 var(--text); resize: vertical; }
 .p-set .sw button { display: inline-flex; align-items: center; gap: .45em; } .p-set .sw i { font-style: normal; opacity: .66; } .p-set p { margin: 0; max-width: 52ch; font-size: 14px; opacity: .84; text-wrap: balance; } #none { padding-top: 40px; font-size: 17px; }
 .f-swap .sw { flex-wrap: wrap; border-radius: 26px; } .f-swap .sw button { padding: 0 12px; } .f-say { display: flex; flex-wrap: wrap; gap: 6px; } .f-say .p-btn { flex: 1 0 auto; padding: 0 8px; }
+.p-arch { width: min(1500px, calc(100vw - 20px)); max-width: none; height: min(92vh, 1300px); max-height: none; padding: 0; border: 1px solid var(--edge); border-radius: var(--rad); background: #07060d; color: var(--cream); overflow: auto; overscroll-behavior: contain; }
+.p-arch::backdrop { background: rgba(4, 3, 10, .93); } .p-arch > header { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(14px, 2vw, 32px); background: #07060d; border-bottom: 1px solid var(--edge); }
+.p-arch h2 { margin: 0; font-size: clamp(19px, 2.2vw, 38px); line-height: 1; text-wrap: balance; } .p-arch header p { margin: 6px 0 0; font-size: 14px; opacity: .8; } .p-arch header .p-btn { flex: none; } .p-arch .p-g { padding: clamp(14px, 2vw, 32px); } .p-arch .films:not(.long) { --n: 3; }
+.p-h > [data-arch] { align-self: center; }
 .after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 .after .p-card { padding: clamp(16px, 2vw, 38px); } .after h2 { margin: 0 0 12px; font-size: clamp(22px, 2.4vw, 44px); } .after p { margin: 0; max-width: 56ch; opacity: .84; text-wrap: balance; } .after a { color: inherit; text-underline-offset: 3px; } .after a:hover { color: var(--hot); }
 .s-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; } .f-script ol { margin: 10px 0 0; padding: 0 0 0 1.2em; text-align: left; } .f-script li { margin: 0 0 8px; text-wrap: pretty; } .s-card .f-tx > p { text-wrap: balance; } .s-card .f-tx { padding-bottom: clamp(14px, 1.3vw, 22px); } .p-g:has(.s-card details[open]) { align-items: start; } .f-script li::marker { opacity: .5; }
@@ -43,6 +47,7 @@
 <p class="p-how" id="none" hidden>Nothing here yet.</p>
 <div id="grid"></div>
 <p class="p-how" id="count" style="padding-top:40px"></p>
+<dialog class="p-arch" id="arch" aria-labelledby="arch-t"><header><div><h2 class="t-wide" id="arch-t">The archive</h2><p id="arch-p"></p></div><button class="p-btn" type="button" id="arch-x">Close</button></header><div class="p-g films" id="arch-g"></div></dialog>
 <noscript><p class="p-how">The list of films needs JavaScript.</p></noscript>
 <section class="p-sec after">
   <div class="p-card"><h2 class="t-wide">Before you post</h2><p>The new films carry no words, so you can add your own. Their music comes from the 2025 event page and reels: clear the rights before running one as a paid ad.</p></div>
@@ -56,14 +61,14 @@ import { controls, review, tools } from './review.js?r=1';
   const get = (u) => fetch(u + '?r=' + Date.now()).then((r) => r.json()).catch(() => []);
   const [films, scripts] = await Promise.all([get('films.json'), get('scripts.json')]);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const shown = films.filter((f) => f.group !== 'earlier');
+  const shown = films.filter((f) => f.group !== 'earlier' && !f.archive);
   const nf = shown.reduce((n, f) => n + f.files.length, 0);
   document.getElementById('count').textContent = `${shown.length} films in ${nf} files. Pick a size on the card, then download it.`;
   // on a phone the card opens on the vertical version when there is one
   const phone = matchMedia('(max-width: 760px)').matches;
   const card = (f) => {
     const tall = phone && f.group !== 'long' && f.group !== 'hour', at = tall ? Math.max(0, f.files.findIndex((x) => x.h > x.w)) : 0, a = f.files[at];
-    const media = a ? `<div class="f-media"><video muted loop playsinline controls preload="none" poster="${a.poster}" src="${a.file}" aria-label="${esc(f.name)}"></video></div>`
+    const media = a ? `<div class="f-media"><video playsinline controls preload="none" poster="${a.poster}" src="${a.file}" aria-label="${esc(f.name)}"></video></div>`
       : `<div class="f-media"><img src="${f.stills[0].file}" alt="${esc(f.name)}" loading="lazy"></div>`;
     const seg = f.files.length > 1 ? `<div class="seg f-swap"><span>Showing</span><div class="sw">${f.files.map((x, i) => `<button type="button" class="${i === at ? 'on' : ''}" data-i="${i}" aria-label="${x.label || x.ratio}, ${esc(x.use)}">${x.label || x.ratio}</button>`).join('')}</div></div>` : '';
     // the film pages load their libraries from motion/node_modules, which is not published: the live page is offered on this machine only
@@ -81,20 +86,30 @@ import { controls, review, tools } from './review.js?r=1';
     ['sale', 'Every moment of the sale', 'Seven seconds each, from presale opening to sold out. Every film ends on the button of <a href="../launch/all.html" style="color:inherit">its own page</a>.', 'The sale']];
   if (new URLSearchParams(location.search).has('all')) G.push(['earlier', 'Earlier films', 'Older edits and tests, kept for the record.']);
   const page = (s) => `<article class="p-card s-card">${s.img ? `<img src="${s.img}" width="1200" height="675" alt="" loading="lazy">` : ''}<div class="f-tx"><p class="f-kind">${esc(s.tag)}</p><h3 class="t-wide">${esc(s.name)}</h3><p>${esc(s.line)}</p><details class="f-script"><summary>Read the script</summary><ol>${s.beats.map((b) => `<li>${esc(b)}</li>`).join('')}</ol></details></div></article>`;
-  document.getElementById('grid').innerHTML = G.map(([id, name, line], k) => { const l = id === 'scripts' ? scripts : films.filter((f) => f.group === id); return `<section class="p-sec" id="${id}"><header class="p-h"><span class="p-n" aria-hidden="true">${k + 1}</span><div><h2 class="t-wide">${name}</h2><p>${line}</p></div></header><div class="p-g films ${id === 'long' ? 'long' : id === 'hour' ? 'long hour' : l.length % 5 === 0 ? 'five' : l.length % 4 === 0 ? 'four' : ''}" style="${id === 'long' || id === 'hour' || l.length % 4 === 0 || l.length % 5 === 0 ? '' : '--n:3'}">${l.map(id === 'scripts' ? page : card).join('')}</div></section>`; }).join('');
-  document.getElementById('idx').innerHTML = G.map(([id, name, , short]) => `<a href="#${id}"><b>${id === 'scripts' ? scripts.length : films.filter((f) => f.group === id).length}</b>${short || name}</a>`).join('');
+  document.getElementById('grid').innerHTML = G.map(([id, name, line], k) => { const l = id === 'scripts' ? scripts : films.filter((f) => f.group === id && !f.archive), old = films.filter((f) => f.group === id && f.archive); return `<section class="p-sec" id="${id}"><header class="p-h"><span class="p-n" aria-hidden="true">${k + 1}</span><div><h2 class="t-wide">${name}</h2><p>${line}</p></div>${old.length ? `<button class="p-btn" type="button" data-arch="${id}">Archive <i>${old.length}</i></button>` : ''}</header><div class="p-g films ${id === 'long' ? 'long' : id === 'hour' ? 'long hour' : l.length % 5 === 0 ? 'five' : l.length % 4 === 0 ? 'four' : ''}" style="${id === 'long' || id === 'hour' || l.length % 4 === 0 || l.length % 5 === 0 ? '' : '--n:3'}">${l.map(id === 'scripts' ? page : card).join('')}</div></section>`; }).join('');
+  document.getElementById('idx').innerHTML = G.map(([id, name, , short]) => `<a href="#${id}"><b>${id === 'scripts' ? scripts.length : films.filter((f) => f.group === id && !f.archive).length}</b>${short || name}</a>`).join('');
   shown.forEach((f) => review(document.getElementById(f.id), f)); tools();
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const vids = [...document.querySelectorAll('.f-media video')];
-  if (!still && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: 0.35 });
-    vids.forEach((v) => io.observe(v));
-  }
-  document.querySelectorAll('.f-swap button').forEach((b) => b.addEventListener('click', () => {
-    const card = b.closest('.f-card'), v = card.querySelector('video'), x = JSON.parse(card.dataset.files)[+b.dataset.i];
+  // nothing plays by itself: you press play, and the film that was playing stops
+  document.addEventListener('play', (e) => document.querySelectorAll('video').forEach((v) => { if (v !== e.target) v.pause(); }), true);
+  // another size of the same film: it goes on playing only if it was playing
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.f-swap button'); if (!b) return;
+    const card = b.closest('.f-card'), v = card.querySelector('video'), x = JSON.parse(card.dataset.files)[+b.dataset.i], on = !v.paused;
     card.querySelectorAll('.seg button').forEach((y) => y.classList.toggle('on', y === b));
-    v.poster = x.poster; v.src = x.file; card.querySelector('.f-kind').textContent = card.querySelector('.f-kind').textContent.replace(/[\d.]+ seconds/, Math.round(x.dur) + ' seconds'); if (!still) { const p = v.play(); if (p) p.catch(() => {}); }
-  }));
+    v.poster = x.poster; v.src = x.file; card.querySelector('.f-kind').textContent = card.querySelector('.f-kind').textContent.replace(/[\d.]+ seconds/, Math.round(x.dur) + ' seconds'); if (on) { const p = v.play(); if (p) p.catch(() => {}); }
+  });
+  // the archive of a group: its earlier cuts, in a sheet over the page
+  const arch = document.getElementById('arch'), ag = document.getElementById('arch-g');
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-arch]'); if (!b) return;
+    const id = b.dataset.arch, l = films.filter((f) => f.group === id && f.archive);
+    document.getElementById('arch-p').textContent = `Earlier cuts of ${G.find((x) => x[0] === id)[1]}. Nothing is deleted.`;
+    ag.className = `p-g films ${id === 'long' ? 'long' : id === 'hour' ? 'long hour' : ''}`; ag.innerHTML = l.map(card).join(''); l.forEach((f) => review(document.getElementById(f.id), f));
+    document.querySelectorAll('video').forEach((v) => v.pause()); arch.showModal(); arch.scrollTop = 0;
+  });
+  document.getElementById('arch-x').addEventListener('click', () => arch.close());
+  arch.addEventListener('click', (e) => { if (e.target === arch) arch.close(); });
+  arch.addEventListener('close', () => { ag.innerHTML = ''; });
   if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   await import('../hub/page.js?r=2');   // after the groups are on the page: it marks the one you are in
   document.documentElement.classList.add('ready');
