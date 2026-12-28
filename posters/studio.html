@@ -35,7 +35,7 @@
 </main>
 <footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. Nothing here is announced. The date, the venue and every name are placeholders.</p></footer>
 <script type="module">
-import { GROUPS } from '../pictures/list.js?r=12';
+import { GROUPS } from '../pictures/list.js?r=13';
 const $ = (i) => document.getElementById(i), Q = new URLSearchParams(location.search);
 const LAY = [['top', 'Name on top'], ['low', 'Name at the foot'], ['mid', 'Centred, with date'], ['card', 'Colour frame'], ['stub', 'Ticket stub'], ['bill', 'Full lineup']], FMT = [['feed', 'Post 4:5'], ['story', 'Story 9:16']], COL = ['#fff4e2', '#c8ff2e', '#ffd21f', '#ff4a26', '#ff9ad2', '#a8b8ff', '#6ff0c0', '#ff3f92'];
 const FIRST = ['ar-night', 'ar-sola', 'ar-luna', 'ar-circuit', 'ar-mira', 'ar-fever'], SKIP = new Set(['giants', 'site']), PICS = [...FIRST.map((id) => [id, id]), ...GROUPS.filter((g) => !SKIP.has(g.id)).flatMap((g) => g.items).filter(([id]) => !FIRST.includes(id) && !id.startsWith('p-') && !id.startsWith('r1-')).map(([id, n]) => [id, n])];

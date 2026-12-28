@@ -54,3 +54,9 @@ Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are t
 - `node tools/batch.mjs jobs.json` at 1440 and 390, and look at every picture.
 - `node home/shots.mjs` when a page changed, so its card is current.
 - Films render one at a time: `motion/queue.sh`.
+
+## Order and colour (owner, 2026-12-28)
+
+- Words over a photo are always white (the house cream). Colour words only on flat colour, patterns or cut-outs on colour. `posters/posters.js` (`white`) and the last lines of `campaign/looks/pieces.js` apply it, so a new flyer gets it too.
+- Films: the long ones first, then the music promos (Misbehave, What Is Luv...), then the 2025 night, then the promos with a story. Same order on the front page and in the run-through.
+- Pictures: the newest sets first; the geometric ones (monuments, toys, gates, in the park) and the installations last. The run-through opens on a new picture and keeps the giants for the end.

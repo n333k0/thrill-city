@@ -123,6 +123,8 @@ export const SETS = [
     { id: 'bill-sky', lay: 'names', pic: 'sky', bg: '#ffb469', c: INK, hc: RED, pos: '50% 30%' },
   ] },
 ];
+// Words over a photo are always white (owner, 2026-12-28). The bright colours stay on the flat colour fields, the stubs and the words-only ones.
+const white = (p) => (p.bg || p.light || p.lay === 'type' ? p : { ...p, c: CREAM, ...(p.hc ? { hc: CREAM } : {}) });
 // The Take my hand posts (hand/feed.html), in posting order. File names are the post number and the frame.
 export const HAND = [
   { id: '01a', pic: 'run', words: ['Take my', 'hand'], lx: .18, ly: .12, lw: 240, pos: '50% 20%' },
@@ -143,7 +145,7 @@ export const HAND = [
   { id: '10c', pic: 'arc', words: ['Drop'], c: SUN, lw: 250, max: .34 },
   { id: '11a', pic: 'p-red', words: ['We lost', 'our voices'], pos: '55% 50%' },
   { id: '12a', pic: 'gate-loop', words: ['Los Angeles'], ly: .37, lw: 460 },
-].map((i) => ({ lay: 'full', ...i, set: 'hand' }));
-export const ALL = SETS.flatMap((s) => s.items.map((i) => ({ lay: s.lay || 'full', ...i, set: s.id })));
+].map((i) => white({ lay: 'full', ...i, set: 'hand' }));
+export const ALL = SETS.flatMap((s) => s.items.map((i) => white({ lay: s.lay || 'full', ...i, set: s.id })));
 export const FACES = [['anton', 'Condensed', 'Anton. The main one.'], ['wide', 'Wide', 'Archivo, at its widest.'], ['serif', 'Serif', 'Instrument Serif, the first round.']];
 export const INKC = INK;

@@ -1,6 +1,6 @@
 // The feeds: every look as people will meet it. Pieces come from campaign/looks (pieces.js draws them, shot.mjs exports them).
 import { LOOKS } from '../campaign/looks/looks.js?r=4';
-import { PIECES, SIZE } from '../campaign/looks/pieces.js?r=6';
+import { PIECES, SIZE } from '../campaign/looks/pieces.js?r=7';
 import { THRILLS, BY } from '../campaign/looks/codes.js?r=1';
 import { pattern } from '../campaign/looks/shape.js?r=1';
 import { accounts, wire } from './feed/feed.js?r=3';

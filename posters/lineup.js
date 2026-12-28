@@ -4,7 +4,7 @@ export const initial={city:'Los Angeles',date:'May 1, 2027',venue:'Venue TBA',st
 [['Night Service','Rae Vale','Lucid Motel','Jet Capri','Ari Lane'],['Sola Raye','Zero Hours','Salt Choir','June Fox','Fleur 86'],['Luna Vista','Soft Crash','Lou Wax','Noon Drive','Ivy Ray']],
 [['Open Circuit','Leo Serra','Free Swim','Dual Love','Sol Cruz'],['Mira Motion','Lila Deep','Jack North','Zen Club','Onda Bay'],['High Fever','Pacific FM','Two Eight','Mae Rui','Lev Orion']]]}
 function feed(id,days,story,data=initial){
-const w=1080,h=story?1920:1350,extra=h-1350,items=[],dark='#101012',milk='#fff5d9',cobalt='#11279a',sun='#ffdc24',primary=themes[id]
+const w=1080,h=story?1920:1350,extra=h-1350,items=[],dark='#101012',milk='#fff5d9',cobalt='#11279a',sun='#ffdc24',primary=id===0||id===2||id>4?milk:themes[id] /* words over a picture are always white */
 function pic(k,x,y,w,h){items.push(['i',k,x,y,w,h])}
 function rect(x,y,w,h,col,r=0,alpha=1){items.push(['b',x,y,w,h,col,r,alpha])}
 function tx(s,x,y,w,h,font,col,align='center',sp=-.03,style='caps',label=''){items.push(['t',style==='caps'?s.toUpperCase():s,x,y,w,h,font,col,align,sp,label||s])}
@@ -65,7 +65,7 @@ for(let a=0;a<2;a++)tx(row(s,d).slice(a*2+1,2*a+3).filter(Boolean).join(' / '),u
 }}}
 let y=h-(story?242:163);tx('After dark',34,y,1012,87,'U',red,'center',-.06);warn(y+116,milk)}
 if(id===2){
-pic('heat'+Number(story),0,0,w,h);rect(0,0,w,h,'#0b0912',0,.42);let ink='#ff9ad2',p='#0b0912',mint='#b5fa8a',t=story?100:0
+pic('heat'+Number(story),0,0,w,h);rect(0,0,w,h,'#0b0912',0,.42);let ink=milk,p='#0b0912',mint='#b5fa8a',t=story?100:0
 tx(city,44,t+62,301,42,'H',ink,'left',-.06,'raw');tx(date,733,t+62,303,42,'H',ink,'right',-.06)
 logo(540,t+14,290)
 let start=story?518:365
@@ -90,7 +90,7 @@ else for(let d=0;d<2;d++){let xx=204+425*d;mono('D'+num(d),xx,Y+13,100,12,ink,'l
 }let f=y+3*(story?190:151);rect(38,f,1004,2,ink);mono(venue,38,f+23,1004,20,ink);warn(f+61,ink)}
 if(id===5){
 pic('arc',0,0,w,h);items.push(['g',0,0,w,h,'#0D0B1C',.14,.6])
-let lime='#efff5a',t=story?132:0,y0=story?552:344
+let lime=milk,t=story?132:0,y0=story?552:344
 logo(540,t+10,story?401:315);tx('Los Angeles'===city?'LOS ANGELES':city,39,t+47,312,57,'A',milk,'left')
 tx(date,742,t+47,299,53,'A',milk,'right')
 mono('California',41,t+122,302,17,lime,'left');mono(venue,717,t+122,324,17,lime,'right')

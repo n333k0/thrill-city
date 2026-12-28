@@ -1424,10 +1424,10 @@
   "group": "story"
  },
  {
-  "id": "horse",
-  "name": "The Horse",
+  "id": "misbehave",
+  "name": "Misbehave",
   "kind": "Party promo",
-  "line": "A carousel horse gets tired of going round, steps down and goes to the party.",
+  "line": "Fast, sweaty and a little rude.",
   "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
   "live": "",
   "files": [
@@ -1436,11 +1436,86 @@
     "ratio": "9:16",
     "label": "9:16",
     "use": "Story and Reels",
-    "file": "../../thrill-city-films/horse.mp4",
-    "poster": "cover/horse.jpg",
+    "file": "../../thrill-city-films/misbehave.mp4",
+    "poster": "cover/misbehave.jpg",
     "w": 720,
     "h": 1280,
-    "dur": 20.9,
+    "dur": 24.6,
+    "mb": 4.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "party"
+ },
+ {
+  "id": "luv",
+  "name": "What Is Luv",
+  "kind": "Party promo",
+  "line": "Horse, wheel and crowd in one breath.",
+  "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/luv.mp4",
+    "poster": "../../thrill-city-films/luv.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 18.7,
+    "mb": 3.4,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "party"
+ },
+ {
+  "id": "fyi",
+  "name": "The Event Track",
+  "kind": "Party promo",
+  "line": "The longest build, on the track from the 2025 event page.",
+  "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/fyi.mp4",
+    "poster": "cover/fyi.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 26.5,
+    "mb": 4.7,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "party"
+ },
+ {
+  "id": "portal",
+  "name": "Portal",
+  "kind": "Party promo",
+  "line": "A train out of the dark, straight at you.",
+  "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/portal.mp4",
+    "poster": "../../thrill-city-films/portal.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 20.8,
     "mb": 3.7,
     "audio": true
    }
@@ -1467,6 +1542,31 @@
     "h": 1280,
     "dur": 18.7,
     "mb": 3.3,
+    "audio": true
+   }
+  ],
+  "stills": [],
+  "group": "party"
+ },
+ {
+  "id": "holdtight",
+  "name": "Hold Tight",
+  "kind": "Party promo",
+  "line": "Nine seconds. One hand, one drop.",
+  "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
+  "live": "",
+  "files": [
+   {
+    "fmt": "story",
+    "ratio": "9:16",
+    "label": "9:16",
+    "use": "Story and Reels",
+    "file": "../../thrill-city-films/holdtight.mp4",
+    "poster": "../../thrill-city-films/holdtight.jpg",
+    "w": 720,
+    "h": 1280,
+    "dur": 8.9,
+    "mb": 1.7,
     "audio": true
    }
   ],
@@ -1524,10 +1624,10 @@
   "group": "party"
  },
  {
-  "id": "holdtight",
-  "name": "Hold Tight",
+  "id": "horse",
+  "name": "The Horse",
   "kind": "Party promo",
-  "line": "Nine seconds. One hand, one drop.",
+  "line": "A carousel horse gets tired of going round, steps down and goes to the party.",
   "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
   "live": "",
   "files": [
@@ -1536,112 +1636,12 @@
     "ratio": "9:16",
     "label": "9:16",
     "use": "Story and Reels",
-    "file": "../../thrill-city-films/holdtight.mp4",
-    "poster": "../../thrill-city-films/holdtight.jpg",
+    "file": "../../thrill-city-films/horse.mp4",
+    "poster": "cover/horse.jpg",
     "w": 720,
     "h": 1280,
-    "dur": 8.9,
-    "mb": 1.7,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "party"
- },
- {
-  "id": "portal",
-  "name": "Portal",
-  "kind": "Party promo",
-  "line": "A train out of the dark, straight at you.",
-  "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "label": "9:16",
-    "use": "Story and Reels",
-    "file": "../../thrill-city-films/portal.mp4",
-    "poster": "../../thrill-city-films/portal.jpg",
-    "w": 720,
-    "h": 1280,
-    "dur": 20.8,
+    "dur": 20.9,
     "mb": 3.7,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "party"
- },
- {
-  "id": "luv",
-  "name": "What Is Luv",
-  "kind": "Party promo",
-  "line": "Horse, wheel and crowd in one breath.",
-  "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "label": "9:16",
-    "use": "Story and Reels",
-    "file": "../../thrill-city-films/luv.mp4",
-    "poster": "../../thrill-city-films/luv.jpg",
-    "w": 720,
-    "h": 1280,
-    "dur": 18.7,
-    "mb": 3.4,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "party"
- },
- {
-  "id": "misbehave",
-  "name": "Misbehave",
-  "kind": "Party promo",
-  "line": "Fast, sweaty and a little rude.",
-  "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "label": "9:16",
-    "use": "Story and Reels",
-    "file": "../../thrill-city-films/misbehave.mp4",
-    "poster": "cover/misbehave.jpg",
-    "w": 720,
-    "h": 1280,
-    "dur": 24.6,
-    "mb": 4.4,
-    "audio": true
-   }
-  ],
-  "stills": [],
-  "group": "party"
- },
- {
-  "id": "fyi",
-  "name": "The Event Track",
-  "kind": "Party promo",
-  "line": "The longest build, on the track from the 2025 event page.",
-  "sound": "The track from the 2025 event page and reels. Clear the rights before you run it as a paid ad.",
-  "live": "",
-  "files": [
-   {
-    "fmt": "story",
-    "ratio": "9:16",
-    "label": "9:16",
-    "use": "Story and Reels",
-    "file": "../../thrill-city-films/fyi.mp4",
-    "poster": "cover/fyi.jpg",
-    "w": 720,
-    "h": 1280,
-    "dur": 26.5,
-    "mb": 4.7,
     "audio": true
    }
   ],

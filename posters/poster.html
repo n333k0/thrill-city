@@ -29,7 +29,7 @@ h1 span{display:block}
 .day p{font:600 31px/1.25 var(--text)}
 </style></head><body><div id="a"></div>
 <script type="module">
-import { ALL, HAND, INKC } from './posters.js?r=6';
+import { ALL, HAND, INKC } from './posters.js?r=7';
 const q = new URLSearchParams(location.search), P = [...ALL, ...HAND].find((x) => x.id === q.get('i')) || ALL[0], story = q.get('f') === 'story', face = q.get('t') || 'anton';
 const p = { ...P, ...(story ? P.story : {}) }, W = 1080, H = story ? 1920 : 1350, a = document.getElementById('a');
 a.className = `${story ? 'story' : 'feed'} ${face} ${p.light ? 'light' : ''} ${p.lay === 'full' || p.lay === 'bill' ? '' : 'block'}`;

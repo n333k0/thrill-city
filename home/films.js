@@ -1,4 +1,4 @@
-// The films shown first on the front page and in the run-through: the long ones, then the party promos (owner, 2026-12-28). The whole set is motion/films.json.
+// The films shown first on the front page and in the run-through: the long ones, then the music promos, the ones without a story (owner, 2026-12-28). The whole set is motion/films.json.
 // [id on the Films page, name, the idea, file in thrill-city-films, cover from the thrill-city folder ('' = the film's own)]
 export const LONG = [
   ['s-awake', 'Wide Awake', 'When the world sleeps, the park awakens', 'awake4-h', 'motion/cover/awake4-h.jpg'],
@@ -7,12 +7,12 @@ export const LONG = [
   ['hand-3', 'She Takes Your Hand', 'Take somebody with you', 'hand-h', ''],
 ];
 export const PROMOS = [
-  ['all', 'Everybody’s Coming', 'She goes back for everybody else.', 'all', ''],
-  ['stray', 'Stray Horse', 'A carousel horse asleep on the sidewalk.', 'stray-v', 'motion/cover/stray-v.jpg'],
-  ['aisle', 'Aisle Seven', 'Horses loose in a supermarket.', 'aisle-v', 'motion/cover/aisle-v.jpg'],
-  ['comehere', 'Come With Her', 'She takes your hand and pulls.', 'comehere', 'motion/cover/comehere.jpg'],
-  ['invite', 'The Invite', 'Her bed leaves without asking.', 'invite', ''],
-  ['onehand', 'One Hand Missing', 'You take the last hand.', 'onehand-v', ''],
+  ['misbehave', 'Misbehave', 'Fast, sweaty and a little rude.', 'misbehave', 'motion/cover/misbehave.jpg'],
+  ['luv', 'What Is Luv', 'Horse, wheel and crowd in one breath.', 'luv', ''],
+  ['fyi', 'The Event Track', 'The longest build of them all.', 'fyi', 'motion/cover/fyi.jpg'],
+  ['portal', 'Portal', 'A train out of the dark, straight at you.', 'portal', ''],
+  ['handsup', 'Hands Up', 'Nothing but hands and the people under them.', 'handsup', 'motion/cover/handsup.jpg'],
+  ['afterdark', 'After Dark', 'The park when it finally wakes up.', 'afterdark', 'motion/cover/afterdark.jpg'],
 ];
 export const NIGHT = ['reel-2025', 'The 2025 film', 'The real night, all of it real.', 'brand/video/reel-2025', 'in-the-loop/media/reel.jpg'];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

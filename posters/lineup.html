@@ -37,7 +37,7 @@
 </main>
 <footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Internal preview. Nothing here is announced. The date, the venue and every name are placeholders. What you type stays on this computer.</p></footer>
 <script type="module">
-import { design, paint, names, initial } from './lineup.js?r=3';
+import { design, paint, names, initial } from './lineup.js?r=4';
 const $ = (i) => document.getElementById(i), P = (n) => `../pictures/all/${n}.jpg`, Q = new URLSearchParams(location.search), KEY = 'tc-lineup';
 const SRC = { mark: '../brand/logo/thrill-city-900.png', arc: P('arc'), blackpaper: P('hero'), blue: P('p-blue'), artist: P('p-artist'), arcade: P('bumper'), cups: P('p-cups'), sea: P('p-sea'), show: P('p-show'), red: P('p-red'), booth: P('p-stage'), lights: P('p-lights'), heat0: P('gat-violet'), riders: P('halftone'), paper0: P('tnt-tents') };
 for (const k of ['blue', 'ghost', 'valley', 'flowers']) { SRC[k + 'Scene'] = P(`feed/cp-${k}`); SRC[k + 'SceneS'] = P(`story/cp-${k}`); }
