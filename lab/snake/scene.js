@@ -7,6 +7,7 @@
 // The curve, the scales (drawn into textures here) and the train are our own geometry. Everything is a function of t (see kit.js).
 import { lab, mirror, roughSwitch, rng, THREE, B, beat, clamp, smooth, smoother, out4, lerp, rad } from './kit.js';
 import { place } from '../place.js';
+import { words } from '../words.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const DUR = 9.7;
@@ -17,7 +18,7 @@ const HX = 3.7, HY = 6.4;                         // half the eight with its rai
 // where things sit per size: the upright eight, then the infinity sign that crowns the logo (beside it on a wide frame)
 function frameOf(v) {
   const live = !v.film, k = v.kind;
-  const D8 = Math.max(HY / (TH * (live ? 0.6 : k === 'wide' ? 0.86 : 0.72)), HX / (TH * v.aspect * 0.8)), c8 = live ? 0.41 : 0.5;
+  const D8 = Math.max(HY / (TH * (live ? 0.6 : k === 'wide' ? 0.86 : 0.56)), HX / (TH * v.aspect * 0.8)), c8 = live ? 0.41 : k === 'wide' ? 0.5 : 0.62;
   const E = live ? { story: { fw: 0.8, x: 0.5, y: 0.19 }, feed: { fw: 0.6, x: 0.5, y: 0.19 }, wide: { fw: 0.4, x: 0.27, y: 0.43 } }[k]
     : { story: { fw: 0.82, x: 0.5, y: 0.2 }, feed: { fw: 0.6, x: 0.5, y: 0.175 }, wide: { fw: 0.42, x: 0.27, y: 0.5 } }[k];
   const Di = HY / (TH * v.aspect * E.fw);
@@ -27,16 +28,16 @@ function layout(v) {
   if (!v.film) return { story: { logoW: 0.7, logoY: 0.47, scrim: { k: 0.5, y: 0.48, rx: 0.8, ry: 0.26, edge: 0 } }, feed: { logoW: 0.5, logoY: 0.5, scrim: { k: 0.5, y: 0.5, rx: 0.6, ry: 0.3, edge: 0 } },
     wide: { logoX: 0.7, logoW: Math.min(0.3, 0.52 / v.aspect), logoY: 0.42, scrim: { k: 0.5, x: 0.7, y: 0.43, rx: 0.3, ry: 0.42, edge: 0 } } }[v.kind];
   return {
-    story: { logoW: 0.68, logoY: 0.5, placeY: 0.725, ctaY: 0.772, scrim: { k: 0.5, y: 0.58, rx: 0.8, ry: 0.3, edge: 0 } },
-    feed: { logoW: 0.56, logoY: 0.5, placeY: 0.775, ctaY: 0.848, scrim: { k: 0.5, y: 0.6, rx: 0.7, ry: 0.36, edge: 0 } },
-    wide: { logoX: 0.72, wordsX: 0.72, logoW: 0.3, logoY: 0.4, placeY: 0.755, ctaY: 0.845, scrim: { k: 0.5, x: 0.72, y: 0.52, rx: 0.3, ry: 0.55, edge: 0 } },
+    story: { logoW: 0.64, logoY: 0.45, placeY: 0.662, ctaY: 0.75, byY: 0.8, scrim: { k: 0.5, y: 0.58, rx: 0.8, ry: 0.3, edge: 0 } },
+    feed: { logoW: 0.5, logoY: 0.46, placeY: 0.715, ctaY: 0.84, byY: 0.925, scrim: { k: 0.5, y: 0.6, rx: 0.7, ry: 0.36, edge: 0 } },
+    wide: { logoX: 0.72, wordsX: 0.72, placeW: 0.4, logoW: 0.3, logoY: 0.34, placeY: 0.68, ctaY: 0.82, byY: 0.92, scrim: { k: 0.5, x: 0.72, y: 0.52, rx: 0.3, ry: 0.55, edge: 0 } },
   }[v.kind];
 }
 
 const kit = await lab({ duration: DUR, fov: 30, near: 0.05, far: 400, exposure: 1, toneMapping: THREE.NeutralToneMapping, bloom: { strength: 0.3, radius: 0.45, threshold: 0.95 }, bloomFin: { strength: 0.22, radius: 0.55, threshold: 1.25 },
   look: [{ id: 'place', name: 'A place behind it' }, { id: 'shadow', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'fog', name: 'Volumetric fog' },
     { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'sss', name: 'Subsurface scattering' }, { id: 'rim', name: 'Fresnel rim light' }],
-  toneName: 'Filmic tone mapping', spread: 9, grade: { con: 1.09, sat: 1.05, low: [0.9, 1.04, 1.02], high: [1.03, 1, 0.97], vig: 0.3, grain: 0.02 }, card: { drop: T.drop, place: T.place, cta: T.cta, layout } });
+  off: '#e8edd3', toneName: 'Filmic tone mapping', spread: 9, grade: { con: 1.09, sat: 1.05, low: [0.9, 1.04, 1.02], high: [1.03, 1, 0.97], vig: 0.3, grain: 0.02 }, card: { drop: T.drop, place: T.place, cta: T.cta, layout } });
 const { scene, camera, renderer, view, LIGHT } = kit;
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), UP = V3(0, 1, 0), ZAX = V3(0, 0, 1);
 
@@ -211,7 +212,7 @@ for (let i = 0; i < NCAR; i++) {
     const lamp = new THREE.PointLight(0xffc27a, 1.6, 5, 1.8); lamp.position.set(0, 0.5, 1.1); c.add(lamp); }
   if (i === NCAR - 1) for (const x of [-0.2, 0.2]) add(new THREE.SphereGeometry(0.032, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 0.12, 0.6) }), x, 0.27, -0.435);
   if (i > 0) add(new THREE.CylinderGeometry(0.03, 0.03, 0.2, 8), chrome, 0, 0.16, 0.5).rotation.x = Math.PI / 2;
-  model.add(c); cars.push(c);
+  model.add(c); cars.push(c); if (kit.FILM) c.traverse((m) => { m.renderOrder = 2; });
 }
 
 // ---------- the space round it (finished): a glossy black-green floor that shows the eight, and air you can see the key light in ----------
@@ -283,6 +284,12 @@ const inBreak = (t) => t >= T.wide && t < T.drop;
 const kick = (t) => (inBreak(t) ? 0 : Math.exp(-((t / B) % 1) * 4.5));
 const F1 = mk(), F2 = mk(), cPos = V3(), cLook = V3(), cUp = V3(), fPos = V3(), fLook = V3();
 
+// the film's words: behind the eight, in front of the jungle
+const WD = kit.FILM ? await words(scene, [['ONE MORE', 'RIDE'], ['ONE MORE', 'SONG']], { color: [1.04, 1.1, .85] }) : null;
+function say(t, v) { if (!WD) return; const b = t >= T.over; WD.sets[0].userData.lines.forEach((m) => { m.renderOrder = 1; m.material.depthTest = m.material.depthWrite = false; });      // close up, only the train passes in front of the words
+  if (t >= T.roll || (b && t < T.over + 0.48)) return WD.show(-1);
+  WD.show(b ? 1 : 0, camera, { rise: (t - (b ? T.over + 0.48 : 0.1)) / 0.6, fill: v.kind === 'wide' ? 0.42 : 0.88, dist: b ? camera.position.distanceTo(v.target) + 4 : 2, top: v.kind === 'story' ? 0.146 : 0.06, max: v.kind === 'story' ? 0.4 : 0.43, gap: 0.05 }); }
+
 function update(t, v) {
   const f = frameOf(v), l = trainAt(t), k = kick(t), after = clamp((t - T.drop) / 0.1), roll = t >= T.roll && t < T.drop;
   cars.forEach((c, i) => { frame(sOf(l - i * GAP), F1); c.matrixAutoUpdate = false; c.matrix.makeBasis(F1.l, F1.u, F1.t).setPosition(cPos.copy(F1.p).addScaledVector(F1.u, HR + 0.065)); c.matrixWorldNeedsUpdate = true; });
@@ -308,6 +315,7 @@ function update(t, v) {
   const ko = smoother((t - T.out) / (T.wide - T.out));
   camera.position.lerpVectors(cPos, fPos, ko); v.target.lerpVectors(cLook, fLook, smooth(ko * 1.6));
   camera.up.lerpVectors(cUp, UP, smooth(ko * 1.6)).normalize(); camera.lookAt(v.target);
+  if (v.film && v.kind !== 'wide') camera.rotateX(rad(8) * (1 - smooth(ko * 1.6)));      // the train rides lower in the frame, under the words
   camera.fov = lerp(56, 30, smooth(ko * 1.25)); camera.updateProjectionMatrix();
   // the floor leaves with the last move: by the time the eight is a sign on the wall there is no ground under the logo
   floorK = 1 - smooth(e * 2.2); floorY = -6.0 - 3 * e; camera.updateMatrixWorld();
@@ -316,7 +324,7 @@ function update(t, v) {
   bg.material.uniforms.uC.value.set(lerp(0.5, 0.5 - f.xi / (2 * f.Di * TH * v.aspect), e), lerp(0.5, 0.5 - f.yi / (2 * f.Di * TH), e * 0.6));
   AIR.uMid.value.copy(bg.material.uniforms.uC.value);
   // the jungle dims as the eight becomes a sign, so the logo has a quiet wall
-  AIR.uSee.value = ON.place * lerp(1, 0.3, smooth(e * 1.6)); tubeU.uT.value = t; tubeU.uG.value = (0.8 + 0.5 * k) * lvl; FX.uNeo.value = ON.place * tubeU.uG.value;
+  AIR.uSee.value = ON.place * lerp(1, 0.3, smooth(e * 1.6)); tubeU.uT.value = t; tubeU.uG.value = (0.8 + 0.5 * k) * lvl; FX.uNeo.value = ON.place * tubeU.uG.value; say(t, v);
 }
 
 // the shadow map belongs to the light, which makes it on the first frame: hand it to the floor and the air before each picture

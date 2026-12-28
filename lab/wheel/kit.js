@@ -15,6 +15,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { pace } from '../pace.js';
+import { signature } from '../by.js';
 import { loadLogo, logoMesh, setLogo, flicker, rng } from '../../motion/shared/logo.js';
 
 export { THREE, rng, flicker };
@@ -52,6 +53,7 @@ const DEPTH = /* glsl */`varying vec2 vUv; uniform sampler2D tD; uniform vec2 uN
   float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }`;
 
 /** Draws the scene with its depth, then the light that depends on depth: occlusion and haze at half size, joined back edge by edge. */
+const INFILM = new URLSearchParams(location.search).get('film') === '1';      // white words are not darkened by the contact shading
 class ScenePass extends Pass {
   constructor(scene, camera, o, look, light) {
     super(); this.scene = scene; this.camera = camera; this.look = look; this.needsSwap = true; this.o = o;
@@ -87,7 +89,7 @@ class ScenePass extends Pass {
           float z = viewZ(vUv), w = 0., ao = 0.; vec4 f = vec4(0.); vec2 g = vUv / uPx - .5, b = floor(g), r = g - b;          // the four half-size pixels round this one, the ones at the same depth first
           for (int i = 0; i < 4; i++) { vec2 o = vec2(i & 1, i >> 1), q = (b + o + .5) * uPx, m = mix(1. - r, r, o); vec2 a = texture2D(tA, q).xy;
             float k = (m.x * m.y + .002) / (.002 + abs(a.y - z) / z); w += k; ao += a.x * k; f += texture2D(tF, q + (o - .5) * uPx) * k; }
-          ao /= w; f /= w; float l = dot(c.rgb, vec3(.2126, .7152, .0722)); ao = mix(ao, 1., smoothstep(.7, 2.2, l));             // lamps are not darkened
+          ao /= w; f /= w; float l = dot(c.rgb, vec3(.2126, .7152, .0722)); ao = mix(ao, 1., smoothstep(.7, ${INFILM ? "1.1" : "2.2"}, l));             // lamps are not darkened
           if (uOn.x > .5) c.rgb *= mix(uTint, vec3(1.), ao);
           if (uOn.y > .5) c.rgb = c.rgb * f.a + f.rgb;
         }
@@ -172,6 +174,7 @@ export async function lab(o) {
   root.classList.add(FILM ? 'film' : 'live');
   const stage = document.getElementById('stage'), canvas = document.getElementById('c');
   const el = { place: document.getElementById('w-place'), cta: document.getElementById('w-cta') };
+  const BY = FILM ? await signature(o.off ?? '#f4e6dc') : null;
   const view = { film: FILM, fmt, kind: fmt, w: 1, h: 1, aspect: 1, target: new THREE.Vector3() };
   const measure = () => {
     if (FILM) [view.w, view.h] = SIZE[fmt]; else { view.w = Math.max(1, stage.clientWidth); view.h = Math.max(1, stage.clientHeight); }
@@ -207,6 +210,7 @@ export async function lab(o) {
 
   let now = 0, mir = null, mirScale = 1;      // the scene's mirror, drawn smaller in the lighter tier
   const C = o.card;
+  const fitPlace = () => { if (!el.place) return; el.place.style.fontSize = '100px'; const w = el.place.firstElementChild.offsetWidth; if (w) el.place.style.fontSize = `${100 * (C.layout(view).placeW ?? 0.88) * view.w / w}px`; };      // the city fills the width
   const rise = (elm, x, y, t, at) => { if (!elm) return; const k = out4((t - at) / 0.55); elm.style.transform = `translate(-50%, -50%) translate(${x * view.w}px, ${(y + (1 - k) * (1.1 - y)) * view.h}px)`; elm.style.visibility = t >= at ? 'visible' : 'hidden'; };
   function card(t) {
     const L = C.layout(view), on = t >= C.drop, s = L.scrim ?? {};
@@ -220,7 +224,7 @@ export async function lab(o) {
       const w = L.logoW * view.w * (1 + 0.05 * (1 - out4((t - C.drop) / 0.6)));
       logo.scale.set(w, w, 1); logo.position.set(((L.logoX ?? 0.5) - 0.5) * view.w, (0.5 - L.logoY) * view.h, 0);
     }
-    if (FILM) { rise(el.place, L.wordsX ?? 0.5, L.placeY, t, C.place); rise(el.cta, L.wordsX ?? 0.5, L.ctaY, t, C.cta); }
+    if (FILM) { if (el.place) { const k = out4((t - C.place) / 0.55); el.place.style.transform = `translate(-50%, -50%) translate(${(L.wordsX ?? 0.5) * view.w}px, ${L.placeY * view.h}px)`; el.place.style.visibility = t >= C.place ? 'visible' : 'hidden'; el.place.firstElementChild.style.transform = `translateY(${(1 - k) * 105}%)`; } rise(el.cta, L.wordsX ?? 0.5, L.ctaY, t, C.cta); BY?.(t, C.cta + 0.24, (L.wordsX ?? 0.5) * view.w, L.byY * view.h); }
   }
   function render() {
     gu.uF.value = Math.round(now * 30) % 97; gu.uAsp.value = view.aspect;
@@ -233,7 +237,7 @@ export async function lab(o) {
     ocam.left = -view.w / 2; ocam.right = view.w / 2; ocam.top = view.h / 2; ocam.bottom = -view.h / 2; ocam.updateProjectionMatrix();
     scrim.scale.set(view.w, view.h, 1); view.px = view.h * ratio();          // drawing-buffer height, for point sizes
   }
-  size();
+  size(); if (FILM) { fitPlace(); renderer.localClippingEnabled = true; }
 
   // drag to orbit a little (live only): the camera turns round the point the scene is looking at
   const orb = { yaw: 0, pitch: 0, ty: 0, tp: 0, on: false, x: 0, y: 0 }, Y = new THREE.Vector3(0, 1, 0), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), off = new THREE.Vector3(), right = new THREE.Vector3();

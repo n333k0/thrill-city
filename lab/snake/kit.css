@@ -12,8 +12,9 @@ body { color: var(--cream); font-family: var(--text); -webkit-font-smoothing: an
 #words { position: absolute; inset: 0; pointer-events: none; }
 .live #words { display: none; }
 #words > * { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; visibility: hidden; }
-.w-place { font: 600 calc(var(--u) * 2.8)/1 var(--text); font-stretch: 100%; letter-spacing: .22em; padding-left: .22em; text-transform: uppercase; color: var(--cream); }
-.w-cta { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.6); background: var(--cream); color: var(--ink); border-radius: 99em;
+.w-place { overflow: hidden; padding: .02em 0 .03em; font: 400 calc(var(--u) * 20)/.9 var(--poster); text-transform: uppercase; color: var(--off, var(--cream)); }
+.w-place span { display: block; }
+.w-cta { display: inline-flex; align-items: center; gap: calc(var(--u) * 1.6); background: var(--off, var(--cream)); color: var(--ink); border-radius: 99em;
   font: 700 calc(var(--u) * 2.7)/1 var(--text); font-stretch: 100%; letter-spacing: .05em; text-transform: uppercase;
   padding: calc(var(--u) * 2.75) calc(var(--u) * 4.6) calc(var(--u) * 2.75) calc(var(--u) * 5); }
 .w-cta i { font-style: normal; font-weight: 500; letter-spacing: 0; font-size: calc(var(--u) * 3.2); line-height: .6; }

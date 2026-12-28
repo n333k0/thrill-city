@@ -13,6 +13,8 @@ import { loadLogo, logoMesh, setLogo, rng, LOGO } from '../../motion/shared/logo
 import { FX, G, FOG_AT, LIN, isPhone, makeLook, softShadows, detailTexture, tileNoise, finish, wardrobe, makeDepth, makeAO, noise3D, makeFog, makeMirror, GradePass } from '../speaker/finish.js';
 import { pace } from '../pace.js';
 import { place } from '../place.js';
+import { words } from '../words.js';
+import { signature } from '../by.js';
 
 const q = new URLSearchParams(location.search);
 const FILM = q.get('film') === '1', SHOOT = q.has('shoot');
@@ -20,9 +22,9 @@ const REDUCED = !FILM && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement; if (FILM) root.classList.add('film');
 // film formats. logoW: logo width as a share of the frame width, logoY: its centre from the top, place/cta: where the words sit
 const FMT = {
-  story: { w: 1080, h: 1920, u: 10.8, logoW: 0.7, logoY: 0.39, place: 0.612, cta: 0.688 },
-  feed: { w: 1080, h: 1350, u: 10.8, logoW: 0.6, logoY: 0.38, place: 0.685, cta: 0.775 },
-  wide: { w: 1920, h: 1080, u: 10.4, logoW: 0.32, logoY: 0.4, place: 0.745, cta: 0.85 },
+  story: { w: 1080, h: 1920, u: 10.8, logoW: 0.78, logoY: 0.36, placeW: 0.88, place: 0.625, cta: 0.73, by: 0.785 },
+  feed: { w: 1080, h: 1350, u: 10.8, logoW: 0.6, logoY: 0.33, placeW: 0.88, place: 0.66, cta: 0.8, by: 0.895 },
+  wide: { w: 1920, h: 1080, u: 10.4, logoW: 0.34, logoY: 0.33, placeW: 0.44, place: 0.68, cta: 0.82, by: 0.92 },
 };
 const fmt = FMT[q.get('fmt')] ? q.get('fmt') : 'story', F = FMT[fmt];
 // the house kit's clock (motion/shared/house.js: 124 beats a minute). Cuts and hits sit on beat(n).
@@ -466,7 +468,7 @@ const fog = makeFog({ steps: PHONE ? 8 : 14, uniforms: fogU, pars: 'uniform samp
 // ---------- post ----------
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
 const picture = new RenderPass(scene, camera); composer.addPass(picture);
-const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.46, 0.42, 0.9); composer.addPass(bloom);
+const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.46, 0.42, FILM ? 1.5 : 0.9); composer.addPass(bloom);      // film: only the lamps glow, never the words
 const flatOut = new OutputPass(), grade = new GradePass({ exposure: 0.9, hue: 0.12, sat: 1.2, contrast: 1.12, shadow: [0.004, 0.001, 0.014], light: [1.03, 1, 1], vignette: 0.34, grain: 0.02 }); composer.addPass(flatOut); composer.addPass(grade);
 let lite = PHONE;      // the lighter tier: phones, and laptops that cannot keep up
 const look = makeLook([{ id: 'place', name: 'A place behind it' }, { id: 'shadows', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'sss', name: 'Subsurface scattering' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'caustics', name: 'Water caustics' }, { id: 'fog', name: 'Volumetric fog' }, { id: 'grade', name: 'ACES filmic tone mapping' }], () => { dress(); window.redraw?.(); });
@@ -489,6 +491,13 @@ function resize() {
 }
 let quality = 1;
 
+// the film's words: they stand in the sea on both sides of the bubble, which bends the ones behind it, and they go when it bursts
+const WD = FILM ? await words(scene, [['IT ONLY', 'LASTS'], ['ONE', 'NIGHT']], { layer: FX, color: [1.12, .93, 1.04] }) : null, BY = FILM ? await signature('#f3e0ec') : null; if (FILM) renderer.localClippingEnabled = true;
+function say(t, d) { if (!WD) return; const wide = fmt === 'wide', a = t < T.cutC, at0 = a ? 0.12 : T.cutC;
+  if (t >= T.burst) return WD.show(-1); const top = fmt === 'story' ? 0.235 : a ? 0.2 : 0.225, low = fmt === 'story' ? 0.71 : 0.79;
+  WD.show(a ? 0 : 1, camera, { rise: (t - at0) / 0.75, fill: wide ? 0.5 : fmt === 'feed' && !a ? 0.66 : 0.88, at: [{ dist: d + 4.2, y: top }, { dist: Math.min(3, d * 0.3), y: low }] }); }
+const fitPlace = () => { const s = el.place.style; s.fontSize = '100px'; const w = el.place.firstElementChild.getBoundingClientRect().width / (stage.getBoundingClientRect().width / W || 1); if (w) s.fontSize = `${100 * F.placeW * W / w}px`; };      // the city fills the width
+
 // ---------- the timeline ----------
 const orbit = { yaw: 0, pitch: 0 };
 const V = new THREE.Vector3(), V2 = new THREE.Vector3(), LOOK = new THREE.Vector3();
@@ -496,7 +505,7 @@ const fitDist = (fill) => { const hv = THREE.MathUtils.degToRad(camera.fov / 2),
 // each shot: az (angle round the bubble, 0 = the picture's front view), y (lens height over the water), fill (bubble width / the short side of the frame), yF (where its centre sits, from the top)
 function shot(t) {
   const live = FILM ? null : liveLayout();
-  if (t < T.cutB) { const s = t / T.cutB; return { az: lerp(-0.62, -0.3, s), y: 3.2, fill: live ? live.fill * lerp(0.94, 1.05, out3(s)) : lerp(0.8, 0.9, out3(s)), yF: live ? live.y : 0.43, tx: 0, ty: 0 }; }
+  if (t < T.cutB) { const s = t / T.cutB; return { az: lerp(-0.62, -0.3, s), y: 3.2, fill: live ? live.fill * lerp(0.94, 1.05, out3(s)) : lerp(0.66, 0.74, out3(s)), yF: live ? live.y : 0.475, tx: 0, ty: 0 }; }
   if (t < T.cutC) { const s = (t - T.cutB) / (T.cutC - T.cutB); return { az: lerp(0.86, 0.46, s), y: lerp(5.9, 5.2, s), fill: lerp(1.2, 1.45, s), yF: live ? live.y : 0.44, tx: 0, ty: -0.2 }; }
   if (t < T.cutD) { const s = (t - T.cutC) / (T.cutD - T.cutC); return { az: lerp(-0.3, 0.06, s), y: C.y - 0.35, fill: lerp(1.9, 2.9, s * s * 0.6 + s * 0.4), yF: live ? Math.min(0.5, live.y + 0.06) : 0.5, tx: lerp(0.5, -0.25, s), ty: -0.42 }; }
   const s = (t - T.cutD) / (DUR - T.cutD); return { az: lerp(0.12, 0, out3(s * 1.6)), y: lerp(3.05, 3.2, smooth(s)), fill: (live ? live.fill : fmt === 'wide' ? 0.74 : 0.84) + 0.05 * out3(s), yF: live ? live.y : F.logoY, tx: 0, ty: 0 };
@@ -546,7 +555,7 @@ function seek(t) {
   const az = s.az + orbit.yaw, cy = Math.max(0.25, s.y + orbit.pitch * d * 0.6), flat = Math.sqrt(Math.max(1, d * d - (cy - C.y) * (cy - C.y)));
   camera.position.set(C.x + s.tx + Math.sin(az) * flat, cy, C.z + Math.cos(az) * flat);
   LOOK.set(C.x + s.tx, C.y + s.ty - (0.5 - s.yF) * 2 * Math.tan(hv) * d, C.z); camera.lookAt(LOOK); camera.updateMatrixWorld();
-  sky.position.copy(camera.position);
+  sky.position.copy(camera.position); say(t, d);
 
   // what is behind the bubble, for it to bend; then the picture; then the logo on top, untouched by the grade
   bubble.visible = false; if (look.any) finishFrame(t, popped, tb); renderer.setRenderTarget(rt); renderer.render(scene, camera); renderer.setRenderTarget(null);
@@ -562,17 +571,17 @@ function seek(t) {
   // words (film only)
   if (FILM) {
     const kp = reveal(el.place, F.place, t, T.place); el.place.style.transform = `translate(-50%, -50%) translate(0px, ${F.place * H}px)`; el.place.firstElementChild.style.transform = `translateY(${(1 - kp) * 115}%)`;
-    const kc = reveal(el.cta, F.cta, t, T.cta); el.cta.style.transform = `translate(-50%, -50%) translate(0px, ${(F.cta + (1 - kc) * 0.035) * H}px)`; el.cta.style.clipPath = `inset(0 0 ${(1 - kc) * 100}% 0 round 99em)`;
+    const kc = reveal(el.cta, F.cta, t, T.cta); el.cta.style.transform = `translate(-50%, -50%) translate(0px, ${(F.cta + (1 - kc) * 0.035) * H}px)`; el.cta.style.clipPath = `inset(0 0 ${(1 - kc) * 100}% 0 round 99em)`; BY(t, T.cta + 0.24, W / 2, F.by * H);
   }
 }
 
 // ---------- run ----------
 setLogo(logo, { track: 1, script: 1, city: 1, power: 1, boost: 1, train: -1 }); dress();
-const fonts = FILM ? Promise.race([Promise.all([document.fonts.load('900 40px Archivo'), document.fonts.load('700 30px Archivo'), document.fonts.ready]), new Promise((r) => setTimeout(r, 6000))]) : Promise.resolve();
+const fonts = FILM ? Promise.race([Promise.all([document.fonts.load('400 40px Anton'), document.fonts.load('700 30px Archivo'), document.fonts.ready]), new Promise((r) => setTimeout(r, 6000))]) : Promise.resolve();
 resize();
 const SHARED = new URL('../../motion/shared/', import.meta.url).href;
 if (FILM) window.studio = {
-  width: F.w, height: F.h, fps: 30, duration: DUR, ready: fonts.then(() => { resize(); seek(0); }), seek,
+  width: F.w, height: F.h, fps: 30, duration: DUR, ready: fonts.then(() => { resize(); fitPlace(); seek(0); }), seek,
   hits: [T.cutB, T.cutC, T.cutD, T.burst, T.place, T.cta],
   probe: (t) => { seek(t); return { t, cam: camera.position.toArray(), wobble: bubU.uWob.value, hole: bubU.uHoleA.value, night: U.uNight.value, train: train.children[0].position.toArray() }; },
   // the score: the 124 bpm house groove, a break while the bubble shakes, the drop on the burst

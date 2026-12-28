@@ -13,15 +13,17 @@ import { loadLogo, logoMesh, setLogo, rng, LOGO } from '../../motion/shared/logo
 import { FX, G, isPhone, makeLook, softShadows, detailTexture, tileNoise, finish, wardrobe, makeDepth, makeAO, noise3D, makeFog, fogBackdrop, makeMirror, GradePass } from './finish.js';
 import { pace } from '../pace.js';
 import { place } from '../place.js';
+import { words } from '../words.js';
+import { signature } from '../by.js';
 
 const q = new URLSearchParams(location.search);
 const FILM = q.get('film') === '1', SHOOT = q.has('shoot');
 const REDUCED = !FILM && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement; if (FILM) root.classList.add('film');
 const FMT = {
-  story: { w: 1080, h: 1920, u: 10.8, logoW: 0.72, logoY: 0.4, place: 0.622, cta: 0.698 },
-  feed: { w: 1080, h: 1350, u: 10.8, logoW: 0.6, logoY: 0.39, place: 0.695, cta: 0.785 },
-  wide: { w: 1920, h: 1080, u: 10.4, logoW: 0.33, logoY: 0.4, place: 0.75, cta: 0.855 },
+  story: { w: 1080, h: 1920, u: 10.8, logoW: 0.78, logoY: 0.36, placeW: 0.88, place: 0.625, cta: 0.73, by: 0.785 },
+  feed: { w: 1080, h: 1350, u: 10.8, logoW: 0.6, logoY: 0.33, placeW: 0.88, place: 0.66, cta: 0.8, by: 0.895 },
+  wide: { w: 1920, h: 1080, u: 10.4, logoW: 0.34, logoY: 0.33, placeW: 0.44, place: 0.68, cta: 0.82, by: 0.92 },
 };
 const fmt = FMT[q.get('fmt')] ? q.get('fmt') : 'story', F = FMT[fmt];
 // the house kit's clock (motion/shared/house.js: 124 beats a minute). Cuts and hits sit on beat(n).
@@ -368,7 +370,7 @@ const cards = scene.children.find((o) => o.isMesh && o.material.uniforms === smo
 // ---------- post ----------
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.45, 0.4, 0.92); composer.addPass(bloom);
+const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), 0.45, 0.4, FILM ? 1.5 : 0.92); composer.addPass(bloom);      // film: only the lamps glow, never the words
 const flatOut = new OutputPass(), grade = new GradePass({ exposure: 0.92, hue: 0.4, sat: 1.06, contrast: 1.1, shadow: [0.004, 0.0015, 0.004], light: [1.02, 1, 0.98], vignette: 0.42, grain: 0.022 }); composer.addPass(flatOut); composer.addPass(grade);
 let lite = PHONE;      // the lighter tier: phones, and laptops that cannot keep up
 const look = makeLook([{ id: 'place', name: 'A place behind it' }, { id: 'shadows', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'fog', name: 'Volumetric fog' }, { id: 'grade', name: 'ACES filmic tone mapping' }], () => { dress(); window.redraw?.(); });
@@ -388,6 +390,12 @@ function resize() {
   camera.aspect = W / H; ortho.right = W; ortho.top = H; ortho.updateProjectionMatrix();
   if (FILM) LIVE = null; else { const cap = document.querySelector('.cap').getBoundingClientRect(); LIVE = { free: clamp((cap.top - 10) / H, 0.45, 1) }; }
 }
+
+// the film's words: they stand behind the tower and lean on the kick; the last two land with the drop
+const WD = FILM ? await words(scene, [['FEEL IT'], ['BEFORE', 'YOU'], ['HEAR IT']], { layer: FX, color: [1.15, .92, .8] }) : null, BY = FILM ? await signature('#f6dfd2') : null; if (FILM) renderer.localClippingEnabled = true;
+function say(t, k) { if (!WD) return; const i = t < T.cutB ? 0 : t < T.cutC ? -1 : t < T.drop ? 1 : t < T.logo ? 2 : -1; if (i < 0) return WD.show(-1);
+  WD.show(i, camera, { rise: (t - [0.1, T.cutC + 0.52, T.drop][i]) / (i === 2 ? 0.3 : 0.5), fill: fmt === 'wide' ? 0.5 : 0.88, scale: 1 - 0.035 * (1 - k), dist: 30, top: fmt === 'story' ? 0.146 : 0.06, max: fmt === 'story' ? 0.4 : 0.44, gap: 0.05 }); }
+const fitPlace = () => { const s = el.place.style; s.fontSize = '100px'; const w = el.place.firstElementChild.getBoundingClientRect().width / (stage.getBoundingClientRect().width / W || 1); if (w) s.fontSize = `${100 * F.placeW * W / w}px`; };      // the city fills the width
 
 // ---------- the timeline ----------
 const orbit = { yaw: 0, pitch: 0 };
@@ -419,7 +427,7 @@ function finishFrame(t, { k, hit, glow, dim, brk, rise }) { const on = look.on;
 function seek(t) {
   t = clamp(t, 0, DUR); const k = kick(t), td = t - T.drop, tl = t - T.logo, dropped = td >= 0, portrait = camera.aspect < 0.8;
   const brk = t >= T.cutC && !dropped, rise = brk ? clamp((t - T.cutC) / (T.drop - T.cutC)) : 0;
-  const dim = tl >= 0 ? lerp(1, 0.36, out3(tl / 0.35)) : 1;                                      // the room drops back when the logo comes on
+  const dim = tl >= 0 ? lerp(1, FILM ? 0.5 : 0.36, out3(tl / 0.35)) : 1;                                      // the room drops back when the logo comes on
   const hit = dropped ? Math.exp(-td * 3.2) : 0;
   const glow = (brk ? 0.22 + 0.75 * rise * rise + 0.5 * k : 0.5 + 1.25 * k + 1.2 * hit) * dim;
 
@@ -450,7 +458,7 @@ function seek(t) {
 
   // camera
   if (t < T.cutB) {              // A: the picture's view, low and looking up, as the train comes past the big cone
-    const s = t / T.cutB; wide(lerp(0.44, 0.3, s), 1.4, lerp(19, 17.6, out3(s)), 7.9, portrait ? 50 : camera.aspect < 1.45 ? 46 : 36);
+    const s = t / T.cutB; wide(lerp(0.44, 0.3, s), 1.4, lerp(19, 17.6, out3(s)) * (FILM ? 1.32 : 1), FILM ? 11.1 : 7.9, portrait ? 50 : camera.aspect < 1.45 ? 46 : 36);
   } else if (t < T.cutC) {       // B: on the track behind the train, riding up the spiral
     camera.fov = portrait ? 70 : camera.aspect < 1.45 ? 60 : 50; const s = (t - T.cutB) / (T.cutC - T.cutB);
     frame(u - lerp(7.0, 6.2, s) / LEN, FA); frame(u - 1.2 / LEN, FB);
@@ -463,34 +471,34 @@ function seek(t) {
     camera.position.set(Math.cos(ang) * r, Math.max(0.6, FA.p.y - lerp(3.4, 1.6, s) + orbit.pitch * 10), Math.sin(ang) * r);
     camera.up.set(0, 1, 0); LOOK.set(FA.p.x * 0.55, FA.p.y + lerp(0.2, 0.9, s), FA.p.z * 0.55); camera.lookAt(LOOK);
   } else {                       // D: the drop, wide, then the room falls back for the logo
-    const s = td / (DUR - T.drop); wide(lerp(-0.34, -0.16, out3(s * 1.3)), lerp(1.2, 1.5, s), lerp(18, 20.5, out3(s * 1.5)), lerp(7.4, 8, out3(s * 1.5)), portrait ? 50 : camera.aspect < 1.45 ? 46 : 36);
+    const s = td / (DUR - T.drop); wide(lerp(-0.34, -0.16, out3(s * 1.3)), lerp(1.2, 1.5, s), lerp(18, 20.5, out3(s * 1.5)) * (FILM ? 1.3 : 1), lerp(7.4, 8, out3(s * 1.5)) + (FILM ? 2.9 : 0), portrait ? 50 : camera.aspect < 1.45 ? 46 : 36);
     const sh = Math.exp(-td * 6) * 0.12; camera.position.x += Math.sin(td * 70) * sh; camera.position.y += Math.cos(td * 83) * sh;      // the hit shakes the lens
   }
   if (LIVE && t >= T.cutB && t < T.drop) camera.rotateX(-(1 - LIVE.free) * THREE.MathUtils.degToRad(camera.fov / 2) * 1.05);      // the close shots sit above the words too
-  camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  camera.updateProjectionMatrix(); camera.updateMatrixWorld(); say(t, k);
   if (look.any) finishFrame(t, { k, hit, glow, dim, brk, rise });
   composer.render();
   if (tl >= 0) {
     const free = LIVE ? LIVE.free : 1, lw = (FILM ? F.logoW * W : Math.min(W * 0.7, free * H * 0.6 * LOGO.aspect)) * (0.86 + 0.14 * out5(tl / 0.45));
     const lx = W / 2, ly = H * (1 - (FILM ? F.logoY : free * 0.47));
     logo.position.set(lx, ly, 0); logo.scale.setScalar(lw);
-    shade.position.set(W / 2, H / 2, -1); shade.scale.set(W, H, 1); shade.material.uniforms.uA.value = 0.56 * out3(tl / 0.3);
+    shade.position.set(W / 2, H / 2, -1); shade.scale.set(W, H, 1); shade.material.uniforms.uA.value = (FILM ? 0.46 : 0.56) * out3(tl / 0.3);
     renderer.autoClear = false; renderer.clearDepth(); renderer.render(over, ortho); renderer.autoClear = true;
   }
   if (FILM) {
     const kp = out5((t - T.place) / 0.6), kc = out5((t - T.cta) / 0.6);
     el.place.style.visibility = t >= T.place ? 'visible' : 'hidden'; el.place.style.transform = `translate(-50%, -50%) translate(0px, ${F.place * H}px)`; el.place.firstElementChild.style.transform = `translateY(${(1 - kp) * 115}%)`;
-    el.cta.style.visibility = t >= T.cta ? 'visible' : 'hidden'; el.cta.style.transform = `translate(-50%, -50%) translate(0px, ${(F.cta + (1 - kc) * 0.035) * H}px)`; el.cta.style.clipPath = `inset(0 0 ${(1 - kc) * 100}% 0 round 99em)`;
+    el.cta.style.visibility = t >= T.cta ? 'visible' : 'hidden'; el.cta.style.transform = `translate(-50%, -50%) translate(0px, ${(F.cta + (1 - kc) * 0.035) * H}px)`; el.cta.style.clipPath = `inset(0 0 ${(1 - kc) * 100}% 0 round 99em)`; BY(t, T.cta + 0.24, W / 2, F.by * H);
   }
 }
 
 // ---------- run ----------
 dress();
-const fonts = FILM ? Promise.race([Promise.all([document.fonts.load('900 40px Archivo'), document.fonts.load('700 30px Archivo'), document.fonts.ready]), new Promise((r) => setTimeout(r, 6000))]) : Promise.resolve();
+const fonts = FILM ? Promise.race([Promise.all([document.fonts.load('400 40px Anton'), document.fonts.load('700 30px Archivo'), document.fonts.ready]), new Promise((r) => setTimeout(r, 6000))]) : Promise.resolve();
 resize();
 const SHARED = new URL('../../motion/shared/', import.meta.url).href;
 if (FILM) window.studio = {
-  width: F.w, height: F.h, fps: 30, duration: DUR, ready: fonts.then(() => { resize(); seek(0); }), seek,
+  width: F.w, height: F.h, fps: 30, duration: DUR, ready: fonts.then(() => { resize(); fitPlace(); seek(0); }), seek,
   hits: [T.cutB, T.cutC, T.drop, T.logo, T.place, T.cta, ...Array.from({ length: 20 }, (_, i) => beat(i))],
   probe: (t) => { seek(t); frame(trainU(t), FA); return { t, cam: camera.position.toArray(), train: FA.p.toArray(), kick: kick(t) }; },
   // the score: the 124 bpm house groove, a break while the train climbs (chain clacks, a riser, a snare roll), the drop at the top

@@ -6,6 +6,7 @@
 // Geometry and shaders are written here; nothing is traced from the picture. Everything is a function of t (see kit.js).
 import { lab, mirror, roughSwitch, THREE, B, beat, clamp, smooth, smoother, out4, lerp, rad, rng } from './kit.js';
 import { place } from '../place.js';
+import { words } from '../words.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const DUR = 9.7, R = 10, GROUND = -14.5;
@@ -17,24 +18,25 @@ const HALF = 13.5;                                    // the wheel with its gond
 function frameOf(v) {
   const mW = 0.97, mH = v.kind === 'wide' ? 0.74 : 0.8;
   const D = Math.max(HALF / (TH * v.aspect * mW), HALF / (TH * mH));
-  const cy = v.film ? (v.kind === 'wide' ? 0.5 : 0.47) : (v.kind === 'wide' ? 0.45 : 0.4);
+  const cy = v.film ? (v.kind === 'wide' ? 0.5 : v.kind === 'story' ? 0.655 : 0.72) : (v.kind === 'wide' ? 0.45 : 0.4);
   return { D, y: (cy - 0.5) * 2 * D * TH };
 }
 function layout(v) {
   if (!v.film) return v.kind === 'wide' ? { logoW: Math.min(0.34, 0.6 / v.aspect), logoY: 0.43, scrim: { k: 0.8, y: 0.45, rx: 0.42, ry: 0.5, edge: 0.25 } }
     : { logoW: 0.74, logoY: 0.4, scrim: { k: 0.8, y: 0.42, rx: 0.8, ry: 0.36, edge: 0.25 } };
   return {
-    story: { logoW: 0.76, logoY: 0.435, placeY: 0.705, ctaY: 0.752, scrim: { k: 0.82, y: 0.52, rx: 0.85, ry: 0.36, edge: 0.3 } },
-    feed: { logoW: 0.6, logoY: 0.41, placeY: 0.765, ctaY: 0.835, scrim: { k: 0.82, y: 0.52, rx: 0.75, ry: 0.5, edge: 0.3 } },
-    wide: { logoW: 0.32, logoY: 0.42, placeY: 0.79, ctaY: 0.868, scrim: { k: 0.82, y: 0.52, rx: 0.42, ry: 0.62, edge: 0.3 } },
+    story: { logoW: 0.78, logoY: 0.36, placeY: 0.625, ctaY: 0.73, byY: 0.785, scrim: { k: 0.66, y: 0.52, rx: 0.85, ry: 0.36, edge: 0.3 } },
+    feed: { logoW: 0.6, logoY: 0.33, placeY: 0.66, ctaY: 0.8, byY: 0.895, scrim: { k: 0.66, y: 0.52, rx: 0.75, ry: 0.5, edge: 0.3 } },
+    wide: { logoW: 0.34, placeW: 0.44, logoY: 0.33, placeY: 0.68, ctaY: 0.82, byY: 0.92, scrim: { k: 0.66, y: 0.52, rx: 0.42, ry: 0.62, edge: 0.3 } },
   }[v.kind];
 }
 
 const PL = await place('w-crystal-moon.jpg', { yaw: -0.36, horizon: 0.5, wide: 100, gain: 0.36, glow: 2.6 });
-const kit = await lab({ duration: DUR, fov: 40, near: 0.05, far: 8000, exposure: 1, bloom: { strength: 0.36, radius: 0.5, threshold: 0.92 }, bloomFin: { strength: 0.4, radius: 0.6, threshold: 0.95 },
+if (new URLSearchParams(location.search).get('film') === '1') PL.uniforms.uPlG.value = 0.15;      // a darker night behind white words
+const kit = await lab({ duration: DUR, fov: 40, near: 0.05, far: 8000, exposure: 1, bloom: { strength: 0.36, radius: 0.5, threshold: 0.92 }, bloomFin: { strength: 0.4, radius: 0.6, threshold: new URLSearchParams(location.search).get('film') === '1' ? 1.5 : 0.95 },
   look: [{ id: 'place', name: 'A place behind it' }, { id: 'shadow', name: 'Soft directional shadows' }, { id: 'ao', name: 'Ambient occlusion' }, { id: 'reflect', name: 'Planar reflection' }, { id: 'fog', name: 'Volumetric fog' },
     { id: 'normal', name: 'Normal mapping' }, { id: 'rough', name: 'Roughness map' }, { id: 'spill', name: 'Emissive light spill' }, { id: 'caustic', name: 'Water caustics' }],
-  spread: 18, grade: { con: 1.1, sat: 1.04, low: [0.86, 0.98, 1.12], high: [1.03, 1, 0.97], vig: 0.34, grain: 0.02 }, card: { drop: T.drop, place: T.place, cta: T.cta, layout } });
+  off: '#dfeee9', spread: 18, grade: { con: 1.1, sat: 1.04, low: [0.86, 0.98, 1.12], high: [1.03, 1, 0.97], vig: 0.34, grain: 0.02 }, card: { drop: T.drop, place: T.place, cta: T.cta, layout } });
 const { scene, camera, renderer, view, LIGHT } = kit;
 // one switch per technique, shared by every shader here; uRim is the colour the bulbs throw on what is near them
 const LK = { uNormal: { value: 1 }, uSpill: { value: 1 }, uCaus: { value: 1 }, uRim: { value: new THREE.Color(1, 0.8, 0.5) }, uT: { value: 0 } };
@@ -425,7 +427,7 @@ const inBreak = (t) => t >= T.wide && t < T.drop;
 const kick = (t) => (t < T.kick || inBreak(t) ? 0 : Math.exp(-((t / B) % 1) * 5));
 const M4 = new THREE.Matrix4(), Q0 = new THREE.Quaternion(), Q45 = new THREE.Quaternion().setFromAxisAngle(UP, Math.PI / 4), P3 = V3(0, 0, 0), ONE = V3(1, 1, 1), tgt = V3(0, 0, 0), HUB = V3(0, 0, 0), col = new THREE.Color();
 
-function update(t, v) {
+let update = function (t, v) {
   const f = frameOf(v), k = kick(t), after = clamp((t - T.drop) / 0.12);
   disc.rotation.z = recAngle(t);
   const wa = wheelAngle(t); ring.rotation.z = wa;
@@ -461,7 +463,13 @@ function update(t, v) {
   camera.fov = lerp(54, 40, smooth(kk)); camera.up.set(0, 1, 0); camera.lookAt(tgt); camera.updateProjectionMatrix();
   v.target.copy(tgt);
   lightsMat.uniforms.uPx.value = v.px / (2 * Math.tan(rad(camera.fov / 2)));
-}
+};
+
+// the film's words: the two sides of the record, over the wheel and standing behind it
+const WD = kit.FILM ? await words(scene, [['SIDE A', 'COASTERS'], ['SIDE B', 'HOUSE MUSIC']], { color: [.95, 1.1, 1.04] }) : null, move = update, SB = beat(7);
+function say(t, v) { if (!WD) return; if (t >= T.drop) return WD.show(-1); const b = t >= SB;
+  WD.show(b ? 1 : 0, camera, { rise: (t - (b ? SB : 0.1)) / 0.7, fill: v.kind === 'wide' ? 0.42 : 0.88, dist: b ? camera.position.distanceTo(v.target) + 6 : 1.2, top: v.kind === 'story' ? 0.146 : 0.055, max: 0.36, gap: 0.045 }); }
+update = (t, v) => { move(t, v); say(t, v); };
 
 kit.start({
   update, look, fx, still: beat(9.5), hits: [T.kick, T.full, T.wide, T.roll, T.drop, T.place, T.cta],

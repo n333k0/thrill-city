@@ -22,9 +22,9 @@
   #words { position: absolute; inset: 0; pointer-events: none; display: none; }
   html.film #words { display: block; }
   #words > * { position: absolute; left: 50%; top: 0; white-space: nowrap; visibility: hidden; }
-  .w-place { overflow: hidden; padding: .12em .1em; font: 900 calc(var(--u) * 4.2)/1 var(--wide); font-stretch: 125%; letter-spacing: .05em; text-transform: uppercase; color: var(--cream); }
+  .w-place { overflow: hidden; padding: .02em 0 .03em; font: 400 calc(var(--u) * 20)/.9 var(--poster); text-transform: uppercase; color: var(--off, var(--cream)); }
   .w-place span { display: block; }
-  .w-cta { display: inline-flex; align-items: center; background: var(--cream); color: var(--ink); border-radius: 99em;
+  .w-cta { display: inline-flex; align-items: center; background: var(--off, var(--cream)); color: var(--ink); border-radius: 99em;
     font: 700 calc(var(--u) * 3)/1 var(--text); font-stretch: 100%; letter-spacing: .06em; text-transform: uppercase;
     padding: calc(var(--u) * 2.7) calc(var(--u) * 5); }
 
@@ -79,5 +79,5 @@
   </div>
 </div>
 <script type="module" src="./scene.js?r=3"></script>
-<script type="module" src="../../brand/nav.js?r=14"></script>
+<script type="module" src="../../brand/nav.js?r=16"></script>
 </body></html>
