@@ -114,3 +114,4 @@ Each film lives in one look from its first frame to its logo. Two looks never me
 - When people walk, check the strip frame by frame: feet, direction, nobody going backwards.
 - A tall version has its own takes, framed tall. Bring them to the same tint as the wide ones.
 - A cut to the party is allowed when the story takes us there, once, with the full track. It never flickers between unrelated scenes.
+- When a new version of a film the owner loves replaces the old one, the first version stays visible next to it, not only in the archive (owner, 2026-12-29, Still Awake).
