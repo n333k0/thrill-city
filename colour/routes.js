@@ -1,8 +1,8 @@
-// The ten identities inside Colour thrill. One entry each: the overview, the page in each folder, the menu, the front page and the tour read it.
+// The ten identities inside Colour thrill. pick: 1 = one of the three that lead, with ticket, sign-up and emails. One entry each: the overview, the page in each folder, the menu, the front page and the tour read it.
 // Same territory, ten brandings: each has its own colours, shapes, letters and way of moving. They are drawn in ids.js; Blocks and Giants come from engine.js.
 // open: the full-screen opening. rows: the gallery, one array per row; a row always fills the width, whatever the sizes in it.
 // A live piece is { r: size, S: what the engine draws, c: caption }. passes: four passes with their lanyards. straps: the bands under them.
-import './ids.js?r=1';
+import './ids.js?r=2';
 const N = ['Headliner One', 'Special Guest', 'Local Hero', 'Opening Set', 'Secret Set', 'Sunrise Set'];
 const mk = (comp, base = {}) => (r, words, seed, c, x = {}) => ({ r, c, S: { comp, words, seed, size: r, logo: 0, ...base, ...x } });
 const ROLES = [['Artist', 'Backstage'], ['VIP', 'All areas'], ['Crew', 'Stage 2'], ['Press', 'Photo pit']], BANDS = [['Thrill seekers', 'After dark'], ['Hold tight', 'Los Angeles']];
@@ -11,6 +11,24 @@ const b = (r, comp, words, seed, c, x = {}) => mk(comp)(r, words, seed, c, x), n
 const acid = mk('acid', { pal: 'acid' }), chrome = mk('chrome', { pal: 'chrome' }), live = mk('live', { pal: 'live' }), spec = mk('spectrum', { pal: 'spectrum' }), duo = mk('duo', { pal: 'duo' }), slide = mk('slide', { pal: 'slide' }), foil = mk('foil', { pal: 'foil' }), op = mk('op', { pal: 'op' }), big = mk('giant');
 const m = (x) => `@ch-${x}.webp`, a = (x) => `@art-${x}.webp`;
 export const WAYS = [
+  { id: 'acid', pick: 1, name: 'Acid', kind: 'flat', line: 'Acid yellow, violet and tape that crosses everything.',
+    what: ['Grids, checks and tape in acid yellow, violet and black, with one hot gradient that shows up once per piece. The word sits in a frame that keeps pulling it.', 'The sharpest one. It feels like a poster going up five minutes before the doors open.'], use: ['Launch week', 'Street posters', 'Barrier tape', 'Drop posts', 'Merch'],
+    open: { comp: 'acid', pal: 'acid', words: ['After', 'dark'], seed: 2, info: 0, logo: 0 },
+    rows: [[acid('post', ['Hold', 'tight'], 1, 'Poster'), acid('post', ['Louder'], 2, 'Poster', { turn: 1 }), acid('post', ['Lineup'], 3, 'Lineup', nm())],
+      [acid('screen', ['Lineup'], 1, 'Lineup on a wide screen', { ...nm(), turn: 1 }), acid('story', ['Go', 'again'], 4, 'Story')],
+      [acid('post', ['Ride', 'or', 'dance'], 5, 'Poster', { turn: 2 }), acid('post', ['One', 'night'], 8, 'Poster'), acid('post', ['Three', 'stages'], 6, 'Poster', { turn: 1 }), acid('post', ['Scream'], 7, 'Poster', { turn: 2 })]], ...set('acid') },
+  { id: 'chrome', pick: 1, name: 'Chrome', kind: '3d', line: 'Real metal on two flat colours, with letters made of squares.',
+    what: ['Six metal charms, one per piece: a star, cherries, a bolt, a knot, a flower and a heart. They turn, they stop facing you, and everything behind them stays flat.', 'Grey and acid green lead. Red, blue and black take over for each stage or role.'], use: ['Passes', 'Stickers', 'Merch', 'Paid posts', 'Ticket tiers'],
+    open: { comp: 'chrome', pal: 'chrome', words: ['Press', 'start'], seed: 0, pair: 0, pic: m('star'), info: 0, logo: 0 },
+    rows: [[chrome('post', ['Hold', 'tight'], 1, 'Poster', { pic: m('star') }), chrome('post', ['Louder'], 2, 'Poster', { pic: m('cherry') }), chrome('post', ['Go', 'again'], 0, 'Poster', { pic: m('knot') })],
+      [chrome('screen', ['After', 'dark'], 3, 'Screen', { pic: m('flower'), info: 0 }), chrome('story', ['Pick', 'yours'], 4, 'Story', { pic: m('heart') })],
+      [chrome('post', ['Lineup'], 3, 'Lineup', { pic: m('bolt'), ...nm() }), chrome('post', ['Ride'], 5, 'Poster', { pic: m('heart') }), chrome('post', ['Scream'], 4, 'Poster', { pic: m('bolt') }), chrome('post', ['Lineup'], 0, 'Lineup', { pic: m('star'), pair: 0, ...nm() })]], ...set('chrome', (i) => ({ pic: m(['star', 'cherry', 'bolt', 'knot'][i]), pair: [1, 2, 0, 3][i] })) },
+  { id: 'headliners', pick: 1, name: 'Headliners', kind: 'artist', line: 'The artist up front, with two flat copies jumping out on the beat.',
+    what: ['One artist, one colour, one pattern. The colour changes on the beat and the frame of shapes changes with it.', 'The performers here are from Thrill City 2025. They stand in until the 2027 lineup is ready, and then each artist takes a colour.'], use: ['Artist posts', 'Lineup reveals', 'Set time stories', 'Stage screens', 'Artist passes'],
+    open: { comp: 'live', pal: 'live', words: ['Artist Name'], seed: 2, pic: a('gold'), info: 0, logo: 0 },
+    rows: [[live('post', ['Artist Name'], 0, 'Artist post, 2025 performer', { pic: a('laser') }), live('post', ['Artist Name'], 1, 'Artist post, 2025 performer', { pic: a('mask') }), live('post', ['Artist Name'], 3, 'Artist post, 2025 performer', { pic: a('moon') })],
+      [live('screen', ['Lineup'], 1, 'Lineup on the stage screens', nm(4)), live('story', ['Up next'], 2, 'Set time story', { pic: a('gold') })],
+      [live('post', ['Lineup'], 3, 'Lineup post', nm(4)), live('post', ['Up next'], 6, 'Set time post', { pic: a('gold') }), live('post', ['Tonight'], 9, 'Post', { pic: a('mask') }), live('post', ['Lineup'], 6, 'Lineup post', nm(4))]], ...set('live', (i) => ({ pic: a(['gold', 'laser', 'mask', 'moon'][i]) })) },
   { id: 'blocks', name: 'Blocks', kind: 'flat', line: 'Names and shapes share one wall. Change the colours and it is a new night.',
     what: ['Every row is a colour, a shape and a name. When a name grows, the shape beside it gives up the room.', 'This is the one that changes colour and keeps its shapes. Eight palettes cover the stages, the weeks of the campaign and the party.'], use: ['Lineups', 'Set times', 'Stage signs', 'Big screens', 'Countdowns'],
     open: { comp: 'blocks', words: ['Stage 3'], seed: 5, info: 0, logo: 0, names: N },
@@ -19,24 +37,6 @@ export const WAYS = [
       [b('screen', 'blocks', ['Tonight'], 7, 'Screen beside the stage'), b('story', 'peaks', ['Let', 'go'], 3, 'Story')],
       [b('post', 'burst', ['Three', 'stages'], 4, 'Post'), b('post', 'quilt', [], 6, 'Pattern', { dens: .35 }), b('post', 'peaks', ['Go', 'again'], 5, 'Post'), b('post', 'quilt', [], 21, 'Pattern', { dens: .75 })]],
     passes: ROLES.map((words, i) => ({ comp: 'pass', words, seed: i, turn: [1, 0, 2, 3][i], shape: ['', 'burst', '', 'flower'][i], logo: 0 })), straps: BANDS.map((w, i) => ({ comp: 'strap', words: [w[0]], seed: i, shape: ['burst', 'arch'][i], loop: 8 })) },
-  { id: 'acid', name: 'Acid', kind: 'flat', line: 'Acid yellow, violet and tape that crosses everything.',
-    what: ['Grids, checks and tape in acid yellow, violet and black, with one hot gradient that shows up once per piece. The word sits in a frame that keeps pulling it.', 'The sharpest one. It feels like a poster going up five minutes before the doors open.'], use: ['Launch week', 'Street posters', 'Barrier tape', 'Drop posts', 'Merch'],
-    open: { comp: 'acid', pal: 'acid', words: ['After', 'dark'], seed: 2, info: 0, logo: 0 },
-    rows: [[acid('post', ['Hold', 'tight'], 1, 'Poster'), acid('post', ['Louder'], 2, 'Poster', { turn: 1 }), acid('post', ['Lineup'], 3, 'Lineup', nm())],
-      [acid('screen', ['Lineup'], 1, 'Lineup on a wide screen', { ...nm(), turn: 1 }), acid('story', ['Go', 'again'], 4, 'Story')],
-      [acid('post', ['Ride', 'or', 'dance'], 5, 'Poster', { turn: 2 }), acid('post', ['One', 'night'], 8, 'Poster'), acid('post', ['Three', 'stages'], 6, 'Poster', { turn: 1 }), acid('post', ['Scream'], 7, 'Poster', { turn: 2 })]], ...set('acid') },
-  { id: 'chrome', name: 'Chrome', kind: '3d', line: 'Real metal on two flat colours, with letters made of squares.',
-    what: ['Six metal charms, one per piece: a star, cherries, a bolt, a knot, a flower and a heart. They turn, they stop facing you, and everything behind them stays flat.', 'Grey and acid green lead. Red, blue and black take over for each stage or role.'], use: ['Passes', 'Stickers', 'Merch', 'Paid posts', 'Ticket tiers'],
-    open: { comp: 'chrome', pal: 'chrome', words: ['Press', 'start'], seed: 0, pair: 0, pic: m('star'), info: 0, logo: 0 },
-    rows: [[chrome('post', ['Hold', 'tight'], 1, 'Poster', { pic: m('star') }), chrome('post', ['Louder'], 2, 'Poster', { pic: m('cherry') }), chrome('post', ['Go', 'again'], 0, 'Poster', { pic: m('knot') })],
-      [chrome('screen', ['After', 'dark'], 3, 'Screen', { pic: m('flower'), info: 0 }), chrome('story', ['Pick', 'yours'], 4, 'Story', { pic: m('heart') })],
-      [chrome('post', ['Lineup'], 3, 'Lineup', { pic: m('bolt'), ...nm() }), chrome('post', ['Ride'], 5, 'Poster', { pic: m('heart') }), chrome('post', ['Scream'], 4, 'Poster', { pic: m('bolt') }), chrome('post', ['Lineup'], 0, 'Lineup', { pic: m('star'), pair: 0, ...nm() })]], ...set('chrome', (i) => ({ pic: m(['star', 'cherry', 'bolt', 'knot'][i]), pair: [1, 2, 0, 3][i] })) },
-  { id: 'headliners', name: 'Headliners', kind: 'artist', line: 'The artist up front, with two flat copies jumping out on the beat.',
-    what: ['One artist, one colour, one pattern. The colour changes on the beat and the frame of shapes changes with it.', 'The performers here are from Thrill City 2025. They stand in until the 2027 lineup is ready, and then each artist takes a colour.'], use: ['Artist posts', 'Lineup reveals', 'Set time stories', 'Stage screens', 'Artist passes'],
-    open: { comp: 'live', pal: 'live', words: ['Artist Name'], seed: 2, pic: a('gold'), info: 0, logo: 0 },
-    rows: [[live('post', ['Artist Name'], 0, 'Artist post, 2025 performer', { pic: a('laser') }), live('post', ['Artist Name'], 1, 'Artist post, 2025 performer', { pic: a('mask') }), live('post', ['Artist Name'], 3, 'Artist post, 2025 performer', { pic: a('moon') })],
-      [live('screen', ['Lineup'], 1, 'Lineup on the stage screens', nm(4)), live('story', ['Up next'], 2, 'Set time story', { pic: a('gold') })],
-      [live('post', ['Lineup'], 3, 'Lineup post', nm(4)), live('post', ['Up next'], 6, 'Set time post', { pic: a('gold') }), live('post', ['Tonight'], 9, 'Post', { pic: a('mask') }), live('post', ['Lineup'], 6, 'Lineup post', nm(4))]], ...set('live', (i) => ({ pic: a(['gold', 'laser', 'mask', 'moon'][i]) })) },
   { id: 'spectrum', name: 'Spectrum', kind: 'flat', line: 'Black, white and one gradient that never stops travelling.',
     what: ['One word, repeated wide, narrow and upside down, with its own echo under it. The light runs through the letters from one side to the other.', 'It needs no pictures and no shapes. On a screen it lights the crowd, and in print the black does the work.'], use: ['Stage screens', 'Lineups', 'Reel openers', 'LED strips', 'T-shirts'],
     open: { comp: 'spectrum', pal: 'spectrum', words: ['After', 'dark'], seed: 2, info: 0, logo: 0, dens: .4 },

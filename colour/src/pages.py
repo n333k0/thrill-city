@@ -13,7 +13,7 @@ for i, n, l in re.findall(r"\{ id: '([\w-]+)', name: '([^']+)', kind: '\w+', lin
 <title>{n} · Colour thrill · Thrill City 2027 (internal preview)</title>
 <meta name="description" content="{l}">
 {chr(10).join(og) + chr(10) if og else ''}<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../colour.css?r=2">
+<link rel="stylesheet" href="../colour.css?r=3">
 </head>
 <body data-d="{i}">
 <h1 class="sr">{n}, one of the ten identities inside Colour thrill</h1>
@@ -22,7 +22,7 @@ for i, n, l in re.findall(r"\{ id: '([\w-]+)', name: '([^']+)', kind: '\w+', lin
 <nav class="strip" aria-label="The ten identities"></nav>
 <main></main>
 <footer><p>Internal preview. Date, venue, artists and prices are placeholders.</p></footer>
-<script type="module" src="../page.js?r=3"></script>
+<script type="module" src="../page.js?r=4"></script>
 <script type="module" src="../../brand/nav.js?r=18"></script>
 </body>
 </html>

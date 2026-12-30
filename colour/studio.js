@@ -1,7 +1,7 @@
 // The maker. One state S (what engine.js draws), one draw(), and controls that only change S. The link holds the whole state.
 import { draw, ready, BASE, COMPS, PALETTES, SHAPES, SIZES, on } from './engine.js?r=3';
-import { WAYS, pack, unpack } from './routes.js?r=3';
-import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=1';
+import { WAYS, pack, unpack } from './routes.js?r=4';
+import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
 const START = { blocks: ['Stage 3'], wall: ['Ride'], mirror: ['Louder'], burst: ['Three', 'stages'], peaks: ['Let', 'go'], lineup: [], read: ['The doors open after dark', 'One ticket opens every ride'], optic: ['Look', 'down'], rings: ['Again'], weave: ['Hold', 'tight'], quilt: [], pills: ['Presale', 'Los Angeles', 'Sign up'], tapes: ['Thrill seekers only', 'After dark', 'Los Angeles'], giant: ['Spin', 'out'], pass: ['Artist', 'Backstage'] };
 const PICS = { giant: ['mon-tower-cut.webp', 'mon-scream-cut.webp', 'mon-spin-cut.webp'], chrome: METAL, live: ARTISTS };

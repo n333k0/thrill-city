@@ -22,7 +22,7 @@ for k, (title, pre, alt, body) in E.items():
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent">{pre}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#07060d"><tr><td align="center">
 <table role="presentation" class="w" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px">
-<tr><td align="center" bgcolor="#07060d" style="padding:22px 0 18px"><img src="../brand/logo/thrill-city-480.png" width="104" height="85" alt="Thrill City" style="width:104px;height:85px"></td></tr>
+<tr><td align="center" bgcolor="#0a5cff" style="padding:20px 0 16px"><img src="img/logo-3d.png" width="150" height="126" alt="Thrill City" style="width:150px;height:126px"></td></tr>
 <tr><td><img src="img/colour-{k}.gif" width="600" height="600" alt="{alt}" style="width:100%;height:auto"></td></tr>
 {chr(10).join(body)}
 <tr><td bgcolor="#07060d" style="padding:28px;font:500 14px/1.5 {F};color:#fff6e6;text-align:center">May 1, 2027, date to be confirmed. Los Angeles. 21 and over.<br>Internal preview. Unsubscribe link goes here.</td></tr>
