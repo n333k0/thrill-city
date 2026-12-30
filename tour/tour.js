@@ -9,8 +9,8 @@ import { THRILLS, BY } from '../campaign/looks/codes.js?r=1';
 import { pattern } from '../campaign/looks/shape.js?r=1';
 import { ACCOUNTS } from '../social/feed/accounts.js?r=3';
 import { fit } from '../brand/fit.js?r=1';
-import { play, drop, ready, BASE } from '../colour/engine.js?r=1';
-import { WAYS, CODES } from '../colour/routes.js?r=1';
+import { play, drop, ready, BASE } from '../colour/engine.js?r=2';
+import { WAYS, CODES } from '../colour/routes.js?r=2';
 const O = '../campaign/looks/out/', ALL = '../pictures/all/', $ = (i) => document.getElementById(i), P = (id) => PIECES.find((p) => p.id === id);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const im = (src, alt = '', w = 4, h = 5) => `<img data-src="${src}" alt="${esc(alt)}" width="${w * 100}" height="${h * 100}">`;
@@ -46,7 +46,7 @@ const USES = [['Pick your thrill', 'The sign-up page.', 'sign', 'signup/?v=colou
 
 // id (the link to this screen), h headline, l the line under it, b the pieces, a buttons, H tallest headline (share of the height), c extra class, bg full picture
 const SLIDES = [
-  { id: 'start', c: 'cover', h: 'Colour thrill', l: 'The 2027 launch campaign, from the idea to the ticket.', b: live({ comp: 'cover', words: ['Colour', 'Thrill'], seed: 3, follow: 1, size: 'screen', loop: 8 }) },
+  { id: 'start', c: 'cover', h: 'Colour thrill', l: 'The 2027 launch campaign, from the idea to the ticket.', b: live({ comp: 'cover', words: ['Colour', 'Thrill'], seed: 3, follow: 1, size: 'screen', loop: 4, logo: 0 }) },
   { id: 'why', H: 17, h: 'Why colour', l: 'Colour is the first thing you see in a theme park, long before you can read a sign. <br>This route gives that job to the whole campaign.', b: `<div class="row wy">${WHY.map(([t, l, S]) => `<div class="rs">${live({ ...S, size: 'screen' })}${cap(t, l)}</div>`).join('')}</div>` },
   { id: 'ways', H: 17, h: 'Eight ways to use it', l: 'The first four are flat and always moving. The other four are built from the same shapes.', b: `<div class="wa">${WAYS.map((w, i) => `<a class="rs" href="../colour/${w.id}/">${live({ ...w.open, words: w.open.words || [], names: (w.open.names || BASE.names).slice(0, 5), size: 'post', logo: 0, info: 0, t0: i * .8 })}<b>${w.name}</b></a>`).join('')}</div>`, a: [['Open the route', '../colour/']] },
   { id: 'shape', H: 17, h: 'One shape, three times', l: 'Drawn on a poster, blown up as a toy, built as a stage. It always reads as the same thrill.', b: `<div class="o3">${CODES.slice(0, 8).map((c, i) => `<div class="rs">${live({ comp: 'one', shape: c[2], seed: i, k: .45 })}<div>${im(`${ALL}ico-${c[0]}-cut.webp`, `${c[1]}, blown up`, 4, 4)}</div><div>${im(`${ALL}mon-${c[0]}-cut.webp`, `${c[1]}, built`, 4, 4)}</div><b>${c[1]}</b></div>`).join('')}</div>` },

@@ -1,6 +1,6 @@
 // The maker. One state S (what engine.js draws), one draw(), and controls that only change S. The link holds the whole state.
-import { draw, ready, load, BASE, COMPS, PALETTES, SHAPES, SIZES, on } from './engine.js?r=1';
-import { WAYS, pack, unpack } from './routes.js?r=1';
+import { draw, ready, load, BASE, COMPS, PALETTES, SHAPES, SIZES, on } from './engine.js?r=2';
+import { WAYS, pack, unpack } from './routes.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
 const START = { blocks: ['Stage 3'], wall: ['Ride'], mirror: ['Louder'], burst: ['Three', 'stages'], peaks: ['Let', 'go'], lineup: [], read: ['The doors open after dark', 'One ticket opens every ride'], optic: ['Look', 'down'], rings: ['Again'], weave: ['Hold', 'tight'], quilt: [], pills: ['Presale', 'Los Angeles', 'Sign up'], tapes: ['Thrill seekers only', 'After dark', 'Los Angeles'], giant: ['Spin', 'out'], frame: ['Artist Name'], pass: ['VIP', 'All areas'] };
 const PICS = { giant: ['mon-tower', 'mon-drop', 'mon-loop', 'mon-spin', 'mon-climb', 'mon-float', 'mon-crash', 'mon-scream', 'mon-loud', 'tnt-wheel', 'tnt-carousel', 'tnt-tent-spin', 'tnt-tent-climb', 'ico-drop', 'ico-loop', 'ico-spin', 'ico-climb', 'ico-float', 'ico-crash', 'ico-scream', 'ico-loud'].map((x) => x + '-cut.webp'), frame: ['dk-scream', 'dk-loop', 'dk-come', 'dk-double', 'dk-surf', 'dk-bloom', 'am-arches', 'am-poppy', 'am-volume', 'am-wave', 'am-neon', 'tnt-wheel'].map((x) => x + '.jpg') };

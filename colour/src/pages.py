@@ -22,7 +22,7 @@ for i, n, l in re.findall(r"\{ id: '([\w-]+)', name: '([^']+)', kind: '\w+', lin
 <nav class="strip" aria-label="The eight ways"></nav>
 <main></main>
 <footer><p>Internal preview. Date, venue, artists and prices are placeholders.</p></footer>
-<script type="module" src="../page.js?r=1"></script>
+<script type="module" src="../page.js?r=2"></script>
 <script type="module" src="../../brand/nav.js?r=17"></script>
 </body>
 </html>

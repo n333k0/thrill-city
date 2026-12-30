@@ -9,6 +9,8 @@ Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are t
   - `routes.js`: the eight ways and their galleries. After adding one: `python3 colour/src/pages.py`. `studio.html` is the maker; every live piece opens in it through its link. `ticket/` draws a ticket from a name.
   - On the touchpoints: `signup/?v=colour`, `email/colour-*.html` (written by `email/colour.py`; the headers are GIFs under 550 KB), `in-the-loop/?look=colour` (`look.js`, `look-live.js`, `look.css`; the default ride is untouched).
   - 3D belongs when it is one of the eight shapes: drawn, blown up, built. The logo sits on a black cell, never on colour.
+  - The route cover (front page, overview, run-through, link thumbnail) has no logo cell (owner, 2026-12-30): `logo: 0`.
+  - Movement is snappy: hit, then hold. `pulse` and `snap` in `engine.js` give it two beats a second; loops run about 4 seconds. Nothing drifts slowly.
   - A change to `engine.js` or `routes.js`: raise `?r=` everywhere they are imported (home, tour, signup, in-the-loop/look-live.js, colour).
 - One place for each kind of thing. Do not start a second one:
   - `websites/` and `tickets/`: drawn by `home/group.js`.

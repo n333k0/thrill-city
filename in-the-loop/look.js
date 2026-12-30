@@ -6,5 +6,5 @@ if (new URLSearchParams(location.search).get('look') === 'colour') {
   document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="look.css?r=1">');
   document.querySelector('#wn').textContent = L[0][0];
   document.title = 'Thrill City 2027 · In the loop, in colour (internal preview)';
-  import('./look-live.js?r=1');
+  import('./look-live.js?r=2');
 }

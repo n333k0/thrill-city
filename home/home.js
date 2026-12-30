@@ -1,12 +1,12 @@
 // The front page, drawn from items.js: the path of a ticket, the eight sections, what is still needed, and the list of links to copy.
 import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=25';
-import { play, BASE } from '../colour/engine.js?r=1';
-import { WAYS } from '../colour/routes.js?r=1';
+import { play, BASE } from '../colour/engine.js?r=2';
+import { WAYS } from '../colour/routes.js?r=2';
 import '../brand/fit.js?r=1';
 const $ = (id) => document.getElementById(id);
 // the cover: the selected route, live, with its eight ways as moving thumbnails
 const draw = (host, S) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.append(c); return play(c, S); };
-draw($('cover'), { comp: 'cover', words: ['Colour', 'Thrill'], seed: 3, follow: 1, size: 'screen', loop: 8 });
+draw($('cover'), { comp: 'cover', words: ['Colour', 'Thrill'], seed: 3, follow: 1, size: 'screen', loop: 4, logo: 0 });
 $('ways').innerHTML = WAYS.map((w) => `<a href="colour/${w.id}/"><span></span><b>${w.name}</b></a>`).join('');
 document.querySelectorAll('#ways span').forEach((e, i) => { const o = WAYS[i].open; draw(e, { ...o, words: o.words || [], names: (o.names || BASE.names).slice(0, 4), size: 'post', logo: 0, info: 0, t0: i * .7 }); });
 $('steps').innerHTML = PATH.map(([t, l, h, n, p], i) => `<li><a href="${h}"><span class="f-ph"><img src="${p}" alt="" loading="lazy"></span><h3 class="t-poster"><i>${i + 1}</i>${t}</h3><p>${l}</p><b>${n}</b></a></li>`).join('');
