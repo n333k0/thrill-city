@@ -1,0 +1,8 @@
+// The live part of the colour look: patterns that move behind the track, and headlines whose letters stretch.
+import { play, poke } from '../colour/engine.js?r=1';
+const $$ = (s) => [...document.querySelectorAll(s)], add = (host, S, first) => { const c = document.createElement('canvas'); c.className = 'lv'; c.setAttribute('aria-hidden', 'true'); first ? host.prepend(c) : host.append(c); return play(c, S); };
+const W = [{ comp: 'burst', seed: 1, dens: .5, push: .6 }, { comp: 'optic', seed: 1, dens: .55 }, { comp: 'rings', seed: 2, dens: .2 }, { comp: 'burst', seed: 1, dens: .15, turn: 1, pal: 'gold' }].map((s) => ({ words: [], logo: 0, info: 0, loop: 9, size: 'screen', ...s }));
+const sky = add(document.querySelector('#sky'), { ...W[0] }), front = add(document.querySelector('#front'), { ...W[0] }), imgs = $$('#sky img'); let now = 0;
+setInterval(() => { let k = 0; imgs.forEach((e, i) => { if (i && +e.style.opacity > .5) k = i; }); if (k !== now) { now = k; Object.assign(sky.S, { pal: 'full', turn: 0 }, W[k]); poke(); } }, 80);
+document.querySelector('#world').addEventListener('click', () => { const i = ['Rays', 'Checks', 'Rings', 'Stars'].indexOf(document.querySelector('#wn').textContent); setTimeout(() => { Object.assign(front.S, { pal: 'full', turn: 0 }, W[(i + 1) % 4]); poke(); }, 60); });
+const F = ['ink', 0, 'ink', 1, 'ink'], C = ['#ff1a8c', '#0a5cff']; $$('#stops h2').forEach((h, i) => { const t = h.textContent, m = innerWidth < 760 && / /.test(t) ? [t.slice(0, t.lastIndexOf(' ')), t.slice(t.lastIndexOf(' ') + 1)] : [t]; h.setAttribute('aria-label', t); h.textContent = ''; h.style.setProperty('--n', m.length); h.style.background = F[i] === 'ink' ? '#07060d' : C[F[i]]; add(h, { comp: 'title', words: m, loop: 6, push: .8, seed: i }); });

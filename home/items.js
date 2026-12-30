@@ -5,6 +5,13 @@
 // t picture (left out: home/shots/<id>.jpg, a screenshot of the page), sec the section it sits in, sub the doors inside it.
 export const LIVE = 'https://n333k0.github.io/thrill-city/';
 export const GROUPS = [
+  { id: 'colour', name: 'Colour thrill', h: 'colour/', line: 'The selected route: flat colour, eight shapes and letters that stretch.', job: 'One look for the posts, the tickets, the park and the screens.', pics: ['home/og/colour.jpg'], items: [
+    { id: 'colour', name: 'The route', line: 'Why colour, the eight ways inside it, the shapes and the palettes.', job: 'Start here.', h: 'colour/', sub: [['Blocks', 'colour/blocks/'], ['Stretch', 'colour/stretch/'], ['Dizzy', 'colour/dizzy/'], ['Ribbons', 'colour/ribbons/'], ['Giants', 'colour/giants/'], ['In the park', 'colour/park/'], ['Toys', 'colour/toys/'], ['Installations', 'colour/installations/']] },
+    { id: 'colour-maker', name: 'The maker', line: 'Fifteen layouts, eight palettes and your words. Shuffle, change any block, save a picture or a loop.', job: 'Makes the next post, flyer or screen without starting from zero.', h: 'colour/studio.html' },
+    { id: 'colour-ticket', name: 'Your ticket', line: 'Write your name and the ticket draws itself. No two are the same.', job: 'Gives people something to post the day they buy.', h: 'colour/ticket/' },
+    { id: 'colour-signup', name: 'Pick your thrill', line: 'The sign-up page in colour: one tap on a shape, then the email.', job: 'Tells us what each person comes for.', h: 'signup/?v=colour' },
+    { id: 'colour-ride', name: 'The ride in colour', line: 'The same ride through four moving patterns.', job: 'The event site, dressed in the route.', h: 'in-the-loop/?look=colour' },
+  ] },
   { id: 'films', name: 'Films', h: 'motion/', line: 'Eight long films, then the party promos, in every size they are posted in.', job: 'Stops the scroll and makes people want to be there.', pics: ['motion/cover/misbehave.jpg', 'motion/cover/handsup.jpg'], items: [
     { id: 'loops', name: 'Logo loops', line: 'The sign lighting up and the logo turning, for screens and profiles.', h: 'loops/' },
   ] },
@@ -28,7 +35,7 @@ export const GROUPS = [
     secs: [['plan', 'The sale, moment by moment', 'Eight moments from the first tease to sold out. Each one has its page, its post, its film and its email.'], ['form', 'Sign-up pages', 'Fourteen ways to ask for the same email. Start with the default and test one of the others against it.'], ['after', 'After the sign-up', 'What keeps people close until the gates open, and gets them to bring someone.']], items: [
     { id: 'l-all', sec: 'plan', tag: 'Start here', name: 'The whole sale', line: 'Every moment side by side: page, post, film and email.', job: 'The plan to follow, in order.', h: 'launch/all.html' },
     { id: 'l-presale', sec: 'plan', name: 'Launch pages', line: 'One page that changes with the moment.', job: 'Change one word in the link and the page is ready for that day.', h: 'launch/?p=presale', sub: [['Lineup soon', 'launch/?p=lineup'], ['Presale live', 'launch/?p=live'], ['24 hours left', 'launch/?p=24h'], ['Tier gone', 'launch/?p=tier'], ['On sale', 'launch/?p=sale'], ['Last tickets', 'launch/?p=last'], ['Sold out', 'launch/?p=out']] },
-    { id: 'signups', sec: 'form', tag: 'Fourteen options', name: 'All sign-up pages', line: 'Every option side by side, with what each one is for, and a link maker for testing two of them.', job: 'Pick by the ad or post that leads to it.', h: 'signup/all.html', sub: [['The collage', 'signup/?v=collage'], ['The loop', 'signup/?v=loop'], ['In bloom', 'signup/?v=bloom'], ['The skyline', 'signup/?v=skyline'], ['First ride', 'signup/?v=first'], ['Pick your rush', 'signup/?v=rush'], ['After dark', 'signup/?v=film'], ['First in line', 'signup/?v=line'], ['Sit with me', 'signup/?v=seat'], ['Photo booth', 'signup/?v=booth']] },
+    { id: 'signups', sec: 'form', tag: 'Fifteen options', name: 'All sign-up pages', line: 'Every option side by side, with what each one is for, and a link maker for testing two of them.', job: 'Pick by the ad or post that leads to it.', h: 'signup/all.html', sub: [['The collage', 'signup/?v=collage'], ['The loop', 'signup/?v=loop'], ['In bloom', 'signup/?v=bloom'], ['The skyline', 'signup/?v=skyline'], ['First ride', 'signup/?v=first'], ['Pick your rush', 'signup/?v=rush'], ['After dark', 'signup/?v=film'], ['First in line', 'signup/?v=line'], ['Sit with me', 'signup/?v=seat'], ['Photo booth', 'signup/?v=booth']] },
     { id: 'presale', sec: 'form', tag: 'Default', name: 'Presale sign-up', line: 'The logo, one promise and two fields.', job: 'The page the link sticker opens.', h: 'presale/' },
     { id: 'enter', sec: 'form', name: 'Tell us what you came for', line: 'Opens with a few phrases, asks what you like, ends on the form.', job: 'Collects the email and what each person wants to do.', h: 'enter/?intro=1', sub: [['Five offers', 'enter/all.html']] },
     { id: 'midway', sec: 'form', name: 'The ticket', line: 'A yellow stub, a wheel you can spin and a souvenir to save.', job: 'Gives something to keep, and to post, in return for the email.', h: 'midway/' },
@@ -36,7 +43,7 @@ export const GROUPS = [
     { id: 'v8', sec: 'form', name: 'Countdown', line: 'A clock the size of the screen, colour blocks and wide type.', job: 'For the last days before presale opens.', h: 'v8/' },
     { id: 'invite', sec: 'after', name: 'The invitation', line: 'A holographic ticket with your name on it, inside an envelope.', job: 'For guests, press, artists and friends of friends.', h: 'invite/', sub: [['Make one', 'invite/make.html']] },
     { id: 'map', sec: 'after', name: 'Park map', line: 'The park at night. Tap a ride or a stage and build your route.', job: 'Helps a group agree on a plan, and share it.', h: 'map/' },
-    { id: 'emails', sec: 'after', name: 'Five emails', line: 'The invite, the welcome, the 2025 film, presale day and lineup day.', job: 'Brings the sign-ups back on the day tickets open.', h: 'email/' },
+    { id: 'emails', sec: 'after', name: 'Eight emails', line: 'Three in the colour route with headers that move, and the first five with photos.', job: 'Brings the sign-ups back on the day tickets open.', h: 'email/' },
     { id: 'bio', sec: 'after', name: 'Link in bio', line: 'Every link from the Instagram profile, with the sign-up first.', job: 'Turns a profile visit into a sign-up.', h: 'bio/' },
   ] },
   { id: 'flyers', name: 'Flyers', h: 'posters/', line: 'The sale step by step, artist flyers, seven looks and everything from the first round.', job: 'Ready to post. Tap one to see it whole and download it.', pics: ['posters/t/c-p-loop-feed.webp', 'posters/t/act-sola-top-anton-feed.webp'], items: [
@@ -74,7 +81,7 @@ export const PATH = [
   ['They see it', 'A film, a post or a Story stops the scroll.', 'motion/', 'Films', 'posters/t/c-p-marq-feed.webp'],
   ['They tap', 'The link opens a page made for that day of the sale.', 'launch/all.html', 'The sale', 'home/shots/m-launch.jpg'],
   ['They sign up', 'One email and one name. Nothing else to fill in.', 'presale/', 'Sign-up page', 'home/shots/m-presale.jpg'],
-  ['They come back', 'Five emails bring them back on the right day.', 'email/', 'Emails', 'home/shots/m-emails.jpg'],
+  ['They come back', 'Emails bring them back on the right day.', 'email/', 'Emails', 'home/shots/m-emails.jpg'],
   ['They bring someone', 'A postcard or a ticket with a friend’s name on it.', 'invite/', 'Invitation', 'home/shots/m-invite.jpg'],
 ];
 // What RASA has to confirm before anything goes out: [what, what it unlocks]

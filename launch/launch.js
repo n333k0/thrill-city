@@ -8,7 +8,7 @@
 
   // The picture behind the first screen, one per moment, and where a phone and a wide screen crop it.
   // Always a clean picture: a film has its own words and logo in it, and they would show through behind these.
-  const BACK = { lineup: ['50%', '50%'], presale: ['64%', '60%'], live: ['20%', '60%'], '24h': ['58%', '55%'], tier: ['12%', '50%'], sale: ['50%', '50%'], last: ['58%', '60%'], out: ['50%', '60%'] };
+  const BACK = { lineup: ['50%', '74%'], presale: ['64%', '60%'], live: ['20%', '60%'], '24h': ['58%', '55%'], tier: ['12%', '50%'], sale: ['50%', '50%'], last: ['58%', '60%'], out: ['50%', '60%'] };
 
   // where the subject sits in each picture when a phone crops it wide (percent from the top)
   const CROP = { scream: 38, helmet: 38, couple: 30, 'chrome-grip': 40, 'bumper-car': 40, 'red-boots': 40, 'fairy-swing': 45, 'prism-rider': 26, 'speaker-coaster': 66, 'ferris-vinyl': 44, headphones: 45, 'crowd-rainbow': 40, moth: 42, snake: 16, 'poppy-la': 30, bubble: 42, 'carousel-horse': 24, 'cherries-red': 66, 'poppy-track': 26 };
@@ -136,7 +136,8 @@
   // ---------- the picture ----------
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   const back = $('#back');
-  back.src = `img/h-${key}.jpg`; back.style.setProperty('--px', BACK[key][0]); back.style.setProperty('--py', BACK[key][1]);
+  back.src = `img/h-${key === 'lineup' ? 'dj' : key}.jpg`;   // who plays: the booth, seen from behind
+  back.style.setProperty('--px', BACK[key][0]); back.style.setProperty('--py', BACK[key][1]);
   if (qs.get('still') === '1') back.style.animation = 'none';
 
   // ---------- sign-up sheet: a demo, nothing leaves the page ----------

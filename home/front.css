@@ -26,3 +26,10 @@
   .f-path { grid-template-columns: minmax(0, 1fr); } .f-path a { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; align-content: center; } .f-ph { grid-row: 1 / 4; align-self: start; } .f-path h3 { margin: 2px 0 2px; } .f-path p { margin: 0 0 4px; } }
 @media (prefers-reduced-motion: reduce) { .f-ph img { transition: none; } }
 .p-foot a { color: inherit; }
+/* the cover: the selected route */
+.r-hero { font-family: 'Google Sans Flex', Archivo, sans-serif; background: #07060d; } .r-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+.r-hero canvas { display: block; width: 100%; height: 100%; } .r-cover { display: block; height: calc(100svh - 334px); min-height: 380px; }
+.r-tell { min-height: 116px; display: flex; align-items: center; justify-content: space-between; gap: 14px 40px; padding: 14px var(--gx); } .r-tell p { margin: 0; max-width: 60ch; font-size: clamp(16px, 1.2vw, 22px); line-height: 1.4; text-wrap: balance; } .r-tell b { display: block; color: #ff1a8c; font-weight: 800; font-stretch: 125%; } .r-tell div { display: flex; gap: 10px; flex: none; }
+.r-ways { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); height: 186px; } .r-ways a { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; color: inherit; text-decoration: none; min-width: 0; overflow: hidden; } .r-ways span { min-height: 0; overflow: hidden; } .r-ways b { padding: 11px 12px 12px; font-size: clamp(14px, 1.05vw, 19px); line-height: 1.1; font-weight: 800; font-stretch: 115%; white-space: nowrap; background: #07060d; } .r-ways a:hover b, .r-ways a:focus-visible b { background: #fff6e6; color: #07060d; }
+.r-rest { padding: clamp(60px, 8vw, 150px) var(--gx) 0; margin-bottom: 0; }
+@media (max-width: 900px) { .r-cover { height: 56svh; } .r-tell { flex-direction: column; text-align: center; padding: 20px 18px 24px; } .r-tell div { width: 100%; justify-content: center; flex-wrap: wrap; } .r-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; } .r-ways span { aspect-ratio: 4 / 5; } }

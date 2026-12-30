@@ -26,8 +26,9 @@ if (next) { next.onclick = () => { const m = MARKS.find((q) => q > scrollY / spa
   addEventListener('keydown', (e) => { if (e.target.closest('input')) return; if (e.key === 'Escape') clean(false); if (e.key.toLowerCase() === 'h' && !e.metaKey && !e.ctrlKey && body.classList.contains('riding')) clean(!body.classList.contains('clean')); }); }
 const go = (id) => { stop(); clean(false); scrollTo(0, $(id).offsetTop); };
 // the opening can start in any of the places; the ride always goes through all of them
-const PLACES = [['Over the clouds', 'saturn'], ['Neon jungle', 'jungle'], ['Under the sea', 'ocean'], ...(GLOW ? [['In your eye', 'eye']] : [['Red valley', 'red-valley'], ['Lilac sky', 'lilac']])]; let place = 0;
-$('#world').onclick = () => { place = (place + 1) % PLACES.length; const [n, f] = PLACES[place], i = new Image(); i.onload = () => { front.style.backgroundImage = `url(../pictures/all/${f}.jpg)`; $('#wn').textContent = n; }; i.src = `../pictures/all/${f}.jpg`; };
+const PLACES = [['Over the clouds', 'saturn'], ['Neon jungle', 'jungle'], ['Under the sea', 'ocean'], ...(GLOW ? [['In your eye', 'eye']] : [['Red valley', 'red-valley'], ['Lilac sky', 'lilac']])]; let place = 0; if (window.TC_LOOK) PLACES.forEach((q, i) => Object.assign(q, TC_LOOK[i].place));
+const src = (f) => /\//.test(f) ? f : `../pictures/all/${f}.jpg`;
+$('#world').onclick = () => { place = (place + 1) % PLACES.length; const [n, f] = PLACES[place], i = new Image(); i.onload = () => { front.style.backgroundImage = `url(${src(f)})`; $('#wn').textContent = n; }; i.src = src(f); };
 // ---------- stars ----------
 const spark = $('#spark'), st = spark.getContext('2d'), stars = Array.from({ length: phone ? 80 : 170 }, () => [Math.random(), Math.random() * .85, Math.random() + .25, Math.random() * 6]);
 const twinkle = (t) => { st.clearRect(0, 0, spark.width, spark.height); st.fillStyle = '#fff4e2'; for (const [x, y, r, d] of stars) { st.globalAlpha = (Math.sin(d + t * .001 * r) * .5 + .5) * .75; st.beginPath(); st.arc(x * spark.width - ptr.x * 8 * r, y * spark.height - ptr.y * 6 * r, r * .85, 0, 7); st.fill(); } };

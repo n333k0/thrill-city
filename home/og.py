@@ -6,7 +6,18 @@ One row per page: file, title, description, picture (id in pictures/list.js, or 
 import json, os, re, sys, urllib.parse
 LIVE = 'https://n333k0.github.io/thrill-city/'
 P = [
- ('index.html','The launch campaign','Everything RASA needs to launch Thrill City 2027 and sell it out, in eight sections.','gate-loop','The 2027|launch','home'),
+ ('index.html','The launch campaign','The selected route, Colour thrill, and everything RASA needs to launch the night and sell it out.','colour:cover','','home'),
+ ('colour/index.html','Colour thrill','The selected route: flat colour, eight shapes and letters that stretch.','colour:cover','','colour'),
+ ('colour/studio.html','The maker','Fifteen layouts, eight palettes, your words. Save a picture or a loop.','colour:maker','','colour-maker'),
+ ('colour/ticket/index.html','Your ticket','Write your name and the ticket draws itself.','colour:ticket','','colour-ticket'),
+ ('colour/blocks/index.html','Blocks','Names and shapes share one wall, and the wall keeps moving.','colour:blocks','','colour-blocks'),
+ ('colour/stretch/index.html','Stretch','One word, pulled until it feels like the drop.','colour:stretch','','colour-stretch'),
+ ('colour/dizzy/index.html','Dizzy','Patterns that pull you in, with a word to hold on to.','colour:dizzy','','colour-dizzy'),
+ ('colour/ribbons/index.html','Ribbons','Tape, bars and lines of copy that run past you.','colour:ribbons','','colour-ribbons'),
+ ('colour/giants/index.html','Giants','Each thrill gets a building, standing in the same colours.','colour:giants','','colour-giants'),
+ ('colour/park/index.html','In the park','The rides, the tents and the gate, painted in the system.','colour:park','','colour-park'),
+ ('colour/toys/index.html','Toys','The shapes blown up, shiny and ready to grab.','colour:toys','','colour-toys'),
+ ('colour/installations/index.html','Installations','Art you walk into, framed by the system.','colour:installations','','colour-installations'),
  ('tour/index.html','The run-through','The campaign screen by screen, from the idea to the ticket.','cp-voltage','Pick your|thrill','tour'),
  ('websites/index.html','Websites','','loop-stage','Websites','websites'),
  ('tickets/index.html','Selling tickets','','half-ticket','Selling|tickets','tickets'),
@@ -21,7 +32,7 @@ P = [
  ('jungle-ride/index.html','The jungle ride','Scroll the ride. Your tickets come with you.','jungle','Ride in|the dark','jungle-ride'),
  ('loop-steel/index.html','The steel coaster','Take the front seat. Los Angeles, 21 and over.','red-valley','Steel|coaster','loop-steel'),
  ('signup/index.html','Sign up for presale','First word on tickets. Los Angeles, 21 and over.','scream','Sign up for|presale','signup'),
- ('signup/all.html','Sign-up pages','Fourteen ways to ask for the same email.','photobooth','Fourteen|sign-ups','signups'),
+ ('signup/all.html','Sign-up pages','Fifteen ways to ask for the same email.','photobooth','Fifteen|sign-ups','signups'),
  ('art/index.html','Art program','Six artists to talk to and nine ideas for the park after dark.','am-arches','Who lit|the night','art'),
  ('brand/logo-studio.html','Logo studio','The logo in 3D. Turn it, change its finish, save it.','ocean','Logo|studio','logo-studio'),
  ('brand/index.html','Brand','','eclipse','Brand','brand'),
@@ -47,10 +58,10 @@ P = [
  ('presale/index.html','Presale sign-up','Coasters, house, techno and art in Los Angeles. This list buys first.','gate-loop','Sign up for|presale','presale'),
  ('enter/index.html','The park awakens','Tell us what you came for. Los Angeles, 21 and over.','jungle','The park|awakens','enter'),
  ('enter/all.html','Five offers','One page, five offers.','rainbow','Five|offers','offers'),
- ('midway/index.html','The ticket','Spin the wheel, keep the ticket.','d-wheel','All the way|around','midway'),
- ('front-row/index.html','Front row','Scroll and you are in the first car.','d-lift','Front|row','front-row'),
+ ('midway/index.html','The ticket','Spin the wheel, keep the ticket.','midway/still.webp','All the way|around','midway'),
+ ('front-row/index.html','Front row','Scroll and you are in the first car.','front-row/still.webp','Front|row','front-row'),
  ('map/index.html','Park map','The park at night. Tap a ride or a stage and build your route.','r1-aerial','Park|map','map'),
- ('email/index.html','Five emails','The invite, the welcome, the 2025 film, presale day and lineup day.','grip','Five|emails','emails'),
+ ('email/index.html','Eight emails','Three in the colour route, and the first five with photos.','grip','Eight|emails','emails'),
  ('bio/index.html','Links','Every Thrill City link in one place.','eclipse','All the|links','bio'),
  ('park/index.html','Plan a visit','Rides, music and practical answers.','r1-moon','Plan a|visit','park'),
 ] + [(f'v{n}/index.html',t,d,p,h,f'v{n}') for n,t,d,p,h in [
@@ -67,4 +78,4 @@ if sys.argv[1:] == ['--tags']:
         tag = f'<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · {t}"><meta property="og:description" content="{d}"><meta property="og:url" content="{LIVE}{f.replace("index.html", "")}"><meta property="og:image" content="{img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
         n, k = re.subn(r'(</title>)', lambda m: m[1] + '\n' + tag, s, count=1); print(f, 'ok' if k else 'NO TITLE'); open(f, 'w').write(n)
 else:
-    json.dump([dict(url='http://localhost:8766/thrill-city/home/og.html?' + urllib.parse.urlencode(dict(p=p, t=h, pos={'run': '50% 6%', 'half-ticket': '50% 60%'}.get(p, '50% 45%'))), w=1200, h=630, out=f'home/og/{o}.jpg', q=84, wait=80) for f, t, d, p, h, o in P], open(sys.argv[1], 'w'))
+    json.dump([dict(url='http://localhost:8766/thrill-city/colour/src/og.html?d=' + p[7:] if p.startswith('colour:') else 'http://localhost:8766/thrill-city/home/og.html?' + urllib.parse.urlencode(dict(p=p, t=h, pos={'run': '50% 6%', 'half-ticket': '50% 60%'}.get(p, '50% 45%'))), w=1200, h=630, out=f'home/og/{o}.jpg', q=84, wait=80) for f, t, d, p, h, o in P], open(sys.argv[1], 'w'))

@@ -33,7 +33,7 @@ i { font-style: normal; }
 @keyframes push { from { transform: scale(1.12); } to { transform: scale(1); } }
 /* one even tone over the whole picture, so every word reads without a shadow behind it */
 .shade { position: absolute; inset: 0; background: rgba(7, 6, 13, var(--dim, .56)); }
-html[data-p="24h"], html[data-p="last"], html[data-p="sale"], html[data-p="live"] { --dim: .66; }
+html[data-p="24h"], html[data-p="last"], html[data-p="sale"], html[data-p="live"] { --dim: .66; } html[data-p="lineup"] { --dim: .4; }
 html[data-p="last"] .head .acc { color: var(--acc-t); }
 
 /* ---------- page grid: bar, headline and button, details, (open row), big word ---------- */

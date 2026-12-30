@@ -3,7 +3,13 @@
 Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are the rules that hold for every piece.
 
 ## Shape of the project
-- `index.html` is the front page: what this is, how it sells a ticket, eight doors, what RASA has to confirm. It is built from one list, `home/items.js`, which also draws the Websites page, the Selling tickets page and the menu on every page. A new piece = one line there, with what it is and what it does.
+- `index.html` is the front page: the cover is the selected route (Colour thrill, live, with its eight ways as thumbnails), then eight doors with all the other work, how it sells a ticket and what RASA has to confirm. No films on top (owner, 2026-12-30). It is built from one list, `home/items.js`, which also draws the Websites page, the Selling tickets page and the menu on every page. A new piece = one line there, with what it is and what it does.
+- `colour/` is the selected route (owner, 2026-12-30): flat colour, eighteen shapes, Google Sans Flex with letters that stretch, everything moving. One engine draws all of it.
+  - `engine.js`: palettes, shapes, layouts (`COMPS`) and `play(canvas, state)`. `type.js` is the font cut to outlines (`src/glyphs.py`, licence in `type-OFL.txt`). `?t=1.3` in any address holds everything still for screenshots.
+  - `routes.js`: the eight ways and their galleries. After adding one: `python3 colour/src/pages.py`. `studio.html` is the maker; every live piece opens in it through its link. `ticket/` draws a ticket from a name.
+  - On the touchpoints: `signup/?v=colour`, `email/colour-*.html` (written by `email/colour.py`; the headers are GIFs under 550 KB), `in-the-loop/?look=colour` (`look.js`, `look-live.js`, `look.css`; the default ride is untouched).
+  - 3D belongs when it is one of the eight shapes: drawn, blown up, built. The logo sits on a black cell, never on colour.
+  - A change to `engine.js` or `routes.js`: raise `?r=` everywhere they are imported (home, tour, signup, in-the-loop/look-live.js, colour).
 - One place for each kind of thing. Do not start a second one:
   - `websites/` and `tickets/`: drawn by `home/group.js`.
   - `pictures/`: every clean picture, without words or logo. Files in `pictures/all/` (and 640 px copies in `pictures/all/t/`), list in `pictures/list.js`. New pictures: `pictures/add.py` makes the web, 640 px, post and Story sizes; full-size originals stay on the owner's computer in `~/Developer/RASA/sources/thrill-city/`, never in the repository. A picture with the logo built into it is a flyer, not a Picture: the four `sign-*` ones and the four `bill-scene-*` lineups are added in `posters/index.html` (`art`), because `poster.html` does not draw them. Before adding a pack, compare it with what is here: packs come with the earlier ones inside.
@@ -25,7 +31,7 @@ Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are t
 - Films from the real night: `motion/cut/` (start with its README). Words and cuts live in `films.py`; do not run `list.py` again: it would rewrite `motion/films.json` and lose the groups, ideas and covers set by hand. Group `earlier` only shows on `motion/?all=1`.
 - New film: add it to `motion/films.json` by hand (`motion/build-index.py` would drop the ones added later). Flat drawn films use `motion/shared/flat.js`, see `motion/giants/` ; `motion/patterns/` does the same over pictures.
 - `in-the-loop/`: the site we would build, always first on Websites. Its ride is the original neon track (owner's favourite, 2026-12-28): engine `src/glow.js`, look `glow.css`, `<body data-ride="glow">`. The painted steel track (`src/ride.js`) lives on in `loop-steel/`, with the same bundle and `site.css`. Sources in `in-the-loop/src/`; `sh in-the-loop/build.sh <folder with node_modules>` also builds the logo studio and the film `motion/ride/`.
-- `signup/`: ten sign-up pages from one file (`options.js`), gallery in `all.html`. `art/`: the art program, all proposals.
+- `signup/`: the sign-up pages from one file (`options.js`), gallery in `all.html`. `art/`: the art program, all proposals.
 - `hand`, `park`, `midway`, `front-row` came from the owner's Codex work (originals in `~/Developer/RASA/sources/thrill-city` on the owner’s computer).
 
 ## Look
@@ -34,12 +40,12 @@ Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are t
 - 3D has to look built: noise-made bumps and roughness, clear coat, soft shadows, reflections from the picture behind. A real picture behind a 3D track beats a full 3D world. After a scene changes, render its film again.
 - Films: real footage first. Weak 3D is never shown. Every film says one thing, and its words change and make sense together; a lone phrase like "eyes wide open" says nothing.
 - The 2025 film (`brand/video/reel-2025.mp4`) is the strongest real footage: on the site, in the feed and at the end of the promos in the run-through.
-- Order on every page (owner, 2026-12-28): the long films first (Wide Awake "When the world sleeps, the park awakens", House Music, Hold On, She Takes Your Hand), then the party promos, then everything else. The front page and the run-through take them from `home/films.js`; the Films page follows the order of `motion/films.json`. The Invite leads the party promos on the front page (owner, 2026-12-28): it is the one the owner shows without opening Films.
+- Order on every page (owner, 2026-12-28): the long films first (Wide Awake "When the world sleeps, the park awakens", House Music, Hold On, She Takes Your Hand), then the party promos, then everything else. The Films page and the run-through take them from `home/films.js`; the Films page follows the order of `motion/films.json`. The Invite leads the party promos on the front page (owner, 2026-12-28): it is the one the owner shows without opening Films.
 - The Films page plays one film at a time and nothing starts by itself (owner, 2026-12-28). A replaced cut stays in the Archive of its group: `"archive": true` in `motion/films.json`, new id and new file name for the new cut.
 - Approve, Reject and Comment live on each card of the Films page (`motion/review.js`). Answers stay in the browser of whoever gives them, and "Copy my answers" turns them into text to send. No page links to the private claude.ai review room: clients cannot open it.
 - A cover shows its own story and no two films share one: `motion/covers.py` cuts it from the film into `motion/cover/`.
 - One logo only: `brand/logo/thrill-city.png`, in its own colours, always on dark. Never recoloured, redrawn, flattened or set as text. On every page, same treatment: plain, about 50 px high in a bar, never in a box. If the picture is light, darken the picture.
-- Type: Anton (condensed) for every headline, on sites, flyers, emails and films. Archivo wide for section names, Archivo for text. Instrument Serif is only an option, shown on the Brand page and in the flyers switch. Tokens: `--head` in `brand/brand.css`.
+- Type: Anton (condensed) for every headline, on sites, flyers, emails and films. The one exception is the colour route, which uses Google Sans Flex with stretching widths. Archivo wide for section names, Archivo for text. Instrument Serif is only an option, shown on the Brand page and in the flyers switch. Tokens: `--head` in `brand/brand.css`.
 - Every piece says what it is and what it does for the sale. The client reads it alone.
 - Flyers: the headline sits centred between the logo and the button.
 - Centred headlines fill their width, measured per word. Pages: `brand/fit.js` (loaded by `brand/nav.js`; tune with `data-fit`). Flyers: `fitHeads()` in `campaign/studio.js`. Social: `fit()` in `social/kit.js`. Reels: `serif()` in `loops/js/reel.js`. Never type a fixed size for a new headline.

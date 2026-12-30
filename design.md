@@ -173,7 +173,7 @@ Asked: no shadows behind logos or words; no words on the three-picture posts; dr
 - Lead site: In the loop. The front seat rides through five of our pictures, then the 2025 film at full width.
 - Feeds: two whole accounts, 27 and 24 posts in the order they go out, each post with a job, a caption and a kind you can filter.
 - Artist flyers: the name fills one end, the logo holds the other, date left, venue right. Kept as the standard.
-- Sign-up: fourteen options in one gallery, with a link maker to test two of them.
+- Sign-up: fifteen options in one gallery, with a link maker to test two of them.
 - Archive: every early piece, sorted by kind. 2025 names stay with their 2025 date. Portraits of real DJs made by an image model are held back until RASA has their approval.
 - Films: The ride is new. Bubble, Speaker, Record wheel and Infinity snake were rendered again from their finished scenes. The first tests moved to the last group.
 - One line is no longer a look, so there are seven. The countdown uses the picture Stories.

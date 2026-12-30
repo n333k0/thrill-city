@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Thrill City 2027 · emails (internal preview)</title>
-<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · Five emails"><meta property="og:description" content="The invite, the welcome, the 2025 film, presale day and lineup day."><meta property="og:url" content="https://n333k0.github.io/thrill-city/email/"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/emails.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · Eight emails"><meta property="og:description" content="The invite, the welcome, the 2025 film, presale day and lineup day."><meta property="og:url" content="https://n333k0.github.io/thrill-city/email/"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/emails.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../brand/brand.css">
@@ -26,17 +26,34 @@
 .phone .frame { max-width: 375px; }
 @media (max-width: 1000px) { .mails { grid-template-columns: minmax(0, 1fr); } .mails > *, .mails > :nth-child(n + 4) { grid-column: auto; } .frame { max-width: 600px; } .frame iframe { height: 66vh; } }
 @media (max-width: 760px) { .sw-row .seg > span { display: none; } }
+.f-h2 { text-align: center; padding: clamp(30px, 4vw, 70px) var(--gx) clamp(18px, 2vw, 34px); } .f-h2 h2 { margin: 0 0 .15em; font-size: clamp(44px, 6.4vw, 118px); } .f-h2 p { margin: 0; opacity: .84; }
 </style>
 </head>
 <body class="tc">
-<div class="p-bar" aria-hidden="true" data-t="Five emails|Invite to lineup|Internal preview|Not published"></div>
+<div class="p-bar" aria-hidden="true" data-t="Eight emails|Invite to lineup|Internal preview|Not published"></div>
 <header class="p-top"><a href="../"><img src="../brand/logo/thrill-city-480.png" width="480" height="391" alt="Thrill City, everything"></a><span class="p-tag">Internal preview</span></header>
 <section class="p-hero">
-  <h1 class="t-poster">Five emails</h1>
+  <h1 class="t-poster">Eight emails</h1>
   <p class="p-lede">What lands in the inbox, from the first invite to lineup day.</p>
 </section>
 <div class="p-row sw-row"><div class="seg"><span>Show at</span><div class="sw"><button type="button" data-v="desk" class="on">Desktop 600</button><button type="button" data-v="phone">Phone 375</button></div></div></div>
+<header class="f-h2"><h2 class="t-poster">In the colour route</h2><p>The selected look, with headers that move in the inbox.</p></header>
 <main class="mails">
+  <article class="p-card">
+    <div class="tx"><p class="w">Right after sign-up</p><h2 class="t-wide">You're on the list</h2><p>Preview line: You hear it first. One email, the moment presale opens.</p><a class="p-btn" href="colour-list.html">Open the email</a></div>
+    <div class="frame"><iframe src="colour-list.html" title="You're on the list, colour route" loading="lazy"></iframe></div>
+  </article>
+  <article class="p-card">
+    <div class="tx"><p class="w">Presale day</p><h2 class="t-wide">Presale is open</h2><p>Preview line: Your link is inside. The first wave goes first.</p><a class="p-btn" href="colour-open.html">Open the email</a></div>
+    <div class="frame"><iframe src="colour-open.html" title="Presale is open, colour route" loading="lazy"></iframe></div>
+  </article>
+  <article class="p-card">
+    <div class="tx"><p class="w">Lineup day</p><h2 class="t-wide">The lineup is here</h2><p>Preview line: Three stages. Every name, with its time.</p><a class="p-btn" href="colour-lineup.html">Open the email</a></div>
+    <div class="frame"><iframe src="colour-lineup.html" title="The lineup is here, colour route" loading="lazy"></iframe></div>
+  </article>
+</main>
+<header class="f-h2"><h2 class="t-poster">The first five</h2><p>The same sequence with photos.</p></header>
+<div class="mails">
   <article class="p-card">
     <div class="tx"><p class="w">1. To the 2025 guests</p><h2 class="t-wide">Save a seat</h2><p>Preview line: Thrill City is coming back to Los Angeles.</p><a class="p-btn" href="save-a-seat.html">Open the email</a></div>
     <div class="frame"><iframe src="save-a-seat.html" title="Save a seat" loading="lazy"></iframe></div>
@@ -57,13 +74,13 @@
     <div class="tx"><p class="w">5. Lineup day</p><h2 class="t-wide">The lineup is here</h2><p>Preview line: Three stages. Every name, A to Z.</p><a class="p-btn" href="03-lineup.html">Open the email</a></div>
     <div class="frame"><iframe src="03-lineup.html" title="The lineup is here" loading="lazy"></iframe></div>
   </article>
-</main>
+</div>
 <footer class="p-foot"><span class="p-rasa" role="img" aria-label="RASA"></span><p>Square brackets mark what RASA still has to give us: prices, limits, the presale close date. Names on the lineup are placeholders. Nothing has been sent to anyone.</p></footer>
 <script>
 document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { document.body.classList.toggle('phone', b.dataset.v === 'phone'); document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b)); }));
 document.documentElement.classList.add('ready');
 </script>
 <script type="module" src="../hub/page.js?r=2"></script>
-<script type="module" src="../brand/nav.js?r=16"></script>
+<script type="module" src="../brand/nav.js?r=17"></script>
 </body>
 </html>

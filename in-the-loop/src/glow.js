@@ -23,6 +23,7 @@ export const LOOK = [
   { fx: '#2cf6fd', rim: '#6fd4ff', haze: '#0c3a5a', sun: '#d2f0ff' },   // under the sea
   { fx: '#ffb730', rim: '#ffcf8a', haze: '#3d2710', sun: '#ffe9c8' },   // the eye
 ];
+window.TC_LOOK?.forEach((l, i) => Object.assign(LOOK[i], l));   // look.js: another set of colours for the same ride
 const N = LOOK.length;
 export const stageOf = (s) => { let v = 0; for (let i = 1; i < N; i++) v += smooth(.23 * i - .022, .23 * i + .055, s); return v; };
 

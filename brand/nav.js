@@ -3,7 +3,7 @@
 // It adds a small pill (bottom left): back to the section (or the front page), the menu of every section, previous and next in this section.
 // Not shown inside a frame, in film mode (?film=1), or with ?bare=1 (clean screenshots and screen recordings).
 // Optional on the script tag: data-side="right" or data-lift="80" (px up; data-lift-m for phones) where the corner is taken on that page.
-import { GROUPS } from '../home/items.js?r=24';
+import { GROUPS } from '../home/items.js?r=25';
 import './fit.js?r=1';
 const me = document.querySelector('script[src*="brand/nav.js"]');
 const q = new URLSearchParams(location.search);
@@ -12,7 +12,7 @@ const hidden = window.self !== window.top || q.get('film') === '1' || q.has('bar
 const url = (h) => /^https?:/.test(h) ? h : new URL(h, ROOT).href;
 // every place in reading order; a grouped item (sub) brings its own doors along
 const flat = GROUPS.flatMap((g) => [...(g.items.some((i) => i.h === g.h) ? [] : [{ name: g.name, h: g.h, door: 1 }]), ...g.items].flatMap((i) => [{ ...i, g }, ...(i.sub || []).map(([name, h]) => ({ name: `${i.name} · ${name}`, h, g, child: i }))])).filter((i) => !/\.(mp4|jpg|png)$/.test(i.h) && !/^https?:/.test(i.h));
-const norm = (u) => { const x = new URL(u, location.href); return x.pathname.replace(/index\.html$/, '') + ['p', 'offer', 'set', 'v'].filter((k) => x.searchParams.get(k)).map((k) => `|${k}=${x.searchParams.get(k)}`).join(''); };
+const norm = (u) => { const x = new URL(u, location.href); return x.pathname.replace(/index\.html$/, '') + ['p', 'offer', 'set', 'v', 'look'].filter((k) => x.searchParams.get(k)).map((k) => `|${k}=${x.searchParams.get(k)}`).join(''); };
 const here = norm(location.href), bare = here.split('|')[0];
 let at = flat.findIndex((i) => norm(url(i.h)) === here); if (at < 0) at = flat.findIndex((i) => norm(url(i.h)).split('|')[0] === bare);
 if (at < 0) at = flat.reduce((b, i, n) => { const p = norm(url(i.h)).split('|')[0]; return p !== ROOT.pathname && p.endsWith('/') && bare.startsWith(p) && p.length > (b < 0 ? 0 : norm(url(flat[b].h)).split('|')[0].length) ? n : b; }, -1);
