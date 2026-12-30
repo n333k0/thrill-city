@@ -1,10 +1,10 @@
 // The front page, drawn from items.js: the path of a ticket, the eight sections, what is still needed, and the list of links to copy.
-import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=25';
-import { play, BASE } from '../colour/engine.js?r=2';
-import { WAYS } from '../colour/routes.js?r=2';
+import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=26';
+import { play, BASE } from '../colour/engine.js?r=3';
+import { WAYS } from '../colour/routes.js?r=3';
 import '../brand/fit.js?r=1';
 const $ = (id) => document.getElementById(id);
-// the cover: the selected route, live, with its eight ways as moving thumbnails
+// the cover: the selected route, live, with its ten identities as moving thumbnails
 const draw = (host, S) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.append(c); return play(c, S); };
 draw($('cover'), { comp: 'cover', words: ['Colour', 'Thrill'], seed: 3, follow: 1, size: 'screen', loop: 4, logo: 0 });
 $('ways').innerHTML = WAYS.map((w) => `<a href="colour/${w.id}/"><span></span><b>${w.name}</b></a>`).join('');

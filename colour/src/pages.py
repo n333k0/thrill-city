@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes one small page per way (colour/<way>/index.html) from routes.js. Run from anywhere after adding or renaming a way."""
+"""Writes one small page per identity (colour/<id>/index.html) from routes.js. Run from anywhere after adding or renaming an identity."""
 import re, os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 s = open(D + '/routes.js').read()
@@ -13,17 +13,17 @@ for i, n, l in re.findall(r"\{ id: '([\w-]+)', name: '([^']+)', kind: '\w+', lin
 <title>{n} · Colour thrill · Thrill City 2027 (internal preview)</title>
 <meta name="description" content="{l}">
 {chr(10).join(og) + chr(10) if og else ''}<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../colour.css?r=1">
+<link rel="stylesheet" href="../colour.css?r=2">
 </head>
 <body data-d="{i}">
-<h1 class="sr">{n}, one of the eight ways inside Colour thrill</h1>
+<h1 class="sr">{n}, one of the ten identities inside Colour thrill</h1>
 <div class="open"></div>
-<div class="under"><p><b>{n}</b>{l}</p><div><a class="btn solid" href="../#ways">All eight ways</a><a class="btn" href="../studio.html">Open the maker</a></div></div>
-<nav class="strip" aria-label="The eight ways"></nav>
+<div class="under"><p><b>{n}</b>{l}</p><div><a class="btn solid" href="../#ways">All ten identities</a><a class="btn" href="../studio.html">Open the maker</a></div></div>
+<nav class="strip" aria-label="The ten identities"></nav>
 <main></main>
 <footer><p>Internal preview. Date, venue, artists and prices are placeholders.</p></footer>
-<script type="module" src="../page.js?r=2"></script>
-<script type="module" src="../../brand/nav.js?r=17"></script>
+<script type="module" src="../page.js?r=3"></script>
+<script type="module" src="../../brand/nav.js?r=18"></script>
 </body>
 </html>
 ''')

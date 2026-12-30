@@ -3,15 +3,17 @@
 Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are the rules that hold for every piece.
 
 ## Shape of the project
-- `index.html` is the front page: the cover is the selected route (Colour thrill, live, with its eight ways as thumbnails), then eight doors with all the other work, how it sells a ticket and what RASA has to confirm. No films on top (owner, 2026-12-30). It is built from one list, `home/items.js`, which also draws the Websites page, the Selling tickets page and the menu on every page. A new piece = one line there, with what it is and what it does.
-- `colour/` is the selected route (owner, 2026-12-30): flat colour, eighteen shapes, Google Sans Flex with letters that stretch, everything moving. One engine draws all of it.
+- `index.html` is the front page: the cover is the selected route (Colour thrill, live, with its ten identities as thumbnails), then eight doors with all the other work, how it sells a ticket and what RASA has to confirm. No films on top (owner, 2026-12-30). It is built from one list, `home/items.js`, which also draws the Websites page, the Selling tickets page and the menu on every page. A new piece = one line there, with what it is and what it does.
+- `colour/` is the selected route (owner, 2026-12-30): one territory, ten identities. Each identity is its own branding (colours, shapes, letters, way of moving); some use 3D, one uses artists, most are flat. `engine.js` draws Blocks and Giants, `ids.js` draws the other eight.
   - `engine.js`: palettes, shapes, layouts (`COMPS`) and `play(canvas, state)`. `type.js` is the font cut to outlines (`src/glyphs.py`, licence in `type-OFL.txt`). `?t=1.3` in any address holds everything still for screenshots.
-  - `routes.js`: the eight ways and their galleries. After adding one: `python3 colour/src/pages.py`. `studio.html` is the maker; every live piece opens in it through its link. `ticket/` draws a ticket from a name.
+  - `routes.js`: the ten identities and their galleries. `old.js` keeps the first round (Stretch, Ribbons, In the park, Toys, Installations): off the lists, their links still open. After adding or renaming one: `python3 colour/src/pages.py`. `studio.html` is the maker; every live piece opens in it through its link. `ticket/` draws a ticket from a name.
   - On the touchpoints: `signup/?v=colour`, `email/colour-*.html` (written by `email/colour.py`; the headers are GIFs under 550 KB), `in-the-loop/?look=colour` (`look.js`, `look-live.js`, `look.css`; the default ride is untouched).
-  - 3D belongs when it is one of the eight shapes: drawn, blown up, built. The logo sits on a black cell, never on colour.
+  - No monuments, toys or rides as cut-outs over the patterns (owner, 2026-12-30): nobody knows yet if they will be built. Only three stay, in Giants: Pick your thrill, Scream, Spin out. 3D is welcome as an identity of its own (Chrome: `colour/img/ch-*.webp`).
+  - Photos in the route: only performers from past parties, cut out (`colour/img/art-*.webp`), labelled as 2025 stand-ins, names as placeholders.
+  - No logo on the route's pieces for now: on a black cell it does not look good there (owner, 2026-12-30). `logo: 0` everywhere in `routes.js`.
   - The route cover (front page, overview, run-through, link thumbnail) has no logo cell (owner, 2026-12-30): `logo: 0`.
   - Movement is snappy: hit, then hold. `pulse` and `snap` in `engine.js` give it two beats a second; loops run about 4 seconds. Nothing drifts slowly.
-  - A change to `engine.js` or `routes.js`: raise `?r=` everywhere they are imported (home, tour, signup, in-the-loop/look-live.js, colour).
+  - A change to `engine.js`, `ids.js` or `routes.js`: raise `?r=` everywhere they are imported (home, tour, signup, in-the-loop/look-live.js, colour).
 - One place for each kind of thing. Do not start a second one:
   - `websites/` and `tickets/`: drawn by `home/group.js`.
   - `pictures/`: every clean picture, without words or logo. Files in `pictures/all/` (and 640 px copies in `pictures/all/t/`), list in `pictures/list.js`. New pictures: `pictures/add.py` makes the web, 640 px, post and Story sizes; full-size originals stay on the owner's computer in `~/Developer/RASA/sources/thrill-city/`, never in the repository. A picture with the logo built into it is a flyer, not a Picture: the four `sign-*` ones and the four `bill-scene-*` lineups are added in `posters/index.html` (`art`), because `poster.html` does not draw them. Before adding a pack, compare it with what is here: packs come with the earlier ones inside.
