@@ -84,3 +84,13 @@ Read `design.md` for the history and `brand/BRIEF.md` for the brand. These are t
 
 - Weak 3D never ships. Every scene has a real place behind it (`lab/place.js` lays a wide campaign picture round the camera and into the reflections), tubes of light with a white core that colour what is near them, wet or mirrored ground, drifting fog, soft shadows, occlusion, relief and roughness maps, light through thin parts, rim light, caustics, bloom and filmic tone mapping.
 - After changing a scene: new `lab/<scene>/still.jpg` and `still-flat.jpg` (same second, `?look=flat`), `lab/img/<scene>.jpg`, thumbnails with `home/og.py`, and check it holds 60 frames a second.
+
+## Free roam (`roam/`, owner, 2026-12-31)
+
+- The park as a night map in 3D you can fly over, tap and walk: an original take on the open-world map (no other game's names, type, art or interface). It must run on phones.
+- Look: super neon, a funfair at night, plants that glow, never bleak. No daytime.
+- Real: the park outline, footpaths, coaster footprints, towers and hills (`v2/js/parkmap.js`, `v2/js/osm.js`). Drawn for the concept: shops, trees, tents, the wheel, services, where the stages and art stand. The page and each card say so.
+- Each part is a module in `roam/js/` with `build(W)`, loaded by name from `main.js`. Light is baked into one texture (`LightMap` in `core.js`): a new light is `W.lm.light(x, z, radius, colour, strength)`, never a three.js light.
+- Anything that shines goes through `emit()` so the wet ground reflects it. Keep draw calls near 100.
+- Pictures: `?shot=1` (no dynamic resolution), `&bare=1` (no interface), `&view=x,z,distance,turn` (map camera), `&cam=x,y,z,lx,ly,lz` (free camera), `&only=sky,rides` (some modules).
+- After a change: shots at 1440x900 and 390x844 of the map, a card, a drop-in and a ride; then `roam/still.jpg`, `home/shots/roam.jpg` and the thumbnail (`home/og.py`).

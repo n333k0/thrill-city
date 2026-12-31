@@ -23,7 +23,7 @@ for i, n, l in re.findall(r"\{ id: '([\w-]+)',(?: pick: 1,)? name: '([^']+)', ki
 <main></main>
 <footer><p>Internal preview. Date, venue, artists and prices are placeholders.</p></footer>
 <script type="module" src="../page.js?r=18"></script>
-<script type="module" src="../../brand/nav.js?r=30"></script>
+<script type="module" src="../../brand/nav.js?r=31"></script>
 </body>
 </html>
 ''')

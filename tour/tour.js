@@ -2,7 +2,7 @@
 // Wide screens: one screen at a time (arrows, space, a clicker, a click on the background). Phones: the same screens, one under the other.
 // Change the story here: SLIDES is the order, the words and the pieces.
 import { LONG, PROMOS, NIGHT, tile } from '../home/films.js?r=4';
-import { NEEDS } from '../home/items.js?r=39';
+import { NEEDS } from '../home/items.js?r=40';
 import { LOOKS } from '../campaign/looks/looks.js?r=4';
 import { PIECES } from '../campaign/looks/pieces.js?r=7';
 import { THRILLS, BY } from '../campaign/looks/codes.js?r=1';

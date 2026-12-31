@@ -52,6 +52,7 @@ export const GROUPS = [
     { id: 'front-row', sec: 'form', name: 'Front row', line: 'Scroll and you are in the first car.', job: 'For people who tap from a ride film.', h: 'front-row/' },
     { id: 'v8', sec: 'form', name: 'Countdown', line: 'A clock the size of the screen, colour blocks and wide type.', job: 'For the last days before presale opens.', h: 'v8/' },
     { id: 'invite', sec: 'after', name: 'The invitation', line: 'A holographic ticket with your name on it, inside an envelope.', job: 'For guests, press, artists and friends of friends.', h: 'invite/', sub: [['Make one', 'invite/make.html']] },
+    { id: 'roam', sec: 'after', name: 'Free roam', line: 'The park as a night map in 3D. Fly over it, tap a stage, drop in and walk.', job: 'Lets people explore the night before they buy a ticket.', h: 'roam/' },
     { id: 'map', sec: 'after', name: 'Park map', line: 'The park at night. Tap a ride or a stage and build your route.', job: 'Helps a group agree on a plan, and share it.', h: 'map/' },
     { id: 'emails', sec: 'after', name: 'The emails', line: 'Three for each of the thirteen identities, with headers that move in the inbox.', job: 'Brings the sign-ups back on the day tickets open.', h: 'email/' },
     { id: 'bio', sec: 'after', name: 'Link in bio', line: 'Every link from the Instagram profile, with the sign-up first.', job: 'Turns a profile visit into a sign-up.', h: 'bio/' },

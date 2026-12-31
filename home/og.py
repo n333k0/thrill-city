@@ -97,6 +97,7 @@ P = [
  ('enter/all.html','Five offers','One page, five offers.','rainbow','Five|offers','offers'),
  ('midway/index.html','The ticket','Spin the wheel, keep the ticket.','midway/still.webp','All the way|around','midway'),
  ('front-row/index.html','Front row','Scroll and you are in the first car.','front-row/still.webp','Front|row','front-row'),
+ ('roam/index.html','Free roam','The park as a night map in 3D. Fly over it, tap a stage, drop in and walk.','roam/still.jpg','Free|roam','roam'),
  ('map/index.html','Park map','The park at night. Tap a ride or a stage and build your route.','r1-aerial','Park|map','map'),
  ('email/index.html','The emails','Three for each of the thirteen identities, with headers that move in the inbox.','grip','The|emails','emails'),
  ('bio/index.html','Links','Every Thrill City link in one place.','eclipse','All the|links','bio'),
