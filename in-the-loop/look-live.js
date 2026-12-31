@@ -1,5 +1,5 @@
 // The live part of the colour look: patterns that move behind the track, and headlines whose letters stretch.
-import { play, poke } from '../colour/engine.js?r=3';
+import { play, poke } from '../colour/engine.js?r=4';
 const $$ = (s) => [...document.querySelectorAll(s)], add = (host, S, first) => { const c = document.createElement('canvas'); c.className = 'lv'; c.setAttribute('aria-hidden', 'true'); first ? host.prepend(c) : host.append(c); return play(c, S); };
 const W = [{ comp: 'burst', seed: 1, dens: .5, push: .6 }, { comp: 'optic', seed: 1, dens: .55 }, { comp: 'rings', seed: 2, dens: .2 }, { comp: 'burst', seed: 1, dens: .15, turn: 1, pal: 'gold' }].map((s) => ({ words: [], logo: 0, info: 0, loop: 6, size: 'screen', ...s }));
 const sky = add(document.querySelector('#sky'), { ...W[0] }), front = add(document.querySelector('#front'), { ...W[0] }), imgs = $$('#sky img'); let now = 0;

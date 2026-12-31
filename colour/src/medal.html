@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>The medal over its route, one frame at a time</title><style>body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas></canvas>
+<!-- medal.html?d=<look>&f=<folder of frames, seen from the server>&n=96&s=post|story : draws the ground of sign.js with the filmed medal on it. window.frame(i) returns frame i as a JPEG. Used by logo3d/film.mjs -->
+<script type="module">
+import { draw, ready, BASE } from '../engine.js?r=4'; import { sign } from '../sign.js?r=3';
+const q = new URLSearchParams(location.search), d = q.get('d'), N = +q.get('n') || 96, story = q.get('s') === 'story', W = 1080, H = story ? 1920 : 1350, k = document.querySelector('canvas'), c = k.getContext('2d'), S = { ...BASE, ...sign(d), back: 1, size: 'post', loop: 4 };
+k.width = W; k.height = H; k.style.width = W + 'px'; await ready(S); const pic = (i) => new Promise((ok, no) => { const m = new Image(); m.crossOrigin = 'anonymous'; m.onload = () => ok(m); m.onerror = no; m.src = `${q.get('f')}/${String(i).padStart(3, '0')}.png`; }), rope = await pic(0);
+const CUT = 848 / 1600, ease = (x) => x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2;
+window.frame = async (i, raw) => { const u = i / N, m = await pic(i), w = W, h = W * 16 / 9, y = story ? -H * .085 : H - h; draw(c, W, H, u * 4 + .001, S);
+  // it hangs: the whole piece swings a little, and the whip of the turn pulls it to one side
+  const a = .011 * Math.sin(u * Math.PI * 4 + .6) + (u > .3 && u < .74 ? .03 * Math.sin((u - .3) / .44 * Math.PI * 2) * (1 - (u - .3) / .44) : 0);
+  c.save(); c.imageSmoothingQuality = 'high'; c.translate(W / 2, y - H * .2); c.rotate(a); c.translate(-W / 2, H * .2 - y);
+  if (i) { c.save(); c.beginPath(); c.rect(-200, y - 200, W + 400, h * CUT + 200); c.clip(); c.drawImage(rope, 0, y, w, h); c.restore(); c.save(); c.beginPath(); c.rect(-200, y + h * CUT, W + 400, h); c.clip(); } c.drawImage(m, 0, y, w, h); if (i) c.restore(); c.restore();
+  return raw ? 1 : k.toDataURL('image/jpeg', .95).slice(23); };
+await window.frame(+(q.get('i') || 0), 1); document.documentElement.classList.add('ready');
+</script></body></html>

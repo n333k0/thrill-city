@@ -1,7 +1,7 @@
 // Draws one piece of the new directions. piece.html?id=<id>  (list in pieces.js). export.mjs turns every one into a JPG in out/.
 import { BY, THRILLS, INK, CREAM, mix } from './codes.js';
 import { light } from './light.js'; import { line } from './line.js'; import { beam } from './beam.js'; import { pattern, TILE } from './shape.js';
-import { PIECES, SIZE } from './pieces.js?r=2';
+import { PIECES, SIZE } from './pieces.js?r=7';
 const IMG = (n) => `../../pictures/all/${n}`, el = (t, c = '', h = '') => { const e = document.createElement(t); if (c) e.className = c; if (h) e.innerHTML = h; return e; };
 const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('missing ' + src)); i.src = src; });
 const box = (e, x, y, w, h) => { Object.assign(e.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); return e; };

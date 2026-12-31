@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the ticket and the sign-up of the three picked identities: colour/<id>/ticket/ and colour/<id>/signup/. Keeps the link tags home/og.py added."""
+"""Writes the ticket and the sign-up of every identity: colour/<id>/ticket/ and colour/<id>/signup/. Keeps the link tags home/og.py added."""
 import os, re
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 KIND = '<div class="sg" id="k"><button type="button" aria-pressed="true">First wave</button><button type="button" aria-pressed="false">General</button><button type="button" aria-pressed="false">Front of the line</button></div>'
@@ -25,9 +25,36 @@ P = {
 <form novalidate><h1 id="hd">Pick who goes <br>on your ticket.</h1>{NAME}{fs('Ticket', KIND)}{fs('How many', QTY)}<div class="more">{BUY}{SAVE}{NOTE}<span class="nt">Performers from 2025, until the lineup is out.</span></div></form>'''),
  ('headliners', 'signup'): ('Headliners', 'See who plays first', 'The lineup and the presale link, in one email each.', f'''<div class="stage">{cv('t', 'A performer from 2025. Tap for the next one')}</div>
 <div class="say"><h1 class="cells" aria-label="See who plays first">{cv('c', '').replace(' role="img" aria-label=""', ' aria-hidden="true"')}</h1><div class="ask"><p>The lineup and your presale link, <br>before they go public.</p><form novalidate>{MAIL}<div style="margin-top:10px">{NOTE2}</div></form><span class="nt">Performers from 2025, until the lineup is out.</span></div></div>'''),
+ # the other eight: apply2.js and apply2.css
 }
+F1, F2 = fs('Ticket', KIND).replace('<fieldset', '<fieldset class="f1"'), fs('How many', QTY).replace('<fieldset', '<fieldset class="f2"')
+pick = lambda i, t: f'<div class="pick" id="{i}" role="group" aria-label="{t}"></div>'
+END = f'<div class="end">{SAVE}{NOTE}</div>'
+BAR = lambda t: f'<label class="sl"><input type="range" min="0" max="100" value="0" aria-label="{t}"><b>{t}</b></label>'
+ST = lambda t: f'<div class="stage">{cv("t", t)}</div>'
+LOW = lambda h, x='': f'<div class="low"><div><h1 id="hd">{h}</h1>{x}</div><form novalidate>{MAIL}<div style="margin-top:10px">{NOTE2}</div></form></div>'
+ZOOM = '<label class="lb">How dizzy<input id="z" type="range" min="0" max="100" value="50"></label>'
+P.update({
+ ('blocks', 'ticket'): ('Blocks', 'Your ticket, in Blocks', 'Tap a square and it becomes the next shape.', f'{ST("Your ticket. Tap a square to change its shape")}<form novalidate>{NAME}{F1}{F2}{BUY}<div class="foot"><h1 id="hd">Tap a square. It becomes the next shape.</h1><button class="tx" type="button" id="s">Shuffle the wall</button>{SAVE}{NOTE}</div></form>'),
+ ('blocks', 'signup'): ('Blocks', 'First in', 'Type your email and the wall writes it.', f'{ST("A wall that writes what you type")}<form novalidate><h1 id="hd">Type your email. The wall writes it.</h1>{MAIL}{NOTE2}</form>'),
+ ('spectrum', 'ticket'): ('Spectrum', 'Your ticket, in Spectrum', 'Your name, lit from one side to the other.', f'{ST("Your ticket. Move over it to move the light")}<form novalidate><h1 id="hd">Move over your name. The light follows.</h1>{NAME}{F1}{F2}{BUY}{END}</form>'),
+ ('spectrum', 'signup'): ('Spectrum', 'Be early', 'Get the presale link before it goes public.', f'{ST("Be early")}{LOW("The presale link, <br>before it goes public.")}'),
+ ('two-ink', 'ticket'): ('Two ink', 'Your ticket, in Two ink', 'Pick a shape, two inks and a name.', f'{ST("Your ticket")}<form novalidate><h1 id="hd">Pick a shape <br>and two inks.</h1>{pick("f", "Shape")}<div id="i" role="group" aria-label="Inks"></div>{NAME}{F1}{F2}{BUY}{END}</form>'),
+ ('two-ink', 'signup'): ('Two ink', 'Get in early', 'One email when presale opens.', f'{ST("One big shape that changes as you type")}{LOW("One email when <br>presale opens.")}'),
+ ('slide', 'ticket'): ('Slide', 'Your ticket, in Slide', 'Slide the bar to hold your tickets.', f'{ST("Your ticket")}<form novalidate><h1 id="hd">Write your name, then slide to hold it.</h1>{NAME}{F1}{F2}{BAR("Slide to hold them")}<div class="end"><button class="tx">Or tap here to hold them</button>{SAVE}{NOTE}</div></form>'),
+ ('slide', 'signup'): ('Slide', 'Slide in first', 'Write your email and slide the bar.', f'{ST("Slide in first")}<div class="low"><h1 id="hd">Write your email and slide the bar.</h1><form novalidate><input class="in" id="e" type="email" autocomplete="email" placeholder="Your email" aria-label="Your email">{BAR("Slide to sign up")}<div class="end"><button class="tx">Or tap here to sign up</button>{NOTE2}</div></form></div>'),
+ ('foil', 'ticket'): ('Foil', 'Your ticket, in Foil', 'Tilt the sheet and the light bends.', f'<div class="stage"><div class="sheet">{cv("t", "Your ticket. Move over it to tilt it")}</div></div><form novalidate><h1 id="hd">Tilt it. <br>The light bends.</h1>{pick("f", "Sign")}{NAME}{F1}{F2}{BUY}{END}</form>'),
+ ('foil', 'signup'): ('Foil', 'Scratch the foil', 'There is something under the foil.', f'<div class="stage">{cv("t", "You get in first")}<canvas id="x" aria-hidden="true"></canvas><button class="tx" type="button" id="s">Take the foil off</button></div>{LOW("Scratch the foil, <br>then sign up.")}'),
+ ('dizzy', 'ticket'): ('Dizzy', 'Your ticket, in Dizzy', 'Choose how dizzy your ticket gets.', f'{ST("Your ticket")}<form novalidate><h1 id="hd">How dizzy <br>do you want it?</h1>{ZOOM}<div class="sg" id="m" role="group" aria-label="Pattern"><button type="button" aria-pressed="true">Checks</button><button type="button" aria-pressed="false">Lines</button></div>{NAME}{F1}{F2}{BUY}{END}</form>'),
+ ('dizzy', 'signup'): ('Dizzy', 'Look closer', 'The words are made only of lines.', f'{ST("Look closer")}{LOW("Read it, <br>then sign up.", ZOOM)}'),
+ ('giants', 'ticket'): ('Giants', 'Your ticket, in Giants', 'Pick your thrill. It stands on your ticket.', f'{ST("Your ticket")}<form novalidate><h1 id="hd">Pick your thrill.</h1>{pick("f", "Thrill")}{NAME}{F1}{F2}{BUY}{END}</form>'),
+ ('giants', 'signup'): ('Giants', 'Pick your thrill', 'Climb, scream or spin. Vote, then sign up for presale.', '<div class="vote" role="group" aria-label="Pick your thrill">' + ''.join(f'<button type="button" aria-pressed="{str(i == 1).lower()}"><canvas aria-hidden="true"></canvas><b>{n}</b></button>' for i, n in enumerate(['Climb', 'Scream', 'Spin'])) + f'</div>{LOW("Pick your thrill, <br>then sign up.")}'),
+ ('mosaic', 'ticket'): ('Mosaic', 'Your ticket, in Mosaic', 'Pick a performer and put your name on the poster.', f'{ST("Your ticket")}<form novalidate><h1 id="hd">Put your name <br>on the poster.</h1>{pick("f", "Performer")}{NAME}{F1}{F2}{BUY}<div class="end">{SAVE}{NOTE}<span class="nt">Performers from 2025, until the lineup is out.</span></div></form>'),
+ ('mosaic', 'signup'): ('Mosaic', 'Be there first', 'The lineup and the presale link, by email.', f'{ST("A performer from 2025. Tap for the next one")}{LOW("The lineup and your <br>presale link, by email.")}'),
+})
 for (i, p), (n, t, d, b) in P.items():
     os.makedirs(f'{D}/{i}/{p}', exist_ok=True); f = f'{D}/{i}/{p}/index.html'
+    two = ('', 'apply.js?r=2') if i in ('acid', 'chrome', 'headliners') else ('<link rel="stylesheet" href="../../apply2.css?r=1">', 'apply2.js?r=1')
     og = re.findall(r'<meta (?:property="og|name="twitter)[^\n]*', open(f).read()) if os.path.exists(f) else []
     open(f, 'w').write(f'''<!doctype html>
 <html lang="en">
@@ -36,11 +63,12 @@ for (i, p), (n, t, d, b) in P.items():
 <title>{t} · Thrill City 2027 (internal preview)</title>
 <meta name="description" content="{d}">
 {chr(10).join(og) + chr(10) if og else ''}<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="../../apply.css?r=1">
+<link rel="stylesheet" href="../../apply.css?r=2">{two[0]}
 </head>
 <body class="{'live' if i == 'headliners' else i} {p}" data-id="{i}" data-page="{p}">
 {b}
-<script type="module" src="../../apply.js?r=1"></script>
+<script type="module" src="../../{two[1]}"></script>
+<script type="module" src="../../picker.js?r=1"></script>
 <script type="module" src="../../../brand/nav.js?r=18"></script>
 </body>
 </html>

@@ -1,14 +1,14 @@
-// The ten identities inside Colour thrill. pick: 1 = one of the three that lead, with ticket, sign-up and emails. One entry each: the overview, the page in each folder, the menu, the front page and the tour read it.
-// Same territory, ten brandings: each has its own colours, shapes, letters and way of moving. They are drawn in ids.js; Blocks and Giants come from engine.js.
+// The eleven identities inside Colour thrill. pick: 1 = one of the three that lead, with ticket, sign-up and emails. One entry each: the overview, the page in each folder, the menu, the front page and the tour read it.
+// Same territory, eleven brandings: each has its own colours, shapes, letters and way of moving. They are drawn in ids.js; Blocks and Giants come from engine.js.
 // open: the full-screen opening. rows: the gallery, one array per row; a row always fills the width, whatever the sizes in it.
 // A live piece is { r: size, S: what the engine draws, c: caption }. passes: four passes with their lanyards. straps: the bands under them.
-import './ids.js?r=2';
+import './ids.js?r=3'; import './mosaic.js?r=1'; import './grounds.js?r=1';
 const N = ['Headliner One', 'Special Guest', 'Local Hero', 'Opening Set', 'Secret Set', 'Sunrise Set'];
 const mk = (comp, base = {}) => (r, words, seed, c, x = {}) => ({ r, c, S: { comp, words, seed, size: r, logo: 0, ...base, ...x } });
 const ROLES = [['Artist', 'Backstage'], ['VIP', 'All areas'], ['Crew', 'Stage 2'], ['Press', 'Photo pit']], BANDS = [['Thrill seekers', 'After dark'], ['Hold tight', 'Los Angeles']];
 const set = (comp, fx = () => ({})) => ({ passes: ROLES.map((words, i) => ({ comp, part: 'pass', pal: comp, words, seed: i, logo: 0, ...fx(i) })), straps: BANDS.map((words, i) => ({ comp, part: 'strap', pal: comp, words, seed: i, logo: 0, loop: 8, ...fx(i) })) });
 const b = (r, comp, words, seed, c, x = {}) => mk(comp)(r, words, seed, c, x), nm = (n = 6) => ({ part: 'names', names: N.slice(0, n) });
-const acid = mk('acid', { pal: 'acid' }), chrome = mk('chrome', { pal: 'chrome' }), live = mk('live', { pal: 'live' }), spec = mk('spectrum', { pal: 'spectrum' }), duo = mk('duo', { pal: 'duo' }), slide = mk('slide', { pal: 'slide' }), foil = mk('foil', { pal: 'foil' }), op = mk('op', { pal: 'op' }), big = mk('giant');
+const acid = mk('acid', { pal: 'acid' }), chrome = mk('chrome', { pal: 'chrome' }), live = mk('live', { pal: 'live' }), spec = mk('spectrum', { pal: 'spectrum' }), duo = mk('duo', { pal: 'duo' }), slide = mk('slide', { pal: 'slide' }), foil = mk('foil', { pal: 'foil' }), op = mk('op', { pal: 'op' }), big = mk('giant'), mos = mk('mosaic', { pal: 'mosaic' });
 const m = (x) => `@ch-${x}.webp`, a = (x) => `@art-${x}.webp`;
 export const WAYS = [
   { id: 'acid', pick: 1, name: 'Acid', kind: 'flat', line: 'Acid yellow, violet and tape that crosses everything.',
@@ -35,7 +35,9 @@ export const WAYS = [
     rows: [[b('post', 'blocks', ['Stage 1'], 1, 'Stage 1'), b('post', 'wall', ['Ride'], 1, 'Poster'), b('post', 'blocks', ['Stage 3'], 9, 'Stage 3', { names: [...N, 'Live Act'] })],
       [b('post', 'blocks', ['Stage 1'], 1, 'Neon jungle', { pal: 'jungle' }), b('post', 'blocks', ['Stage 1'], 1, 'Gold rush', { pal: 'gold' }), b('post', 'blocks', ['Stage 1'], 1, 'Ultraviolet', { pal: 'ultra' }), b('post', 'blocks', ['Stage 1'], 1, 'Candy', { pal: 'candy' }), b('post', 'blocks', ['Stage 1'], 1, 'One ink', { pal: 'pair' })],
       [b('screen', 'blocks', ['Tonight'], 7, 'Screen beside the stage'), b('story', 'peaks', ['Let', 'go'], 3, 'Story')],
-      [b('post', 'burst', ['Three', 'stages'], 4, 'Post'), b('post', 'quilt', [], 6, 'Pattern', { dens: .35 }), b('post', 'peaks', ['Go', 'again'], 5, 'Post'), b('post', 'quilt', [], 21, 'Pattern', { dens: .75 })]],
+      [b('post', 'burst', ['Three', 'stages'], 4, 'Post'), b('post', 'quilt', [], 6, 'Pattern', { dens: .35 }), b('post', 'peaks', ['Go', 'again'], 5, 'Post'), b('post', 'quilt', [], 21, 'Pattern', { dens: .75 })],
+      [b('post', 'sheet', ['Stage 3'], 3, 'Stage sheet', nm()), b('post', 'count', ['10', 'days to go'], 1, 'Countdown'), b('post', 'pixels', ['Go', 'again'], 2, 'Falling squares')],
+      [b('screen', 'towers', ['Tonight'], 2, 'Screen'), b('story', 'sunrise', ['After', 'dark'], 1, 'Story')]],
     passes: ROLES.map((words, i) => ({ comp: 'pass', words, seed: i, turn: [1, 0, 2, 3][i], shape: ['', 'burst', '', 'flower'][i], logo: 0 })), straps: BANDS.map((w, i) => ({ comp: 'strap', words: [w[0]], seed: i, shape: ['burst', 'arch'][i], loop: 8 })) },
   { id: 'spectrum', name: 'Spectrum', kind: 'flat', line: 'Black, white and one gradient that never stops travelling.',
     what: ['One word, repeated wide, narrow and upside down, with its own echo under it. The light runs through the letters from one side to the other.', 'It needs no pictures and no shapes. On a screen it lights the crowd, and in print the black does the work.'], use: ['Stage screens', 'Lineups', 'Reel openers', 'LED strips', 'T-shirts'],
@@ -71,9 +73,19 @@ export const WAYS = [
     what: ['Built pieces on the Blocks patterns, kept for one job: asking people which thrill they come for.', 'Everything else waits until we know what will really stand in the park.'], use: ['Pick your thrill vote', 'Launch posts', 'Billboards'],
     open: { comp: 'giant', words: ['Pick your', 'thrill'], seed: 0, pic: 'mon-tower-cut.webp', shape: 'rays', info: 0, logo: 0, dens: .6 },
     rows: [[big('post', ['Scream'], 2, 'Post', { pic: 'mon-scream-cut.webp', shape: 'arch', turn: 1 }), big('post', ['Pick your', 'thrill'], 0, 'Post', { pic: 'mon-tower-cut.webp', shape: 'rays' }), big('post', ['Spin out'], 3, 'Post', { pic: 'mon-spin-cut.webp', shape: 'rays' })],
-      [big('screen', ['Scream'], 1, 'Billboard', { pic: 'mon-scream-cut.webp', shape: 'box', pal: 'ultra', info: 0 }), big('story', ['Spin', 'out'], 1, 'Story', { pic: 'mon-spin-cut.webp', shape: 'ring', pal: 'jungle' })]] },
+      [big('screen', ['Scream'], 1, 'Billboard', { pic: 'mon-scream-cut.webp', shape: 'box', pal: 'ultra', info: 0 }), big('story', ['Spin', 'out'], 1, 'Story', { pic: 'mon-spin-cut.webp', shape: 'ring', pal: 'jungle' })],
+      [big('post', ['Climb'], 4, 'Post', { pic: 'mon-tower-cut.webp', shape: 'burst', turn: 1 }), big('post', ['Three', 'stages'], 5, 'Post', { pic: 'mon-spin-cut.webp', shape: 'arch' }), big('post', ['Scream'], 6, 'Post', { pic: 'mon-scream-cut.webp', shape: 'rays' }), big('post', ['Pick your', 'thrill'], 7, 'Post', { pic: 'mon-tower-cut.webp', shape: 'ring', turn: 1 })]],
+    passes: ['tower', 'scream', 'spin', 'tower'].map((p, i) => ({ comp: 'tk-giants', pal: 'full', words: [ROLES[i][0], ROLES[i][1], 'No 0' + (427 + i * 86)], seed: i, pic: `mon-${p}-cut.webp`, size: 'pass', logo: 0 })), straps: BANDS.map((w, i) => ({ comp: 'strap', words: [w[0]], seed: i + 3, shape: ['rays', 'ring'][i], loop: 8 })) },
+  { id: 'mosaic', name: 'Mosaic', kind: 'artist', line: 'A black grid, one artist in black and white, and squares that fall into place.',
+    what: ['The photo loses its corners, a square at a time, and a small shape takes each empty place. The name slides across on its own bar, with the hours beside it.', 'It is the calmest way to show a person and a lot of information at once. On cream paper the photo turns into dots.'], use: ['Artist posts', 'Set times', 'Stage sheets', 'Printed programme', 'Table posters'],
+    open: { comp: 'mosaic', pal: 'mosaic', words: ['After', 'hours'], who: 'Artist Name', seed: 2, turn: 0, pic: a('gold'), info: 0, logo: 0 },
+    rows: [[mos('post', ['After', 'hours'], 0, 'Artist post, 2025 performer', { pic: a('laser') }), mos('post', ['Lineup'], 1, 'Set times', nm()), mos('post', ['Up next'], 2, 'Artist post, 2025 performer', { pic: a('gold'), turn: 2 })],
+      [mos('screen', ['After', 'hours'], 4, 'Screen, 2025 performer', { pic: a('mask'), info: 0 }), mos('story', ['Up next'], 3, 'Story, 2025 performer', { pic: a('moon') })],
+      [mos('post', ['Table 12'], 5, 'Table poster, 2025 performer', { pic: a('mask'), turn: 1 }), mos('post', ['Tonight'], 7, 'Artist post, 2025 performer', { pic: a('moon') }), mos('post', ['Lineup'], 6, 'Set times', nm(5)), mos('post', ['After', 'hours'], 8, 'Table poster, 2025 performer', { pic: a('laser'), turn: 1 })]], ...set('mosaic', (i) => ({ pic: a(['laser', 'gold', 'mask', 'moon'][i]) })) },
 ];
 /** what an identity is made of, in two words */
+/** the identities whose logo is already filmed in metal (../../thrill-city-films/medal-<id>-*.mp4) */
+export const FILMED = [];
 export const KIND = { flat: 'Flat', '3d': 'With 3D', artist: 'With artists' };
 /** every thrill in the three materials */
 export const CODES = [['drop', 'Drop', 'stripes'], ['loop', 'Loop', 'ring'], ['spin', 'Spin', 'pin'], ['climb', 'Climb', 'steps'], ['float', 'Float', 'dots'], ['crash', 'Crash', 'burst'], ['scream', 'Scream', 'arch'], ['loud', 'Loud', 'box']];

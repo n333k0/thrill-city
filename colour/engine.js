@@ -2,8 +2,9 @@
 // draw(ctx, W, H, t, S): t in seconds, everything repeats every S.loop seconds with no seam. S is a plain object, see BASE.
 // Letters come from type.js: Google Sans Flex at any width and weight, so a word is measured and stretched letter by letter until it fills its cell.
 import { G, CAP } from './type.js?r=1';
+import { now, adapt, onScheme } from './schemes.js?r=1';
 export const PALETTES = {
-  full:   { name: 'Full colour', ink: '#07060d', paper: '#fff6e6', c: ['#ff1a8c', '#0a5cff', '#ffd42e', '#8aff14', '#ff8234'], say: 'The lead. Five colours at the same volume, black and cream to rest.' },
+  full:   { name: 'Full colour', ink: '#07060d', paper: '#fff7e9', c: ['#ff1090', '#055eff', '#ffd52f', '#8cff10', '#ff8336'], say: 'The lead. Five colours at the same volume, black and cream to rest.' },
   prime:  { name: 'Fairground',  ink: '#07060d', paper: '#fff4e2', c: ['#ff2a1f', '#1a35ff', '#ffcf12', '#00a862', '#ff7ab8'], say: 'Painted wood and enamel. The warmest one on paper and fabric.' },
   jungle: { name: 'Neon jungle', ink: '#04110d', paper: '#f1ffe6', c: ['#b4ff1e', '#00b36b', '#17e0ff', '#5a2bff', '#ff4fa0'], say: 'Greens first. For the ride site and the first stage.' },
   gold:   { name: 'Gold rush',   ink: '#120506', paper: '#fff1d8', c: ['#ff3b1f', '#ff8a00', '#ffc800', '#ff5c9e', '#8b1dff'], say: 'Hot end only. For the days that sell.' },
@@ -76,7 +77,11 @@ export function shape(c, id, x, y, w, h, p, k, a, b, d) { box(c, x, y, w, h, a);
   c.restore(); }
 
 /* ---------- compositions ---------- */
-function kit(c, S, t) { const P = PALETTES[S.pal] || PALETTES.full, one = S.pal === 'pair', C = one ? [P.c[0], P.paper, P.ink] : P.c, u = pulse(mod(t / S.loop, 1), S.loop), r = rng(S.seed + 11), hits = S.hits; if (hits) hits.length = 0; const O = S.o || {};
+/** which identity a drawing belongs to: its free palettes are put in that identity's order */
+const OWNER = { 'live-solo': 'live', 'live-say': 'live', charm: 'chrome', px: 'chrome' }, owner = (k = '') => OWNER[k] || k.replace(/^(tk|su)-/, ''), WHO = ['acid', 'chrome', 'spectrum', 'duo', 'slide', 'foil', 'op', 'live'];
+/** the colours a drawing uses right now: the scheme someone picked, or its own. keep: 1 never changes */
+export function paletteFor(S) { const b = PALETTES[S.pal] || PALETTES.full, k = b.own ? S.pal : owner(S.comp), src = (!S.keep && now.P) || (b.own ? null : b); return !src ? b : WHO.includes(k) ? adapt(src, k) : src; }
+function kit(c, S, t) { const P = S._P = paletteFor(S), one = S.pal === 'pair' && P === PALETTES.pair, C = one ? [P.c[0], P.paper, P.ink] : P.c, u = pulse(mod(t / S.loop, 1), S.loop), r = rng(S.seed + 11), hits = S.hits; if (hits) hits.length = 0; const O = S.o || {};
   const K = { P, C, u, r, col: (i) => C[mod(i, C.length)], pick: (l) => l[floor(r() * l.length)],
     key: (k, x, y, w, h, kind, v) => { hits?.push({ k, x, y, w, h, kind, ...v }); return O[k] || {}; },
     /** a flat cell with a word in it */
@@ -151,7 +156,7 @@ Object.assign(COMPS, {
 /** words over a full pattern: one solid cell each, sized to the word, sliding a little */
 function band(c, K, S, W, H) { const { u, P, C } = K, ls = S.words.filter(Boolean); const sf = S.size === 'story' ? H * .185 : 0, f = fh(S, W, H); if (ls.length) { const wide = W > H * 1.5, m = wide ? H * .82 : W * .84, tot = min((H - f - sf * 1.6) * .5, m * .34 * ls.length), h = tot / ls.length, y0 = (H - f - sf) / 2 - tot / 2 + (sf ? H * .03 : 0); ls.forEach((s, i) => { const w = min(W * .9, max(h * 1.4, m * clamp(s.length / 7, .62, 1.05))) * cyc(u, [.92, 1, .8, .96], i * .3), x = (W - w) / 2 + cyc(u, [-.5, .5, .2, -.2], i * .3) * (W - w) * .5 * S.push; K.cell('t' + i, s, x, y0 + i * h, w, h, i % 2 ? P.paper : P.ink, { pd: .12, max: 1.7 }); }); } foot(c, K, S, 0, H - f - sf, W, f); }
 export const SIZES = { post: ['Post', 1080, 1350], story: ['Story', 1080, 1920], square: ['Square', 1080, 1080], screen: ['Screen', 1920, 1080], strip: ['LED strip', 2400, 480], pass: ['Pass', 1000, 1400] };
-export function draw(c, W, H, t, S0) { const S = { ...BASE, ...S0 }, C = COMPS[S.comp]; if (!C) return; if (S.img) { const at = max(W, H), im = S.img; S.img = Object.fromEntries(Object.entries(im).map(([k, I]) => [k, I && sized(I, k === 'logo' ? at * .3 : k.startsWith('@ch') ? at * 5 : at)])); } const K = kit(c, S, t); K.W = W; c.save(); c.beginPath(); c.rect(0, 0, W, H); c.clip();
+export function draw(c, W, H, t, S0) { const S = { ...BASE, ...S0 }, C = COMPS[S.comp]; if (!C) return; if (S.img) { const at = max(W, H), im = S.img; S.img = Object.fromEntries(Object.entries(im).map(([k, I]) => [k, I && sized(I, k === 'logo' ? at * .3 : k.startsWith('@ch') ? at * 5 : at)])); } const K = kit(c, S, t); K.W = W; K.t = t; c.save(); c.beginPath(); c.rect(0, 0, W, H); c.clip();
   if (S.size === 'story' && C.band) { const a = H * .145, b = H * .185, r = rng(S.seed + 77), P = K.P; const row = (y, h, n, z) => { for (let i = 0; i < n; i++) { const [q, w, d] = K.three(); shape(c, SHAPES[floor(r() * SHAPES.length)], i * W / n, y, W / n + .6, h, mod(K.u + r(), 1), r(), i % 3 === z ? P.ink : q, w, d); } }; row(0, a, 4, 1); row(H - b, b, 3, 2); c.save(); c.translate(0, a); const S2 = { ...S, size: 'post' }; C.fn(c, W, H - a - b, K, S2); c.restore(); S.hits?.forEach((h) => h.y += a); }
   else C.fn(c, W, H, K, S); c.restore(); }
 
@@ -175,3 +180,4 @@ function tick(now) { raf = 0; odd++; if (!calm) pace(now); let any = 0; const t 
 export function play(el, S) { const o = el._o = { el, x: el.getContext('2d', { willReadFrequently: true }), S: { ...BASE, ...S } }; ready(o.S).then(() => { o.dirty = 1; go(); }); live.add(o); eye.observe(el); if (S.follow) { o.follow = 1; el.addEventListener('pointermove', (e) => { const b = el.getBoundingClientRect(); o.S.mx = (e.clientX - b.left) / b.width; o.want = 1; }); el.addEventListener('pointerleave', () => o.want = 0); } return o; }
 export const drop = (el) => { if (el._o) { live.delete(el._o); eye.unobserve(el); el._o = null; } };
 export const poke = () => { live.forEach((o) => o.dirty = 1); go(); };
+onScheme(poke);

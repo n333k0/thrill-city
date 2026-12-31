@@ -1,5 +1,5 @@
 // Batch screenshots with one headless Chrome. node tools/batch.mjs jobs.json
-// jobs.json: [{ "url": "...", "w": 1080, "h": 1350, "out": "path.jpg|png", "wait": 600, "dpr": 1, "full": false, "js": "optional script to run before the shot", "eval": "optional expression whose value is printed after the shot" }]
+// jobs.json: [{ "url": "...", "w": 1080, "h": 1350, "out": "path.jpg|png", "wait": 600, "dpr": 1, "full": false, "any": "true: a page that never sets html.ready", "js": "optional script to run before the shot", "eval": "optional expression whose value is printed after the shot" }]
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os'; import { join } from 'node:path';
@@ -24,7 +24,7 @@ for (const j of jobs) {
   await send('Emulation.setDeviceMetricsOverride', { width: j.w, height: j.h, deviceScaleFactor: j.dpr || 1, mobile: j.w < 600 });
   logs.length = 0;
   await send('Page.navigate', { url: j.url });
-  for (let i = 0; i < 80; i++) { await sleep(250); if (await ev("document.readyState==='complete' && (document.documentElement.classList.contains('ready') || !!window.__noready)")) break; }
+  for (let i = 0; i < 80; i++) { await sleep(250); if (await ev("document.readyState==='complete' && (" + !!j.any + " || document.documentElement.classList.contains('ready') || !!window.__noready)")) break; }
   if (j.js) await ev(j.js);
   await sleep(j.wait ?? 500);
   let clip;
