@@ -1,6 +1,6 @@
 // The footpath network of the park, in metres. Same method as map/map.js (which works in grid units): OpenStreetMap ways joined into one network.
 import { PATHS } from '../../v2/js/parkmap.js';
-import { MX, MZ, toW } from './units.js';
+import { MX, MZ, toW } from './units.js?r=2';
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 // ---------- the footpath network (for walking order and the route demo) ----------
 const G = (() => {

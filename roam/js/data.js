@@ -1,5 +1,5 @@
 // Places that are not rides or stages. Positions are illustrative, on the map grid of v2/js/parkmap.js (same list and wording as map/map.js).
-import { toW } from './units.js';
+import { toW } from './units.js?r=2';
 export const TBC = '2027 to be confirmed';
 export const RAN_2025 = ['tatsu', 'throttle', 'viper', 'revolution', 'ninja', 'carousel'];
 export const GATE = { g: [18.6, 16.4] };                 // moved a little west of the old map's spot, clear of the coaster that wraps the north end

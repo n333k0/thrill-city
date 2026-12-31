@@ -1,8 +1,8 @@
 // The landmarks you steer by: the main gate with the logo, the drop tower, the Sky Tower on the hill, the carousel, and the searchlights over the gate.
 // API: W.mods.landmarks.list -> [{ id, name, kind, pos, top }]
-import { THREE, toW, H, U, NIGHT_GLSL, lit, emit, boxAt, tint, merge, beam, tex } from './core.js';
+import { THREE, toW, H, U, NIGHT_GLSL, lit, emit, boxAt, tint, merge, beam, tex } from './core.js?r=2';
 import { TOWERS } from '../../v2/js/parkmap.js';
-import { GATE } from './data.js';
+import { GATE } from './data.js?r=2';
 
 export function build(W) {
   const solid = [], shine = [], list = [], spin = [], ticks = [];

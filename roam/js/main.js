@@ -1,7 +1,8 @@
 // Thrill City, free roam: boot, the frame loop and quality. Each part of the world is a module with build(W).
-import { THREE, U, LightMap, H, BPM, lerp, sstep } from './core.js';
-import { Surface, paintPark, buildGround, Mirror, GROUND_U } from './ground.js';
-import { buildPost } from './post.js';
+import { THREE, U, LightMap, H, BPM, lerp, sstep } from './core.js?r=2';
+import { Surface, paintPark, buildGround, Mirror, GROUND_U } from './ground.js?r=2';
+import { buildPost } from './post.js?r=2';
+import { loadPeople } from './figures.js?r=1';
 
 const Q = new URLSearchParams(location.search);
 const mobile = matchMedia('(pointer: coarse)').matches || innerWidth < 760;
@@ -21,14 +22,15 @@ const WORDS = { sky: 'Lighting the sky', fair: 'Turning the wheel', glow: 'Wakin
 async function boot() {
   try { await Promise.race([document.fonts.load('86px Anton'), new Promise((r) => setTimeout(r, 2500))]); } catch (e) { /* the fallback face is fine */ }
   paintPark(W.surf);
+  say('Waking the crowd'); try { W.people = await loadPeople(); } catch (e) { console.warn('people', e); }
   for (const name of MODS) {
     if (only && !only.includes(name)) continue;
     say(WORDS[name] || name); await new Promise((r) => setTimeout(r, 0));
-    let m; try { m = await import(`./${name}.js?r=1`); } catch (e) { if (!/Failed to fetch|Importing a module script failed|404|error loading/i.test(String(e))) console.error(name, e); continue; }
+    let m; try { m = await import(`./${name}.js?r=2`); } catch (e) { if (!/Failed to fetch|Importing a module script failed|404|error loading/i.test(String(e))) console.error(name, e); continue; }
     try { W.mods[name] = (await m.build(W)) || {}; } catch (e) { console.error('build ' + name, e); }
   }
   say('Baking the light');
-  U.uLM.value = W.lm.bake(); GROUND_U.uSurf.value = W.surf.commit();
+  U.uLM.value = W.lm.bake(); U.uLD.value = W.lm.bakeDir(); GROUND_U.uSurf.value = W.surf.commit();
   W.ground = buildGround(W); W.mirror = new Mirror(W); W.post = buildPost(W);
   for (const k in W.mods) W.mods[k].ready?.(W);
   resize(); addEventListener('resize', resize);

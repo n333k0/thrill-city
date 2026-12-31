@@ -6,8 +6,8 @@
 //          W.surf.block(x, z, w, d, yaw)   nobody walks here (a building, a stage deck)
 //          W.surf.walk(x, z)               true where the visitor can stand (after commit)
 // All of it has to be called while modules are built; main.js commits once.
-import { THREE, DOM, H, U, NIGHT_GLSL, OUTLINE, inPark, clamp } from './core.js';
-import { NAV } from './nav.js';
+import { THREE, DOM, H, U, NIGHT_GLSL, OUTLINE, inPark, clamp } from './core.js?r=2';
+import { NAV } from './nav.js?r=2';
 
 export class Surface {
   constructor(n = 2048) {
@@ -78,7 +78,13 @@ export function buildGround(W) {
         float pud = smoothstep(0.50, 0.66, vn(vWP.xz * 0.13 + 3.1) * 0.72 + n2 * 0.28);
         float wet = paved * mix(0.42, 1.0, pud) * uWet;
         vec3 nV = normalize(cameraPosition - vWP);
-        vec3 col = alb * nightLight(vWP, normalize(vWN)) * mix(1.0, 0.5, wet);
+        // relief: bricks stand proud of their joints and asphalt is gritty, so the light rakes across them. Worked out from the slope of a height on screen
+        float hgt = mix(n3 * 0.45 + n4 * 0.55, grout + 0.22 * h21(floor(b)), s.g) * paved * (1.0 - 0.7 * pud);
+        vec3 gN = normalize(vWN), dpx = dFdx(vWP), dpy = dFdy(vWP), r1 = cross(dpy, gN), r2 = cross(gN, dpx); float dt = dot(dpx, r1);
+        vec3 nb = normalize(abs(dt) * gN - 0.020 * det * sign(dt) * (dFdx(hgt) * r1 + dFdy(hgt) * r2));
+        vec3 col = alb * nightLight(vWP, nb) * mix(1.0, 0.5, wet);
+        // a hard glint off the wet, towards wherever the light is
+        col += nlCol * pow(max(dot(nb, normalize(nlDir + nV)), 0.0), mix(22.0, 80.0, pud)) * (0.10 + 0.55 * wet) * nlSide * det;
         // the mirror: sharp in puddles, smeared towards the viewer on damp ground
         vec4 rc = uReflVP * vec4(vWP, 1.0); vec2 ruv = rc.xy / rc.w * 0.5 + 0.5;
         float rough = mix(1.0, 0.18, pud);

@@ -1,6 +1,6 @@
 // The camera: the map from above (drag, zoom to the pointer, turn), the walk behind your character, and the seat on a ride. Every change of view is one long eased move.
 // API: W.cam = { mode, focus(x, z, dist), dropIn(x, z), toMap(), ride(id), offRide(), screen(v3, out), pick(clientX, clientY), on(fn) }
-import { THREE, H, clamp, lerp, sstep } from './core.js';
+import { THREE, H, clamp, lerp, sstep } from './core.js?r=2';
 
 export function build(W) {
   const { camera, renderer } = W, el = renderer.domElement, Q = W.Q;

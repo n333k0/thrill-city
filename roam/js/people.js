@@ -1,6 +1,7 @@
 // People walking the paths: each follows the footpath network, picks a new way at every junction and keeps to one side.
-import { THREE, H, U, NIGHT_GLSL, rng, person } from './core.js';
-import { NAV } from './nav.js';
+import { THREE, H, U, NIGHT_GLSL, rng, person } from './core.js?r=2';
+import { NAV } from './nav.js?r=2';
+import { Crowd } from './figures.js?r=1';
 
 export function build(W) {
   const R = rng(404), n = W.q.mobile ? 170 : 520, body = person();
@@ -9,7 +10,7 @@ export function build(W) {
   ig.setAttribute('aP', pa); ig.setAttribute('aS', new THREE.InstancedBufferAttribute(aS, 4));
   const who = [];
   for (let i = 0; i < n; i++) { let a = Math.floor(R() * NAV.pts.length); while (!NAV.adj[a].length) a = Math.floor(R() * NAV.pts.length); const [b, len] = NAV.adj[a][Math.floor(R() * NAV.adj[a].length)];
-    const w = { a, b, len: Math.max(1, len), d: R() * len, lane: (R() < 0.5 ? -1 : 1) * (0.7 + R() * 2.6), v: 1.05 + R() * 0.75, x: 0, z: 0, yaw: 0, init: false }; who.push(w);
+    const w = { a, b, len: Math.max(1, len), d: R() * len, lane: (R() < 0.5 ? -1 : 1) * (0.7 + R() * 2.6), v: 0.92 + R() * 0.56, x: 0, z: 0, yaw: 0, init: false }; who.push(w);
     aS.set([0.88 + R() * 0.26, R(), w.v, R()], i * 4); }
   const mat = new THREE.ShaderMaterial({ uniforms: { ...U },
     vertexShader: /* glsl */`attribute vec4 aP; attribute vec4 aS; attribute float aPart; uniform float uTime; varying vec3 vWP; varying vec3 vWN; varying vec3 vC; varying float vE;
@@ -27,7 +28,12 @@ export function build(W) {
     fragmentShader: /* glsl */`${NIGHT_GLSL} varying vec3 vC; varying float vE;
       void main() { vec3 n = normalize(vWN); vec3 l = nightLight(vWP, n); vec3 v = normalize(cameraPosition - vWP); float fr = pow(1.0 - max(dot(n, v), 0.0), 2.4);
         gl_FragColor = vec4(nightFog(vC * l * 0.75 + l * fr * 0.28 + vC * vE * 0.32, vWP), 1.0); }` });
-  const mesh = new THREE.Mesh(ig, mat); mesh.frustumCulled = false; W.scene.add(mesh);
+  // with the real bodies loaded, the walkers are people on the walk clip, each at the pace their legs are moving
+  let crowd = null;
+  if (W.people) { crowd = new Crowd(W, W.people, n, { every: 1, hi: W.q.mobile ? 8 : 18 }); const wk = W.people.clip.walk;
+    for (let i = 0; i < n; i++) { const sc = 0.92 + R() * 0.14; crowd.add(0, 0, 0, 0, sc, R() * 97, 'walk', wk.fps * who[i].v / wk.speed / sc, R() * wk.count); }
+    W.thin = W.thin || []; W.thin.push((f) => crowd.thin(f)); }
+  else { const mesh = new THREE.Mesh(ig, mat); mesh.frustumCulled = false; W.scene.add(mesh); }
   function update(dt) {
     const k = Math.min(1, dt * 5);
     for (let i = 0; i < n; i++) { const w = who[i]; w.d += w.v * dt;
@@ -35,8 +41,8 @@ export function build(W) {
       const A = NAV.pts[w.a], B = NAV.pts[w.b], t = w.d / w.len, dx = B[0] - A[0], dz = B[1] - A[1], L = Math.hypot(dx, dz) || 1, tx = A[0] + dx * t - (dz / L) * w.lane, tz = A[1] + dz * t + (dx / L) * w.lane, ty = Math.atan2(dx, dz);
       if (!w.init) { w.x = tx; w.z = tz; w.yaw = ty; w.init = true; }
       w.x += (tx - w.x) * k; w.z += (tz - w.z) * k; let d = ty - w.yaw; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; w.yaw += d * k;
-      aP[i * 4] = w.x; aP[i * 4 + 1] = H(w.x, w.z); aP[i * 4 + 2] = w.z; aP[i * 4 + 3] = w.yaw; }
-    pa.needsUpdate = true;
+      if (crowd) crowd.set(i, w.x, H(w.x, w.z), w.z, w.yaw); else { aP[i * 4] = w.x; aP[i * 4 + 1] = H(w.x, w.z); aP[i * 4 + 2] = w.z; aP[i * 4 + 3] = w.yaw; } }
+    if (crowd) crowd.sync(W.camera); else pa.needsUpdate = true;
   }
   update(0.016);
   return { update, count: n };

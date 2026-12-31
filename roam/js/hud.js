@@ -1,7 +1,7 @@
 // The interface over the park: pins for every place, the card for the one you picked, filters, the radar and the joystick when you walk, the route on the ground.
-import { THREE, H, U, clamp, lerp, emit } from './core.js';
-import { NAV } from './nav.js';
-import { ART, FOOD, ESS, COPY, TBC, RAN_2025 } from './data.js';
+import { THREE, H, U, clamp, lerp, emit } from './core.js?r=2';
+import { NAV } from './nav.js?r=2';
+import { ART, FOOD, ESS, COPY, TBC, RAN_2025 } from './data.js?r=2';
 
 const tidy = (s) => { s = s.replace(/\s*\(colou?rs? \?\)/g, '').trim(); return s.charAt(0).toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? '' : '.'); };
 const ICON = {

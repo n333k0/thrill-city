@@ -1,6 +1,6 @@
 // Sound, off until you ask for it. Each stage plays its own groove at 124 BPM, in time with its lights; you hear whichever is closest, muffled by distance.
 // Everything is made here with oscillators and noise: no files to load.
-import { BPM } from './core.js';
+import { BPM } from './core.js?r=2';
 
 export function build(W) {
   let ctx = null, on = false, master, buses = [], noise, wind, murmur, nextStep = 0, t0 = 0;

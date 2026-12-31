@@ -1,5 +1,5 @@
 // The sky over the park (deep blue, a magenta afterglow in the west, pink-lit clouds, stars) and everything far away: the valley's lights and the freeway.
-import { THREE, U, SKY_GLSL, H, rng, emit } from './core.js';
+import { THREE, U, SKY_GLSL, H, rng, emit } from './core.js?r=2';
 
 export function build(W) {
   const R = rng(77);

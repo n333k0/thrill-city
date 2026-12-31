@@ -1,5 +1,5 @@
 // The picture: bloom on everything that shines, then one pass for the lens (slight bend, colour fringe), film curve, grade, vignette and grain.
-import { THREE } from './core.js';
+import { THREE } from './core.js?r=2';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';

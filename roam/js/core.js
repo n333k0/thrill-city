@@ -76,13 +76,25 @@ export class LightMap {
     }
     const t = new THREE.DataTexture(d, n, n, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true; return t;
   }
+  // which way the light comes from at every spot: brightness, blurred, then its slope. rg = the direction towards the light, longer where the light is more one-sided
+  bakeDir() {
+    const n = this.n, m = n >> 1, L = new Float32Array(m * m), T = new Float32Array(m * m);
+    for (let z = 0; z < m; z++) for (let x = 0; x < m; x++) { let a = 0; for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) { const q = (z * 2 + j) * n + x * 2 + i; a += (this.r[q] + this.g[q] + this.b[q]) * this.o[q]; } L[z * m + x] = Math.sqrt(a / 12); }
+    const blur = (A, B, dx, dz) => { for (let z = 0; z < m; z++) for (let x = 0; x < m; x++) { let a = 0, c = 0; for (let k = -3; k <= 3; k++) { const X = x + k * dx, Z = z + k * dz; if (X < 0 || Z < 0 || X >= m || Z >= m) continue; a += A[Z * m + X]; c++; } B[z * m + x] = a / c; } };
+    blur(L, T, 1, 0); blur(T, L, 0, 1); blur(L, T, 1, 0); blur(T, L, 0, 1);
+    const d = new Uint8Array(m * m * 4);
+    for (let z = 0; z < m; z++) for (let x = 0; x < m; x++) { const q = z * m + x, x0 = Math.max(0, x - 2), x1 = Math.min(m - 1, x + 2), z0 = Math.max(0, z - 2), z1 = Math.min(m - 1, z + 2);
+      let gx = L[z * m + x1] - L[z * m + x0], gz = L[z1 * m + x] - L[z0 * m + x]; const g = Math.hypot(gx, gz), s = Math.min(1, g * 9 / (L[q] + 0.06)) / (g || 1); gx *= s; gz *= s;
+      d[q * 4] = 127.5 + 127.5 * gx; d[q * 4 + 1] = 127.5 + 127.5 * gz; d[q * 4 + 2] = Math.min(255, L[q] * 255); d[q * 4 + 3] = 255; }
+    const t = new THREE.DataTexture(d, m, m, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.needsUpdate = true; return t;
+  }
 }
 
 // ---------- shared uniforms ----------
 export const U = {
-  uLM: { value: null }, uDom: { value: new THREE.Vector4(DOM.x0, DOM.z0, 1 / DOM.size, 64) },
+  uLM: { value: null }, uLD: { value: null }, uDom: { value: new THREE.Vector4(DOM.x0, DOM.z0, 1 / DOM.size, 64) },
   uAmbUp: { value: new THREE.Color(0.030, 0.040, 0.105) }, uAmbDn: { value: new THREE.Color(0.016, 0.012, 0.030) }, uLMGain: { value: 1 }, uMoon: { value: new THREE.Color(0.030, 0.042, 0.085) },
-  uTime: { value: 0 }, uBeat: { value: 0 },
+  uTime: { value: 0 }, uBeat: { value: 0 }, uMist: { value: 1 },
   uStP: { value: [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()] }, uStC: { value: [new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0), new THREE.Color(0, 0, 0)] },
   uFogDen: { value: 0.0016 }, uFogH: { value: 0.012 }, uGlow: { value: new THREE.Vector2(-0.94, 0.34) }, uCity: { value: new THREE.Vector2(0.75, -0.66) },
 };
@@ -98,22 +110,35 @@ vec3 skyHaze(vec3 d) {
   c += vec3(0.42, 0.20, 0.07) * pow(ct, 3.0) * 0.16;
   return c;
 }`;
+const LITE = typeof matchMedia !== 'undefined' && (matchMedia('(pointer: coarse)').matches || innerWidth < 760);
 export const NIGHT_GLSL = /* glsl */`
-uniform sampler2D uLM; uniform vec4 uDom; uniform vec3 uAmbUp; uniform vec3 uAmbDn; uniform float uLMGain; uniform float uTime; uniform float uBeat;
+#define MIST ${LITE ? 1 : 2}
+uniform sampler2D uLM; uniform sampler2D uLD; uniform float uMist; uniform vec4 uDom; uniform vec3 uAmbUp; uniform vec3 uAmbDn; uniform float uLMGain; uniform float uTime; uniform float uBeat;
 uniform vec3 uStP[3]; uniform vec3 uStC[3]; uniform vec3 uMoon; uniform float uFogDen; uniform float uFogH;
 varying vec3 vWP; varying vec3 vWN;
 ${SKY_GLSL}
+float nlH; vec3 nlDir; vec3 nlCol; float nlSide;
+float hash3(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+float vnoise3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(hash3(i), hash3(i + vec3(1, 0, 0)), f.x), mix(hash3(i + vec3(0, 1, 0)), hash3(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(hash3(i + vec3(0, 0, 1)), hash3(i + vec3(1, 0, 1)), f.x), mix(hash3(i + vec3(0, 1, 1)), hash3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
 vec3 nightLight(vec3 wp, vec3 n) {
-  vec4 t = texture2D(uLM, (wp.xz - uDom.xy) * uDom.z);
-  float h = max(wp.y - t.a * uDom.w, 0.0);
-  vec3 l = t.rgb * t.rgb * 4.0 * exp(-h * 0.10) * (0.60 + 0.40 * n.y) * uLMGain;
+  vec2 uv = (wp.xz - uDom.xy) * uDom.z; vec4 t = texture2D(uLM, uv); vec2 g = texture2D(uLD, uv).rg * 2.0 - 1.0;
+  float h = max(wp.y - t.a * uDom.w, 0.0); nlH = h;
+  // the light has a direction: towards the brightest ground nearby. Faces turned to it catch it, faces turned away fall into shade
+  float s = min(length(g) * 1.25, 1.0); vec3 L = normalize(vec3(g.x, 0.62, g.y)); nlDir = L; nlSide = s;
+  float form = mix(0.60 + 0.40 * n.y, min((0.24 + max(dot(n, L), 0.0)) / (0.24 + L.y), 1.75), s);
+  nlCol = t.rgb * t.rgb * 4.0 * exp(-h * 0.10) * uLMGain; vec3 l = nlCol * form;
   for (int i = 0; i < 3; i++) { vec3 d = wp - uStP[i]; float dd = dot(d.xz, d.xz); l += uStC[i] * exp(-dd * 0.0007) * (0.55 + 0.45 * max(dot(n, normalize(vec3(-d.x, 9.0, -d.z))), 0.0)) * exp(-max(d.y - 16.0, 0.0) * 0.07); }
   l *= 1.0 / (1.0 + 0.30 * max(l.r, max(l.g, l.b)));   // a soft knee, so stacked pools of light keep their colour
   return l + mix(uAmbDn, uAmbUp, n.y * 0.5 + 0.5) + uMoon * (0.25 + 0.75 * max(dot(n, normalize(vec3(0.55, 0.62, -0.56))), 0.0));
 }
+// haze: distance fades to the sky, and near the ground the mist glows with whatever light it drifts through
 vec3 nightFog(vec3 col, vec3 wp) {
   vec3 v = wp - cameraPosition; float d = length(v);
   float f = 1.0 - exp(-d * uFogDen * mix(0.35, 1.0, exp(-max(wp.y, 0.0) * uFogH)));
+  vec3 mist = vec3(0.0);
+  for (int i = 0; i < MIST; i++) { vec3 q = cameraPosition + v * (MIST == 1 ? 0.6 : 0.36 + 0.42 * float(i)); vec4 t = texture2D(uLM, (q.xz - uDom.xy) * uDom.z); mist += t.rgb * t.rgb * exp(-max(q.y - t.a * uDom.w, 0.0) * 0.16); }
+  col += mist * (4.0 / float(MIST)) * (1.0 - exp(-min(d, 420.0) * 0.0042)) * 0.115 * uMist;
   return mix(col, skyHaze(v / d), clamp(f, 0.0, 1.0));
 }`;
 const VERT_PARS = 'varying vec3 vWP; varying vec3 vWN; uniform float uTime;';
@@ -133,7 +158,7 @@ const VERT_NORMAL = /* glsl */`
 // Turn a three.js material into one that reads the park's light. o.rim: how much the edges catch the light (0..1). o.vert / o.frag: extra GLSL (vertex: after `transformed`
 // is set; fragment: before the fog, with `outgoingLight`, `nN`, `nV`, `nL` in scope). o.pars: extra declarations for both shaders. o.uniforms: extra uniforms.
 export function nightify(mat, o = {}) {
-  const basic = mat.isMeshBasicMaterial; const rim = (o.rim ?? 0.35).toFixed(3);
+  const basic = mat.isMeshBasicMaterial; const rim = (o.rim ?? 0.35).toFixed(3); const grain = (o.grain ?? 0.16).toFixed(3), ao = (o.ao ?? 1).toFixed(3), sss = (o.sss ?? 0).toFixed(3);
   mat.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U, o.uniforms || {});
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\n${VERT_PARS}\n${o.pars || ''}\n${o.vpars || ''}`)
@@ -146,19 +171,33 @@ export function nightify(mat, o = {}) {
           nN *= gl_FrontFacing ? 1.0 : -1.0;
         #endif
         vec3 nV = normalize(cameraPosition - vWP);
+        // grain: two sizes of noise roughen the colour and tip the surface a little, fading out with distance
+        float nGr = 1.0 - smoothstep(30.0, 150.0, distance(cameraPosition, vWP)), nA = 0.5, nB = 0.5;
+        // only worked out near the camera: from far away none of it shows
+        if (nGr > 0.0) {
+          nB = vnoise3(vWP * 11.0 + 7.3);
+          #if MIST != 1
+            nA = vnoise3(vWP * 1.9);
+            nN = normalize(nN + (vec3(nB, vnoise3(vWP * 11.0 + 19.1), vnoise3(vWP * 11.0 + 41.7)) - 0.5) * ${grain} * nGr);
+          #endif
+        }
+        vec3 nAlb = diffuseColor.rgb * mix(1.0, 0.80 + 0.26 * nA + 0.16 * nB, ${grain} * 4.0 * nGr);
         vec3 nL = nightLight(vWP, nN);
-        outgoingLight += diffuseColor.rgb * nL;
+        // where a wall meets the ground the light does not get in
+        nL *= mix(1.0, 0.48 + 0.52 * smoothstep(0.0, 1.5, nlH), (1.0 - abs(nN.y)) * ${ao});
+        outgoingLight += nAlb * nL;
         outgoingLight += nL * pow(1.0 - max(dot(nN, nV), 0.0), 3.0) * ${rim};
+        outgoingLight += nAlb * nlCol * max(dot(-nN, nlDir), 0.0) * nlSide * ${sss};
         ${o.frag || ''}
         outgoingLight = nightFog(outgoingLight, vWP);
         #include <opaque_fragment>`);
   };
-  const key = `night|${rim}|${o.key || ''}|${o.vert || ''}|${o.frag || ''}|${o.vpars || ''}`;
+  const key = `night|${rim}|${grain}|${ao}|${sss}|${o.key || ''}|${o.vert || ''}|${o.frag || ''}|${o.vpars || ''}`;
   mat.customProgramCacheKey = () => key;
   return mat;
 }
 // a surface lit by the park. Any MeshLambertMaterial option works (color, map, vertexColors, side, transparent ...), plus rim / vert / frag / pars / uniforms / key
-export function lit(o = {}) { const { rim, vert, frag, pars, vpars, uniforms, key, ...rest } = o; return nightify(new THREE.MeshLambertMaterial(rest), { rim, vert, frag, pars, vpars, uniforms, key }); }
+export function lit(o = {}) { const { rim, grain, ao, sss, vert, frag, pars, vpars, uniforms, key, ...rest } = o; return nightify(new THREE.MeshLambertMaterial(rest), { rim, grain, ao, sss, vert, frag, pars, vpars, uniforms, key }); }
 // a light source. k above 1 blooms. o.fog: true lets distance haze it
 export function glow(col, k = 2.4, o = {}) { const { fog, ...rest } = o; const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), ...rest }); return fog ? nightify(m) : m; }
 // anything that shines: also drawn in the mirror pass, so wet ground reflects it

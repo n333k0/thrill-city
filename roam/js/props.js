@@ -1,9 +1,9 @@
 // Everything that stands in the park between the rides: lamps, strings of bulbs, shops with lit windows, trees lit from below, bars, food trucks,
 // services, the art pieces and the car park. Positions of shops and trees are made up (they follow the real paths); see data.js for the named places.
 // API: W.mods.props.spots -> { id: Vector3 } where each named place stands.
-import { THREE, H, lit, emit, rng, U, NIGHT_GLSL, inPark, boxAt, tint, merge, beam, clamp, lerp, fbm, toW } from './core.js';
-import { NAV } from './nav.js';
-import { ART, FOOD, ESS, GATE } from './data.js';
+import { THREE, H, lit, emit, rng, U, NIGHT_GLSL, inPark, boxAt, tint, merge, beam, clamp, lerp, fbm, toW } from './core.js?r=2';
+import { NAV } from './nav.js?r=2';
+import { ART, FOOD, ESS, GATE } from './data.js?r=2';
 
 const SIGNS = ['MERCH', 'SNACKS', 'DRINKS', 'GAMES', 'PHOTO', 'ARCADE', 'TREATS', 'GIFTS', 'COFFEE', 'PIZZA', 'TACOS', 'BURGERS', 'ICE CREAM', 'LEMONADE', 'BAR', 'FIRST AID', 'LOCKERS', 'RESTROOMS', 'WATER', 'INFO'];
 
@@ -136,7 +136,7 @@ export function build(W) {
       for (let k = 0; k < 11; k++) { const g = new THREE.PlaneGeometry(0.95, 4.4, 1, 5); g.rotateX(-Math.PI / 2); g.translate(0, 0, 2.2); const q = g.attributes.position, up = k % 3 === 0 ? 0.9 : 0.35; for (let i = 0; i < q.count; i++) { const t = q.getZ(i) / 4.4; q.setY(i, t * 4.4 * up * 0.5 - t * t * 2.6 * (1.3 - up)); q.setX(i, q.getX(i) * (1 - t * 0.85)); } g.rotateY((k / 11) * Math.PI * 2 + (k % 2) * 0.2); g.translate(0.9, 8.5, 0); g.computeVertexNormals(); parts.push(tint(g, C(k % 2 ? '#2f7a44' : '#3d8a4c'))); }
       return merge(parts); })();
     const leaf = (() => { const tr = new THREE.CylinderGeometry(0.2, 0.32, 3.6, 6); tr.translate(0, 1.8, 0); const parts = [tint(tr, C('#4a3a30'))]; const rr = rng(9);
-      for (const [x, y, z, r] of [[0, 5.2, 0, 2.9], [1.5, 4.4, 0.6, 2.1], [-1.3, 4.6, -0.8, 2.2], [0.2, 6.6, -0.4, 1.9]]) { const g = new THREE.IcosahedronGeometry(r, mob ? 0 : 1); const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const k = 0.82 + 0.36 * Math.abs(Math.sin(p.getX(i) * 3.1 + p.getY(i) * 2.3 + p.getZ(i) * 4.7)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 0.8, p.getZ(i) * k); const sh = 0.5 + 0.5 * (p.getY(i) / r * 0.5 + 0.5); c.set([0.16 * sh, 0.42 * sh, 0.2 * sh], i * 3); } g.translate(x, y, z); g.computeVertexNormals(); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); if (!g.index) g.setIndex([...Array(p.count).keys()]); parts.push(g); }
+      for (const [x, y, z, r] of [[0, 5.2, 0, 2.9], [1.5, 4.4, 0.6, 2.1], [-1.3, 4.6, -0.8, 2.2], [0.2, 6.6, -0.4, 1.9]]) { const g = new THREE.IcosahedronGeometry(r, mob ? 0 : 1); const p = g.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const k = 0.82 + 0.36 * Math.abs(Math.sin(p.getX(i) * 3.1 + p.getY(i) * 2.3 + p.getZ(i) * 4.7)); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k * 0.8, p.getZ(i) * k); { const nx = p.getX(i), ny = p.getY(i) / 0.64, nz = p.getZ(i), nl = Math.hypot(nx, ny, nz) || 1; g.attributes.normal.setXYZ(i, nx / nl, ny / nl, nz / nl); } const sh = 0.5 + 0.5 * (p.getY(i) / r * 0.5 + 0.5); c.set([0.16 * sh, 0.42 * sh, 0.2 * sh], i * 3); } g.translate(x, y, z); g.setAttribute('color', new THREE.BufferAttribute(c, 3)); if (!g.index) g.setIndex([...Array(p.count).keys()]); parts.push(g); }
       return merge(parts.map((g) => (g.index ? g : (g.setIndex([...Array(g.attributes.position.count).keys()]), g)))); })();
     const BIO = ['#19e6d2', '#ff3f92', '#8a5cff', '#2f9bff', '#9dff5a', '#ff7a3d'].map(C), bio = (x, z) => { const k = fbm(x * 0.004 + 9, z * 0.004 + 2) * 9 + R() * 1.6; return BIO[Math.floor(k) % (R() < 0.12 ? 6 : 4)]; };
     const P = [], Lf = [], put = (x, z, kind, s) => { const c = bio(x, z); (kind ? P : Lf).push([x, z, s, R() * 6.28, c]); W.lm.light(x, z, 7 + s * 3, c, R() < 0.4 ? 0.9 : 0.38); };
@@ -145,16 +145,27 @@ export function build(W) {
       for (let i = 0; i < n; i++) for (const s of [-1, 1]) { if (R() < 0.35) continue; const t = (i + R()) / n, off = 6.6 + R() * 5, x = A[0] + (B[0] - A[0]) * t - dz * s * off, z = A[1] + (B[1] - A[1]) * t + dx * s * off; if (okTree(x, z)) put(x, z, R() < 0.45, 0.8 + R() * 0.5); } }
     const fill = mob ? 500 : 1300; for (let i = 0, k = 0; i < fill && k < fill * 12; k++) { const x = (R() * 2 - 1) * 640, z = (R() * 2 - 1) * 640 - 40; if (fbm(x * 0.006 + 3, z * 0.006 + 8) < 0.47 || !okTree(x, z)) continue; put(x, z, R() < 0.18, 0.8 + R() * 0.7); i++; }
     const sway = 'transformed.x += sin(uTime * 0.9 + instanceMatrix[3].x * 0.13 + instanceMatrix[3].z * 0.07) * 0.012 * transformed.y * transformed.y * 0.12; transformed.z += cos(uTime * 0.7 + instanceMatrix[3].x * 0.09) * 0.008 * transformed.y * transformed.y * 0.12;';
-    const mat = lit({ vertexColors: true, side: THREE.DoubleSide, rim: 0.25, key: 'tree',
+    // leaves that give off their own light. Round trees get a ragged, leafy outline (noise eats the edge and opens gaps), clumps that shade each other, and light coming through from behind
+    const treeMat = (round) => lit({ vertexColors: true, side: THREE.DoubleSide, rim: 0.25, grain: 0.3, sss: 0.9, ao: 0.4, key: 'tree' + round,
       vpars: 'attribute vec3 aGlow;', pars: 'varying vec3 vGlow; varying vec3 vL;', vert: sway + ' vGlow = aGlow; vL = position;',
-      // leaves that give off their own light: brighter towards the tips and the edges, veins that breathe
-      frag: `{ vec3 vv = normalize(cameraPosition - vWP); float fr = pow(1.0 - abs(dot(normalize(vWN), vv)), 2.2); float up = smoothstep(2.6, 7.5, vL.y);
-        float vein = pow(0.5 + 0.5 * sin(vL.x * 9.3 + vL.y * 6.1 + vL.z * 8.2 + sin(vL.y * 3.0) * 2.0), 14.0); float br = 0.75 + 0.25 * sin(uTime * 0.8 + vWP.x * 0.05 + vWP.z * 0.04);
+      frag: `{ vec3 vv = normalize(cameraPosition - vWP); float ndv = abs(dot(normalize(vWN), vv)); float fr = pow(1.0 - ndv, 2.2); float up = smoothstep(2.6, 7.5, vL.y);
+        float br = 0.75 + 0.25 * sin(uTime * 0.8 + vWP.x * 0.05 + vWP.z * 0.04);
         float cd = distance(cameraPosition, vWP); float far = mix(1.0, 0.5, smoothstep(350.0, 1200.0, cd));
         // a canopy right in front of the lens thins out, so it never fills the picture
         if (cd < 4.5) { float th = (cd - 1.2) / 3.3; if (fract(dot(gl_FragCoord.xy, vec2(0.7548777, 0.5698403))) > th) discard; }
-        outgoingLight = outgoingLight * 0.8 + vGlow * up * br * far * (0.09 + 0.85 * fr + 0.26 * vein) + diffuseColor.rgb * 0.03; }` }), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), cc = new THREE.Color();
-    for (const [geo, arr] of [[palm, P], [leaf, Lf]]) { const im = new THREE.InstancedMesh(geo, mat, arr.length); arr.forEach(([x, z, s, r], i) => { m.compose(new THREE.Vector3(x, H(x, z) - 0.15, z), q.setFromEuler(e.set(0, r, 0)), new THREE.Vector3(s, s * (0.9 + (r % 1) * 0.25), s)); im.setMatrixAt(i, m); im.setColorAt(i, cc.setRGB(0.8 + (r % 0.4), 0.85 + ((r * 3) % 0.3), 0.8 + ((r * 7) % 0.3))); }); const ga = new Float32Array(arr.length * 3); arr.forEach((t, i) => ga.set(t[4].toArray(), i * 3)); geo.setAttribute('aGlow', new THREE.InstancedBufferAttribute(ga, 3)); im.frustumCulled = false; W.scene.add(im); }
+        vec3 lp = vL + vGlow * 23.0; float big = 0.5, c2 = 0.5, c3 = 0.5; if (cd < 200.0) { big = vnoise3(lp * 1.3); c2 = vnoise3(lp * 5.5 + 3.1); c3 = vnoise3(lp * 13.0 + 9.0); } float tex = c2 * 0.58 + c3 * 0.42;
+        float leafy = ${round ? 'max(step(3.0, vL.y), step(0.5, length(vL.xz)))' : 'step(0.34, length(vL.xz - vec2(pow(clamp(vL.y / 8.5, 0.0, 1.0), 2.0) * 0.9, 0.0)))'};
+        float nearT = 1.0 - smoothstep(60.0, 200.0, cd);
+        // holes between the leaves, many more of them towards the outline, so the round shape breaks up into foliage
+        ${round ? 'if (leafy > 0.5 && tex < (0.33 + 0.42 * pow(1.0 - ndv, 1.6)) * nearT) discard;' : ''}
+        float leaf = smoothstep(0.40, 0.56, tex);
+        float lit = mix(1.0, mix(${round ? '0.40' : '0.74'}, ${round ? '1.25' : '1.12'}, mix(0.6, leaf, nearT)) * (0.72 + 0.5 * big), leafy);
+        #ifdef DOUBLE_SIDED
+          if (!gl_FrontFacing) lit *= ${round ? '0.34' : '0.8'};
+        #endif
+        outgoingLight = outgoingLight * 0.8 * lit + vGlow * up * br * far * lit * (0.07 + 0.70 * fr + 0.42 * leaf * c3 * c3) + diffuseColor.rgb * 0.03; }` });
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), cc = new THREE.Color();
+    for (const [geo, arr, round] of [[palm, P, 0], [leaf, Lf, 1]]) { const im = new THREE.InstancedMesh(geo, treeMat(round), arr.length); arr.forEach(([x, z, s, r], i) => { m.compose(new THREE.Vector3(x, H(x, z) - 0.15, z), q.setFromEuler(e.set(0, r, 0)), new THREE.Vector3(s, s * (0.9 + (r % 1) * 0.25), s)); im.setMatrixAt(i, m); im.setColorAt(i, cc.setRGB(0.8 + (r % 0.4), 0.85 + ((r * 3) % 0.3), 0.8 + ((r * 7) % 0.3))); }); const ga = new Float32Array(arr.length * 3); arr.forEach((t, i) => ga.set(t[4].toArray(), i * 3)); geo.setAttribute('aGlow', new THREE.InstancedBufferAttribute(ga, 3)); im.frustumCulled = false; W.scene.add(im); }
     W.trees = [...P, ...Lf];
     W.treeCount = P.length + Lf.length;
   }

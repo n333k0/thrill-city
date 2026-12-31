@@ -1,6 +1,6 @@
 // The park's own light: plants along every path that glow and brighten as you walk past, and slow drifting spores above them.
-import { THREE, H, U, rng, inPark, emit, fbm } from './core.js';
-import { NAV } from './nav.js';
+import { THREE, H, U, rng, inPark, emit, fbm } from './core.js?r=2';
+import { NAV } from './nav.js?r=2';
 
 export function build(W) {
   const mob = W.q.mobile, R = rng(31), BIO = ['#19e6d2', '#ff3f92', '#8a5cff', '#2f9bff', '#9dff5a', '#ffb24a'].map((h) => new THREE.Color(h));

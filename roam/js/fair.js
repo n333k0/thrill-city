@@ -1,9 +1,9 @@
 // The funfair: a big wheel in neon, a ring of striped tents under strings of bulbs, and arches of light over the paths.
 // Drawn for this concept: none of it stood in the 2025 park. It registers itself as a landmark so the map can pin it.
-import { THREE, H, U, lit, emit, rng, inPark, boxAt, tint, merge, beam, clamp, lerp } from './core.js';
-import { NAV } from './nav.js';
-import { ART, FOOD, ESS } from './data.js';
-import { toW } from './units.js';
+import { THREE, H, U, lit, emit, rng, inPark, boxAt, tint, merge, beam, clamp, lerp } from './core.js?r=2';
+import { NAV } from './nav.js?r=2';
+import { ART, FOOD, ESS } from './data.js?r=2';
+import { toW } from './units.js?r=2';
 
 export function build(W) {
   const mob = W.q.mobile, R = rng(77), C = (h) => new THREE.Color(h), V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -12,7 +12,7 @@ export function build(W) {
   // every stretch of track, so nothing is built through a coaster
   const track = []; for (const r of rides) for (let d = 0; d < r.len; d += 6) { const f = r.F(d / r.len); track.push([f.P.x, f.P.z, f.P.y - H(f.P.x, f.P.z)]); }
   const clear = (x, z, rad, maxH = 80) => { for (const t of track) if (t[2] < maxH && Math.hypot(t[0] - x, t[1] - z) < rad) return false; return true; };
-  const solid = [], bulbs = [], ticks = [], pmats = [];
+  const solid = [], cloth = [], bulbs = [], ticks = [], pmats = [];
   const neonMat = new THREE.ShaderMaterial({ uniforms: { uTime: U.uTime, uBeat: U.uBeat },
     vertexShader: 'attribute vec3 color; attribute vec2 aN; varying vec3 vC; varying vec2 vN; void main() { vC = color; vN = aN; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     // aN.x: how far along the tube (0 to 1), aN.y: which tube. Light runs along it in waves, and the whole thing swells on the kick
@@ -79,7 +79,7 @@ export function build(W) {
         pos.push(x0, wall, z0, x1, wall, z1, 0, top, 0); for (let n = 0; n < 3; n++) col.push(c.r, c.g, c.b);
         if (!(k >= 2 && k <= 3)) { pos.push(x0, 0, z0, x1, 0, z1, x1, wall, z1, x0, 0, z0, x1, wall, z1, x0, wall, z0); const w = k % 2 ? c2 : c1; for (let n = 0; n < 6; n++) col.push(w.r * 0.8, w.g * 0.8, w.b * 0.8); }
         bulbs.push(tx + x0 * 1.02, ty + wall + 0.05, tz + z0 * 1.02, 1, 0.82, 0.55, R()); bulbs.push(tx + (x0 + x1) * 0.51, ty + wall + 0.05, tz + (z0 + z1) * 0.51, 1, 0.82, 0.55, R()); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); g.rotateY(a + Math.PI / 2); g.translate(tx, ty, tz); solid.push(g);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals(); g.rotateY(a + Math.PI / 2); g.translate(tx, ty, tz); cloth.push(g);
       const fin = new THREE.SphereGeometry(0.32, 8, 6); fin.translate(tx, ty + top + 0.3, tz); solid.push(tint(fin.toNonIndexed(), c1).deleteAttribute('uv')); bulbs.push(tx, ty + top + 0.75, tz, c1.r * 1.4, c1.g * 1.4, c1.b * 1.4, 5);
       W.lm.light(tx, tz, 13, c1, 1.5); W.lm.light(tx, tz, 7, CREAM, 0.9); W.surf.block(tx, tz, 7.5, 7.5, a);
     }
@@ -100,6 +100,9 @@ export function build(W) {
   }
   if (an.length) { const m = new THREE.Mesh(merge(an), neonMat); m.frustumCulled = false; W.scene.add(emit(m)); }
   if (solid.length) { const m = new THREE.Mesh(merge(solid.map((g) => { g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; })), lit({ vertexColors: true, rim: 0.5, side: THREE.DoubleSide, frag: 'outgoingLight += diffuseColor.rgb * 0.10;' })); m.frustumCulled = false; W.scene.add(m); }
+  // canvas: lit from inside, so the stripes glow warm near the ground and the folds of the cloth show
+  if (cloth.length) { const m = new THREE.Mesh(merge(cloth), lit({ vertexColors: true, rim: 0.5, grain: 0.1, sss: 0.9, ao: 0.5, side: THREE.DoubleSide, key: 'cloth',
+    frag: 'float fold = 0.80 + 0.30 * vnoise3(vec3(vWP.x * 2.6, vWP.y * 0.22, vWP.z * 2.6)); outgoingLight = outgoingLight * fold + diffuseColor.rgb * vec3(1.0, 0.86, 0.66) * (0.08 + 0.30 * exp(-nlH * 0.30)) * fold;' })); m.frustumCulled = false; W.scene.add(m); }
   let pm = null;
   if (bulbs.length) { const n = bulbs.length / 7, p = new Float32Array(n * 3), c = new Float32Array(n * 4); for (let i = 0; i < n; i++) { p.set(bulbs.slice(i * 7, i * 7 + 3), i * 3); c.set(bulbs.slice(i * 7 + 3, i * 7 + 7), i * 4); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('aC', new THREE.BufferAttribute(c, 4));

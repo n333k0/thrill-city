@@ -1,6 +1,6 @@
 // The coasters, on their real footprints (OpenStreetMap), with heights from each ride's facts. Lit track, supports, trains that run, and a seat on any of them.
 // API: W.mods.rides.list -> [{ id, name, color, len, closed, F(u), uAt(t), station: Vector3, top: Vector3 }], .seat(id, t) -> { P, T, N, B } of the front car.
-import { THREE, toW, H, VY, lit, emit, U, NIGHT_GLSL, rng, clamp, lerp, boxAt, tint, merge } from './core.js';
+import { THREE, toW, H, VY, lit, emit, U, NIGHT_GLSL, rng, clamp, lerp, boxAt, tint, merge } from './core.js?r=2';
 import { RIDES, RIDDEN, CHAINS } from '../../v2/js/parkmap.js';
 import { Turtle, rmfFrames } from '../../v2/js/rides.js';
 

@@ -1,8 +1,9 @@
 // The three stages: deck, roof, LED wall, side screens with the logo, speakers, moving beams, lasers, strobes, and a crowd that moves on the beat.
 // API: W.mods.stages.list -> [{ id, name, color, pos (centre of the crowd), front (stage front), yaw, r (crowd radius) }]
-import { THREE, toW, H, U, NIGHT_GLSL, lit, emit, boxAt, tint, merge, beam, rng, clamp, tex, person } from './core.js';
+import { THREE, toW, H, U, NIGHT_GLSL, lit, emit, boxAt, tint, merge, beam, rng, clamp, tex, person } from './core.js?r=2';
 import { STAGE_SPOTS } from '../../v2/js/parkmap.js';
-import { STAGE_AT } from './data.js';
+import { STAGE_AT } from './data.js?r=2';
+import { Crowd } from './figures.js?r=1';
 
 const DEF = [
   { id: 's1', name: 'Stage 01', color: '#2fd6e6', w: 50, h: 24, face: [1, 0.12], crowd: 2600, depth: 78 },
@@ -129,7 +130,18 @@ export function build(W) {
   strobeA.forEach((o, i) => { sm4.makeTranslation(o.p.x, o.p.y, o.p.z); strobe.setMatrixAt(i, sm4); }); strobe.frustumCulled = false; W.scene.add(emit(strobe));
 
   // ----- the crowd: one mesh, thousands of people, moving on the beat -----
-  {
+  let crowd = null;
+  if (W.people) {
+    // real bodies: everyone on a dance clip locked to the beat, livelier at the barrier, a few filming or just standing at the back
+    const n = crowdA.length / 8, Rc = rng(77), beat = 30 / (2 * 60 / 124); crowd = new Crowd(W, W.people, n, { mode: 1 });
+    for (let i = 0; i < n; i++) { const o = i * 8, e = crowdA[o + 7], r = Rc(); let clip = 'dance', fps = beat, ph = 0;
+      if (r < 0.26) clip = 'dance'; else if (r < 0.40) clip = 'fist'; else if (r < 0.50) clip = 'fist2'; else if (r < 0.61) clip = 'sway'; else if (r < 0.61 + 0.17 * e) clip = 'jump'; else if (r < 0.84) clip = 'clap'; else if (r < 0.89) clip = 'film'; else if (r < 0.93) clip = 'film2'; else clip = e < 0.6 ? (Rc() < 0.5 ? 'idle' : 'talk') : 'sway';
+      const c = W.people.clip[clip];
+      if (clip === 'film' || clip === 'film2' || clip === 'idle' || clip === 'talk') { fps = c.fps * (0.85 + Rc() * 0.3); ph = Rc() * c.count; }
+      else { if (Rc() < 0.12 && clip === 'dance') fps *= 0.5; ph = Math.floor(Rc() * 4) * 15 + (Rc() - 0.5) * 3 + c.count; }
+      crowd.add(crowdA[o], crowdA[o + 1], crowdA[o + 2], crowdA[o + 3], crowdA[o + 4] * 0.98, crowdA[o + 5] * 97, clip, fps, ph); }
+    W.thin = W.thin || []; W.thin.push((f) => crowd.thin(f));
+  } else {
     const body = person();
     const n = crowdA.length / 8, ig = new THREE.InstancedBufferGeometry(); ig.index = body.index; ig.setAttribute('position', body.attributes.position); ig.setAttribute('normal', body.attributes.normal); ig.setAttribute('aPart', body.attributes.aPart); ig.instanceCount = n;
     const a = new Float32Array(n * 4), b = new Float32Array(n * 4);
@@ -154,6 +166,8 @@ export function build(W) {
         void main() { vec3 n = normalize(vWN); vec3 l = nightLight(vWP, n); vec3 v = normalize(cameraPosition - vWP); float fr = pow(1.0 - max(dot(n, v), 0.0), 2.4);
           vec3 c = vC * l * 0.62 + l * fr * 0.30 + vC * vE * 0.32; gl_FragColor = vec4(nightFog(c, vWP), 1.0); }` }));
     m.frustumCulled = false; W.scene.add(m); W.thin = W.thin || []; W.thin.push((f) => { ig.instanceCount = Math.floor(n * f); });
+  }
+  {
     const pg = new THREE.BufferGeometry(), pn = bandA.length / 5, pp = new Float32Array(pn * 3), ps = new Float32Array(pn * 2); for (let i = 0; i < pn; i++) { pp.set(bandA.slice(i * 5, i * 5 + 3), i * 3); ps.set(bandA.slice(i * 5 + 3, i * 5 + 5), i * 2); }
     pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); pg.setAttribute('aS', new THREE.BufferAttribute(ps, 2));
     const cols = DEF.map((d) => new THREE.Color(d.color));
@@ -168,6 +182,7 @@ export function build(W) {
 
   const tmp = new THREE.Color(), pink = new THREE.Color('#ff3f92'), white = new THREE.Color(1, 1, 1);
   function update(dt, t) {
+    crowd?.sync(W.camera);
     const kick = Math.pow(1 - W.beat, 2.2), bar = W.bar;
     list.forEach((s, i) => {
       U.uStP.value[i].set(s.front.x + s.dir.x * s.r * 0.55, s.front.y, s.front.z + s.dir.z * s.r * 0.55);
