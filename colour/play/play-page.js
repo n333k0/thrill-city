@@ -1,9 +1,9 @@
 // Play with it: one poster at a time, and your hand on it. The drawings are in ../toys.js.
 // #of=<identity>&say=<words>&n=<which one> opens one exactly as somebody left it.
-import { play, BASE, on, paletteFor } from '../engine.js?r=9';
-import { WAYS } from '../routes.js?r=13';
-import '../ids.js?r=10'; import '../mosaic.js?r=8'; import '../grounds.js?r=8'; import '../ads.js?r=9'; import { onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
-import { mount, TOYS } from '../toys.js?r=5';
+import { play, BASE, on, paletteFor } from '../engine.js?r=10';
+import { WAYS } from '../routes.js?r=14';
+import '../ids.js?r=11'; import '../mosaic.js?r=9'; import '../grounds.js?r=9'; import '../ads.js?r=10'; import { onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
+import { mount, TOYS } from '../toys.js?r=6';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], canvas = (host) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.prepend(c); return c; }, lum = (h) => [1, 3, 5].reduce((a, i, k) => a + parseInt(h.slice(i, i + 2), 16) / 255 * [.3, .59, .11][k], 0);
 const at = { of: 'foil', say: '', n: 0 }, read = () => { const h = new URLSearchParams(location.hash.slice(1)); if (WAYS.some((w) => w.id === h.get('of'))) at.of = h.get('of'); at.say = (h.get('say') || '').slice(0, 22); at.n = Math.abs(parseInt(h.get('n')) || 0) % 1000; }; read();
 /** the words, one or two to a line, three lines at the most */

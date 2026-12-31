@@ -2,7 +2,7 @@
 // Names and accents come from moments.js. Thumbnails (thumbs/) are small copies of the real files each card opens.
 (() => {
   const { ORDER, M } = window.TC_SALE;
-  const C = '../campaign/out/', F = '../motion/out/', S = '../social/out/';
+  const C = '../campaign/out/', F = '../../thrill-city-site-films/motion/out/', S = '../social/out/';
   const fe = (n) => [`${C}${n}-feed.jpg`, `${n}-feed`], st = (n) => [`${C}${n}-story.jpg`, `${n}-story`];
   // piece: [kind, name, link, thumbnail, note]
   const T = {

@@ -1,9 +1,9 @@
 // An ad people play: tear the pack, spin the wheel or play with the poster, and the sign-up comes up at the end.
 // #of=<identity>&ad=pack|spin|poster opens one directly.
-import { play, draw, ready, BASE, on, paletteFor } from '../../engine.js?r=9';
-import { WAYS } from '../../routes.js?r=13';
-import '../../ids.js?r=10'; import '../../mosaic.js?r=8'; import '../../grounds.js?r=8'; import '../../mock.js?r=10'; import '../../ads.js?r=9'; import { onScheme } from '../../schemes.js?r=2'; import '../../picker.js?r=2';
-import { show as openWheel } from '../../spin.js?r=4'; import { show as openPack } from '../../pack.js?r=5'; import { mount, TOYS } from '../../toys.js?r=5';
+import { play, draw, ready, BASE, on, paletteFor } from '../../engine.js?r=10';
+import { WAYS } from '../../routes.js?r=14';
+import '../../ids.js?r=11'; import '../../mosaic.js?r=9'; import '../../grounds.js?r=9'; import '../../mock.js?r=11'; import '../../ads.js?r=10'; import { onScheme } from '../../schemes.js?r=2'; import '../../picker.js?r=2';
+import { show as openWheel } from '../../spin.js?r=5'; import { show as openPack } from '../../pack.js?r=6'; import { mount, TOYS } from '../../toys.js?r=6';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], lum = (h) => [1, 3, 5].reduce((a, i, k) => a + parseInt(h.slice(i, i + 2), 16) / 255 * [.3, .59, .11][k], 0), canvas = (host) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.prepend(c); return c; };
 const at = { of: 'foil', ad: 'pack' }, read = () => { const h = new URLSearchParams(location.hash.slice(1)); if (WAYS.some((w) => w.id === h.get('of'))) at.of = h.get('of'); if (['pack', 'spin', 'poster'].includes(h.get('ad'))) at.ad = h.get('ad'); }; read();
 const TELL = { pack: ['A pack drops into their feed. They tear it open and find a ticket with room for their name.', 'Swipe the top to tear it', ['The pack drops in and swings.', 'They swipe the top and it tears.', 'The ticket comes out, then the sign-up.']], spin: ['A wheel with eight thrills. They flick it and it lands on theirs.', 'Flick the wheel', ['The wheel waits, with the pin on top.', 'They flick it. It leaves at the speed of their thumb.', 'It lands and their thrill fills the screen. <br>Then comes the sign-up.']], poster: ['A poster that answers the thumb. After a few seconds of play, the sign-up comes up.', 'Drag your finger on it', ['The poster moves by itself.', 'They touch it and it answers.', 'After three seconds of play, the sign-up.']] };

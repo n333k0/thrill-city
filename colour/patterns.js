@@ -1,7 +1,7 @@
 // Patterns: eight thrills, and each one is a word, a pattern that moves the way the thrill feels, four colours and a monument. It takes in every pattern and 3D shape made for the first routes.
 // pat() fills any space with whole units. A picture keeps its light but turns its colours with the scheme (turned()).
-import { COMPS, word, label, cyc, clamp, lerp, mod, glide, PALETTES } from './engine.js?r=9';
-import { id, lines, people, INFO, poly, box, disc, clip, hop, free, len, spread, share, edges, along, run, HOURS } from './ids.js?r=10';
+import { COMPS, word, label, cyc, clamp, lerp, mod, glide, PALETTES } from './engine.js?r=10';
+import { id, lines, people, INFO, poly, box, disc, clip, hop, free, len, spread, share, edges, along, run, HOURS } from './ids.js?r=11';
 const PI = Math.PI, TAU = PI * 2, { min, max, floor, round, ceil, sin, cos, abs, hypot } = Math;
 
 export const EIGHT = [

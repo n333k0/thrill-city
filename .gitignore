@@ -7,3 +7,8 @@ motion/ad/work/
 node_modules/
 motion/out/*.tmp.mp4
 __pycache__/
+# films live in n333k0/thrill-city-site-films (2026-12-31); the posters stay here
+motion/out/*.mp4
+motion/film/*.mp4
+motion/codex/*.mp4
+motion/first/*.mp4

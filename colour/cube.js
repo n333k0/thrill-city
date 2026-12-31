@@ -1,8 +1,8 @@
 // Cube: the designer's whole kit in one identity. Six tiles, six signs, word cards in mixed widths, the bill, the burst, the artist cards, the banded poster and the falling squares,
 // all cut on one square and wrapped round a box that turns, stretches into a bar and lies down flat. Seven colours: pink, blue, yellow, green, orange, cream and black.
-import { COMPS, word, label, star, on, cyc, clamp, lerp, mod, rng, glide } from './engine.js?r=9';
-import { id, lines, people, INFO, poly, box, disc, clip, step, hop, free, len, spread, share, edges, along, run, HOURS, ARTISTS } from './ids.js?r=10';
-import { tone, stand } from './mosaic.js?r=8';
+import { COMPS, word, label, star, on, cyc, clamp, lerp, mod, rng, glide } from './engine.js?r=10';
+import { id, lines, people, INFO, poly, box, disc, clip, step, hop, free, len, spread, share, edges, along, run, HOURS, ARTISTS } from './ids.js?r=11';
+import { tone, stand } from './mosaic.js?r=9';
 const PI = Math.PI, TAU = PI * 2, { min, max, floor, round, ceil, sin, cos, abs, hypot } = Math;
 
 /* ---------- the six tiles ---------- */

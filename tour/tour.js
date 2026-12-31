@@ -2,17 +2,17 @@
 // Wide screens: one screen at a time (arrows, space, a clicker, a click on the background). Phones: the same screens, one under the other.
 // Change the story here: SLIDES is the order, the words and the pieces.
 import { LONG, PROMOS, NIGHT, tile } from '../home/films.js?r=4';
-import { NEEDS } from '../home/items.js?r=38';
+import { NEEDS } from '../home/items.js?r=39';
 import { LOOKS } from '../campaign/looks/looks.js?r=4';
 import { PIECES } from '../campaign/looks/pieces.js?r=7';
 import { THRILLS, BY } from '../campaign/looks/codes.js?r=1';
 import { pattern } from '../campaign/looks/shape.js?r=1';
-import { ACCOUNTS } from '../social/feed/accounts.js?r=3';
+import { ACCOUNTS } from '../social/feed/accounts.js?r=4';
 import { fit } from '../brand/fit.js?r=1';
-import { play, drop, ready, BASE } from '../colour/engine.js?r=9';
-import { STEPS } from '../colour/case.js?r=1';
-import { WAYS, FILMED } from '../colour/routes.js?r=13';
-import { sign } from '../colour/sign.js?r=10'; import '../colour/mock.js?r=10'; import '../colour/pack.js?r=5'; import '../colour/ads.js?r=9'; import '../colour/spin.js?r=4'; import '../colour/wheel.js?r=5';
+import { play, drop, ready, BASE } from '../colour/engine.js?r=10';
+import { STEPS } from '../colour/case.js?r=2';
+import { WAYS, FILMED } from '../colour/routes.js?r=14';
+import { sign } from '../colour/sign.js?r=11'; import '../colour/mock.js?r=11'; import '../colour/pack.js?r=6'; import '../colour/ads.js?r=10'; import '../colour/spin.js?r=5'; import '../colour/wheel.js?r=6';
 const O = '../campaign/looks/out/', ALL = '../pictures/all/', $ = (i) => document.getElementById(i), P = (id) => PIECES.find((p) => p.id === id);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const im = (src, alt = '', w = 4, h = 5) => `<img data-src="${src}" alt="${esc(alt)}" width="${w * 100}" height="${h * 100}">`;
@@ -25,7 +25,7 @@ const stick = (p) => { const [k, t, y] = p.sticker, st = `style="top:${y / 19.2}
 const story = (id, i, n) => { const p = P(id); return `<a class="sty" ${zoom(id, 'Story')} style="--k:${key(p)}">${im(O + id + '.jpg', p.name, 9, 16)}${stick(p)}<span class="ui"><span class="bars">${Array.from({ length: n }, (_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</span><span class="who"><i class="av"></i>thrillcity <span>2h</span>${I.x}</span><span class="msg"><em>Send message</em>${I.heart}${I.send}</span></span></a>`; };
 const FEED = ACCOUNTS[0], S9 = (p) => '../social/' + p;
 const profile = `<div class="ph"><div class="ph-in"><div class="pf-t"><span>thrillcity</span></div><div class="pf-h"><i class="av"></i><dl><div><dt>${FEED.posts.length}</dt><dd>posts</dd></div><div><dt>–</dt><dd>followers</dd></div><div><dt>–</dt><dd>following</dd></div></dl></div><div class="pf-b"><b>Thrill City</b>${FEED.bio}<br>Los Angeles, 21 and over</div><div class="pf-g">${FEED.posts.slice(-15, -3).map((p) => im(S9(p[2][1]), p[1])).join('')}</div></div></div>`;
-const film = (id, name, src = `../motion/out/${id}.mp4`, poster = `../motion/out/${id}.jpg`) => `<button class="vd" type="button" aria-label="${name}: sound on or off"><video muted loop playsinline preload="none" data-src="${src}" data-poster="${poster}" width="1080" height="1920"></video><span>Play with sound</span></button>`;
+const film = (id, name, src = `../../thrill-city-site-films/motion/out/${id}.mp4`, poster = `../motion/out/${id}.jpg`) => `<button class="vd" type="button" aria-label="${name}: sound on or off"><video muted loop playsinline preload="none" data-src="${src}" data-poster="${poster}" width="1080" height="1920"></video><span>Play with sound</span></button>`;
 const cap = (t, l, c) => `<p class="cp"><b${c ? ` style="color:${c}"` : ''}>${t}</b>${l || ''}</p>`;
 const go = (...b) => `<div class="p-row rs">${b.map(([t, h]) => `<a class="p-btn" href="${h}">${t}</a>`).join('')}</div>`;
 const LK = [['pat', 'pat-lit-drop'], ['beam', 'beam-open'], ['toy', 'toy-bears'], ['gat', 'gat-moon'], ['light', 'light-spin'], ['gls', 'gls-star']];
@@ -70,7 +70,7 @@ const SLIDES = [
   { id: 'still', h: 'Some of us hear something', l: 'Still Awake: a quiet voice, one blue tone, and lights that only come on at the end. <br>It also has three quieter endings.', b: `<div class="st"><div class="rs">${film('still', 'Still Awake', F + 'still-awake2-h.mp4', F + 'still-awake2-h.jpg')}</div><div class="en">${ENDS.map(([n, l, f]) => T(['v-still2-ends', n, l, `still-awake2-${f}-h`, ''])).join('')}</div></div>`, a: [['Open them in Films', '../motion/#hour']] },
   { id: 'horse', h: 'She brought a horse', l: 'One scene, one impossible thing: a carousel horse standing next to her like a real one.', b: `<div class="ho"><div class="rs h">${film('horse', 'She Brought a Horse', F + 'halo-horse-h.mp4', F + 'halo-horse-h.jpg')}</div><div class="rs v">${film('horse-v', 'She Brought a Horse, vertical', F + 'halo-horse-v.mp4', F + 'halo-horse-v.jpg')}</div></div>`, a: [['Open it in Films', '../motion/#h-roll']] },
   { id: 'films', h: 'Films that stop the scroll', l: 'The party promos, and the 2025 film. Tap one to watch it with sound.', b: `<div class="row fi">${[...PROMOS.slice(0, 5), NIGHT].map((f) => `<div class="rs">${tile(f, '../')}</div>`).join('')}</div>`, a: [['Open the films', '../motion/#party']] },
-  { id: 'scenes', h: 'Words you can ride through', l: 'Four films made in 3D, with the words standing inside the scene. Tap one to watch it with sound.', b: `<div class="row sc">${SCENES.map(([i, n, l]) => T([i, n, l, `motion/out/${i}-story`, `tour/img/sc-${i}.jpg`])).join('')}</div>`, a: [['Turn them with your finger', '../lab/']] },
+  { id: 'scenes', h: 'Words you can ride through', l: 'Four films made in 3D, with the words standing inside the scene. Tap one to watch it with sound.', b: `<div class="row sc">${SCENES.map(([i, n, l]) => T([i, n, l, `../thrill-city-site-films/motion/out/${i}-story`, `tour/img/sc-${i}.jpg`])).join('')}</div>`, a: [['Turn them with your finger', '../lab/']] },
   { id: 'pictures', H: 13, h: 'The night in pictures', l: 'Clean, without words or logo, ready for any flyer, page or screen. Tap one to see it whole.', b: wall([['dk-scream', 'Scream'], ['dk-loop', 'Under the loop'], ['lens', 'Lens'], ['om-moon', 'Moon loop'], ['dk-after', 'After dark'], ['run', 'Run'], ['gate-loop', 'Neon loop and moon'], ['dk-booth', 'The booth'], ['helmet', 'Helmet'], ['arc', 'First light']]), a: [['Open all the pictures', '../pictures/']] },
   { id: 'worlds', H: 13, h: 'Things you only see at night', l: 'Animals, flowers, records and a floating park. The same light holds them together.', b: wall([['dk-white', 'White horse'], ['panther', 'Panther'], ['poppy-track', 'Poppy track'], ['moth', 'Moth'], ['om-vinyl', 'Vinyl park'], ['cp-island', 'The island'], ['om-horse', 'Night horse'], ['dk-bloom', 'Night bloom'], ['red-boots', 'Red boots'], ['wheel', 'Record wheel']]), a: [['Open all the pictures', '../pictures/']] },
   { id: 'brand', h: 'One sign leads the night', l: 'The logo always in its own light, a condensed typeface for the pages, and a colour for each stage.', b: `<div class="br"><div class="rs lg-v"><video muted loop playsinline preload="none" data-src="../loops/out/neon-on.mp4" data-poster="../brand/logo/thrill-city-glow.jpg" width="1080" height="1080" aria-label="The Thrill City sign lighting up"></video></div><div class="rs ty"><span>Anton</span><b class="t-poster">Hold tight</b></div><div class="rs ik">${INK.map(([n, c], i) => `<i style="background:${c};color:${i ? '#07060d' : '#fff4e2'}"><b>${n}</b>${c}</i>`).join('')}</div>${[['gate-sign', 'On the gate'], ['jacket', 'On a jacket'], ['ticket', 'On a ticket']].map(([f, n]) => `<a class="rs sd s-${f}" href="${STU + f}.webp" data-view="${STU + f}.webp" data-w="Study" data-t="${n}">${im(`${STU + f}.webp`, `The logo ${n.toLowerCase()}, a study`)}</a>`).join('')}</div>`, a: [['Open the brand', '../brand/'], ['Turn the logo in 3D', '../brand/logo-studio.html']] },

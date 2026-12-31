@@ -1,8 +1,8 @@
 // The case of Cube and of Patterns, each on its own page: the logic in six moving steps, the fold (flat pieces, a net, a box) and the tool (any words, any size, always full).
-import { play, poke, draw, ready, label, BASE, COMPS, PALETTES, word, SIZES, cyc, lerp, mod, glide, clamp } from './engine.js?r=9';
-import { id, box, edges, share } from './ids.js?r=10';
-import { cutline, tile, rowFace, LOOKS as CLOOKS, FORMS } from './cube.js?r=1';
-import { pat, stand, cols, over, EIGHT, PICS, LOOKS as PLOOKS } from './patterns.js?r=1';
+import { play, poke, draw, ready, label, BASE, COMPS, PALETTES, word, SIZES, cyc, lerp, mod, glide, clamp } from './engine.js?r=10';
+import { id, box, edges, share } from './ids.js?r=11';
+import { cutline, tile, rowFace, LOOKS as CLOOKS, FORMS } from './cube.js?r=2';
+import { pat, stand, cols, over, EIGHT, PICS, LOOKS as PLOOKS } from './patterns.js?r=2';
 import { SCHEMES, wear } from './schemes.js?r=2';
 const { min, max, round, floor } = Math, $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], small = matchMedia('(max-width: 720px)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (t, a = {}, h = '') => { const e = document.createElement(t); for (const k in a) k in e && typeof a[k] !== 'string' ? e[k] = a[k] : e.setAttribute(k, a[k]); e.innerHTML = h; return e; };

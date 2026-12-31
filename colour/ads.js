@@ -1,17 +1,17 @@
 // Mobile ads: nine ads with nine jobs, in every identity. Each one is a row of moments (SCRIPTS); each identity draws a moment its own way (SAY) and changes to the next one its own way (WIPE).
 // draw(c, W, H, t, { comp: 'ad', of: 'acid', ad: 'ride', size: 'story' }). It loops with no seam. Nothing to read goes in the top 14 % or the bottom 19 % of a Story, where the app puts its own buttons.
-import { COMPS, SHAPES, draw, word, label, shape, star, glide, cyc, clamp, lerp, mod, rng, on, paletteFor } from './engine.js?r=9';
-import { box, disc, clip, poly, grid, checks, pullbox, arrow, tape, pix, plate, halo, beam, form, foil, film, sign, warp, steps, pill, flat, len, KS, SET, FORMS, PAIRS, ARTISTS, METAL, TURN, ROW } from './ids.js?r=10';
-import { sayPatterns, dotWipe, patBack, adPics, PICS as PPIC } from './patterns.js?r=1';
-import { sayCube, netWipe, cubeBack } from './cube.js?r=1';
-import { WAYS } from './routes.js?r=13';
-import { groundsOf } from './grounds.js?r=8';
-import { TK, tick, SCENES, lamps } from './mock.js?r=10';
+import { COMPS, SHAPES, draw, word, label, shape, star, glide, cyc, clamp, lerp, mod, rng, on, paletteFor } from './engine.js?r=10';
+import { box, disc, clip, poly, grid, checks, pullbox, arrow, tape, pix, plate, halo, beam, form, foil, film, sign, warp, steps, pill, flat, len, KS, SET, FORMS, PAIRS, ARTISTS, METAL, TURN, ROW } from './ids.js?r=11';
+import { sayPatterns, dotWipe, patBack, adPics, PICS as PPIC } from './patterns.js?r=2';
+import { sayCube, netWipe, cubeBack } from './cube.js?r=2';
+import { WAYS } from './routes.js?r=14';
+import { groundsOf } from './grounds.js?r=9';
+import { TK, tick, SCENES, lamps } from './mock.js?r=11';
 import { stir, GO, LOOP } from './thrills.js?r=1';
 import { place } from './place.js?r=5';
-import { toy, needs } from './toys.js?r=5';
-import { frame as turn, story as spins, need as needSpin } from './spin.js?r=4';
-import { pack, behind, needPack } from './pack.js?r=5';
+import { toy, needs } from './toys.js?r=6';
+import { frame as turn, story as spins, need as needSpin } from './spin.js?r=5';
+import { pack, behind, needPack } from './pack.js?r=6';
 const { min, max, round, floor, ceil, sin, cos, PI, hypot, abs } = Math, TAU = PI * 2, way = (id) => WAYS.find((w) => w.id === id) || WAYS[0];
 export const ADS = [['ride', 'The ride', 'Stops the thumb. One word at a time, no news yet.'], ['trick', 'The trick', 'Three big moves that look like you could touch them.'], ['drop', 'The drop', 'A pack falls in, tears open and the ticket comes out.'], ['spin', 'Spin it', 'A wheel with eight thrills lands on theirs.'], ['chat', 'The group chat', 'Five messages between friends. Everybody has had this one.'], ['date', 'Save the date', 'Puts the date and the city in their head.'], ['lineup', 'The lineup', 'One name, one picture. Ready for the real artists.'], ['count', 'Countdown', 'Runs in the last days before presale opens.'], ['ticket', 'Your ticket', 'Shows them a ticket with a name on it.']];
 const ORDER = ['ride', 'date', 'lineup', 'count', 'ticket', 'trick', 'drop', 'chat', 'spin'];

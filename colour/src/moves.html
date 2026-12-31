@@ -1,4 +1,4 @@
 <!doctype html><meta charset="utf-8"><body style="margin:0;background:#333"><canvas width="2400" height="2000"></canvas><script type="module">
-import { ready } from '../engine.js?r=9'; import { stir, GO, file } from '../thrills.js?r=1';
+import { ready } from '../engine.js?r=10'; import { stir, GO, file } from '../thrills.js?r=1';
 const c = document.querySelector('canvas').getContext('2d'); for (const [j, [k]] of GO.entries()) { const S = await ready({ comp: 'giant', words: [], pic: file(k) }); for (let i = 0; i < 12; i++) { c.fillStyle = (i + j) % 2 ? '#3a3a3a' : '#444'; c.fillRect(i * 200, j * 250, 200, 250); stir(c, S.img[S.pic], k, i / 12 * 2, i * 200 + 100, j * 250 + 125, 200, 250); } } document.title = 'ready';
 </script>

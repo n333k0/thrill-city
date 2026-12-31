@@ -1,13 +1,13 @@
 // The maker. One state S (what engine.js draws), one draw(), and controls that only change S. The link holds the whole state.
-import { draw, ready, BASE, COMPS, PALETTES, SHAPES, SIZES, on, paletteFor } from './engine.js?r=9';
-import { WAYS, pack, unpack } from './routes.js?r=13';
-import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=10';
-import { groundsOf } from './grounds.js?r=8';
-import { mocksOf, TK, tick } from './mock.js?r=10';
-import { placesOf } from './ads.js?r=9'; import './pack.js?r=5'; import './wheel.js?r=5';
-import { wearOf } from './wear.js?r=7';
-import { PICS as PPIC } from './patterns.js?r=1';
-import { THRILLS } from './tickets2.js?r=8';
+import { draw, ready, BASE, COMPS, PALETTES, SHAPES, SIZES, on, paletteFor } from './engine.js?r=10';
+import { WAYS, pack, unpack } from './routes.js?r=14';
+import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=11';
+import { groundsOf } from './grounds.js?r=9';
+import { mocksOf, TK, tick } from './mock.js?r=11';
+import { placesOf } from './ads.js?r=10'; import './pack.js?r=6'; import './wheel.js?r=6';
+import { wearOf } from './wear.js?r=8';
+import { PICS as PPIC } from './patterns.js?r=2';
+import { THRILLS } from './tickets2.js?r=9';
 import { SCHEMES, now, wear, onScheme, decode, link, invent } from './schemes.js?r=2';
 import { open as openColours } from './picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };

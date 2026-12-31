@@ -12,16 +12,16 @@
   var lenis = null, lbOpen = false;
 
   /* ---- the films (one source for the cards and the player) ---- */
-  var M = '../motion/out/', L = '../loops/out/', LP = '../loops/assets/poster/';
+  var M = '../motion/out/', MV = '../../thrill-city-site-films/motion/out/', L = '../loops/out/', LP = '../loops/assets/poster/';
   var FMT = { story: ['Story 9:16', 0.5625], feed: ['Feed 4:5', 0.8], wide: ['Wide 16:9', 1.7778], square: ['Square 1:1', 1] };
-  var set3 = function (id) { return { wide: [M + id + '-wide.mp4', M + id + '-wide.jpg'], feed: [M + id + '-feed.mp4', M + id + '-feed.jpg'], story: [M + id + '-story.mp4', M + id + '-story.jpg'] }; };
-  var set2 = function (id) { return { feed: [M + id + '-feed.mp4', M + id + '-feed.jpg'], story: [M + id + '-story.mp4', M + id + '-story.jpg'] }; };
+  var set3 = function (id) { return { wide: [MV + id + '-wide.mp4', M + id + '-wide.jpg'], feed: [MV + id + '-feed.mp4', M + id + '-feed.jpg'], story: [MV + id + '-story.mp4', M + id + '-story.jpg'] }; };
+  var set2 = function (id) { return { feed: [MV + id + '-feed.mp4', M + id + '-feed.jpg'], story: [MV + id + '-story.mp4', M + id + '-story.jpg'] }; };
   var FILMS = {
-    'rides': { name: 'The rides, 2025', kind: '2025 footage', dur: '0:03', line: 'Coasters and the carousel at night.', f: { wide: [M + 'rides-wide.mp4', M + 'rides-wide.jpg'] } },
-    'floor': { name: 'The dance floor, 2025', kind: '2025 footage', dur: '0:04', line: 'Lasers, smoke and hands up.', f: { wide: [M + 'floor-wide.mp4', M + 'floor-wide.jpg'] } },
+    'rides': { name: 'The rides, 2025', kind: '2025 footage', dur: '0:03', line: 'Coasters and the carousel at night.', f: { wide: [MV + 'rides-wide.mp4', M + 'rides-wide.jpg'] } },
+    'floor': { name: 'The dance floor, 2025', kind: '2025 footage', dur: '0:04', line: 'Lasers, smoke and hands up.', f: { wide: [MV + 'floor-wide.mp4', M + 'floor-wide.jpg'] } },
     'power-on': { name: 'Power on', kind: 'Logo film', dur: '0:09', line: 'A dead neon sign on a wet lot gets its spark back, letter by letter.', f: set3('power-on') },
     'be-in-it': { name: 'Be in it', kind: '2025 footage', dur: '0:13', line: 'Last time sold out. This time, be in the video.', f: set2('be-in-it') },
-    'after-hours': { name: 'After hours', kind: '3D scene', dur: '0:06', line: 'The station after closing. An empty car on wet concrete and the sign coming on.', f: { story: [M + 'after-hours-story.mp4', M + 'after-hours-story.jpg'] } },
+    'after-hours': { name: 'After hours', kind: '3D scene', dur: '0:06', line: 'The station after closing. An empty car on wet concrete and the sign coming on.', f: { story: [MV + 'after-hours-story.mp4', M + 'after-hours-story.jpg'] } },
     'pick-loop': { name: 'Loop', kind: 'Flyer in motion', dur: '0:08', line: 'The track lights, the sign strikes, the park follows. The last frame is the flyer.', f: set2('pick-loop') },
     'pick-marq': { name: 'Marquee', kind: 'Flyer in motion', dur: '0:08', line: 'Los Angeles lands first, then the sign comes on under the eclipse.', f: set2('pick-marq') },
     'neon-on': { name: 'Neon on', kind: 'Logo loop', dur: '0:06', line: 'Hat first, then Thrill, then CITY. It buzzes, holds and cuts out.', f: { square: [L + 'neon-on.mp4', LP + 'neon-on.jpg'], story: [L + 'neon-on-9x16.mp4', LP + 'neon-on-9x16.jpg'] } },
