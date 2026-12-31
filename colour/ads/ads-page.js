@@ -2,7 +2,7 @@
 import { play, ready, draw, BASE, on, paletteFor, poke } from '../engine.js?r=7';
 import { WAYS } from '../routes.js?r=9';
 import '../ids.js?r=6'; import '../mosaic.js?r=4'; import '../grounds.js?r=4'; import '../mock.js?r=5';
-import { ADS, AD_SIZES, adLength, placesOf } from '../ads.js?r=3';
+import { ADS, AD_SIZES, adLength, placesOf } from '../ads.js?r=4';
 import { now, onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], small = matchMedia('(max-width: 720px)').matches, FILMS = new URL('../../../thrill-city-logo-films/ads/', import.meta.url).href, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const at = { of: 'acid', ad: 'ride', size: 'story' }, S = () => ({ ...BASE, comp: 'ad', ...at, words: [], seed: 0, info: 0, logo: 0 });

@@ -8,8 +8,9 @@ LIVE = 'https://n333k0.github.io/thrill-city/'
 P = [
  ('index.html','The launch campaign','The selected route, Colour thrill, and everything RASA needs to launch the night and sell it out.','colour:cover','','home'),
  ('colour/index.html','Colour thrill','The selected route: one territory, eleven identities.','colour:cover','','colour'),
- ('colour/ads/index.html','Mobile ads','Five ads for phones, each with one job, in all eleven identities.','colour:ads','','colour-ads'),
+ ('colour/ads/index.html','Mobile ads','Six ads for phones, each with one job, in all eleven identities.','colour:ads','','colour-ads'),
  ('colour/wear/index.html','Shirts and caps','A shirt and a cap in all eleven identities. Write a word and it prints on the back.','colour:wear','','colour-wear'),
+ ('colour/play/index.html','Play with it','Eleven posters that answer your hand. Put your own words in and film it.','colour:play','','colour-play'),
  ('colour/invite/index.html','The invitation','A ticket in 3D with your name on it. Open the envelope, turn it over, send it.','colour:invite','','colour-invite'),
  ('colour/studio.html','The maker','Posters, tickets, backgrounds and mockups with your words.','colour:maker','','colour-maker'),
  ('colour/ticket/index.html','Your ticket','Write your name and the ticket draws itself.','colour:ticket','','colour-ticket'),

@@ -1,7 +1,7 @@
 // Shirts and caps. The scene on top is live (wear.js puts the drawing on the cloth); the turning films live in the thrill-city-logo-films repository (src/mock3d/dress.py).
 import { play, ready, draw, BASE, on, paletteFor, poke, SIZES } from '../engine.js?r=7';
 import { WAYS, pack } from '../routes.js?r=9';
-import '../ids.js?r=6'; import '../mosaic.js?r=4'; import '../grounds.js?r=4'; import '../mock.js?r=5'; import '../wear.js?r=1'; import { onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
+import '../ids.js?r=6'; import '../mosaic.js?r=4'; import '../grounds.js?r=4'; import '../mock.js?r=5'; import '../wear.js?r=2'; import { onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], small = matchMedia('(max-width: 720px)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches, FILMS = new URL('../../../thrill-city-logo-films/wear/', import.meta.url).href;
 const at = { of: 'giants', w: '' }; { const h = new URLSearchParams(location.hash.slice(1)); if (WAYS.some((w) => w.id === h.get('of'))) at.of = h.get('of'); at.w = (h.get('w') || '').slice(0, 24); }
 /** two lines at most: the words split where both lines come out closest in length */
