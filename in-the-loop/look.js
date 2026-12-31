@@ -21,6 +21,6 @@
     document.body.dataset.look = look; document.body.dataset.cut = cut;
     document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="look.css?r=2">');
     document.title = `Thrill City 2027 · In the loop, ${look} (internal preview)`;
-    import('./look-live.js?r=10');
+    import('./look-live.js?r=11');
   }
 }

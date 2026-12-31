@@ -1,5 +1,5 @@
-"""Three places at night with big screens. Blender -b -P city.py -- highway|corner|street|tunnel outdir scale samples [layers]
-highway = a wide billboard over a palm lined road; corner = a tall screen that wraps the corner of a building; street = three lit panels on a pavement; tunnel = a way in with screens on every side."""
+"""Three places at night with big screens. Blender -b -P city.py -- highway|corner|street|tunnel|wheel|truck outdir scale samples [layers]
+highway = a wide billboard over a palm lined road; corner = a tall screen that wraps the corner of a building; street = three lit panels on a pavement; tunnel = a way in with screens on every side; wheel = a giant wheel that is a round screen, over a lake; truck = an advertising truck on a wet street."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 A = sys.argv[sys.argv.index('--')+1:]; WHAT, OUT, SC, SPP = A[0], A[1], int(A[2]), int(A[3]); LAY = A[4].split(',') if len(A) > 4 else ['screen', 'A', 'B', 'night']; os.makedirs(OUT, exist_ok=True); clean(); r = random.Random(7)
@@ -28,7 +28,7 @@ def street_lamp(x, y, h, to, g, pw=900): rods('pole', [((x, y, 0), (x, y, h)), (
 def screen(pts, m=led, depth=.5):
     """a lit face with a frame behind it, corners clockwise from the top left"""
     mesh('screen', pts, [(3, 2, 1, 0)], m); a, b, c, d = map(Vector, pts); n = (b-a).cross(d-a).normalized(); n = -n if n.y > 0 else n; e = .16; u = (b-a).normalized(); w = Vector((0, 0, 1)); P = [a-u*e+w*e, b+u*e+w*e, c+u*e-w*e, d-u*e-w*e]; bk = [p-n*depth for p in P]; P = [p-n*.03 for p in P]; mesh('frame', [tuple(p) for p in P+bk], [(0, 1, 2, 3), (7, 6, 5, 4)]+[(i, (i+1) % 4, 4+(i+1) % 4, 4+i) for i in range(4)], black); QUADS.append([tuple(p) for p in pts])
-QUADS = []; box(0, 60, -.05, 500, 500, .1, road)
+QUADS = []; WHAT == 'wheel' or box(0, 60, -.05, 500, 500, .1, road)
 if WHAT == 'highway':
     W, H, Z = 21.0, 11.8, 8.6; X = 0; screen([(X-W/2, 0, Z+H), (X+W/2, 0, Z+H), (X+W/2, 0, Z), (X-W/2, 0, Z)], depth=1.1); T = []
     for x in (-5.2, 5.2): box(X+x, 1.1, Z/2, .9, .9, Z, steel, bevel=.06)
@@ -85,6 +85,45 @@ if WHAT == 'tunnel':
     floor = wet('floor', (.012, .012, .014), .05, .2, .5); box(0, L/2, .004, X*2, L+8, .008, floor); [box(0, i*1.5, .009, X*2, .014, .004, black) for i in range(-2, 11)]; [box(x, L/2, .009, .014, L+8, .004, black) for x in (-1.45, 0, 1.45)]
     for s in (-1, 1): area(s*1.6, -2.2, 3.0, (s*.6, 4, 0), 1.2, .4, 60, 'A' if s < 0 else 'B')
     camera((0, -3.05, 1.5), (0, 8, 1.72), 19.5); size = (1440, 900); hz = .012
+if WHAT == 'wheel':
+    R, Z = 17.0, 20.0; n = 96; mesh('face', [(0, 0, Z)]+[(R*math.sin(i*math.tau/n), 0, Z+R*math.cos(i*math.tau/n)) for i in range(n)], [(0, 1+i, 1+(i+1) % n) for i in range(n)], led); q = R*1.12; QUADS.append([(-q, 0, Z+q), (q, 0, Z+q), (q, 0, Z-q), (-q, 0, Z-q)])
+    rods('legs', [((0, 1.4, Z), (s*9.2, 2.2, .6)) for s in (-1, 1)], .42, steel, 10); rods('brace', [((-7.4, 2, 4.2), (7.4, 2, 4.2))], .2, steel, 8); box(0, 1.5, 1.0, 22, 4.5, .9, conc); box(0, .2, 1.7, 9, 1.8, .2, steel); rods('rail', [((-11+i*.9, -.7, 1.4), (-11+i*.9, -.7, 2.4)) for i in range(25)]+[((-11, -.7, 2.4), (10.6, -.7, 2.4))], .05, steel)
+    water = mat('water', (.004, .006, .010), .045); nt = water.node_tree; b = next(m for m in nt.nodes if m.type == 'BSDF_PRINCIPLED'); g = nt.nodes.new('ShaderNodeNewGeometry'); mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (.32, 1.15, 1); w = nt.nodes.new('ShaderNodeTexNoise'); w.inputs['Scale'].default_value = 1.5; w.inputs['Detail'].default_value = 4; bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .22; bp.inputs['Distance'].default_value = .09; nt.links.new(g.outputs['Position'], mp.inputs[0]); nt.links.new(mp.outputs[0], w.inputs['Vector']); nt.links.new(w.outputs[0], bp.inputs['Height']); nt.links.new(bp.outputs[0], b.inputs['Normal'])
+    box(0, -55, -.05, 500, 100, .1, water); box(0, 95, .3, 500, 200, .7, conc); box(0, -5.2, .35, 500, .5, .8, steel)
+    coaster(-50, 34, 15, 4, steel, 1.4, 40); rods('hills', [((-10+i*6, 48, 0), (-10+i*6, 48, 10+9*math.sin(i*.8))) for i in range(14)], .14, steel); curve('hill', [(-14+i*1.5, 48, 10+9*math.sin(i*.2-.55)) for i in range(60)], .3, steel)
+    for i, (x, y, w, h) in enumerate([(-33, 6, 6.5, 3.4), (-25, 9, 5.5, 3.1), (-18.5, 6, 5, 3), (18.5, 6, 5.6, 3.2), (26.5, 9, 6.5, 3.6), (35, 6, 6, 3.3), (44, 10, 7, 3.6), (-43, 9, 7, 3.6)]):                   # tents with a warm front
+        v = [(x-w/2, y-w/2, h), (x+w/2, y-w/2, h), (x+w/2, y+w/2, h), (x-w/2, y+w/2, h), (x, y, h+w*.62)]; mesh('tent', v, [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4), (3, 2, 1, 0)], wall); box(x, y+.6, h/2+.4, w*.94, w*.6, h-.6, wall2); box(x, y-w*.18-.12, h*.54+.4, w*.72, .08, h*.42, lamp); rods('post', [((x+k*w/2, y-w/2, .6), (x+k*w/2, y-w/2, h)) for k in (-1, 1)], .06, steel); ball(x, y, h+w*.62+.2, .22, lamp, seg=8)
+        for k in range(9): ball(x-w/2+k*w/8, y-w/2-.04, h-.14, .09, lamp, seg=6)
+    for i in range(16):                                                                                  # strings of bulbs between the palms
+        a, b2 = -56+i*7, -49+i*7
+        if abs(a+3.5) < 18: continue
+        for k in range(12): t = k/12; ball(a+(b2-a)*t, -2.6, 7.2-1.5*math.sin(math.pi*t), .10, lamp, seg=6)
+    for i in range(17):
+        x = -56+i*7
+        if abs(x) > 15: palm(x, -2.6+r.uniform(-.4, 1.2), 8.6+r.uniform(-1, 3.4), leaf, 200+i)
+    for i in range(130):                                                                                  # people along the water
+        x = r.uniform(-58, 58); h = r.uniform(1.55, 1.9)
+        if abs(x) < 12.5: continue
+        y = r.uniform(-4.4, -1); box(x, y, .7+h*.42, .42, .28, h*.84, black, bevel=.12); ball(x, y, .7+h*.92, .13, black, seg=8)
+    for s in (-1, 1): [spot(s*(17+k*9), 3+k*5, 1, (s*(24+k*16), 30, 70), 130000, 'A' if (s < 0) == (k % 2 == 0) else 'B', 5) for k in range(3)]; area(s*30, 26, 1.5, (s*34, 40, 16), 12, 3, 26000, 'A' if s < 0 else 'B'); [spot(x, -2.2, .8, (x, -2.6, 10), 2200, 'A' if s < 0 else 'B', 70, 1, .2) for x in (s*14, s*21, s*28, s*35, s*42, s*49)]
+    camera((0, -62, 3.1), (0, 0, 13.4), 25.5); size = (1440, 900); hz = .0035
+if WHAT == 'truck':
+    L, H, Y, X0 = 7.0, 3.5, 0.0, -2.2; W = 2.45; zb = 1.12; body = mat('body', (.03, .03, .033), .28, .3); rub = mat('rub', (.012, .012, .012), .8)
+    screen([(X0-L/2, Y, zb+H), (X0+L/2, Y, zb+H), (X0+L/2, Y, zb), (X0-L/2, Y, zb)], depth=.12); screen([(X0-L/2, Y+W, zb+H), (X0-L/2, Y, zb+H), (X0-L/2, Y, zb), (X0-L/2, Y+W, zb)], depth=.12); box(X0+.1, Y+W/2, zb+H/2, L-.3, W-.3, H-.1, body); box(X0+1.6, Y+W/2, .86, L+3.2, 1.1, .24, steel)
+    cx = X0+L/2+1.35; v = [(-1.05, .55), (1.12, .55), (1.12, 1.45), (.92, 1.62), (.52, 2.95), (-1.05, 3.05)]; m = len(v); mesh('cab', [(cx+a, Y+.12, z) for a, z in v]+[(cx+a, Y+W-.12, z) for a, z in v], [tuple(range(m)), tuple(range(2*m-1, m-1, -1))]+[(i, (i+1) % m, m+(i+1) % m, m+i) for i in range(m)][::1], body).modifiers.new('b', 'BEVEL').width = .09
+    mesh('win', [(cx-.62, Y+.09, 1.75), (cx+.72, Y+.09, 1.75), (cx+.42, Y+.09, 2.72), (cx-.62, Y+.09, 2.76)], [(0, 1, 2, 3)], glass); box(cx+1.14, Y+.42, 1.0, .06, .42, .2, lamp); box(cx+1.14, Y+W-.42, 1.0, .06, .42, .2, lamp); box(cx+.5, Y-.12, 2.1, .1, .22, .44, body, bevel=.04); box(cx+.1, Y+.06, .42, 2.3, .1, .28, steel, bevel=.04)
+    def wheel(x, y, rr=.5):
+        n = 28; vv = [(x+rr*k*math.cos(i*math.tau/n), y+d, .5+rr*k*math.sin(i*math.tau/n)) for k, d in ((1, .28), (1, 0), (.93, -.04), (.62, -.04), (.55, .06)) for i in range(n)]; mesh('tyre', vv, [(j*n+i, j*n+(i+1) % n, (j+1)*n+(i+1) % n, (j+1)*n+i) for j in range(4) for i in range(n)], rub); mesh('hub', [(x, y+.02, .5)]+[(x+rr*.55*math.cos(i*math.tau/n), y+.06, .5+rr*.55*math.sin(i*math.tau/n)) for i in range(n)], [(0, 1+(i+1) % n, 1+i) for i in range(n)], steel)
+    for x in (X0-L/2+1.35, X0-L/2+2.45, cx+.15): wheel(x, Y+.1); wheel(x, Y+W-.4)
+    for i in range(11): box(X0-L/2+.35+i*.63, Y-.02, zb-.12, .1, .05, .05, red)
+    for i, (x, w, h) in enumerate([(-24, 13, 26), (-10.5, 13, 34), (3, 13, 22), (16.5, 13, 38), (30, 13, 28), (-38, 13, 30)]): tower(x, 22, w, 9, h, wall2, .3, 3.2, 1.9, 170+i); [box(x-w/2+2.2+k*4, 17.35, 1.95, 3.1, .08, 3, lamp if (i+k) % 3 != 1 else glass) for k in range(3)]; box(x, 16.6, 3.75, w-.5, 1.6, .16, black)
+    box(0, 13.5, .08, 120, 9, .16, conc); box(0, 9, .09, 120, .3, .18, conc); [box(-40+i*4.6, 4.9, .012, 2.4, .13, .02, paint) for i in range(20)]; box(0, -3.4, .012, 120, .13, .02, paint)
+    for i, x in enumerate((-15.5, -6.2, 7.4, 14.5)): palm(x, 10.6, 8.6+i % 3, leaf, 280+i); spot(x+.7, 10, .3, (x, 10.6, 9), 520, 'A' if i % 2 else 'B', 70, 1, .2)
+    for x in (-17.5, -1.2, 11.5): street_lamp(x, 9.7, 7.4, 1, 'night', 560)
+    car(-13.8, 6.6, 1); D.objects[-1]
+    for s in (-1, 1): area(s*9, 11.5, 3.4, (s*4, 20, 7), 4, 3, 900, 'A' if s < 0 else 'B'); area(X0+s*2, Y+W+.6, .3, (X0+s*3, 14, 7), 2, .4, 500, 'B' if s < 0 else 'A')
+    area(cx-1.5, Y-9.5, 5.5, (cx, Y, 1.6), 1.6, 1.2, 900, 'B'); area(cx+3.2, Y-3.2, 5.8, (cx+.4, Y+.6, 1.7), 1.4, 1, 420, 'A'); spot(cx+1.2, Y+.42, 1.0, (cx+16, Y-1.5, 0), 900, 'night', 38, .6, .1); spot(cx+1.2, Y+W-.42, 1.0, (cx+16, Y+1.5, 0), 900, 'night', 38, .6, .1)
+    camera((-7.6, -11.6, 1.45), (-.95, 0, 2.62), 33); size = (1440, 900); hz = .01
 bg = world((.35, .42, .8), .012); haze(hz); s = setup(*size, SPP, scale=SC); s.eevee.volumetric_end = 160
 json.dump([corners(q) for q in QUADS], open(OUT+'/quads.json', 'w')); json.dump([corners([(x, y, -z) for x, y, z in q]) for q in QUADS], open(OUT+'/mirror.json', 'w'))
 def glow(m, p): next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = p

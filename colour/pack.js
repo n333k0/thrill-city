@@ -4,13 +4,13 @@ import { COMPS, ready, draw, word, shape, label, glide, clamp, lerp, mod, on, pa
 import { box, pix } from './ids.js?r=7';
 import { WAYS } from './routes.js?r=10';
 import { groundsOf } from './grounds.js?r=5';
-import { TK, tick, SCENES, lamps } from './mock.js?r=6';
-import { place } from './place.js?r=4';
+import { TK, tick, SCENES, lamps } from './mock.js?r=7';
+import { place } from './place.js?r=5';
 import { onScheme } from './schemes.js?r=2';
 const { min, max, round, sin, cos, PI, abs, sqrt, exp, hypot, pow } = Math, TAU = PI * 2, way = (id) => WAYS.find((w) => w.id === id) || WAYS[0];
 export const LOOP = 8;
 /** what is printed on the front, two short lines */
-const SAYS = { acid: ['Open', 'loud'], chrome: ['Press', 'open'], headliners: ['Front', 'row'], blocks: ['Let', 'go'], spectrum: ['After', 'dark'], 'two-ink': ['Night', 'out'], slide: ['Up', 'down'], foil: ['Tear', 'here'], dizzy: ['Hold', 'on'], giants: ['Open', 'wide'], mosaic: ['Look', 'inside'] };
+export const SAYS = { acid: ['Open', 'loud'], chrome: ['Press', 'open'], headliners: ['Front', 'row'], blocks: ['Let', 'go'], spectrum: ['After', 'dark'], 'two-ink': ['Night', 'out'], slide: ['Up', 'down'], foil: ['Tear', 'here'], dizzy: ['Hold', 'on'], giants: ['Open', 'wide'], mosaic: ['Look', 'inside'] };
 
 const VS = `#version 300 es
 in vec2 a; out vec2 v; void main() { v = a * .5; gl_Position = vec4(a, 0., 1.); }`;
@@ -50,7 +50,7 @@ function sheet(key, make) { const { gl, T } = G; let t = T.get(key); if (t) { T.
 
 /* ---------- what is printed ---------- */
 const leaf = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; };
-const write = (id) => (c, s, x, y, w, h, f) => id === 'chrome' ? pix(c, s, x, y, w, h, f, { max: 30, min: .2 }) : word(c, s, x, y, w, h, { f, w: 900, g: 1, max: 30, min: .2, tr: 0 });
+export const write = (id) => (c, s, x, y, w, h, f) => id === 'chrome' ? pix(c, s, x, y, w, h, f, { max: 30, min: .2 }) : word(c, s, x, y, w, h, { f, w: 900, g: 1, max: 30, min: .2, tr: 0 });
 function art(c, id, P, img, x, y, w, h, i, t = 1.4) { const L = groundsOf(id), g = L[i % L.length][1]; c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip(); c.translate(x, y); draw(c, w, h, t, { ...g, words: [], img, seed: 2 + i }); c.restore(); }
 /** the front: bare foil or the identity's pattern, the words, and the logo on its own black label */
 function front(id, P, img, words) { const w = 1000, h = 1360, [cv, c] = leaf(w, h), put = write(id), m = 84, top = 330, bare = id === 'foil', C = P.c, hot = C.find((q) => on(q, P) === P.ink) || C[0]; if (!bare) art(c, id, P, img, 0, 90, w, h - 180, 0); const L = words, g = 16, bh = 470, by = top - 40; if (!bare) box(c, 0, by, w, bh, hot); const lh = (bh - 60 - g * (L.length - 1)) / L.length; L.forEach((s, i) => put(c, s, m, by + 30 + i * (lh + g), w - m * 2, lh, P.ink)); const ly = by + bh, lb = h - 250 - ly; box(c, 0, ly, w, lb, P.ink); const I = img.logo; if (I) { const k = min(w * .6 / I.width, lb * .74 / I.height), iw = I.width * k, ih = I.height * k; c.drawImage(I, (w - iw) / 2, ly + (lb - 66 - ih) / 2, iw, ih); } const s = 34, o = { f: P.paper, w: 750, wd: 115 }, fy = h - 250; if (!bare) box(c, 0, fy, w, 74, P.ink); label(c, 'May 1, 2027', m, fy - 22 - s, s, o); label(c, 'Los Angeles', w - m, fy - 22 - s, s, { ...o, al: 1 }); return cv; }
@@ -69,10 +69,11 @@ export function pack(c, W, H, { of: id = 'foil', open = 0, yaw = 0, pitch = 0, r
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3); c.imageSmoothingQuality = 'high'; c.drawImage(cv, 0, 0, W, H); }
 
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), far = (a, b) => { const p = rgb(a), q = rgb(b), L = (c) => c[0] * .3 + c[1] * .59 + c[2] * .11; return abs(L(p) - L(q)) * 1.6 + hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) * .5; };
-const clear = (P, a, b) => [P.paper, P.ink, ...P.c].filter((x) => x !== a && x !== b).sort((x, y) => min(far(y, a), far(y, b)) - min(far(x, a), far(x, b)))[0] || P.paper, tint = (P, k) => k === 'blue' ? '#2b3cff' : k === 'deep' ? '#241a4d' : typeof k === 'string' ? P[k] : P.c[k % P.c.length];
+export const clear = (P, a, b) => [P.paper, P.ink, ...P.c].filter((x) => x !== a && x !== b).sort((x, y) => min(far(y, a), far(y, b)) - min(far(x, a), far(x, b)))[0] || P.paper;
+export const tint = (P, k) => k === 'blue' ? '#2b3cff' : k === 'deep' ? '#241a4d' : typeof k === 'string' ? P[k] : P.c[k % P.c.length];
 /** on a wide frame, one word on each side of the pack, from the edge to the middle, stretching in turns */
 function sides(c, W, H, id, P, t, a, b) { const L = SAYS[id] || SAYS.foil, m = H * .045, w = W / 2 - H * .3 - m * 1.6, f = clear(P, a, b), put = write(id), k = .5 + .5 * sin(t / LOOP * TAU * 2), z = glide(k); if (w < H * .2) return; [0, 1].forEach((i) => { const h = (H - m * 2) * lerp(.52, 1, i ? 1 - z : z), y = i ? H - m - h : m; put(c, id === 'foil' ? ['Tear', 'here'][i] : L[i], i ? W - m - w : m, y, w, h, f); }); }
-const pairs = (id) => id === 'chrome' ? ['ink', 'blue'] : PAIR[id];
+export const pairs = (id) => id === 'chrome' ? ['ink', 'blue'] : PAIR[id];
 /** two flat colours behind it, always turning slowly */
 const FORM = { acid: 'check', chrome: 'burst', headliners: 'rays', blocks: 'ring', spectrum: 'ring', 'two-ink': 'ring', slide: 'rays', foil: 'rays', dizzy: 'rays', giants: 'rays', mosaic: 'check' }, PAIR = { acid: ['ink', 1], chrome: [1, 2], headliners: [1, 2], blocks: [1, 0], spectrum: ['ink', 1], 'two-ink': [1, 0], slide: [2, 3], foil: ['ink', 'deep'], dizzy: ['ink', 'paper'], giants: [1, 0], mosaic: [1, 'ink'] };
 export function behind(c, W, H, id, P, t, plain) { const wide = !plain && W > H * 1.5, [a, b] = (wide || plain ? pairs(id) : PAIR[id]).map((k) => tint(P, k)), T = max(W, H) * 1.25; box(c, 0, 0, W, H, a); if (id === 'acid' || id === 'mosaic') { const n = id === 'acid' ? 8 : 5, q = min(W, H) / n, X = Math.ceil(W / q) + 1, Y = Math.ceil(H / q) + 1, d = id === 'acid' ? mod(t / LOOP * 4, 2) * q : 0; for (let j = -2; j < Y; j++) for (let i = -2; i < X; i++) { if (id === 'acid') { if ((i + j) % 2) box(c, i * q + d, j * q + d, q + .6, q + .6, b); } else { const k = (i * 7 + j * 13 + 40) % 11, z = glide(clamp(.5 + .9 * sin(t / LOOP * TAU + k * 1.7))); if (k < 7 && z > .01) box(c, i * q + q * (1 - z) / 2, j * q + q * (1 - z) / 2, q * z + .6, q * z + .6, k < 3 ? b : k < 5 ? P.c[(k + 2) % 5] : a); } } if (wide) sides(c, W, H, id, P, t, a, b); return; } shape(c, FORM[id] === 'check' ? 'rays' : FORM[id], W / 2 - T / 2, H / 2 - T / 2, T, T, mod(t / LOOP, 1), .5, a, b, 0, 1); if (wide) sides(c, W, H, id, P, t, a, b); }
@@ -91,7 +92,7 @@ COMPS['mk-pop'] = { name: '3D screen', hide: 1, mock: 1, words: 'many', need: (S
   place(c, W, H, sc, { layers: I['@mk/corner.webp'], piece: wall, rects: [[0, 0, pw / wall.width, 1], [(pw + 8) / wall.width, 0, pw / wall.width, 1]], A, B, ax: .5, ay: W > H * 1.2 ? .42 : .5, zoom: W > H * 1.2 ? 1 : 1.28, across: 2, pop: { piece: over, box: q } }); } };
 
 /* the way in: a word along each wall, a pattern overhead, the poster at the end, and the floor mirrors all of it */
-COMPS['mk-tunnel'] = { name: 'Entrance', hide: 1, mock: 1, words: 'many', need: (S) => { const w = way(S.of), g = groundsOf(w.id)[1 % groundsOf(w.id).length][1]; return ['@mk/tunnel.webp', ...[w.open, g].flatMap((q) => [q.pic, ...(COMPS[q.comp]?.need?.({ words: [], ...q }) || [])])].filter(Boolean); }, fn: (c, W, H, K, S) => { const id = S.of || 'foil', w = way(id), P = paletteFor({ ...w.open }), I = S.img || {}, sc = SCENES.tunnel, [A, B] = lamps(S, w), k = clamp(max(W / 1440, H / 900), .35, 1), ww = round(1900 * k), wh = round(644 * k), cw = round(640 * k), T = K.t + (S.seed || 0) * 1.75, L = (S.words || []).filter(Boolean).length > 1 ? S.words.filter(Boolean) : id === 'foil' ? ['Tear', 'here'] : SAYS[id], g = groundsOf(id), gap = 6, eh = round(420 * k);
+COMPS['mk-tunnel'] = { name: 'Entrance', hide: 1, mock: 1, words: 'many', need: (S) => { const w = way(S.of), g = groundsOf(w.id)[1 % groundsOf(w.id).length][1]; return ['@mk/tunnel.webp', ...[w.open, g].flatMap((q) => [q.pic, ...(COMPS[q.comp]?.need?.({ words: [], ...q }) || [])])].filter(Boolean); }, fn: (c, W, H, K, S) => { const id = S.of || 'foil', w = way(id), P = paletteFor({ ...w.open }), I = S.img || {}, sc = SCENES.tunnel, [A, B] = lamps(S, w), k = clamp(max(W / 1440, H / 900) * .8, .35, .8), ww = round(1900 * k), wh = round(644 * k), cw = round(640 * k), T = K.t + (S.seed || 0) * 1.75, L = (S.words || []).filter(Boolean).length > 1 ? S.words.filter(Boolean) : id === 'foil' ? ['Tear', 'here'] : SAYS[id], g = groundsOf(id), gap = 6, eh = round(420 * k);
   c.fillStyle = '#07060b'; c.fillRect(0, 0, W, H); const aw = ww + gap + cw, ah = wh * 2 + gap * 2 + eh, [at, o] = sheetOf('tun', aw, ah), [a, b] = pairs(id).map((q) => tint(P, q)), f = clear(P, a, b), put = write(id), m = wh * .1, part = (x, y, w, h, fn) => { o.save(); o.beginPath(); o.rect(x, y, w, h); o.clip(); o.translate(x, y); fn(w, h); o.restore(); return [x / aw, y / ah, w / aw, h / ah]; };
   const cut = max(0, (1 - W / max(W, H * 1.6)) / 2), near = max(0, (1.55 / (.475 - cut) - 3.05) / 10.5);  // on a narrow frame the first metres of the walls are out of sight: the words start where the picture starts
   const side = (i) => part(0, i * (wh + gap), ww, wh, (w, h) => { behind(o, w, h, id, P, T + i * 2, 1); const z = glide(.5 + .5 * sin(T / LOOP * TAU + i * PI)), n = max(m, near * w), ww2 = (w - m - n) * lerp(.5, 1, z); put(o, L[i], i ? w - n - ww2 : n, m, ww2, h - m * 2, f); });

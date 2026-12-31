@@ -2,8 +2,8 @@
 // #of=<identity>&ad=pack|poster opens one directly.
 import { play, draw, ready, BASE, on, paletteFor } from '../../engine.js?r=7';
 import { WAYS } from '../../routes.js?r=10';
-import '../../ids.js?r=7'; import '../../mosaic.js?r=5'; import '../../grounds.js?r=5'; import '../../mock.js?r=6'; import '../../ads.js?r=5'; import { onScheme } from '../../schemes.js?r=2'; import '../../picker.js?r=2';
-import { show as openPack } from '../../pack.js?r=1'; import { mount, TOYS } from '../../toys.js?r=2';
+import '../../ids.js?r=7'; import '../../mosaic.js?r=5'; import '../../grounds.js?r=5'; import '../../mock.js?r=7'; import '../../ads.js?r=6'; import { onScheme } from '../../schemes.js?r=2'; import '../../picker.js?r=2';
+import { show as openPack } from '../../pack.js?r=2'; import { mount, TOYS } from '../../toys.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], lum = (h) => [1, 3, 5].reduce((a, i, k) => a + parseInt(h.slice(i, i + 2), 16) / 255 * [.3, .59, .11][k], 0), canvas = (host) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.prepend(c); return c; };
 const at = { of: 'foil', ad: 'pack' }, read = () => { const h = new URLSearchParams(location.hash.slice(1)); if (WAYS.some((w) => w.id === h.get('of'))) at.of = h.get('of'); if (['pack', 'poster'].includes(h.get('ad'))) at.ad = h.get('ad'); }; read();
 const TELL = { pack: ['A pack drops into their feed. They tear it open and find a ticket with room for their name.', 'Swipe the top to tear it', ['The pack drops in and swings.', 'They swipe the top and it tears.', 'The ticket comes out, then the sign-up.']], poster: ['A poster that answers the thumb. After a few seconds of play, the sign-up comes up.', 'Drag your finger on it', ['The poster moves by itself.', 'They touch it and it answers.', 'After three seconds of play, the sign-up.']] };

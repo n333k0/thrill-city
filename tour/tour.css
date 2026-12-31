@@ -108,3 +108,9 @@ body:not(.deck) .br { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10p
 body:not(.deck) .cover { min-height: 84svh; padding: 0; } body:not(.deck) .cover .lv { inset: 84px 0 76px; } body:not(.deck) .cover .hd { height: 76px; display: grid; place-items: center; padding: 0 16px; } body:not(.deck) .sl:first-child.cover { padding: 0; } body:not(.deck) .wy { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 body:not(.deck) .ps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; width: 100%; } body:not(.deck) .wa { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; width: 100%; } body:not(.deck) .o3 { grid-template-columns: minmax(0, 1fr); gap: 4px; width: 100%; } body:not(.deck) .o3 .rs { grid-template-columns: repeat(3, minmax(0, 1fr)); } body:not(.deck) .o3 b { grid-column: 1 / -1; margin: 6px 0 14px; } body:not(.deck) .mkr { width: 100%; }
 .ct2 .lv { aspect-ratio: 16 / 9; } .ct2 b { display: block; margin-top: 12px; font-size: 18px; } .ct2 a { color: inherit; text-decoration: none; } .deck .ct2 { width: min(100%, calc(var(--hh) * 2.6)); } .deck .ct2 .rs { flex: 1 1 0; min-width: 0; } body:not(.deck) .ct2 { grid-template-columns: minmax(0, 1fr); }
+
+/* the phone ads, the packs and the two big screens */
+.mo a, .pack3 a { color: inherit; text-decoration: none; } .mo video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #14111f; } .mo b { display: block; margin-top: 12px; font-size: 16px; } .pack3 .lv { aspect-ratio: 4 / 5; }
+.deck .mo { gap: clamp(8px, .9vw, 18px); } .deck .mo > .rs { width: min(14.4vw, calc(var(--hh) * .98 * 9 / 16)); } .deck .pack3 > .rs { width: calc(min(25vw, 56vh) * var(--sq)); }
+body:not(.deck) .pack3 { grid-template-columns: minmax(0, 1fr); } body:not(.deck) .pack3 .rs + .rs { display: none; }
+body:not(.deck) .ar > .rs:last-child:nth-child(odd), body:not(.deck) .ps > .rs:last-child:nth-child(odd) { grid-column: 1 / -1; }

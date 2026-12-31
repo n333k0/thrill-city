@@ -4,11 +4,11 @@ import { COMPS, SHAPES, draw, word, label, shape, star, glide, cyc, clamp, lerp,
 import { box, disc, clip, poly, grid, checks, pullbox, arrow, tape, pix, plate, halo, beam, form, foil, film, sign, warp, steps, pill, flat, len, KS, SET, FORMS, PAIRS, ARTISTS, METAL, TURN, ROW } from './ids.js?r=7';
 import { WAYS } from './routes.js?r=10';
 import { groundsOf } from './grounds.js?r=5';
-import { TK, tick, SCENES, lamps } from './mock.js?r=6';
+import { TK, tick, SCENES, lamps } from './mock.js?r=7';
 import { stir, GO, LOOP } from './thrills.js?r=1';
-import { place } from './place.js?r=4';
+import { place } from './place.js?r=5';
 import { toy, needs } from './toys.js?r=2';
-import { pack, behind, needPack } from './pack.js?r=1';
+import { pack, behind, needPack } from './pack.js?r=2';
 const { min, max, round, floor, ceil, sin, cos, PI, hypot, abs } = Math, TAU = PI * 2, way = (id) => WAYS.find((w) => w.id === id) || WAYS[0];
 export const ADS = [['ride', 'The ride', 'Stops the thumb. One word at a time, no news yet.'], ['trick', 'The trick', 'Three big moves that look like you could touch them.'], ['drop', 'The drop', 'A pack falls in, tears open and the ticket comes out.'], ['chat', 'The group chat', 'Five messages between friends. Everybody has had this one.'], ['date', 'Save the date', 'Puts the date and the city in their head.'], ['lineup', 'The lineup', 'One name, one picture. Ready for the real artists.'], ['count', 'Countdown', 'Runs in the last days before presale opens.'], ['ticket', 'Your ticket', 'Shows them a ticket with a name on it.']];
 const ORDER = ['ride', 'date', 'lineup', 'count', 'ticket', 'trick', 'drop', 'chat'];
@@ -140,13 +140,13 @@ COMPS.adband = { name: 'App banner', hide: 1, words: 'many', need: (S) => (way(S
 export const adsOf = (id, size = 'story') => ADS.map(([ad, name, job]) => [name, { comp: 'ad', of: id, ad, size, words: [], info: 0, logo: 0, seed: 0 }, job]);
 
 /* the same ads on real places: a billboard over the road, the corner of a building, three panels on a pavement (src/mock3d/city.py) */
-const AT = { 'mk-highway': ['Billboard', 'highway', 'highway', [['ride', 1760, 990]]], 'mk-corner': ['City corner', 'corner', 'corner', [['ride', 640, 1032], ['date', 640, 1032]]], 'mk-panels': ['Street panels', 'panels', 'street', [['ride', 540, 960], ['date', 540, 960], ['lineup', 540, 960]]] };
+const AT = { 'mk-highway': ['Billboard', 'highway', 'highway', [['ride', 1760, 990]]], 'mk-corner': ['City corner', 'corner', 'corner', [['ride', 640, 1032], ['date', 640, 1032]]], 'mk-panels': ['Street panels', 'panels', 'street', [['ride', 540, 960], ['date', 540, 960], ['lineup', 540, 960]]], 'mk-truck': ['Ad truck', 'truck', 'truck', [['ride', 1400, 700], ['date', 490, 700]]] };
 const inside = {}, pad = (k, w, h) => { const c = inside[k] ||= document.createElement('canvas'); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } return c; };
 for (const [comp, [name, pic, scene, L]] of Object.entries(AT)) COMPS[comp] = { name, hide: 1, mock: 1, words: 'many', need: (S) => [`@mk/${scene}.webp`, ...L.flatMap(([ad]) => COMPS.ad.need({ ...S, ad }))], fn: (c, W, H, K, S) => { const w = way(S.of), I = S.img || {}, sc = SCENES[scene], [a, b] = lamps(S, w), z = clamp(max(W / sc.size[0], H / sc.size[1]) * 1.1, .3, 1), tw = L.reduce((q, l) => q + round(l[1] * z) + 8, 0), th = round(L[0][2] * z), at = pad(comp, tw, th), g = at.getContext('2d', { willReadFrequently: true }), R = []; let x = 0;
-  c.fillStyle = '#07060b'; c.fillRect(0, 0, W, H); L.forEach(([ad, aw], i) => { const pw = round(aw * z); g.save(); g.beginPath(); g.rect(x, 0, pw, th); g.clip(); g.translate(x, 0); draw(g, pw, th, K.t + [0, 3.4, 6.7][i] + (S.seed || 0) * 1.75, { comp: 'ad', of: S.of, ad, full: 1, words: i ? [] : S.words || [], info: 0, logo: 0, img: { ...I } }); g.restore(); R.push([x / tw, 0, pw / tw, 1]); x += pw + 8; }); place(c, W, H, sc, { layers: I[`@mk/${scene}.webp`], piece: at, rects: R, A: a, B: b, ax: .5, ay: .5, across: L.length }); } };
+  c.fillStyle = '#07060b'; c.fillRect(0, 0, W, H); L.forEach(([ad, aw], i) => { const pw = round(aw * z); g.save(); g.beginPath(); g.rect(x, 0, pw, th); g.clip(); g.translate(x, 0); draw(g, pw, th, K.t + [0, 3.4, 6.7][i] + (S.seed || 0) * 1.75, { comp: 'ad', of: S.of, ad, full: 1, words: i ? [] : S.words || [], info: 0, logo: 0, img: { ...I } }); g.restore(); R.push([x / tw, 0, pw / tw, 1]); x += pw + 8; }); place(c, W, H, sc, { layers: I[`@mk/${scene}.webp`], piece: at, rects: R, A: a, B: b, ax: scene === 'truck' ? W > H * 1.3 ? .4 : .33 : .5, ay: .5, across: L.length }); } };
 /** the places, wide enough for their screens to stay whole on any page */
-export const PLACES = Object.entries(AT).map(([comp, [name]]) => [comp, name, comp === 'mk-corner' ? 'square' : 'screen']).concat([['mk-pop', '3D screen', 'screen'], ['mk-tunnel', 'Entrance', 'screen']]);
-export const placesOf = (id, phone) => PLACES.map(([comp, name, size]) => ({ r: phone && ['mk-highway', 'mk-pop', 'mk-tunnel'].includes(comp) ? 'square' : size, c: name, full: phone, S: { comp, of: id, words: [], size: phone && ['mk-highway', 'mk-pop', 'mk-tunnel'].includes(comp) ? 'square' : size, seed: 0, info: 0, logo: 0 } }));
+export const PLACES = [['mk-highway', 'Billboard', 'screen'], ['mk-corner', 'City corner', 'square'], ['mk-panels', 'Street panels', 'screen'], ['mk-pop', '3D screen', 'screen'], ['mk-tunnel', 'Entrance', 'screen'], ['mk-wheel', 'Giant wheel', 'screen'], ['mk-truck', 'Ad truck', 'screen']];
+export const placesOf = (id, phone) => PLACES.map(([comp, name, size]) => ({ r: phone && comp !== 'mk-panels' ? 'square' : size, c: name, full: phone, S: { comp, of: id, words: [], size: phone && comp !== 'mk-panels' ? 'square' : size, seed: 0, info: 0, logo: 0 } }));
 /** one moment as a sign: the words, still moving, on the identity's own ground. k picks the drawing */
 COMPS.plate = { name: 'Sign', hide: 1, words: 'many', need: (S) => { const id = S.of || 'acid'; return [...COMPS.ad.need({ ...S, ad: 'ride' }), ...(id === 'giants' ? [`ico-${S.pic || GP[(S.k || 0) % 8]}-cut.webp`] : [])]; }, fn: (c, W, H, K, S) => moment(c, W, H, S.of || 'acid', K.t, { L: S.words?.some(Boolean) ? S.words.filter(Boolean) : RIDE[S.of || 'acid'].find((r) => r[0].length === 2)?.[0] || ['Let', 'go'], act: S.act || 'open', pic: S.pic, k: S.k || 0 }, S.img || {}) };
 /** a tape that runs up or down: the strap in S.in, turned on its side (turn 1 reads upwards, -1 downwards) */

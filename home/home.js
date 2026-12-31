@@ -1,5 +1,5 @@
 // The front page, drawn from items.js: the path of a ticket, the eight sections, what is still needed, and the list of links to copy.
-import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=34';
+import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=35';
 import { play, BASE } from '../colour/engine.js?r=7';
 import { WAYS } from '../colour/routes.js?r=10';
 import '../brand/fit.js?r=1';

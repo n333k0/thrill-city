@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Pictures for the emails (build page)</title><style>body{margin:0;background:#000}canvas{display:block}</style>
 <!-- email/mail.py photographs this page. ?g=acid-list&n=48&from=0&to=24 lays out frames of a moving header; ?i=acid-ticket one still -->
 <script type="module">
-import { draw, ready, BASE } from '../colour/engine.js?r=7'; import { WAYS } from '../colour/routes.js?r=10'; import { groundsOf } from '../colour/grounds.js?r=5'; import '../colour/tickets.js?r=6'; import '../colour/tickets2.js?r=5'; import '../colour/mosaic.js?r=5'; import '../colour/ads.js?r=5';
+import { draw, ready, BASE } from '../colour/engine.js?r=7'; import { WAYS } from '../colour/routes.js?r=10'; import { groundsOf } from '../colour/grounds.js?r=5'; import '../colour/tickets.js?r=6'; import '../colour/tickets2.js?r=5'; import '../colour/mosaic.js?r=5'; import '../colour/ads.js?r=6';
 const q = new URLSearchParams(location.search), N = ['Opening Set', 'Local Hero', 'Special Guest', 'Headliner One'], G = {}, F = { pal: 'full' }, ico = (n) => `ico-${n}-cut.webp`;
 /** the moving headers: [everything shared, you are in, presale is open, the names] */
 const H = (id, x, l, o, n) => { G[id + '-list'] = { ...x, words: ['You are', 'in'], ...l }; G[id + '-open'] = { ...x, words: ['Presale', 'is open'], ...o }; G[id + '-lineup'] = { ...x, part: 'names', names: N, ...n }; };

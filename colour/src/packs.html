@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>The packs, moment by moment (build page)</title><body style="margin:0;background:#555"><script type="module">
-// ?c=mk-pop (default pack)&of=foil,acid&w=360&h=450&t=1.8,3.2,5&words=a|b : one identity per row
-import { draw, ready, BASE } from '../engine.js?r=7'; import '../ids.js?r=7'; import '../mosaic.js?r=5'; import '../grounds.js?r=5'; import '../mock.js?r=6'; import '../ads.js?r=5'; import '../pack.js?r=1';
+// ?c=mk-pop, mk-tunnel, mk-wheel, mk-truck, wheel (default pack)&of=foil,acid&w=360&h=450&t=1.8,3.2,5&words=a|b : one identity per row
+import { draw, ready, BASE } from '../engine.js?r=7'; import '../ids.js?r=7'; import '../mosaic.js?r=5'; import '../grounds.js?r=5'; import '../mock.js?r=7'; import '../ads.js?r=6'; import '../pack.js?r=2'; import '../wheel.js?r=1';
 const q = new URLSearchParams(location.search), W = +q.get('w') || 360, H = +q.get('h') || 450, ts = (q.get('t') || '2,3.4,5').split(',').map(Number); document.body.style.cssText += `;display:grid;grid-template-columns:repeat(${q.get("cols") || ts.length},${W}px);gap:6px`; await document.fonts.ready;
 for (const of of q.get('of').split(',')) { const S = await ready({ ...BASE, comp: q.get('c') || 'pack', of, size: 'post', words: (q.get('words') || '').split('|').filter(Boolean), info: 0, logo: 0, seed: 0 }); for (const t of ts) { const c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c); draw(c.getContext('2d', { willReadFrequently: true }), W, H, t, S); } }
 document.documentElement.classList.add('ready');
