@@ -1,9 +1,9 @@
 // The maker. One state S (what engine.js draws), one draw(), and controls that only change S. The link holds the whole state.
 import { draw, ready, BASE, COMPS, PALETTES, SHAPES, SIZES, on, paletteFor } from './engine.js?r=4';
-import { WAYS, pack, unpack } from './routes.js?r=5';
+import { WAYS, pack, unpack } from './routes.js?r=6';
 import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=3';
 import { groundsOf } from './grounds.js?r=1';
-import { mocksOf, TK, tick } from './mock.js?r=1';
+import { mocksOf, TK, tick } from './mock.js?r=2';
 import { THRILLS } from './tickets2.js?r=1';
 import { SCHEMES, now, wear, onScheme, decode, link, invent } from './schemes.js?r=1';
 import { open as openColours } from './picker.js?r=1';

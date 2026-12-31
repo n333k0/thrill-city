@@ -84,8 +84,8 @@ export const WAYS = [
       [mos('post', ['Table 12'], 5, 'Table poster, 2025 performer', { pic: a('mask'), turn: 1 }), mos('post', ['Tonight'], 7, 'Artist post, 2025 performer', { pic: a('moon') }), mos('post', ['Lineup'], 6, 'Set times', nm(5)), mos('post', ['After', 'hours'], 8, 'Table poster, 2025 performer', { pic: a('laser'), turn: 1 })]], ...set('mosaic', (i) => ({ pic: a(['laser', 'gold', 'mask', 'moon'][i]) })) },
 ];
 /** what an identity is made of, in two words */
-/** the identities whose logo is already filmed in metal (../../thrill-city-films/medal-<id>-*.mp4) */
-export const FILMED = [];
+/** the identities whose logo is already filmed in metal (../../thrill-city-logo-films/<id>-*.mp4) */
+export const FILMED = ['acid', 'chrome', 'headliners', 'blocks', 'spectrum', 'two-ink', 'slide', 'foil', 'dizzy', 'giants', 'mosaic'];
 export const KIND = { flat: 'Flat', '3d': 'With 3D', artist: 'With artists' };
 /** every thrill in the three materials */
 export const CODES = [['drop', 'Drop', 'stripes'], ['loop', 'Loop', 'ring'], ['spin', 'Spin', 'pin'], ['climb', 'Climb', 'steps'], ['float', 'Float', 'dots'], ['crash', 'Crash', 'burst'], ['scream', 'Scream', 'arch'], ['loud', 'Loud', 'box']];

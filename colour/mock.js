@@ -2,7 +2,7 @@
 // The pieces inside are the real ones (routes.js), drawn small on every frame, so they move, take any colour scheme and save as a picture or a loop.
 // The photographs are prepared by src/mock.py; the stage is black and white and each identity lights it with its own colours.
 import { COMPS, draw, clamp, lerp, mod, label, paletteFor } from './engine.js?r=4';
-import { WAYS } from './routes.js?r=5';
+import { WAYS } from './routes.js?r=6';
 import { groundsOf } from './grounds.js?r=1';
 import { now } from './schemes.js?r=1';
 import './tickets.js?r=2'; import './tickets2.js?r=1';
