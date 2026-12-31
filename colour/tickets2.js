@@ -1,9 +1,9 @@
 // The tickets of the other eight identities. S.words = [name, kind of ticket, number], like tickets.js, and any size: desk, phone, Story.
 // Each one is made in its own way: tap a square, move the light, pick two inks, slide, tilt, bend, choose a thrill, choose a performer.
 import { stir, code, file } from './thrills.js?r=1';
-import { COMPS, SHAPES, word, label, shape, star, on, cyc, clamp, lerp, mod, rng } from './engine.js?r=8';
-import { box, disc, clip, poly, step, hop, free, len, spread, share, edges, pill, steps, ink, form, FORMS, foil, wash, sign, KS, zig, beam, lit, echo, warp, hidden, ARTISTS } from './ids.js?r=9';
-import { tone } from './mosaic.js?r=7';
+import { COMPS, SHAPES, word, label, shape, star, on, cyc, clamp, lerp, mod, rng } from './engine.js?r=9';
+import { box, disc, clip, poly, step, hop, free, len, spread, share, edges, pill, steps, ink, form, FORMS, foil, wash, sign, KS, zig, beam, lit, echo, warp, hidden, ARTISTS } from './ids.js?r=10';
+import { tone } from './mosaic.js?r=8';
 const PI = Math.PI, { min, max, floor, round, ceil, hypot } = Math;
 const add = (k, name, need, fn) => (COMPS[k] = { name, words: 'many', part: 1, hide: 1, need, fn });
 const FACTS = ['May 1, 2027', 'Los Angeles'];

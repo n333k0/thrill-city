@@ -1,7 +1,7 @@
 // The ticket and the sign-up of Acid, Chrome and Headliners. body data-id and data-page say which one this is.
-import { play, poke, draw, ready, PALETTES, on } from './engine.js?r=8';
-import { PLATES, METAL, ARTISTS } from './ids.js?r=9';
-import './tickets.js?r=8';
+import { play, poke, draw, ready, PALETTES, on } from './engine.js?r=9';
+import { PLATES, METAL, ARTISTS } from './ids.js?r=10';
+import './tickets.js?r=9';
 import { after } from './after.js?r=1';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { id, page } = document.body.dataset, pal = { acid: 'acid', chrome: 'chrome', headliners: 'live' }[id];
 const base = { pal, info: 0, logo: 0, loop: 5 }, hit = (e) => { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); poke(); }, press = (L, b) => L.forEach((x) => x.setAttribute('aria-pressed', x === b)), say = (t) => ($('[role=status]').textContent = t);

@@ -1,9 +1,9 @@
 // Spin it: an ad people play. Eight thrills on a wheel, in each identity's own shapes and letters. It leaves at the speed of the thumb, lands long,
 // and the thrill it lands on fills the screen. show(el, S) plays it on a canvas; COMPS.spin is the same piece playing by itself.
-import { COMPS, shape, draw, ready, paletteFor, glide, clamp, lerp, mod, BASE } from './engine.js?r=8';
-import { WAYS } from './routes.js?r=12';
-import { rings, bend } from './wheel.js?r=4';
-import { SAYS, pairs, tint, clear, write, behind } from './pack.js?r=4';
+import { COMPS, shape, draw, ready, paletteFor, glide, clamp, lerp, mod, BASE } from './engine.js?r=9';
+import { WAYS } from './routes.js?r=13';
+import { rings, bend } from './wheel.js?r=5';
+import { SAYS, pairs, tint, clear, write, behind } from './pack.js?r=5';
 import { GO, file, stir } from './thrills.js?r=1';
 const { PI, min, max, round, floor, sin, cos, abs, atan2, hypot, sign, exp } = Math, TAU = PI * 2, N = 8, CELL = TAU / N, way = (id) => WAYS.find((w) => w.id === id) || WAYS[0], pads = {};
 const LIST = ['Scream', 'Drop', 'Spin', 'Loud', 'Loop', 'Climb', 'Float', 'Crash'], SH = { Scream: 'arch', Drop: 'arrows', Spin: 'rays', Loud: 'ring', Loop: 'dots', Climb: 'steps', Float: 'wave', Crash: 'burst' };

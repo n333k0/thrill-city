@@ -1,7 +1,7 @@
 // Backgrounds: three for every identity, no words. S.dens = how full, S.push = how much it moves, S.seed = which one, S.turn = the kind (0 to 2).
 // They are the part 'bg' of each identity, so they take its colours and its shapes, or any colour scheme.
-import { COMPS, SHAPES, shape, star, cyc, clamp, lerp, mod, rng, hop, glide } from './engine.js?r=8';
-import { box, disc, clip, poly, step, mix, grid, checks, pullbox, arrow, plate, halo, ink, form, foil, wash, sign, zig, beam, warp, waves, steps, share, edges, FORMS, SET, TURN, ROW } from './ids.js?r=9';
+import { COMPS, SHAPES, shape, star, cyc, clamp, lerp, mod, rng, hop, glide } from './engine.js?r=9';
+import { box, disc, clip, poly, step, mix, grid, checks, pullbox, arrow, plate, halo, ink, form, foil, wash, sign, zig, beam, warp, waves, steps, share, edges, FORMS, SET, TURN, ROW } from './ids.js?r=10';
 const PI = Math.PI, TAU = PI * 2, { min, max, floor, round, ceil, sin, cos, hypot } = Math, KS = ['bolt', 'star', 'up', 'spark', 'kite'];
 /** square cells that fill the room: fn(i, j, x, y, w, h, random) */
 const cells = (W, H, n, S, fn) => { const nx = max(1, round(W / (min(W, H) / n))), w = W / nx, ny = max(1, round(H / w)), h = H / ny; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) fn(i, j, i * w, j * h, w + .6, h + .6, rng(S.seed * 101 + j * 37 + i * 5), nx, ny); };

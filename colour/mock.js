@@ -1,12 +1,12 @@
 // Live mockups for every identity: eight posters on a street wall, the screen of the main stage, and three phones. S.of = the identity.
 // The pieces inside are the real ones (routes.js), drawn small on every frame, so they move, take any colour scheme and save as a picture or a loop.
 // The photographs are prepared by src/mock.py; the stage is black and white and each identity lights it with its own colours.
-import { COMPS, draw, clamp, lerp, mod, label, glide, paletteFor } from './engine.js?r=8';
-import { WAYS } from './routes.js?r=12';
-import { groundsOf } from './grounds.js?r=7';
+import { COMPS, draw, clamp, lerp, mod, label, glide, paletteFor } from './engine.js?r=9';
+import { WAYS } from './routes.js?r=13';
+import { groundsOf } from './grounds.js?r=8';
 import { now } from './schemes.js?r=2';
 import { place } from './place.js?r=5';
-import './tickets.js?r=8'; import './tickets2.js?r=7';
+import './tickets.js?r=9'; import './tickets2.js?r=8';
 const { min, max, round, ceil, floor } = Math, TAU = Math.PI * 2, PH = { street: '@mock/street.webp', paper: '@mock/paper.webp', walker: '@mock/walker.webp', stage: '@mk/stage.webp', highway: '@mk/highway.webp', corner: '@mk/corner.webp', panels: '@mk/street.webp' };
 export const TK = { acid: 'tk-acid', chrome: 'tk-chrome', headliners: 'tk-live', blocks: 'tk-blocks', spectrum: 'tk-spectrum', 'two-ink': 'tk-two-ink', slide: 'tk-slide', foil: 'tk-foil', dizzy: 'tk-dizzy', giants: 'tk-giants', mosaic: 'tk-mosaic' };
 const way = (S) => (lazy = S.lazy || 0, tag = (S.lazy ? S.of + S.comp + S.seed : ''), WAYS.find((w) => w.id === S.of) || WAYS[0]), all = (w) => w.rows.flat().map((x) => x.S).filter(Boolean), of = (w, r) => all(w).filter((s) => s.size === r);
