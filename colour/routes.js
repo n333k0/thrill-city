@@ -1,14 +1,14 @@
-// The twelve identities inside Colour thrill. pick: 1 = one of the three that lead, with ticket, sign-up and emails. One entry each: the overview, the page in each folder, the menu, the front page and the tour read it.
-// Same territory, twelve brandings: each has its own colours, shapes, letters and way of moving. They are drawn in ids.js; Blocks and Giants come from engine.js.
+// The thirteen identities inside Colour thrill. pick: 1 = one of the three that lead, with ticket, sign-up and emails. One entry each: the overview, the page in each folder, the menu, the front page and the tour read it.
+// Same territory, thirteen brandings: each has its own colours, shapes, letters and way of moving. They are drawn in ids.js; Blocks and Giants come from engine.js.
 // open: the full-screen opening. rows: the gallery, one array per row; a row always fills the width, whatever the sizes in it.
 // A live piece is { r: size, S: what the engine draws, c: caption }. passes: four passes with their lanyards. straps: the bands under them.
-import './ids.js?r=10'; import './mosaic.js?r=8'; import './cube.js?r=1'; import './grounds.js?r=8';
+import './ids.js?r=10'; import './mosaic.js?r=8'; import './cube.js?r=1'; import './patterns.js?r=1'; import './grounds.js?r=8';
 const N = ['Headliner One', 'Special Guest', 'Local Hero', 'Opening Set', 'Secret Set', 'Sunrise Set'];
 const mk = (comp, base = {}) => (r, words, seed, c, x = {}) => ({ r, c, S: { comp, words, seed, size: r, logo: 0, ...base, ...x } });
 const ROLES = [['Artist', 'Backstage'], ['VIP', 'All areas'], ['Crew', 'Stage 2'], ['Press', 'Photo pit']], BANDS = [['Thrill seekers', 'After dark'], ['Hold tight', 'Los Angeles']];
 const set = (comp, fx = () => ({})) => ({ passes: ROLES.map((words, i) => ({ comp, part: 'pass', pal: comp, words, seed: i, logo: 0, ...fx(i) })), straps: BANDS.map((words, i) => ({ comp, part: 'strap', pal: comp, words, seed: i, logo: 0, loop: 8, ...fx(i) })) });
 const b = (r, comp, words, seed, c, x = {}) => mk(comp)(r, words, seed, c, x), nm = (n = 6) => ({ part: 'names', names: N.slice(0, n) });
-const acid = mk('acid', { pal: 'acid' }), chrome = mk('chrome', { pal: 'chrome' }), live = mk('live', { pal: 'live' }), spec = mk('spectrum', { pal: 'spectrum' }), duo = mk('duo', { pal: 'duo' }), slide = mk('slide', { pal: 'slide' }), foil = mk('foil', { pal: 'foil' }), op = mk('op', { pal: 'op' }), big = mk('giant'), mos = mk('mosaic', { pal: 'mosaic' }), cu = mk('cube');
+const acid = mk('acid', { pal: 'acid' }), chrome = mk('chrome', { pal: 'chrome' }), live = mk('live', { pal: 'live' }), spec = mk('spectrum', { pal: 'spectrum' }), duo = mk('duo', { pal: 'duo' }), slide = mk('slide', { pal: 'slide' }), foil = mk('foil', { pal: 'foil' }), op = mk('op', { pal: 'op' }), big = mk('giant'), mos = mk('mosaic', { pal: 'mosaic' }), cu = mk('cube'), pt = mk('patterns', { pal: 'patterns' });
 const m = (x) => `@ch-${x}.webp`, a = (x) => `@art-${x}.webp`;
 export const WAYS = [
   { id: 'cube', name: 'Cube', kind: '3d', first: 1, line: 'One square that turns into type, into a lineup and into a box you can spin.',
@@ -26,6 +26,18 @@ export const WAYS = [
       [cu('screen', ['After', 'hours'], 1, 'Falling squares', { turn: 6 }), cu('story', [], 2, 'Three tiles', { turn: 7 })],
       [cu('post', [], 0, 'Art installations', { turn: 9 }), cu('post', [], 1, 'Artist card, 2025 performer', { turn: 4, pic: a('gold'), dens: .8 }), cu('screen', [], 1, 'Lineup', { turn: 8 })],
       [0, 1, 2, 3, 4, 5].map((i) => cu('square', [], i, ['Water', 'Shade', 'First aid', 'Signal', 'Sound', 'Programme'][i], { turn: 10, info: 0 }))], ...set('cube', () => ({ pal: 'full' })) },
+  { id: 'patterns', name: 'Patterns', kind: '3d', second: 1, line: 'Eight thrills. Each one is a pattern, four colours and a monument that wears them.',
+    what: ['Drop, Loop, Spin, Climb, Float, Crash, Scream and Loud. Each has a square pattern that moves the way it feels, and it always repeats in whole pieces, from a pass to a building.', 'The same patterns are painted on eight monuments, shown here as ideas for the park. Change the colours and both change together.'], use: ['Gates and monuments', 'Stage names', 'Maps and signs', 'Artist passes', 'Merch and fabric'],
+    open: { comp: 'patterns', pal: 'patterns', words: ['Pick', 'your', 'thrill'], turn: 8, seed: 1, loop: 9, info: 0, logo: 0 },
+    rows: [[pt('post', [], 6, 'Scream', { turn: 1 }), pt('post', [], 1, 'Pattern lineup', { turn: 3, ...nm() }), pt('post', [], 2, 'The message in bands', { turn: 9 })],
+      [pt('screen', [], 1, 'Towers', { turn: 8 }), pt('story', [], 3, 'Climb', { turn: 1 })],
+      [pt('post', [], 2, 'Spin', { turn: 1 }), pt('post', [], 5, 'Letters cut from the pattern', { turn: 4 }), pt('post', [], 0, 'All eight', { turn: 2 }), pt('post', [], 4, 'Half pattern, half word', { turn: 5 })],
+      [pt('screen', ['Turn', 'it up'], 7, 'Loud, on a wide screen', { turn: 1 }), pt('story', [], 6, 'Towers', { turn: 8 })],
+      [pt('post', [], 5, 'Crash', { turn: 1 }), pt('post', [], 3, 'The gate', { turn: 6 }), pt('post', ['Hold', 'tight'], 3, 'One thrill', { turn: 0 }), pt('post', [], 4, 'Patchwork', { turn: 7 })],
+      [pt('screen', [], 4, 'Pattern lineup, wide', { ...nm(), turn: 3 }), pt('story', [], 0, 'All eight', { turn: 2 })],
+      [[9, 'Carousel'], [10, 'Big wheel'], [11, 'Spinning tent'], [8, 'Scream tower'], [1, 'Loop']].map(([i, n]) => pt('post', [], i, n, { turn: 1 })),
+      [pt('screen', [], 1, 'The gate, wide', { turn: 6 }), pt('story', [], 0, 'Drop', { turn: 1 })],
+      [0, 1, 2, 3, 4, 5, 6, 7].map((i) => pt('square', [], i, ['Drop', 'Loop', 'Spin', 'Climb', 'Float', 'Crash', 'Scream', 'Loud'][i], { part: 'bg', turn: 0, dens: .1, info: 0 }))], ...set('patterns') },
   { id: 'acid', pick: 1, name: 'Acid', kind: 'flat', line: 'Acid yellow, violet and tape that crosses everything.',
     what: ['Grids, checks and tape in acid yellow, violet and black, with one hot gradient that shows up once per piece. The word sits in a frame that keeps pulling it.', 'The sharpest one. It feels like a poster going up five minutes before the doors open.'], use: ['Launch week', 'Street posters', 'Barrier tape', 'Drop posts', 'Merch'],
     open: { comp: 'acid', pal: 'acid', words: ['After', 'dark'], seed: 2, info: 0, logo: 0 },
@@ -101,7 +113,7 @@ export const WAYS = [
 ];
 /** what an identity is made of, in two words */
 /** the identities whose logo is already filmed in metal (../../thrill-city-logo-films/<id>-*.mp4) */
-export const FILMED = ['acid', 'chrome', 'headliners', 'blocks', 'spectrum', 'two-ink', 'slide', 'foil', 'dizzy', 'giants', 'mosaic'];
+export const FILMED = ['cube', 'patterns', 'acid', 'chrome', 'headliners', 'blocks', 'spectrum', 'two-ink', 'slide', 'foil', 'dizzy', 'giants', 'mosaic'];
 export const KIND = { flat: 'Flat', '3d': 'With 3D', artist: 'With artists' };
 /** every thrill in the three materials */
 export const CODES = [['drop', 'Drop', 'stripes'], ['loop', 'Loop', 'ring'], ['spin', 'Spin', 'pin'], ['climb', 'Climb', 'steps'], ['float', 'Float', 'dots'], ['crash', 'Crash', 'burst'], ['scream', 'Scream', 'arch'], ['loud', 'Loud', 'box']];

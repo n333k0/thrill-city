@@ -1,4 +1,4 @@
-// The invitation: an envelope, a ticket with your name on it, and the same thing in all twelve identities. The 3D is in ../card3d.js; the drawings are the engine's.
+// The invitation: an envelope, a ticket with your name on it, and the same thing in all thirteen identities. The 3D is in ../card3d.js; the drawings are the engine's.
 // #of=<identity>&to=<name> opens somebody's own. ?at=<seconds> holds the opening still, for pictures.
 import { play, ready, draw, word, BASE, on, paletteFor, poke } from '../engine.js?r=9';
 import { WAYS } from '../routes.js?r=13';

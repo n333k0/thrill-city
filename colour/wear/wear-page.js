@@ -3,7 +3,7 @@ import { play, ready, draw, BASE, on, paletteFor, poke, SIZES } from '../engine.
 import { WAYS, pack } from '../routes.js?r=13';
 import '../ids.js?r=10'; import '../mosaic.js?r=8'; import '../grounds.js?r=8'; import '../mock.js?r=10'; import '../wear.js?r=7'; import { onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], small = matchMedia('(max-width: 720px)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches, FILMS = new URL('../../../thrill-city-logo-films/wear/', import.meta.url).href;
-const at = { of: 'giants', w: '' }; { const h = new URLSearchParams(location.hash.slice(1)); if (WAYS.some((w) => w.id === h.get('of'))) at.of = h.get('of'); at.w = (h.get('w') || '').slice(0, 24); }
+const at = { of: 'cube', w: '' }; { const h = new URLSearchParams(location.hash.slice(1)); if (WAYS.some((w) => w.id === h.get('of'))) at.of = h.get('of'); at.w = (h.get('w') || '').slice(0, 24); }
 /** two lines at most: the words split where both lines come out closest in length */
 const lines = (t) => { const w = t.trim().split(/\s+/).filter(Boolean); if (w.length < 2) return w; let best = 1, d = 99; for (let i = 1; i < w.length; i++) { const q = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (q < d) { d = q; best = i; } } return [w.slice(0, best).join(' '), w.slice(best).join(' ')]; };
 const canvas = (host) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.prepend(c); return c; }, S = (comp, size) => ({ ...BASE, comp, of: at.of, words: lines(at.w), seed: 0, info: 0, logo: 0, size });

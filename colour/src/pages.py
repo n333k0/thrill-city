@@ -3,7 +3,7 @@
 import re, os
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 s = open(D + '/routes.js').read()
-for i, n, l in re.findall(r"\{ id: '([\w-]+)',(?: pick: 1,)? name: '([^']+)', kind: '\w+', line: '([^']+)'", s):
+for i, n, l in re.findall(r"\{ id: '([\w-]+)',(?: pick: 1,)? name: '([^']+)', kind: '\w+',(?: (?:first|second): 1,)? line: '([^']+)'", s):
     os.makedirs(f'{D}/{i}', exist_ok=True); f = f'{D}/{i}/index.html'
     og = re.findall(r'<meta (?:property="og|name="twitter)[^\n]*', open(f).read()) if os.path.exists(f) else []
     open(f, 'w').write(f'''<!doctype html>
@@ -16,10 +16,10 @@ for i, n, l in re.findall(r"\{ id: '([\w-]+)',(?: pick: 1,)? name: '([^']+)', ki
 <link rel="stylesheet" href="../colour.css?r=12">
 </head>
 <body data-d="{i}">
-<h1 class="sr">{n}, one of the twelve identities inside Colour thrill</h1>
+<h1 class="sr">{n}, one of the thirteen identities inside Colour thrill</h1>
 <div class="open"></div>
-<div class="under"><p><b>{n}</b>{l}</p><div><a class="btn solid" href="../#ways">All twelve identities</a><a class="btn" href="../studio.html">Open the maker</a></div></div>
-<nav class="strip" aria-label="The twelve identities"></nav>
+<div class="under"><p><b>{n}</b>{l}</p><div><a class="btn solid" href="../#ways">All thirteen identities</a><a class="btn" href="../studio.html">Open the maker</a></div></div>
+<nav class="strip" aria-label="The thirteen identities"></nav>
 <main></main>
 <footer><p>Internal preview. Date, venue, artists and prices are placeholders.</p></footer>
 <script type="module" src="../page.js?r=17"></script>

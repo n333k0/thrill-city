@@ -4,10 +4,10 @@
 import { draw, ready, BASE } from '../engine.js?r=9'; import { sign } from '../sign.js?r=10';
 const q = new URLSearchParams(location.search), d = q.get('d'), N = +q.get('n') || 180, story = q.get('s') === 'story', W = 1080, H = story ? 1920 : 1350, k = document.querySelector('canvas'), c = k.getContext('2d'), S = { ...BASE, ...sign(d), back: 1, size: 'post', loop: 6 };
 k.width = W; k.height = H; k.style.width = W + 'px'; await ready(S); const pic = (i) => new Promise((ok, no) => { const m = new Image(); m.crossOrigin = 'anonymous'; m.onload = () => ok(m); m.onerror = no; m.src = `${q.get('f')}/${String(i).padStart(3, '0')}.png`; }), rope = await pic(0);
-const ROUND = ['chrome', 'spectrum', 'two-ink', 'dizzy', 'giants', 'foil'], // grounds with a centre: it goes behind the logo, below the middle of the picture
+const ROUND = ['chrome', 'spectrum', 'two-ink', 'dizzy', 'giants', 'foil', 'patterns'], LOW = d === 'cube' ? (story ? 1 : 1.2) : ROUND.includes(d) ? 1.28 : 1, UP = d === 'cube' && story ? .055 : 0, // grounds with a centre: it goes behind the logo, below the middle of the picture
   CUT = 848 / 1600, SIZE = story ? .86 : .87, MID = 1250 / 1920, // how big the piece hangs, and where its middle is
   hump = (u, a, b) => u > a && u < b ? Math.sin((u - a) / (b - a) * Math.PI) ** 2 : 0;
-window.frame = async (i, raw) => { const u = i / N, m = await pic(i), w = W, h = W * 16 / 9, y = story ? -H * .085 : H - h; draw(c, W, ROUND.includes(d) ? H * 1.28 : H, u * 6 + .001, S);
+window.frame = async (i, raw) => { const u = i / N, m = await pic(i), w = W, h = W * 16 / 9, y = story ? -H * (.085 + UP) : H - h; draw(c, W, H * LOW, u * 6 + .001, S);
   // it hangs: the whole piece swings a little, and the whip of the turn pulls it to one side
   const a = .009 * Math.sin(u * Math.PI * 4 + .6) + .02 * hump(u, .1, .5) - .013 * hump(u, .4, .8), cy = y + h * MID, top = cy - h * MID * SIZE, up = Math.max(0, top + 60);
   c.save(); c.imageSmoothingQuality = 'high'; c.translate(W / 2, y - H * .2); c.rotate(a); c.translate(-W / 2, H * .2 - y); c.translate(W / 2, cy - up); c.scale(SIZE, SIZE); c.translate(-W / 2, -cy);

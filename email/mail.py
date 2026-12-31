@@ -25,6 +25,7 @@ WAY = {
     'dizzy': dict(bg='#ffffff', fg=K, btn=('#ff3b14', K), rows=[(K, '#ffffff'), ('#ff3b14', K), (K, '#ffffff'), ('#ff3b14', K)], wd=88),
     'giants': dict(bg=YE, fg=K, btn=(K, W), rows=[(PK, W), (GR, K), (BL, W), (OR, K)], wd=100),
     'mosaic': dict(bg=W, fg=K, btn=(PK, W), rows=[(YE, K), ('#a99bff', K), (GR, K), (BL, W)], wd=100),
+    'patterns': dict(bg='#fff4e2', fg='#07060d', btn=('#07060d', '#ffd21f'), rows=[('#c8ff2e', '#07060d'), ('#ff3f92', '#07060d'), ('#35d9d0', '#07060d'), ('#ffd21f', '#07060d')], wd=100),
     'cube': dict(bg=W, fg=K, btn=(PK, W), rows=[(BL, W), (PK, W), (K, W), (OR, K)], wd=88),
 }
 flat = lambda c: c.split(',')[1] if 'gradient' in c else c

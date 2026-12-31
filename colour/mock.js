@@ -8,7 +8,7 @@ import { now } from './schemes.js?r=2';
 import { place } from './place.js?r=5';
 import './tickets.js?r=9'; import './tickets2.js?r=8';
 const { min, max, round, ceil, floor } = Math, TAU = Math.PI * 2, PH = { street: '@mock/street.webp', paper: '@mock/paper.webp', walker: '@mock/walker.webp', stage: '@mk/stage.webp', highway: '@mk/highway.webp', corner: '@mk/corner.webp', panels: '@mk/street.webp' };
-export const TK = { acid: 'tk-acid', chrome: 'tk-chrome', headliners: 'tk-live', blocks: 'tk-blocks', spectrum: 'tk-spectrum', 'two-ink': 'tk-two-ink', slide: 'tk-slide', foil: 'tk-foil', dizzy: 'tk-dizzy', giants: 'tk-giants', mosaic: 'tk-mosaic', cube: 'tk-cube' };
+export const TK = { acid: 'tk-acid', chrome: 'tk-chrome', headliners: 'tk-live', blocks: 'tk-blocks', spectrum: 'tk-spectrum', 'two-ink': 'tk-two-ink', slide: 'tk-slide', foil: 'tk-foil', dizzy: 'tk-dizzy', giants: 'tk-giants', mosaic: 'tk-mosaic', cube: 'tk-cube', patterns: 'tk-patterns' };
 const way = (S) => (lazy = S.lazy || 0, tag = (S.lazy ? S.of + S.comp + S.seed : ''), WAYS.find((w) => w.id === S.of) || WAYS[0]), all = (w) => w.rows.flat().map((x) => x.S).filter(Boolean), of = (w, r) => all(w).filter((s) => s.size === r);
 /** the piece with the words someone wrote, when they wrote some */
 const said = (s, S) => S.words?.length && s.part !== 'names' && s.part !== 'bg' && s.words?.length ? { ...s, words: S.words } : s;
