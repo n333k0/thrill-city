@@ -35,6 +35,7 @@ export function build(W) {
   for (const f of FOOD) if (spots[f.id]) add({ id: f.id, layer: 'food', kind: 'poi', name: f.name, hex: '#ffb24a', pos: spots[f.id].clone(), prio: 20, tag: 'Food and bars', lines: [f.what], ill: COPY.ill });
   for (const e of ESS) if (spots[e.id]) add({ id: e.id, layer: 'ess', kind: 'poi', name: e.name, hex: '#cfe0ff', pos: spots[e.id].clone(), prio: 10, tag: 'Essentials', lines: [COPY.ess], ill: COPY.ill });
   const byId = Object.fromEntries(places.map((p) => [p.id, p]));
+  const arts = places.filter((p) => p.layer === 'art'), found = new Set(); try { for (const k of (localStorage.getItem('tc-roam-art') || '').split(',')) if (byId[k]) found.add(k); } catch (e) { /* private mode */ }
 
   // ----- the page -----
   const LAYERS = [['rides', 'Rides'], ['stages', 'Stages'], ['art', 'Art'], ['food', 'Food and bars'], ['ess', 'Essentials']];
@@ -55,6 +56,7 @@ export function build(W) {
 
   // ----- pins -----
   for (const p of places) { const b = document.createElement('button'); b.className = 'pin k-' + p.kind; b.style.setProperty('--c', p.hex); b.innerHTML = p.kind === 'stage' ? `<i>${p.num}</i><b>${p.name}</b>` : `<i></i><b>${p.name}</b>`; b.setAttribute('aria-label', p.name); b.addEventListener('click', (e) => { e.stopPropagation(); select(p, true); }); pinsEl.appendChild(b); p.el = b; p.s = { x: 0, y: 0, vis: false }; }
+  for (const p of arts) if (found.has(p.id)) p.el.classList.add('got');
   const you = document.createElement('div'); you.className = 'you'; you.innerHTML = '<i></i><b>You</b>'; pinsEl.appendChild(you);
   const dropPin = document.createElement('button'); dropPin.className = 'droppin'; dropPin.innerHTML = '<b>Drop in here</b>'; dropPin.hidden = true; pinsEl.appendChild(dropPin); dropPin.addEventListener('click', (e) => { e.stopPropagation(); if (dropAt) { cam.dropIn(dropAt.x, dropAt.z); dropAt = null; dropPin.hidden = true; } });
   ui.querySelectorAll('.chips button').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.k, v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); v ? on.add(k) : on.delete(k); if (sel && !on.has(sel.layer)) select(null); }));
@@ -88,7 +90,12 @@ export function build(W) {
     pts.forEach((p, i) => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / L, nz = (b[0] - a[0]) / L; if (i) d += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); for (const s of [-1, 1]) { const x = p[0] + nx * s * w, z = p[1] + nz * s * w; pos.push(x, H(x, z) + 0.22, z); uu.push(s, d); } if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
     route.geometry.dispose(); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aU', new THREE.Float32BufferAttribute(uu, 2)); g.setIndex(idx); route.geometry = g; route.visible = true; wayText();
   }
-  function setWay(p) { way = p; drawRoute(); if (p) toast(`${p.name}: ${Math.round(p.m / 10) * 10} m, about ${Math.max(1, Math.round(p.m / 75))} min`); }
+  // a column of light over the place you are heading for, so you can find it from anywhere in the park
+  const beacon = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 150, 20, 1, true).translate(0, 75, 0), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uTime: U.uTime },
+    vertexShader: 'varying float vY; varying vec3 vN; varying vec3 vV; void main() { vY = position.y; vec4 wp = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - wp.xyz); gl_Position = projectionMatrix * viewMatrix * wp; }',
+    fragmentShader: 'uniform float uTime; varying float vY; varying vec3 vN; varying vec3 vV; void main() { float e = pow(abs(dot(normalize(vN), normalize(vV))), 1.5); float up = fract(vY * 0.03 - uTime * 0.5); gl_FragColor = vec4(mix(vec3(1.0, 0.25, 0.57), vec3(0.18, 0.84, 0.9), vY / 150.0) * e * exp(-vY * 0.022) * (0.55 + 0.45 * smoothstep(0.6, 0.0, up)) * 0.9, 1.0); }' }));
+  beacon.visible = false; beacon.frustumCulled = false; beacon.renderOrder = 4; W.scene.add(beacon);
+  function setWay(p) { way = p; drawRoute(); beacon.visible = !!p; if (p) beacon.position.set(p.pos.x, H(p.pos.x, p.pos.z), p.pos.z); if (p) toast(`${p.name}: ${Math.round(p.m / 10) * 10} m, about ${Math.max(1, Math.round(p.m / 75))} min`); }
 
   // ----- the bar at the bottom: what you can do now -----
   let toastT = 0; function toast(s) { toastEl.textContent = s; toastEl.hidden = false; toastEl.classList.add('in'); toastT = 2.6; }
@@ -128,7 +135,7 @@ export function build(W) {
   let frame = 0; const tmp = new THREE.Vector3(), ys = { x: 0, y: 0, vis: false }, ds = { x: 0, y: 0, vis: false };
   function update(dt, t) {
     frame++; const m = cam.mode, walk = m === 'walk', w = innerWidth, h = innerHeight, show = [];
-    for (const p of places) { const s = cam.screen(p.anchor, p.s); const d = W.camera.position.distanceTo(p.anchor); p.d = d; p.ok = on.has(p.layer) && m !== 'ride' && s.vis && s.x > -60 && s.x < w + 60 && s.y > (w < 760 ? 78 : 128) && s.y < h - (w < 760 ? 200 : 60) && (!walk || d < (p.kind === 'poi' ? 240 : 650)); if (p.ok) show.push(p); }
+    for (const p of places) { const s = cam.screen(p.anchor, p.s); const d = W.camera.position.distanceTo(p.anchor); p.d = d; p.ok = on.has(p.layer) && m !== 'ride' && s.vis && s.x > -60 && s.x < w + 60 && s.y > (w < 760 ? 150 : 128) && s.y < h - (w < 760 ? 200 : 60) && (!walk || d < (p.kind === 'poi' ? 240 : 650)); if (p.ok) show.push(p); }
     if (frame % 4 === 1) { // which names fit without sitting on each other
       show.sort((a, b) => (b === sel) - (a === sel) || b.prio - a.prio); const kept = [];
       for (const p of show) { const far = !walk && cam.cur.dist > (p.kind === 'poi' ? 420 : p.prio < 50 ? 900 : 1e9); const bw = 30 + p.name.length * 7.2, r = [p.s.x - bw / 2, p.s.y - 40, p.s.x + bw / 2, p.s.y + 4]; const hit = kept.some((k) => r[0] < k[2] && r[2] > k[0] && r[1] < k[3] && r[3] > k[1]); p.lbl = p === sel || (!far && !hit); p.dot = p === sel || !(far && p.kind === 'poi'); if (p.lbl) kept.push(r); }
@@ -139,6 +146,7 @@ export function build(W) {
     if (walk) {
       if (frame % 3 === 0) drawRadar();
       if (frame % 20 === 0) { let best = null, bd = 1e9; for (const p of places) { const d = Math.hypot(p.pos.x - pl.pos.x, p.pos.z - pl.pos.z); if (d < bd) { bd = d; best = p; } } near = bd < 26 ? best : null; const act = ui.querySelector('#act'); if (act) { act.hidden = !(near && near.ride); if (near?.ride) act.textContent = 'Ride ' + near.name; }
+        for (const p of arts) if (!found.has(p.id) && Math.hypot(p.pos.x - pl.pos.x, p.pos.z - pl.pos.z) < 17) { found.add(p.id); try { localStorage.setItem('tc-roam-art', [...found].join(',')); } catch (e) { /* private mode */ } toast(found.size === arts.length ? `All ${arts.length} art pieces found` : `Art found, ${found.size} of ${arts.length}: ${p.name}`); p.el.classList.add('got'); }
         if (way) { const d = Math.hypot(way.pos.x - pl.pos.x, way.pos.z - pl.pos.z); if (d < 14) { toast('You are at ' + way.name); setWay(null); if (sel) select(sel); } else if (t - routeT > 2.5) { routeT = t; drawRoute(); } } }
     }
     if (toastT > 0) { toastT -= dt; if (toastT <= 0) { toastEl.classList.remove('in'); } }

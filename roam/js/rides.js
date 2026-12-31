@@ -23,8 +23,8 @@ class Bag {
 export function build(W) {
   const mob = W.q.mobile; const steel = new Bag(), neon = new Bag(); const cyl = [], box = [], bulbs = [], solid = [], shine = [];
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
-  const stick = (a, b, r, col) => { v1.subVectors(b, a); const L = v1.length(); if (L < 0.2) return; q.setFromUnitVectors(UP, v1.normalize()); cyl.push([new THREE.Matrix4().compose(a, q, v2.set(r, L, r)), col]); };
-  const brick = (pos, quat, sx, sy, sz, col) => box.push([new THREE.Matrix4().compose(pos, quat, v2.set(sx, sy, sz)), col]);
+  const stick = (a, b, r, col, own) => { v1.subVectors(b, a); const L = v1.length(); if (L < 0.2) return; q.setFromUnitVectors(UP, v1.normalize()); cyl.push([new THREE.Matrix4().compose(a, q, v2.set(r, L, r)), col, own]); };
+  const brick = (pos, quat, sx, sy, sz, col, own) => box.push([new THREE.Matrix4().compose(pos, quat, v2.set(sx, sy, sz)), col, own]);
   const list = [];
 
   function addTrack(def, pts, closed, o = {}) {
@@ -32,12 +32,12 @@ export function build(W) {
     const curve = new THREE.CatmullRomCurve3(pts, closed, 'centripetal', 0.5); curve.arcLengthDivisions = clamp(Math.round(est / 1.5), 300, 2400); curve.updateArcLengths();
     const len = curve.getLength(), F = rmfFrames(curve, clamp(Math.round(len / 1.4), 300, 2400));
     const col = new THREE.Color(o.track || def.track), sup = new THREE.Color(def.support || '#2a2a30'), n = Math.ceil(len / (mob ? 3.4 : 2.1)), seed = list.length * 0.37;
-    const wood = !!def.wood, g = wood ? 0.72 : 0.62;
+    const wood = !!def.wood, g = wood ? 0.72 : 0.62; if (wood) sup.multiplyScalar(0.4);   // painted timber reads far too bright under neon at full value
     // rails, the spine under them, and the light strip on each rail
     for (const s of [-1, 1]) { steel.tube(F, n, closed, len, s * g, 0, 0.13, mob ? 4 : 5, col); neon.tube(F, n, closed, len, s * (g + 0.17), -0.02, 0.07, 3, col, seed); }
     if (!wood) steel.tube(F, n, closed, len, 0, -0.62, 0.34, mob ? 4 : 6, col);
     // ties
-    const tq = new THREE.Quaternion(), basis = new THREE.Matrix4(), tieN = Math.floor(len / (wood ? (mob ? 2.6 : 1.3) : (mob ? 3.6 : 1.8))), tieCol = wood ? new THREE.Color('#cfc6b4') : col;
+    const tq = new THREE.Quaternion(), basis = new THREE.Matrix4(), tieN = Math.floor(len / (wood ? (mob ? 2.6 : 1.3) : (mob ? 3.6 : 1.8))), tieCol = wood ? new THREE.Color('#756e62') : col;
     for (let i = 0; i < tieN; i++) { const f = F((i + 0.5) / tieN); basis.makeBasis(f.B, f.N, f.T); tq.setFromRotationMatrix(basis); brick(f.P.clone().addScaledVector(f.N, wood ? -0.2 : -0.3), tq, wood ? 2.3 : 1.4, wood ? 0.16 : 0.34, wood ? 0.2 : 0.16, tieCol); }
     // what holds it up
     let top = null, minY = 1e9, maxY = -1e9;
@@ -50,8 +50,8 @@ export function build(W) {
       const side = v1.copy(f.B).setY(0).normalize().clone();
       if (wood) {
         flatQ.setFromUnitVectors(new THREE.Vector3(1, 0, 0), side);
-        for (const s of [-1, 1]) { const a = t.clone().addScaledVector(side, s * 1.35); brick(new THREE.Vector3(a.x, gy + h / 2, a.z), flatQ, 0.24, h, 0.24, sup); if (h > 9) { const b = t.clone().addScaledVector(side, s * (1.35 + h * 0.16)); b.y = gy; stick(b, a, 0.13, sup); } }
-        for (let y = 3; y < h - 0.5; y += 4.6) brick(new THREE.Vector3(t.x, gy + y, t.z), flatQ, 2.9 + (h > 9 ? (h - y) * 0.32 : 0), 0.18, 0.18, sup);
+        for (const s of [-1, 1]) { const a = t.clone().addScaledVector(side, s * 1.35); brick(new THREE.Vector3(a.x, gy + h / 2, a.z), flatQ, 0.24, h, 0.24, sup, def.id); if (h > 9) { const b = t.clone().addScaledVector(side, s * (1.35 + h * 0.16)); b.y = gy; stick(b, a, 0.13, sup, def.id); } }
+        for (let y = 3; y < h - 0.5; y += 4.6) brick(new THREE.Vector3(t.x, gy + y, t.z), flatQ, 2.9 + (h > 9 ? (h - y) * 0.32 : 0), 0.18, 0.18, sup, def.id);
         if (d % (step * 2) < step) for (const s of [-1, 1]) bulbs.push(f.P.x + side.x * s * 1.5, f.P.y + 0.9, f.P.z + side.z * s * 1.5, d / len + seed);
       } else {
         const r = 0.24 + h * 0.0052; stick(new THREE.Vector3(t.x, gy, t.z), t, r, sup); W.lm.shade(t.x, t.z, 2.2, 0.35);
@@ -75,13 +75,15 @@ export function build(W) {
     for (const s of [-1, 1]) { const [x, z] = R(s * (Wd / 2 - 1.2), 0); solid.push(tint(boxAt(2.6, Math.max(0.6, py - gy + 0.6), L, x, (py + gy - 0.6) / 2 + 0.3, z, yaw), deck)); }
     const [rx, rz] = R(0, 0); solid.push(tint(boxAt(Wd + 3, 0.5, L + 4, rx, py + 5.4, rz, yaw), dark));
     for (const s of [-1, 1]) for (const k of [-1, 0, 1]) { const [x, z] = R(s * (Wd / 2 + 0.9), k * (L / 2 - 1)); solid.push(tint(boxAt(0.3, py + 5.4 - gy, 0.3, x, (py + 5.4 + gy) / 2, z, yaw), dark)); }
-    for (const s of [-1, 1]) { const [x, z] = R(s * (Wd / 2 + 1.3), 0); shine.push(tint(boxAt(0.16, 0.16, L + 3.6, x, py + 5.1, z, yaw), r.color.clone().multiplyScalar(3.2))); }
-    const [lx, lz] = R(0, 0); shine.push(tint(boxAt(Wd - 1, 0.08, L - 2, lx, py + 5.1, lz, yaw), new THREE.Color('#ffd9a8').multiplyScalar(1.5)));
-    W.lm.light(p.x, p.z, 26, '#ffcf9a', 1.1); W.lm.light(p.x, p.z, 34, r.color, 0.5); W.lm.shade(p.x, p.z, 7, 0.3);
+    for (const s of [-1, 1]) { const [x, z] = R(s * (Wd / 2 + 1.3), 0); shine.push(tint(boxAt(0.16, 0.16, L + 3.6, x, py + 5.1, z, yaw), r.color.clone().multiplyScalar(1.9))); }
+    for (const dx of [-2.7, 2.7]) { const [lx, lz] = R(dx, 0); shine.push(tint(boxAt(0.3, 0.06, L - 3, lx, py + 5.1, lz, yaw), new THREE.Color('#ffd9a8').multiplyScalar(1.25))); }   // two light bars, not a glowing ceiling
+    W.lm.light(p.x, p.z, 26, '#ffcf9a', 0.7); W.lm.light(p.x, p.z, 34, r.color, 0.5); W.lm.shade(p.x, p.z, 7, 0.3);
     r.gate = new THREE.Vector3(...R(Wd / 2 + 5, 0)).setY(0); r.gate.set(r.gate.x, H(r.gate.x, r.gate.y), r.gate.y);
   }
 
   // ----- the rides on their footprints -----
+  // where every station will stand, so a neighbour's track climbs over it and never runs through the platform
+  const STN = RIDES.map((def) => { const c = (CHAINS[def.chain] || [])[0]; return c ? { def, at: toW(c.pts[0][0], c.pts[0][1]) } : null; }).filter(Boolean);
   for (const def of RIDES) {
     (CHAINS[def.chain] || []).forEach((ch, ci) => {
       let flat = ch.pts.map(([gx, gz]) => toW(gx, gz)); if (ch.closed && Math.hypot(flat[0][0] - flat.at(-1)[0], flat[0][1] - flat.at(-1)[1]) < 6) flat = flat.slice(0, -1);
@@ -103,7 +105,7 @@ export function build(W) {
         for (let k = 1; k <= 3 && i - k >= 0; k++) pts[i - k].y = lerp(H(pts[i - k].x, pts[i - k].z) + low, pts[i - k].y, k / 3.5);
         pts = [...pts.slice(0, i), ...loop, ...pts.slice(i + 1)];
       }
-      pts.forEach((p) => { const g = H(p.x, p.z) + 3.2; if (p.y < g) p.y = g; });
+      pts.forEach((p) => { let g = H(p.x, p.z) + 3.2; for (const st of STN) { if (st.def === def && ci === 0) continue; const d = Math.hypot(p.x - st.at[0], p.z - st.at[1]); if (d < 30) { const k = clamp((30 - d) / 15, 0, 1); g = Math.max(g, H(p.x, p.z) + 3.2 + 11.5 * k * k * (3 - 2 * k)); } } if (p.y < g) p.y = g; });
       const r = addTrack(def, pts, ch.closed, { track: ci > 0 && def.track2 ? def.track2 : def.track, lift: def.lift, n: ci }); if (ci === 0) station(r);
     });
   }
@@ -128,9 +130,12 @@ export function build(W) {
   strips.frustumCulled = false; W.scene.add(emit(strips));
   const inst = (geo, arr, mat) => { const im = new THREE.InstancedMesh(geo, mat, arr.length); arr.forEach(([m, c], i) => { im.setMatrixAt(i, m); im.setColorAt(i, c); }); im.frustumCulled = false; im.instanceMatrix.needsUpdate = true; W.scene.add(im); return im; };
   const cg = new THREE.CylinderGeometry(1, 1, 1, mob ? 5 : 7, 1, true); cg.translate(0, 0.5, 0);
+  // a timber lattice never stands inside another ride's station (the real ones are neighbours, not nested)
+  for (const arr of [cyl, box]) { let w = 0; for (const e of arr) { const m = e[0].elements; if (e[2] && list.some((r) => r.base !== e[2] && Math.hypot(r.station.x - m[12], r.station.z - m[14]) < 18)) continue; arr[w++] = e; } arr.length = w; }
   inst(cg, cyl, lit({ rim: 0.55, frag: 'outgoingLight += diffuseColor.rgb * 0.05;', key: 'cyl' }));
   inst(new THREE.BoxGeometry(1, 1, 1), box, lit({ rim: 0.4, frag: 'outgoingLight += diffuseColor.rgb * 0.10;', key: 'box' }));
-  if (solid.length) { const s = new THREE.Mesh(merge(solid), lit({ vertexColors: true, rim: 0.3 })); s.frustumCulled = false; W.scene.add(s); }
+  // stations are big flat faces often seen edge-on, where rim light would turn them white: almost none
+  if (solid.length) { const s = new THREE.Mesh(merge(solid), lit({ vertexColors: true, rim: 0.04 })); s.frustumCulled = false; W.scene.add(s); }
   if (shine.length) { const s = new THREE.Mesh(merge(shine), new THREE.MeshBasicMaterial({ vertexColors: true })); s.frustumCulled = false; W.scene.add(emit(s)); }
   // the bulbs along the wooden structures
   let bulbMat = null;
@@ -144,13 +149,13 @@ export function build(W) {
 
   // ----- trains -----
   const CARS = 6, GAP = 3.1, parts = [boxAt(1.7, 0.55, 2.7, 0, 0.42, 0), boxAt(1.5, 0.75, 0.2, 0, 1.0, -0.95), boxAt(1.5, 0.75, 0.2, 0, 1.0, 0.25), boxAt(1.9, 0.18, 2.9, 0, 0.16, 0)];
-  const cars = new THREE.InstancedMesh(merge(parts), lit({ rim: 0.6, frag: 'outgoingLight += diffuseColor.rgb * 0.42;', key: 'car' }), list.length * CARS); cars.frustumCulled = false; cars.instanceMatrix.setUsage(THREE.DynamicDrawUsage); W.scene.add(cars);
+  const cars = new THREE.InstancedMesh(merge(parts), lit({ rim: 0.5, frag: 'outgoingLight += diffuseColor.rgb * 0.2;', key: 'car' }), list.length * CARS); cars.frustumCulled = false; cars.instanceMatrix.setUsage(THREE.DynamicDrawUsage); W.scene.add(cars);
   const lampG = new THREE.BufferGeometry(), lampP = new Float32Array(list.length * 3); lampG.setAttribute('position', new THREE.BufferAttribute(lampP, 3));
   const lampM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { uPx: { value: 1 } },
     vertexShader: 'uniform float uPx; void main() { vec4 mv = viewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * mv; gl_PointSize = clamp(1400.0 / -mv.z, 3.0, 46.0) * uPx; }',
     fragmentShader: 'void main() { float d = length(gl_PointCoord - 0.5) * 2.0; gl_FragColor = vec4(vec3(1.0, 0.93, 0.8) * pow(max(1.0 - d, 0.0), 3.0) * 3.0, 1.0); }' });
   const lamps = new THREE.Points(lampG, lampM); lamps.frustumCulled = false; W.scene.add(emit(lamps));
-  list.forEach((r, i) => { const c = r.color.clone().lerp(new THREE.Color('#fff4e2'), 0.35); for (let k = 0; k < CARS; k++) cars.setColorAt(i * CARS + k, c); });
+  list.forEach((r, i) => { const c = r.color.clone().lerp(new THREE.Color('#fff4e2'), 0.12).multiplyScalar(0.5); for (let k = 0; k < CARS; k++) cars.setColorAt(i * CARS + k, c); });
   const bm = new THREE.Matrix4(), bq = new THREE.Quaternion(), bp = new THREE.Vector3();
   function update(dt, t) {
     list.forEach((r, i) => {

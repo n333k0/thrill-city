@@ -35,6 +35,7 @@ html, body { margin: 0; height: 100%; background: #07060d; color: var(--cream); 
 .pin.k-poi > i { left: -5px; top: -5px; width: 10px; height: 10px; }
 .pin.k-poi > b { font: 500 12.5px/1 var(--body); letter-spacing: 0; text-transform: none; }
 .pin:hover > i, .pin.on > i { transform: scale(1.35); }
+.pin.got > i { background: #0b0916; border-color: var(--c); }
 .pin.on > b { background: var(--c); color: #0b0916; }
 .you > i { background: var(--cream); }
 .droppin { opacity: 1; pointer-events: auto !important; }
@@ -69,6 +70,7 @@ html, body { margin: 0; height: 100%; background: #07060d; color: var(--cream); 
 .touch #ui[data-mode="walk"] #joy { display: grid; }
 .toast { position: absolute; left: 50%; top: 76px; transform: translate(-50%, -8px); margin: 0; padding: 11px 16px; background: var(--cream); color: #12091a; border-radius: 999px; font: 500 14px/1 var(--body); opacity: 0; transition: opacity .6s var(--ease), transform .8s var(--ease); white-space: nowrap; }
 .toast.in { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 1240px) and (min-width: 761px) { .hint { display: none; } }
 @media (max-width: 1320px) and (min-width: 761px) { .chips { top: calc(max(14px, env(safe-area-inset-top)) + 58px); } .note { top: 124px; } #radar { top: 126px; } .toast { top: 132px; } }
 @media (max-width: 760px) {
   .top { gap: 7px; } .top .logo img { width: 58px; } .top .tag { position: absolute; left: 12px; top: calc(max(12px, env(safe-area-inset-top)) + 54px); font-size: 12.5px; padding: 7px 9px; letter-spacing: .06em; }

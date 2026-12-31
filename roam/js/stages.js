@@ -55,7 +55,7 @@ export function build(W) {
     }
     W.surf.plaza(px, pz, d.depth * 0.62); W.surf.plaza(...L(0, 10), w * 0.62); { const [bx, bz] = L(0, -8); W.surf.block(bx, bz, w + 8, 18, yaw); }
     W.lm.light(px, pz, d.depth * 0.9, col, 0.5); W.lm.light(...L(0, 4), w * 0.7, '#ffffff', 0.35); W.lm.shade(...L(0, -8), w * 0.5, 0.5);
-    const [bx, bz] = L(0, d.depth * 0.9); list.push({ id: d.id, name: d.name, label: sp.label, color: col, hex: d.color, back: new THREE.Vector3(bx, H(bx, bz), bz), pos: new THREE.Vector3(px, H(px, pz), pz), front: P(0, 0, 0), top: P(0, h + 4, -6), yaw, r: d.depth * 0.55, dir: new THREE.Vector3(fx, 0, fz), h });
+    const [bx, bz] = L(0, d.depth * 1.03); list.push({ id: d.id, name: d.name, label: sp.label, color: col, hex: d.color, back: new THREE.Vector3(bx, H(bx, bz), bz), pos: new THREE.Vector3(px, H(px, pz), pz), front: P(0, 0, 0), top: P(0, h + 4, -6), yaw, r: d.depth * 0.55, dir: new THREE.Vector3(fx, 0, fz), h });
   });
 
   const sm = new THREE.Mesh(merge(solid), lit({ vertexColors: true, rim: 0.45 })); sm.frustumCulled = false; W.scene.add(sm);

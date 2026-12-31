@@ -16,11 +16,11 @@ export function build(W) {
   function mapPose(o) { const p = pitchOf(cur.dist), ty = H(cur.tx, cur.tz); o.p.set(cur.tx + Math.sin(cur.yaw) * Math.cos(p) * cur.dist, ty + Math.sin(p) * cur.dist, cur.tz + Math.cos(cur.yaw) * Math.cos(p) * cur.dist); const g = H(o.p.x, o.p.z) + 4; if (o.p.y < g) o.p.y = g; m4.lookAt(o.p, v.set(cur.tx, ty, cur.tz), UP); o.q.setFromRotationMatrix(m4); o.fov = lerp(46, 38, sstep(100, 900, cur.dist)); }
   function walkPose(o) { const pl = W.mods.player; const t = v2.copy(pl.pos); t.y += 1.5; const sx = Math.sin(S.wy) * Math.cos(S.wp), sy = Math.sin(S.wp), sz = Math.cos(S.wy) * Math.cos(S.wp);
     // the boom shortens when a wall comes between you and the lens
-    let want = S.wd; for (let d = 1; d <= S.wd; d += 0.5) { if (t.y + sy * d < H(t.x + sx * d, t.z + sz * d) + 7 && W.surf.solid(t.x + sx * d, t.z + sz * d)) { want = Math.max(1.4, d - 0.9); break; } }
+    let want = S.wd; for (let d = 1; d <= S.wd; d += 0.5) { if (t.y + sy * d < H(t.x + sx * d, t.z + sz * d) + 7 && W.surf.solid(t.x + sx * d, t.z + sz * d)) { want = Math.max(3.2, d - 0.9); break; } }
     S.wdNow = S.wdNow === undefined ? want : want < S.wdNow ? want : S.wdNow + (want - S.wdNow) * 0.06; const wd = S.wdNow;
     o.p.set(t.x + sx * wd, t.y + sy * wd, t.z + sz * wd); const g = H(o.p.x, o.p.z) + 0.5; if (o.p.y < g) o.p.y = g; t.y += 0.35; m4.lookAt(o.p, t, UP); o.q.setFromRotationMatrix(m4); o.fov = 56; }
   const rq = new THREE.Quaternion(), re = new THREE.Euler();
-  function ridePose(o) { const f = W.mods.rides.seat(S.ride, W.t); o.p.copy(f.P).addScaledVector(f.N, 1.55).addScaledVector(f.T, 0.4); m4.makeBasis(f.B, f.N, v.copy(f.T).negate()); o.q.setFromRotationMatrix(m4); o.q.multiply(rq.setFromEuler(re.set(S.rp, S.ry, 0, 'YXZ'))); o.fov = 72; }
+  function ridePose(o) { const f = W.mods.rides.seat(S.ride, W.t); o.p.copy(f.P).addScaledVector(f.N, 1.6).addScaledVector(f.T, 0.85); m4.makeBasis(f.B, f.N, v.copy(f.T).negate()); o.q.setFromRotationMatrix(m4); o.q.multiply(rq.setFromEuler(re.set(S.rp, S.ry, 0, 'YXZ'))); o.fov = 72; }
 
   // ----- input -----
   const ptr = new Map(); let down = null, pinch = null;
