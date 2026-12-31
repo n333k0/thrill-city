@@ -1,9 +1,9 @@
 // The mobile ads page. The phone draws the ad live; the wall plays the finished films from the thrill-city-logo-films repository (made by src/film.mjs).
 import { play, ready, draw, BASE, on, paletteFor, poke } from '../engine.js?r=8';
-import { WAYS } from '../routes.js?r=11';
-import '../ids.js?r=8'; import '../mosaic.js?r=6'; import '../grounds.js?r=6'; import '../mock.js?r=8';
-import { ADS, AD_SIZES, adLength, placesOf } from '../ads.js?r=7'; import { show as wheel } from '../spin.js?r=2'; import '../wheel.js?r=3';
-import { show as bag } from '../pack.js?r=3'; import { now, onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
+import { WAYS } from '../routes.js?r=12';
+import '../ids.js?r=9'; import '../mosaic.js?r=7'; import '../grounds.js?r=7'; import '../mock.js?r=9';
+import { ADS, AD_SIZES, adLength, placesOf } from '../ads.js?r=8'; import { show as wheel } from '../spin.js?r=3'; import '../wheel.js?r=4';
+import { show as bag } from '../pack.js?r=4'; import { now, onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], small = matchMedia('(max-width: 720px)').matches, FILMS = new URL('../../../thrill-city-logo-films/ads/', import.meta.url).href, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const at = { of: 'acid', ad: 'ride', size: 'story' }, S = () => ({ ...BASE, comp: 'ad', ...at, words: [], seed: 0, info: 0, logo: 0 });
 { const h = new URLSearchParams(location.hash.slice(1)); for (const k of ['of', 'ad', 'size']) if (h.get(k)) at[k] = h.get(k); if (!WAYS.some((w) => w.id === at.of)) at.of = 'acid'; if (!ADS.some((a) => a[0] === at.ad)) at.ad = 'ride'; if (!AD_SIZES[at.size]) at.size = 'story'; }

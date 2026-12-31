@@ -1,10 +1,10 @@
 // The ticket and the sign-up of the other eight identities. body data-id and data-page say which one. Same steps as apply.js; what you can do with the piece is different in each.
 import { play, poke, draw, ready, paletteFor, on, PALETTES } from './engine.js?r=8';
-import { ARTISTS, FORMS, KS, PAIRS, ink } from './ids.js?r=8';
+import { ARTISTS, FORMS, KS, PAIRS, ink } from './ids.js?r=9';
 import { onScheme } from './schemes.js?r=2';
-import { THRILLS } from './tickets2.js?r=6';
+import { THRILLS } from './tickets2.js?r=7';
 import { after } from './after.js?r=1';
-import './mosaic.js?r=6'; import './grounds.js?r=6';
+import './mosaic.js?r=7'; import './grounds.js?r=7';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { id, page } = document.body.dataset, pal = { blocks: 'full', giants: 'full', 'two-ink': 'duo', dizzy: 'op' }[id] || id, comp = { blocks: 'wall', giants: 'giant', 'two-ink': 'duo', dizzy: 'op' }[id] || id, still = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]t=/.test(location.search), wide = innerWidth > 860;
 const base = { pal, info: 0, logo: 0, loop: 5 }, hit = (e) => { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); poke(); }, press = (L, b) => L.forEach((x) => x.setAttribute('aria-pressed', x === b)), say = (t) => ($('[role=status]').textContent = t);
 const change = async (o, n) => { const S = { ...o.S, ...n }; await ready(S); Object.assign(o.S, n, { img: S.img }); poke(); };

@@ -1,8 +1,8 @@
 // Eleven pieces to play with, one per identity. Each answers your hand its own way. The same drawing runs by itself, so it also works as an ad or a screen.
 // toy(c, W, H, { of, t, words, seed, hand, P, img }) draws one. With no hand, a slow path moves it: the loop closes every LOOP seconds. mount(canvas, state) makes it live.
 import { COMPS, ready, draw, word, shape, glide, clamp, lerp, mod, rng, paletteFor, on } from './engine.js?r=8';
-import { box, clip, checks, pullbox, arrow, pix, ARTISTS } from './ids.js?r=8';
-import { WAYS } from './routes.js?r=11';
+import { box, clip, checks, pullbox, arrow, pix, ARTISTS } from './ids.js?r=9';
+import { WAYS } from './routes.js?r=12';
 import { onScheme } from './schemes.js?r=2';
 import { stir } from './thrills.js?r=1';
 const { min, max, round, floor, ceil, sin, cos, PI, hypot, exp, sqrt, abs } = Math, TAU = PI * 2, way = (id) => WAYS.find((w) => w.id === id) || WAYS[0];

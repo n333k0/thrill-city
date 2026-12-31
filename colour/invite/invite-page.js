@@ -1,8 +1,8 @@
 // The invitation: an envelope, a ticket with your name on it, and the same thing in all eleven identities. The 3D is in ../card3d.js; the drawings are the engine's.
 // #of=<identity>&to=<name> opens somebody's own. ?at=<seconds> holds the opening still, for pictures.
 import { play, ready, draw, word, BASE, on, paletteFor, poke } from '../engine.js?r=8';
-import { WAYS } from '../routes.js?r=11';
-import '../ids.js?r=8'; import '../mosaic.js?r=6'; import { groundsOf } from '../grounds.js?r=6'; import '../ads.js?r=7'; import { onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
+import { WAYS } from '../routes.js?r=12';
+import '../ids.js?r=9'; import '../mosaic.js?r=7'; import { groundsOf } from '../grounds.js?r=7'; import '../ads.js?r=8'; import { onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
 import { card, OPENING, ENV, facing } from '../card3d.js?r=1';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { PI, sin, cos, min, max, abs, round, exp } = Math, TAU = PI * 2, small = matchMedia('(max-width: 820px)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches, HOLD = new URLSearchParams(location.search).get('at');
 const at = { of: 'giants', to: '' }; { const h = new URLSearchParams(location.hash.slice(1)); if (WAYS.some((w) => w.id === h.get('of'))) at.of = h.get('of'); at.to = (h.get('to') || '').slice(0, 14); }

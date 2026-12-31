@@ -88,11 +88,11 @@ export const GROUPS = [
 ];
 // How the pieces work together: [title, what happens, link, link text, picture]
 export const PATH = [
-  ['They see it', 'A film, a post or a Story stops the scroll.', 'motion/', 'Films', 'posters/t/c-p-marq-feed.webp'],
-  ['They tap', 'The link opens a page made for that day of the sale.', 'launch/all.html', 'The sale', 'home/shots/m-launch.jpg'],
-  ['They sign up', 'One email and one name. Nothing else to fill in.', 'presale/', 'Sign-up page', 'home/shots/m-presale.jpg'],
-  ['They come back', 'Emails bring them back on the right day.', 'email/', 'Emails', 'home/shots/m-emails.jpg'],
-  ['They bring someone', 'A postcard or a ticket with a friend’s name on it.', 'invite/', 'Invitation', 'home/shots/m-invite.jpg'],
+  ['They see it', 'A film, a post or a Story stops the scroll.', 'colour/ads/', 'Mobile ads', 'home/shots/c-ad.webp'],
+  ['They tap', 'The link takes them on the ride.', 'in-the-loop/?look=headliners', 'The ride', 'home/shots/c-ride.webp'],
+  ['They sign up', 'One email. Nothing else to fill in.', 'colour/chrome/signup/', 'Sign-up page', 'home/shots/c-signup.webp'],
+  ['They come back', 'Emails bring them back on the right day.', 'email/', 'Emails', 'home/shots/c-email.webp'],
+  ['They bring someone', 'A ticket with a friend’s name on it.', 'colour/invite/', 'Invitation', 'home/shots/c-invite.webp'],
 ];
 // What RASA has to confirm before anything goes out: [what, what it unlocks]
 export const NEEDS = [

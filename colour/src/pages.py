@@ -22,8 +22,8 @@ for i, n, l in re.findall(r"\{ id: '([\w-]+)',(?: pick: 1,)? name: '([^']+)', ki
 <nav class="strip" aria-label="The eleven identities"></nav>
 <main></main>
 <footer><p>Internal preview. Date, venue, artists and prices are placeholders.</p></footer>
-<script type="module" src="../page.js?r=15"></script>
-<script type="module" src="../../brand/nav.js?r=28"></script>
+<script type="module" src="../page.js?r=16"></script>
+<script type="module" src="../../brand/nav.js?r=29"></script>
 </body>
 </html>
 ''')

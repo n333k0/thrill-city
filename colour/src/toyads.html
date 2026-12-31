@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>The trick, moment by moment (build page)</title><body style="margin:0;background:#555"><script type="module">
 // ?of=acid,foil&ad=trick&w=270&h=480&t=1,3,5 : one ad per row
-import { draw, ready, BASE } from '../engine.js?r=8'; import '../ids.js?r=8'; import '../mosaic.js?r=6'; import '../grounds.js?r=6'; import '../mock.js?r=8'; import '../ads.js?r=7';
+import { draw, ready, BASE } from '../engine.js?r=8'; import '../ids.js?r=9'; import '../mosaic.js?r=7'; import '../grounds.js?r=7'; import '../mock.js?r=9'; import '../ads.js?r=8';
 const q = new URLSearchParams(location.search), W = +q.get('w') || 270, H = +q.get('h') || 480, ts = (q.get('t') || '.6,1.6,2.6,3.8,4.9,6.4,8.6').split(',').map(Number); document.body.style.cssText += `;display:grid;grid-template-columns:repeat(${ts.length},${W}px);gap:6px`; await document.fonts.ready;
 for (const of of q.get('of').split(',')) { const S = await ready({ ...BASE, comp: 'ad', of, ad: q.get('ad') || 'trick', size: 'story', words: [], info: 0, logo: 0, seed: 0 }); for (const t of ts) { const c = document.createElement('canvas'); c.width = W; c.height = H; document.body.append(c); draw(c.getContext('2d', { willReadFrequently: true }), W, H, t, S); } }
 document.documentElement.classList.add('ready');
