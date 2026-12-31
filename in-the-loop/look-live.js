@@ -1,7 +1,7 @@
 // The live part of a dressed ride: the frame that runs around the picture, the signs over the track, the moving patterns, and the sections under it. Which identity and which cut: look.js.
-import { play, poke, ready, paletteFor, on, BASE } from '../colour/engine.js?r=7';
-import { WAYS } from '../colour/routes.js?r=10';
-import '../colour/ids.js?r=7'; import '../colour/mosaic.js?r=5'; import { groundsOf } from '../colour/grounds.js?r=5'; import '../colour/ads.js?r=6';
+import { play, poke, ready, paletteFor, on, BASE } from '../colour/engine.js?r=8';
+import { WAYS } from '../colour/routes.js?r=11';
+import '../colour/ids.js?r=8'; import '../colour/mosaic.js?r=6'; import { groundsOf } from '../colour/grounds.js?r=6'; import '../colour/ads.js?r=7';
 const { look, cut, all } = window.TC_RIDE, $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], w = WAYS.find((x) => x.id === look), small = innerWidth < 760, P = paletteFor({ ...w.open });
 const add = (host, S, cls = 'lv', first) => { const c = document.createElement('canvas'); c.className = cls; c.setAttribute('aria-hidden', 'true'); first ? host.prepend(c) : host.append(c); return play(c, { ...BASE, words: [], info: 0, logo: 0, ...S }); };
 const lum = (h) => [1, 3, 5].reduce((a, i, k) => a + parseInt(h.slice(i, i + 2), 16) / 255 * [.3, .59, .11][k], 0), hot = P.c.find((c) => lum(c) > .36) || P.c[0], root = document.documentElement.style; root.setProperty('--hot', hot); root.setProperty('--on', on(hot, P));

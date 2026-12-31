@@ -1,9 +1,9 @@
 // The mobile ads page. The phone draws the ad live; the wall plays the finished films from the thrill-city-logo-films repository (made by src/film.mjs).
-import { play, ready, draw, BASE, on, paletteFor, poke } from '../engine.js?r=7';
-import { WAYS } from '../routes.js?r=10';
-import '../ids.js?r=7'; import '../mosaic.js?r=5'; import '../grounds.js?r=5'; import '../mock.js?r=7';
-import { ADS, AD_SIZES, adLength, placesOf } from '../ads.js?r=6'; import { show as wheel } from '../spin.js?r=1'; import '../wheel.js?r=2';
-import { show as bag } from '../pack.js?r=2'; import { now, onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
+import { play, ready, draw, BASE, on, paletteFor, poke } from '../engine.js?r=8';
+import { WAYS } from '../routes.js?r=11';
+import '../ids.js?r=8'; import '../mosaic.js?r=6'; import '../grounds.js?r=6'; import '../mock.js?r=8';
+import { ADS, AD_SIZES, adLength, placesOf } from '../ads.js?r=7'; import { show as wheel } from '../spin.js?r=2'; import '../wheel.js?r=3';
+import { show as bag } from '../pack.js?r=3'; import { now, onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], small = matchMedia('(max-width: 720px)').matches, FILMS = new URL('../../../thrill-city-logo-films/ads/', import.meta.url).href, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const at = { of: 'acid', ad: 'ride', size: 'story' }, S = () => ({ ...BASE, comp: 'ad', ...at, words: [], seed: 0, info: 0, logo: 0 });
 { const h = new URLSearchParams(location.hash.slice(1)); for (const k of ['of', 'ad', 'size']) if (h.get(k)) at[k] = h.get(k); if (!WAYS.some((w) => w.id === at.of)) at.of = 'acid'; if (!ADS.some((a) => a[0] === at.ad)) at.ad = 'ride'; if (!AD_SIZES[at.size]) at.size = 'story'; }
@@ -25,7 +25,7 @@ $('#film').addEventListener('click', async (e) => { if (at.size === 'story' && !
 /* the wall */
 let wall = 'ride'; $('#pick').innerHTML = ADS.map(([k, n]) => `<button type="button" data-k="${k}">${n}</button>`).join('');
 const eye = new IntersectionObserver((l) => l.forEach(({ target: v, isIntersecting: y }) => { if (y && !still) v.play().catch(() => {}); else v.pause(); }), { threshold: .15 });
-function hang() { press($('#pick'), wall); $$('.wall video').forEach((v) => eye.unobserve(v)); $('.wall').innerHTML = WAYS.map((w) => `<button type="button" data-k="${w.id}"><video muted loop playsinline preload="metadata" src="${FILMS}${w.id}-${wall}-s.mp4#t=${{ drop: 3.6, chat: 6.2 }[wall] || 2.5}" aria-label="${ADS.find((a) => a[0] === wall)[1]}, in ${w.name}"></video><b>${w.name}</b></button>`).join(''); $$('.wall video').forEach((v) => eye.observe(v)); }
+function hang() { press($('#pick'), wall); $$('.wall video').forEach((v) => eye.unobserve(v)); $('.wall').innerHTML = WAYS.map((w) => `<button type="button" data-k="${w.id}"><video muted loop playsinline preload="metadata" src="${FILMS}${w.id}-${wall}-s.mp4#t=${{ drop: 3.6, spin: 5.9, chat: 6.2 }[wall] || 2.5}" aria-label="${ADS.find((a) => a[0] === wall)[1]}, in ${w.name}"></video><b>${w.name}</b></button>`).join(''); $$('.wall video').forEach((v) => eye.observe(v)); }
 $('#pick').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; wall = b.dataset.k; hang(); }); $('.wall').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; at.of = b.dataset.k; at.ad = wall; at.size = 'story'; show(); $('.bench').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); }); hang();
 /* the big screens */
 $('.big3').innerHTML = '<div></div>'.repeat(6); $('#who2').innerHTML = WAYS.map((w) => `<button type="button" data-k="${w.id}">${w.name}</button>`).join('');

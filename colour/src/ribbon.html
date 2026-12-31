@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>The printed ribbons of the medal</title><style>body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas width="3200" height="320" style="width:3200px;height:320px"></canvas>
 <!-- ribbon.html?d=<look of sign.js>: the strap of one identity, flat, 3200 x 320. Printed on the medal's ribbon by logo3d/medal.py -->
 <script type="module">
-import { draw, ready, BASE } from '../engine.js?r=7'; import { WAYS } from '../routes.js?r=10'; import { paletteOf } from '../sign.js?r=7'; import '../ids.js?r=7'; import '../mosaic.js';
+import { draw, ready, BASE } from '../engine.js?r=8'; import { WAYS } from '../routes.js?r=11'; import { paletteOf } from '../sign.js?r=8'; import '../ids.js?r=8'; import '../mosaic.js';
 const q = new URLSearchParams(location.search), d = q.get('d'), w = WAYS.find((x) => x.id === d), S = { ...BASE, ...(w?.open || {}), pal: paletteOf(d), part: 'strap', words: d === 'headliners' || d === 'foil' || d === 'dizzy' ? ['Thrill City'] : ['Thrill', 'City'], seed: +(q.get('s') || 0), logo: 0, info: 0, pic: w?.open?.pic || '', ...(d === 'blocks' || d === 'giants' ? { comp: 'strap', words: ['Thrill City'], shape: q.get('shape') || (d === 'giants' ? 'rays' : 'arch') } : {}), ...(q.has('pair') ? { pair: +q.get('pair'), turn: +q.get('pair') } : {}) };
 await ready(S); draw(document.querySelector('canvas').getContext('2d'), 3200, 320, 0, S); document.title = JSON.stringify([d, S.comp, S.pal]); document.documentElement.classList.add('ready');
 </script></body></html>

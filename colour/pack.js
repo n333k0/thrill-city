@@ -1,10 +1,10 @@
 // The pack: a puffed foil bag in 3D, printed by each identity, with a ticket inside. It hangs in the air, tears along the top and the ticket slides out.
 // pack(c, W, H, { of, t, open, yaw, pitch, y, words, img, P }) draws one moment. show(canvas, { of }) makes it live: drag to turn it, tap to tear it. COMPS.pack is the same thing as a loop of LOOP seconds.
-import { COMPS, ready, draw, word, shape, label, glide, clamp, lerp, mod, on, paletteFor } from './engine.js?r=7';
-import { box, pix } from './ids.js?r=7';
-import { WAYS } from './routes.js?r=10';
-import { groundsOf } from './grounds.js?r=5';
-import { TK, tick, SCENES, lamps } from './mock.js?r=7';
+import { COMPS, ready, draw, word, shape, label, glide, clamp, lerp, mod, on, paletteFor } from './engine.js?r=8';
+import { box, pix } from './ids.js?r=8';
+import { WAYS } from './routes.js?r=11';
+import { groundsOf } from './grounds.js?r=6';
+import { TK, tick, SCENES, lamps } from './mock.js?r=8';
 import { place } from './place.js?r=5';
 import { onScheme } from './schemes.js?r=2';
 const { min, max, round, sin, cos, PI, abs, sqrt, exp, hypot, pow } = Math, TAU = PI * 2, way = (id) => WAYS.find((w) => w.id === id) || WAYS[0];

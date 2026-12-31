@@ -1,12 +1,12 @@
 // The maker. One state S (what engine.js draws), one draw(), and controls that only change S. The link holds the whole state.
-import { draw, ready, BASE, COMPS, PALETTES, SHAPES, SIZES, on, paletteFor } from './engine.js?r=7';
-import { WAYS, pack, unpack } from './routes.js?r=10';
-import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=7';
-import { groundsOf } from './grounds.js?r=5';
-import { mocksOf, TK, tick } from './mock.js?r=7';
-import { placesOf } from './ads.js?r=6'; import './pack.js?r=2'; import './wheel.js?r=2';
-import { wearOf } from './wear.js?r=4';
-import { THRILLS } from './tickets2.js?r=5';
+import { draw, ready, BASE, COMPS, PALETTES, SHAPES, SIZES, on, paletteFor } from './engine.js?r=8';
+import { WAYS, pack, unpack } from './routes.js?r=11';
+import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=8';
+import { groundsOf } from './grounds.js?r=6';
+import { mocksOf, TK, tick } from './mock.js?r=8';
+import { placesOf } from './ads.js?r=7'; import './pack.js?r=3'; import './wheel.js?r=3';
+import { wearOf } from './wear.js?r=5';
+import { THRILLS } from './tickets2.js?r=6';
 import { SCHEMES, now, wear, onScheme, decode, link, invent } from './schemes.js?r=2';
 import { open as openColours } from './picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };

@@ -1,10 +1,10 @@
 // The giant wheel as a round screen (src/mock3d/city.py, wheel). Each identity's own patterns and words are bent into rings, and the rings turn against each other.
-import { COMPS, shape, draw, paletteFor, glide, clamp, lerp, mod } from './engine.js?r=7';
-import { WAYS } from './routes.js?r=10';
-import { groundsOf } from './grounds.js?r=5';
-import { SCENES, lamps } from './mock.js?r=7';
+import { COMPS, shape, draw, paletteFor, glide, clamp, lerp, mod } from './engine.js?r=8';
+import { WAYS } from './routes.js?r=11';
+import { groundsOf } from './grounds.js?r=6';
+import { SCENES, lamps } from './mock.js?r=8';
 import { place } from './place.js?r=5';
-import { SAYS, pairs, tint, clear, write } from './pack.js?r=2';
+import { SAYS, pairs, tint, clear, write } from './pack.js?r=3';
 const { PI, min, max, round, floor, ceil, sin, cos } = Math, TAU = PI * 2, way = (id) => WAYS.find((w) => w.id === id) || WAYS[0], pads = {};
 const pad = (k, w, h) => { const c = pads[k] ||= document.createElement('canvas'); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; } const g = c.getContext('2d', { willReadFrequently: true }); g.setTransform(1, 0, 0, 1, 0, 0); return [c, g]; };
 /** the same bend on the graphics chip, all the rings in one pass. L = [strip, inner radius, outer radius, turn] in pixels; false when there is no WebGL */

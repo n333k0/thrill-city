@@ -2,16 +2,16 @@
 // Wide screens: one screen at a time (arrows, space, a clicker, a click on the background). Phones: the same screens, one under the other.
 // Change the story here: SLIDES is the order, the words and the pieces.
 import { LONG, PROMOS, NIGHT, tile } from '../home/films.js?r=4';
-import { NEEDS } from '../home/items.js?r=36';
+import { NEEDS } from '../home/items.js?r=37';
 import { LOOKS } from '../campaign/looks/looks.js?r=4';
 import { PIECES } from '../campaign/looks/pieces.js?r=7';
 import { THRILLS, BY } from '../campaign/looks/codes.js?r=1';
 import { pattern } from '../campaign/looks/shape.js?r=1';
 import { ACCOUNTS } from '../social/feed/accounts.js?r=3';
 import { fit } from '../brand/fit.js?r=1';
-import { play, drop, ready, BASE } from '../colour/engine.js?r=7';
-import { WAYS, FILMED } from '../colour/routes.js?r=10';
-import { sign } from '../colour/sign.js?r=7'; import '../colour/mock.js?r=7'; import '../colour/pack.js?r=2'; import '../colour/ads.js?r=6'; import '../colour/spin.js?r=1'; import '../colour/wheel.js?r=2';
+import { play, drop, ready, BASE } from '../colour/engine.js?r=8';
+import { WAYS, FILMED } from '../colour/routes.js?r=11';
+import { sign } from '../colour/sign.js?r=8'; import '../colour/mock.js?r=8'; import '../colour/pack.js?r=3'; import '../colour/ads.js?r=7'; import '../colour/spin.js?r=2'; import '../colour/wheel.js?r=3';
 const O = '../campaign/looks/out/', ALL = '../pictures/all/', $ = (i) => document.getElementById(i), P = (id) => PIECES.find((p) => p.id === id);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const im = (src, alt = '', w = 4, h = 5) => `<img data-src="${src}" alt="${esc(alt)}" width="${w * 100}" height="${h * 100}">`;
@@ -53,7 +53,7 @@ const SLIDES = [
   { id: 'ways', H: 17, h: 'Eleven identities', l: 'Same territory, eleven brandings. Each one has its own colours, shapes and letters.', b: `<div class="wa">${WAYS.map((w, i) => `<a class="rs" href="../colour/${w.id}/">${live({ ...w.open, words: w.open.words || [], names: (w.open.names || BASE.names).slice(0, 5), size: 'post', logo: 0, info: 0, t0: i * .8 })}<b>${w.name}</b></a>`).join('')}<a class="rs" href="../colour/studio.html">${live({ comp: 'quilt', words: [], seed: 12, dens: .3, size: 'post', logo: 0, info: 0 })}<b>The maker</b></a></div>`, a: [['Open the route', '../colour/']] },
   { id: 'artists', H: 17, h: 'The artist up front', l: 'One artist, one colour, one pattern. <br>These performers are from 2025 and stand in until the lineup is out.', b: `<div class="row ar">${WAYS.find((w) => w.id === 'headliners').rows[0].map((x) => `<a class="rs" href="../colour/headliners/">${live({ ...x.S, size: 'post' })}</a>`).join('')}</div>`, a: [['Open Headliners', '../colour/headliners/']] },
   { id: 'passes', H: 17, h: 'Side by side', l: 'The same artist pass in five of the eleven. This is the quickest way to choose.', b: `<div class="ps">${['acid', 'chrome', 'two-ink', 'slide', 'foil'].map((k) => WAYS.find((w) => w.id === k)).map((w, i) => `<a class="rs" href="../colour/${w.id}/">${live({ ...w.passes[0], size: 'post', t0: i * .6 })}<b>${w.name}</b></a>`).join('')}</div>`, a: [['Compare all eleven', '../colour/#compare']] },
-  { id: 'phone', H: 15, h: 'Made for the phone', l: 'Eight ads, each with one job, in all eleven identities. Eighty-eight films for Stories, Reels and the feed.', b: `<div class="row mo">${PHONE.map(([i, a, at, n]) => `<a class="rs" href="../colour/ads/#of=${i}&ad=${a}"><video muted loop playsinline preload="metadata" width="540" height="960" src="../../thrill-city-logo-films/ads/${i}-${a}-s.mp4#t=${at}" aria-label="${n}, a mobile ad"></video><b>${n}</b></a>`).join('')}</div>`, a: [['Watch all of them', '../colour/ads/']] },
+  { id: 'phone', H: 15, h: 'Made for the phone', l: 'Nine ads, each with one job, in all eleven identities. Ninety-nine films for Stories, Reels and the feed.', b: `<div class="row mo">${PHONE.map(([i, a, at, n]) => `<a class="rs" href="../colour/ads/#of=${i}&ad=${a}"><video muted loop playsinline preload="metadata" width="540" height="960" src="../../thrill-city-logo-films/ads/${i}-${a}-s.mp4#t=${at}" aria-label="${n}, a mobile ad"></video><b>${n}</b></a>`).join('')}</div>`, a: [['Watch all of them', '../colour/ads/']] },
   { id: 'open', H: 14, h: 'Ads they can play', l: 'They tear a pack open or flick a wheel to find their thrill. The sign-up is at the end.', b: `<div class="row pack3">${[['foil', 'pack'], ['headliners', 'spin'], ['giants', 'pack']].map(([k, ad], i) => `<a class="rs" href="../colour/ads/playable/#of=${k}&ad=${ad}">${live({ comp: ad, of: k, words: [], size: 'post', logo: 0, info: 0, t0: i * 1.1 })}</a>`).join('')}</div>`, a: [['Play one', '../colour/ads/playable/']] },
   { id: 'screen', H: 15, h: 'Out of the screen', l: 'A corner screen where the pack hangs over the street, and the way in, with words the height of the walls.', b: `<div class="row ct2">${[['mk-pop', 'giants', '3D screen, in Giants'], ['mk-tunnel', 'headliners', 'Entrance, in Headliners']].map(([comp, of, n]) => `<a class="rs" href="../colour/${of}/">${live({ comp, of, words: [], size: 'screen', seed: 0, logo: 0, info: 0, lazy: 4 })}<b>${n}</b></a>`).join('')}</div>`, a: [['See it in the others', '../colour/#uses']] },
   { id: 'wheel', H: 15, h: 'The giant wheel', l: 'A round screen over the lake, and a truck that takes the ad through the city.', b: `<div class="row ct2">${[['mk-wheel', 'slide', 'Giant wheel, in Slide'], ['mk-truck', 'acid', 'Ad truck, in Acid']].map(([comp, of, n]) => `<a class="rs" href="../colour/${of}/">${live({ comp, of, words: [], size: 'screen', seed: 0, logo: 0, info: 0, lazy: 4 })}<b>${n}</b></a>`).join('')}</div>`, a: [['Try the others', '../colour/#uses']] },

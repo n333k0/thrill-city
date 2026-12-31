@@ -1,7 +1,7 @@
 // The identities inside Colour thrill. Each one is a branding of its own: its palette, its shapes, the way it sets type and the way it moves.
 // Every identity draws the same pieces, so they can be compared: S.part = poster (the default), names (a lineup), pass and strap (lanyard, wristband, LED strip).
 // They sit on engine.js (letters, shapes, timing) and register themselves there, so posts, screens, the maker and the pages all use them the same way.
-import { COMPS, PALETTES, word, label, shape, star, on, cyc, clamp, lerp, step, hop, glide } from './engine.js?r=7';
+import { COMPS, PALETTES, word, label, shape, star, on, cyc, clamp, lerp, step, hop, glide } from './engine.js?r=8';
 const PI = Math.PI, TAU = PI * 2, { min, max, floor, sin, cos, round, hypot, ceil, abs, sqrt } = Math, mod = (v, n) => ((v % n) + n) % n;
 const own = (name, ink, paper, c, say) => ({ name, ink, paper, c, say, own: 1 });
 Object.assign(PALETTES, {

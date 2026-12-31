@@ -1,9 +1,9 @@
 // Spin it: an ad people play. Eight thrills on a wheel, in each identity's own shapes and letters. It leaves at the speed of the thumb, lands long,
 // and the thrill it lands on fills the screen. show(el, S) plays it on a canvas; COMPS.spin is the same piece playing by itself.
-import { COMPS, shape, draw, ready, paletteFor, glide, clamp, lerp, mod, BASE } from './engine.js?r=7';
-import { WAYS } from './routes.js?r=10';
-import { rings, bend } from './wheel.js?r=2';
-import { SAYS, pairs, tint, clear, write, behind } from './pack.js?r=2';
+import { COMPS, shape, draw, ready, paletteFor, glide, clamp, lerp, mod, BASE } from './engine.js?r=8';
+import { WAYS } from './routes.js?r=11';
+import { rings, bend } from './wheel.js?r=3';
+import { SAYS, pairs, tint, clear, write, behind } from './pack.js?r=3';
 import { GO, file, stir } from './thrills.js?r=1';
 const { PI, min, max, round, floor, sin, cos, abs, atan2, hypot, sign, exp } = Math, TAU = PI * 2, N = 8, CELL = TAU / N, way = (id) => WAYS.find((w) => w.id === id) || WAYS[0], pads = {};
 const LIST = ['Scream', 'Drop', 'Spin', 'Loud', 'Loop', 'Climb', 'Float', 'Crash'], SH = { Scream: 'arch', Drop: 'arrows', Spin: 'rays', Loud: 'ring', Loop: 'dots', Climb: 'steps', Float: 'wave', Crash: 'burst' };
@@ -32,8 +32,8 @@ export function frame(c, W, H, S, t, o) { const id = S.of || 'acid', P = palette
 /** the same thing playing by itself: it spins, lands, shows the thrill and goes back */
 const LOOP = 8, own = (s, id) => mod((s || 0) * 3 + WAYS.findIndex((w) => w.id === id) * 5, N);
 const quint = (u) => 1 - (1 - u) ** 4, start = (u) => { const k = .16; return u < k ? .5 * (u / k) ** 2 * k * 4 / (1 - k + 2 * k) * .5 : 0; };
-export function story(t, won) { const s = mod(t, LOOP), u = clamp((s - .5) / 4.1), back = .10 * glide(clamp(s / .5)) * (1 - glide(clamp((s - .5) / .5))), D = TAU * 4, k = .14, area = k / 2 + (1 - k) / 4, x = u < k ? u * u / (2 * k) : k / 2 + (1 - k) / 4 * (1 - (1 - (u - k) / (1 - k)) ** 4), ang = -won * CELL - back * 2 + D * x / area, v = (u < k ? u / k : (1 - (u - k) / (1 - k)) ** 3) * D / area / 4.1; return { ang, v: u > 0 && u < 1 ? v : 0, won, open: glide(clamp((s - 4.75) / .9)) * (1 - glide(clamp((s - 7.2) / .8))), say: s - 4.75 }; }
-const need = (S) => S.of === 'giants' ? GO.map(([k]) => file(k)) : [];
+export function story(t, won, on = t) { const s = mod(t, LOOP), u = clamp((s - .5) / 4.1), back = .10 * glide(clamp(s / .5)) * (1 - glide(clamp((s - .5) / .5))), D = TAU * 4, k = .14, area = k / 2 + (1 - k) / 4, x = u < k ? u * u / (2 * k) : k / 2 + (1 - k) / 4 * (1 - (1 - (u - k) / (1 - k)) ** 4), ang = -won * CELL - back * 2 + D * x / area, v = (u < k ? u / k : (1 - (u - k) / (1 - k)) ** 3) * D / area / 4.1; return { ang, v: u > 0 && u < 1 ? v : 0, won, open: glide(clamp((s - 4.75) / .9)) * (1 - glide(clamp((s - 7.2) / .8))), say: s - 4.75 + on - t }; }
+export const need = (S) => S.of === 'giants' ? GO.map(([k]) => file(k)) : [];
 COMPS.spin = { name: 'Spin it', hide: 1, words: 'none', need, fn: (c, W, H, K, S) => frame(c, W, H, S, K.t, story(K.t, own(S.seed, S.of))) };
 /** play it on a canvas. onstop(word) once it lands; with back it closes again by itself and waits for the next spin */
 export function show(el, { of: id = 'acid', onspin, onstop, back } = {}) { const c = el.getContext('2d', { willReadFrequently: true }), calm = matchMedia('(prefers-reduced-motion: reduce)').matches; let S = null, dead = 0, seen = true, raf = 0, ang = .1, v = 0, hold = null, go = null, won = -1, wonAt = 0, was = 0, t = 0; const say = 1.02;
