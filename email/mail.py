@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The thirty-three emails of Colour thrill: three for each identity (email/<id>-<list|open|lineup>.html), all on one grid.
+"""The thirty-six emails of Colour thrill: three for each identity (email/<id>-<list|open|lineup>.html), all on one grid.
   python3 mail.py                     writes the pages
   python3 mail.py stills [id ...]     photographs email/src-mail.html into thrill-city-logo-films/mail/ (tickets, signs, tape, row pictures)
   python3 mail.py headers [id-kind …] films the moving headers, 600 x 750, sixteen frames a second, into the same folder
@@ -25,6 +25,7 @@ WAY = {
     'dizzy': dict(bg='#ffffff', fg=K, btn=('#ff3b14', K), rows=[(K, '#ffffff'), ('#ff3b14', K), (K, '#ffffff'), ('#ff3b14', K)], wd=88),
     'giants': dict(bg=YE, fg=K, btn=(K, W), rows=[(PK, W), (GR, K), (BL, W), (OR, K)], wd=100),
     'mosaic': dict(bg=W, fg=K, btn=(PK, W), rows=[(YE, K), ('#a99bff', K), (GR, K), (BL, W)], wd=100),
+    'cube': dict(bg=W, fg=K, btn=(PK, W), rows=[(BL, W), (PK, W), (K, W), (OR, K)], wd=88),
 }
 flat = lambda c: c.split(',')[1] if 'gradient' in c else c
 fill = lambda c: f'bgcolor="{flat(c)}" style="background:{c};' if 'gradient' in c else f'bgcolor="{c}" style="'
@@ -103,4 +104,4 @@ elif what == 'headers':
 else:
     for i in WAY:
         for k in KINDS: open(f'{D}/{i}-{k}.html', 'w').write(page(i, k))
-    print('33 emails')
+    print(len(WAY) * 3, 'emails')

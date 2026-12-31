@@ -4,7 +4,8 @@ import { stir, code, file } from './thrills.js?r=1';
 import { COMPS, SHAPES, word, label, shape, star, on, cyc, clamp, lerp, mod, rng } from './engine.js?r=9';
 import { box, disc, clip, poly, step, hop, free, len, spread, share, edges, pill, steps, ink, form, FORMS, foil, wash, sign, KS, zig, beam, lit, echo, warp, hidden, ARTISTS } from './ids.js?r=10';
 import { tone } from './mosaic.js?r=8';
-const PI = Math.PI, { min, max, floor, round, ceil, hypot } = Math;
+import { tile, solid, cubeFaces, under } from './cube.js?r=1';
+const TAU2 = Math.PI * 2, PI = Math.PI, { min, max, floor, round, ceil, hypot } = Math;
 const add = (k, name, need, fn) => (COMPS[k] = { name, words: 'many', part: 1, hide: 1, need, fn });
 const FACTS = ['May 1, 2027', 'Los Angeles'];
 /** [y0, height, wide] of the room a ticket has */
@@ -47,4 +48,12 @@ add('gi-names', 'Giants lineup', (S) => [S.pic || THRILLS[0][0]], (c, W, H, K, S
 
 /* Mosaic: the performer in the squares, your name on the bar */
 add('tk-mosaic', 'Mosaic ticket', (S) => [S.pic || ARTISTS[0]], (c, W, H, K, S) => { const [name, kind, no] = S.words, [, , wide] = room(S, W, H), pic = S.pic || ARTISTS[0]; COMPS.mosaic.parts.poster(c, W, H, K, { ...S, pic, who: wide ? kind : name, words: wide ? [name] : [kind], info: 1, turn: 0, facts: [no, ...FACTS] }); });
+
+/* Cube: your name wraps the box, and everything that is known sits in a ruled table */
+add('tk-cube', 'Cube ticket', null, (c, W, H, K, S) => { const { u, P } = K, [name, kind, no] = S.words, [y0, h0, wide] = room(S, W, H), k = mod(S.form ?? S.seed, 6), q = S.near > .01 ? S.near : 0, gr = under(P, k), l = max(1.5, min(W, H) * .0024), F = cubeFaces(P, u, [name, kind || 'First wave', '2027'], '3', k), fold = S.turn ? cyc(u, [0, 1, 1, 1], 0, .3) : 0, hair = (x, y, w, h) => box(c, x - (w ? 0 : l / 2), y - (h ? 0 : l / 2), w || l, h || l, P.ink);
+  const cube = (x, y, w, h) => { box(c, x, y, w + .6, h + .6, gr); clip(c, x, y, w, h, () => solid(c, x + w / 2, y + h / 2, lerp(min(w, h) * .56, min(w * .94 / 3, h * .94 / 4), fold), [1, 1, 1], F, { yaw: lerp(-.62 - hop(u, 4) * PI / 2 * (1 - q) + (q ? q * (S.mx - .5) * 3.4 : 0), 0, fold), pitch: lerp(.44 + .08 * Math.sin(u * TAU2), 0, fold), fold, down: 1, back: P.ink })); }, put = (s, x, y, w, h, f, wt, i = 0) => word(c, s, x, y, w, h, { f, w: wt, g: (a, n) => 1 + .3 * cyc(u, [0, 1, -.6, .4], a / max(4, n) + i * .2), max: 30, min: .1 });
+  if (S.only) return cube(0, 0, W, H);
+  const table = (x, y, w, h) => { const r = h / 2, a = w * (.5 + .08 * cyc(u, [0, 1, -.6, .3])), b = w * (.5 - .08 * cyc(u, [0, .6, 1, -.4])), p = min(r * .2, w * .03); hair(x, y, w, 0); hair(x, y + r, w, 0); hair(x + a, y, 0, r); hair(x + b, y + r, 0, r); put(kind || 'First wave', x + p, y + p, a - p * 2, r - p * 2, P.ink, 620, 1); put(no || 'No 0427', x + a + p, y + p, w - a - p * 2, r - p * 2, P.c[0], 900, 2); put('May 1, 2027', x + p, y + r + p, b - p * 2, r - p * 2, P.c[1], 900, 3); put('Los Angeles', x + b + p, y + r + p, w - b - p * 2, r - p * 2, P.ink, 380, 4); };
+  if (wide) { const cw = min(H, W * .44), x = cw, w = W - x, nh = H * .46, th = min(w / 6, H * .2), m = w * .025; cube(0, 0, cw, H); box(c, x, 0, w, H, P.paper); put(name, x + m, nh * .1, w - m * 2, nh * .8, P.c[1], 900); table(x, nh, w, H - nh - th); for (let i = 0; i < 6; i++) tile(c, i + k, x + i * w / 6, H - th, w / 6, th, mod(u + i * .1, 1), P); return; }
+  const story = S.size === 'story', base = y0 + h0, th = story ? H - base : min(W / 5, h0 * .13), tb = story ? base : H - th, y1 = y0 + (tb - y0) * .5, nh = min(W * .27, (tb - y1) * .44), m = W * .03; if (story) for (let i = 0; i < 4; i++) tile(c, i + k + 2, i * W / 4, 0, W / 4, y0, mod(u + i * .1, 1), P); cube(0, story ? y0 : 0, W, y1 - (story ? y0 : 0)); box(c, 0, y1, W, tb - y1 + .6, P.paper); put(name, m, y1 + nh * .12, W - m * 2, nh * .76, P.c[1], 900); table(0, y1 + nh, W, tb - y1 - nh); const n = story ? 4 : 5; for (let i = 0; i < n; i++) tile(c, i + k, i * W / n, tb, W / n, H - tb, mod(u + i * .13, 1), P); });
 export { tone };

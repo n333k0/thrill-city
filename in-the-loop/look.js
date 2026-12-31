@@ -1,4 +1,4 @@
-// in-the-loop/?look=<identity>&cut=frame|colour : the same ride dressed in one of the eleven identities. Loaded before site.js; without ?look nothing here runs.
+// in-the-loop/?look=<identity>&cut=frame|colour : the same ride dressed in one of the twelve identities. Loaded before site.js; without ?look nothing here runs.
 // frame = the photographs stay and the identity runs around them; colour = its moving patterns take the place of the photographs. ?look=colour is the first version of the route and opens Blocks.
 // Each identity: four sets of [rail, edge light, haze], one per place.
 {
@@ -14,7 +14,8 @@
     foil: [['#7b3dff', '#00d9ff', '#120a3a'], ['#35ff9e', '#ff2fae', '#0a2a2a'], ['#00d9ff', '#fff04a', '#0a1f4a'], ['#ff2fae', '#ff8a1f', '#3a0a2a']],
     dizzy: [['#ffffff', '#ff3a16', '#141414'], ['#ff3a16', '#ffffff', '#2a0a04'], ['#ffffff', '#ff3a16', '#141414'], ['#ff3a16', '#ffffff', '#2a0a04']],
     giants: [['#ff1090', '#ffd52f', '#3a0a5a'], ['#8cff10', '#ff8336', '#0a2a2a'], ['#055eff', '#ff1090', '#0a1a5c'], ['#ffd52f', '#ff1090', '#4a1a00']],
-    mosaic: [['#ffd52f', '#055eff', '#1a1a3a'], ['#8cff10', '#a898ff', '#0a2a1a'], ['#a898ff', '#ff1090', '#1a0f4a'], ['#ff1090', '#ffd52f', '#3a0a2a']] };
+    mosaic: [['#ffd52f', '#055eff', '#1a1a3a'], ['#8cff10', '#a898ff', '#0a2a1a'], ['#a898ff', '#ff1090', '#1a0f4a'], ['#ff1090', '#ffd52f', '#3a0a2a']],
+    cube: [['#055eff', '#ff1090', '#0a1a5c'], ['#8cff10', '#ff8336', '#0a2a1a'], ['#ff8336', '#055eff', '#3a1206'], ['#ff1090', '#8cff10', '#3a0a2a']] };
   if (RIDE[look]) {
     const cut = q.get('cut') || (was === 'colour' ? 'colour' : 'frame'), P = [['Over the clouds', 'saturn'], ['Neon jungle', 'jungle'], ['Under the sea', 'ocean'], ['In your eye', 'eye']];
     window.TC_LOOK = RIDE[look].map(([fx, rim, haze], i) => ({ fx, rim, haze, sun: '#fff6e6', place: P[i] })); window.TC_RIDE = { look, cut, all: Object.keys(RIDE) };

@@ -16,10 +16,10 @@ for i, n, l in re.findall(r"\{ id: '([\w-]+)',(?: pick: 1,)? name: '([^']+)', ki
 <link rel="stylesheet" href="../colour.css?r=12">
 </head>
 <body data-d="{i}">
-<h1 class="sr">{n}, one of the eleven identities inside Colour thrill</h1>
+<h1 class="sr">{n}, one of the twelve identities inside Colour thrill</h1>
 <div class="open"></div>
-<div class="under"><p><b>{n}</b>{l}</p><div><a class="btn solid" href="../#ways">All eleven identities</a><a class="btn" href="../studio.html">Open the maker</a></div></div>
-<nav class="strip" aria-label="The eleven identities"></nav>
+<div class="under"><p><b>{n}</b>{l}</p><div><a class="btn solid" href="../#ways">All twelve identities</a><a class="btn" href="../studio.html">Open the maker</a></div></div>
+<nav class="strip" aria-label="The twelve identities"></nav>
 <main></main>
 <footer><p>Internal preview. Date, venue, artists and prices are placeholders.</p></footer>
 <script type="module" src="../page.js?r=17"></script>

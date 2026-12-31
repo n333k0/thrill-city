@@ -1,16 +1,31 @@
-// The eleven identities inside Colour thrill. pick: 1 = one of the three that lead, with ticket, sign-up and emails. One entry each: the overview, the page in each folder, the menu, the front page and the tour read it.
-// Same territory, eleven brandings: each has its own colours, shapes, letters and way of moving. They are drawn in ids.js; Blocks and Giants come from engine.js.
+// The twelve identities inside Colour thrill. pick: 1 = one of the three that lead, with ticket, sign-up and emails. One entry each: the overview, the page in each folder, the menu, the front page and the tour read it.
+// Same territory, twelve brandings: each has its own colours, shapes, letters and way of moving. They are drawn in ids.js; Blocks and Giants come from engine.js.
 // open: the full-screen opening. rows: the gallery, one array per row; a row always fills the width, whatever the sizes in it.
 // A live piece is { r: size, S: what the engine draws, c: caption }. passes: four passes with their lanyards. straps: the bands under them.
-import './ids.js?r=10'; import './mosaic.js?r=8'; import './grounds.js?r=8';
+import './ids.js?r=10'; import './mosaic.js?r=8'; import './cube.js?r=1'; import './grounds.js?r=8';
 const N = ['Headliner One', 'Special Guest', 'Local Hero', 'Opening Set', 'Secret Set', 'Sunrise Set'];
 const mk = (comp, base = {}) => (r, words, seed, c, x = {}) => ({ r, c, S: { comp, words, seed, size: r, logo: 0, ...base, ...x } });
 const ROLES = [['Artist', 'Backstage'], ['VIP', 'All areas'], ['Crew', 'Stage 2'], ['Press', 'Photo pit']], BANDS = [['Thrill seekers', 'After dark'], ['Hold tight', 'Los Angeles']];
 const set = (comp, fx = () => ({})) => ({ passes: ROLES.map((words, i) => ({ comp, part: 'pass', pal: comp, words, seed: i, logo: 0, ...fx(i) })), straps: BANDS.map((words, i) => ({ comp, part: 'strap', pal: comp, words, seed: i, logo: 0, loop: 8, ...fx(i) })) });
 const b = (r, comp, words, seed, c, x = {}) => mk(comp)(r, words, seed, c, x), nm = (n = 6) => ({ part: 'names', names: N.slice(0, n) });
-const acid = mk('acid', { pal: 'acid' }), chrome = mk('chrome', { pal: 'chrome' }), live = mk('live', { pal: 'live' }), spec = mk('spectrum', { pal: 'spectrum' }), duo = mk('duo', { pal: 'duo' }), slide = mk('slide', { pal: 'slide' }), foil = mk('foil', { pal: 'foil' }), op = mk('op', { pal: 'op' }), big = mk('giant'), mos = mk('mosaic', { pal: 'mosaic' });
+const acid = mk('acid', { pal: 'acid' }), chrome = mk('chrome', { pal: 'chrome' }), live = mk('live', { pal: 'live' }), spec = mk('spectrum', { pal: 'spectrum' }), duo = mk('duo', { pal: 'duo' }), slide = mk('slide', { pal: 'slide' }), foil = mk('foil', { pal: 'foil' }), op = mk('op', { pal: 'op' }), big = mk('giant'), mos = mk('mosaic', { pal: 'mosaic' }), cu = mk('cube');
 const m = (x) => `@ch-${x}.webp`, a = (x) => `@art-${x}.webp`;
 export const WAYS = [
+  { id: 'cube', name: 'Cube', kind: '3d', first: 1, line: 'One square that turns into type, into a lineup and into a box you can spin.',
+    what: ['Six shapes, six signs and seven flat colours, all on one square. Words change width and weight until they touch every side, so any message fills any size.', 'Put a shape, a name and an hour together and you have a line of the lineup. Fold the lines and you have a block that spins with a different message on each side.'], use: ['Lineup and set times', 'Artist posts', 'Signs around the site', 'Giant boxes', 'Street posters'],
+    open: { comp: 'cube', words: [], seed: 0, turn: 13, loop: 9, info: 0, logo: 0 },
+    rows: [[cu('post', [], 0, 'Block over a headline', { turn: 14, names: N }), cu('post', [], 0, 'Rolling lineup', { turn: 15, ...nm() }), cu('post', [], 0, 'Letter blocks', { turn: 16, info: 0 })],
+      [cu('screen', ['Ride', 'all night'], 1, 'Block over a headline', { turn: 14, names: N, loop: 7 }), cu('story', [], 0, 'From flat to box', { turn: 21, form: 2, names: N, loop: 10 })],
+      [cu('post', [], 0, 'The tower', { turn: 18, names: N }), cu('post', [], 0, 'Big squares', { turn: 17 }), cu('post', [], 1, 'All around', { turn: 19, names: N }), cu('post', [], 2, 'Block field', { turn: 20, info: 0 })],
+      [cu('screen', ['Hold', 'tight'], 3, 'Letter blocks', { turn: 16, info: 0 }), cu('story', [], 2, 'Rolling lineup', { turn: 15, names: N })],
+      [cu('post', [], 0, 'Word card'), cu('post', [], 1, 'The cube', { turn: 11 }), cu('post', ['Stage 3'], 2, 'Set times', nm())],
+      [cu('screen', [], 2, 'Artist screen, 2025 performer', { turn: 3, pic: a('gold'), dens: .3 }), cu('story', [], 0, 'Story, 2025 performer', { turn: 3, pic: a('laser'), dens: .3 })],
+      [cu('post', ['Three', 'stages'], 1, 'The burst', { turn: 2 }), cu('post', [], 0, 'Artist card, 2025 performer', { turn: 4, pic: a('mask'), dens: .3 }), cu('post', ['Thrill', 'city'], 0, 'Three bands', { turn: 5 }), cu('post', [], 3, 'Artist post, 2025 performer', { turn: 3, pic: a('moon'), dens: .8 })],
+      [cu('screen', [], 0, 'The box, opening', { turn: 12, loop: 7, names: N }), cu('story', [], 1, 'The box, opening', { turn: 12, loop: 7 })],
+      [cu('post', [], 1, 'Word card'), cu('post', [], 2, 'Word card'), cu('post', [], 3, 'Word card'), cu('post', [], 4, 'Word card'), cu('post', [], 5, 'Word card')],
+      [cu('screen', ['After', 'hours'], 1, 'Falling squares', { turn: 6 }), cu('story', [], 2, 'Three tiles', { turn: 7 })],
+      [cu('post', [], 0, 'Art installations', { turn: 9 }), cu('post', [], 1, 'Artist card, 2025 performer', { turn: 4, pic: a('gold'), dens: .8 }), cu('screen', [], 1, 'Lineup', { turn: 8 })],
+      [0, 1, 2, 3, 4, 5].map((i) => cu('square', [], i, ['Water', 'Shade', 'First aid', 'Signal', 'Sound', 'Programme'][i], { turn: 10, info: 0 }))], ...set('cube', () => ({ pal: 'full' })) },
   { id: 'acid', pick: 1, name: 'Acid', kind: 'flat', line: 'Acid yellow, violet and tape that crosses everything.',
     what: ['Grids, checks and tape in acid yellow, violet and black, with one hot gradient that shows up once per piece. The word sits in a frame that keeps pulling it.', 'The sharpest one. It feels like a poster going up five minutes before the doors open.'], use: ['Launch week', 'Street posters', 'Barrier tape', 'Drop posts', 'Merch'],
     open: { comp: 'acid', pal: 'acid', words: ['After', 'dark'], seed: 2, info: 0, logo: 0 },

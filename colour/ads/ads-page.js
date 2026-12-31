@@ -5,8 +5,8 @@ import '../ids.js?r=10'; import '../mosaic.js?r=8'; import '../grounds.js?r=8'; 
 import { ADS, AD_SIZES, adLength, placesOf } from '../ads.js?r=9'; import { show as wheel } from '../spin.js?r=4'; import '../wheel.js?r=5';
 import { show as bag } from '../pack.js?r=5'; import { now, onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], small = matchMedia('(max-width: 720px)').matches, FILMS = new URL('../../../thrill-city-logo-films/ads/', import.meta.url).href, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const at = { of: 'acid', ad: 'ride', size: 'story' }, S = () => ({ ...BASE, comp: 'ad', ...at, words: [], seed: 0, info: 0, logo: 0 });
-{ const h = new URLSearchParams(location.hash.slice(1)); for (const k of ['of', 'ad', 'size']) if (h.get(k)) at[k] = h.get(k); if (!WAYS.some((w) => w.id === at.of)) at.of = 'acid'; if (!ADS.some((a) => a[0] === at.ad)) at.ad = 'ride'; if (!AD_SIZES[at.size]) at.size = 'story'; }
+const at = { of: 'cube', ad: 'ride', size: 'story' }, S = () => ({ ...BASE, comp: 'ad', ...at, words: [], seed: 0, info: 0, logo: 0 });
+{ const h = new URLSearchParams(location.hash.slice(1)); for (const k of ['of', 'ad', 'size']) if (h.get(k)) at[k] = h.get(k); if (!WAYS.some((w) => w.id === at.of)) at.of = 'cube'; if (!ADS.some((a) => a[0] === at.ad)) at.ad = 'ride'; if (!AD_SIZES[at.size]) at.size = 'story'; }
 const canvas = (host) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.prepend(c); return c; };
 $$('.ct').forEach((h) => { const t = (small && h.dataset.m || h.dataset.t).split('|'); h.setAttribute('aria-label', h.dataset.t); h.style.setProperty('--ch', small ? `${t.length * 21}vw` : 'clamp(80px, 10vw, 200px)'); play(canvas(h), { comp: 'title', words: t, loop: 4.5, push: .6, seed: 1 }); });
 const B = bag($('.bag'), { of: at.of }), D = wheel($('.wheel'), { of: at.of, back: 1 }); const player = play(canvas($('.play')), S()); let start = performance.now(); player.q = 1.2;

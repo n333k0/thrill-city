@@ -1,11 +1,11 @@
-// The invitation: an envelope, a ticket with your name on it, and the same thing in all eleven identities. The 3D is in ../card3d.js; the drawings are the engine's.
+// The invitation: an envelope, a ticket with your name on it, and the same thing in all twelve identities. The 3D is in ../card3d.js; the drawings are the engine's.
 // #of=<identity>&to=<name> opens somebody's own. ?at=<seconds> holds the opening still, for pictures.
 import { play, ready, draw, word, BASE, on, paletteFor, poke } from '../engine.js?r=9';
 import { WAYS } from '../routes.js?r=13';
 import '../ids.js?r=10'; import '../mosaic.js?r=8'; import { groundsOf } from '../grounds.js?r=8'; import '../ads.js?r=9'; import { onScheme } from '../schemes.js?r=2'; import '../picker.js?r=2';
 import { card, OPENING, ENV, facing } from '../card3d.js?r=1';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { PI, sin, cos, min, max, abs, round, exp } = Math, TAU = PI * 2, small = matchMedia('(max-width: 820px)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches, HOLD = new URLSearchParams(location.search).get('at');
-const at = { of: 'giants', to: '' }; { const h = new URLSearchParams(location.hash.slice(1)); if (WAYS.some((w) => w.id === h.get('of'))) at.of = h.get('of'); at.to = (h.get('to') || '').slice(0, 14); }
+const at = { of: 'cube', to: '' }; { const h = new URLSearchParams(location.hash.slice(1)); if (WAYS.some((w) => w.id === h.get('of'))) at.of = h.get('of'); at.to = (h.get('to') || '').slice(0, 14); }
 const pad = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }, canvas = (host) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.prepend(c); return c; };
 $$('.ct').forEach((h) => { const t = h.dataset.t.split('|'); h.setAttribute('aria-label', t.join(' ')); play(canvas(h), { ...BASE, comp: 'title', words: t, loop: 4.5, push: .6, seed: 1, info: 0, logo: 0 }); });
 
@@ -25,7 +25,7 @@ function faces(t) { const f = facing(C.st.yaw), k = f > 0 ? 'front' : 'back'; if
 let run = 0;
 async function show() { const me = ++run, w = WAYS.find((x) => x.id === at.of), pal = paletteFor({ ...w.open }), G = groundsOf(at.of).map(([, s]) => ({ ...BASE, words: [], info: 0, logo: 0, ...s, size: 'pass', loop: 8 })); const N = { front: { ...BASE, comp: 'tkface', of: at.of, words: [name()], size: 'pass', info: 0, logo: 0 }, back: { ...BASE, comp: 'tkback', of: at.of, words: [], size: 'pass', info: 0, logo: 0 }, grounds: G }; const img = S.img || {}; for (const s of [N.front, N.back, ...G]) { s.img = img; await ready(s); } if (me !== run) return;
   P = pal; hot = P.c.find((c) => lum(c) > .36) || P.c[0]; S = { ...N, img }; const r = document.documentElement.style; r.setProperty('--hot', hot); r.setProperty('--on', on(hot, P)); r.setProperty('--say', hot); if (C) C.st.opts = { edge: hot, foil: at.of === 'foil' ? 1.35 : .85 };
-  const s = { ...BASE, ...G[{ mosaic: 2, foil: 1 }[at.of] || 0], size: small ? 'post' : 'screen', loop: 9, img }; ground.S = s; poke(); envelope(); paper(cx.front, S.front, clock); paper(cx.back, S.back, clock); C?.touch('front', 'back'); $$('.who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === at.of)); view.setAttribute('aria-label', `A ${w.name} ticket for ${name()}. Drag to turn it.`); $('#see').href = `../${at.of}/ticket/`; $('#see').textContent = `Get the ${w.name} ticket`; history.replaceState(null, '', '#' + new URLSearchParams(at.to ? at : { of: at.of })); go(); }
+  const s = { ...BASE, ...G[{ mosaic: 2, foil: 1, cube: 1 }[at.of] || 0], size: small ? 'post' : 'screen', loop: 9, img }; ground.S = s; poke(); envelope(); paper(cx.front, S.front, clock); paper(cx.back, S.back, clock); C?.touch('front', 'back'); $$('.who button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === at.of)); view.setAttribute('aria-label', `A ${w.name} ticket for ${name()}. Drag to turn it.`); $('#see').href = `../${at.of}/ticket/`; $('#see').textContent = `Get the ${w.name} ticket`; history.replaceState(null, '', '#' + new URLSearchParams(at.to ? at : { of: at.of })); go(); }
 
 // ---------- time, the opening, and your hand on it ----------
 let clock = 0, t = HOLD !== null ? +HOLD : still ? OPENING : 0, opening = 0, last = 0, wait = 2.6, aim = 0, vel = 0, tilt = 0, drag = null, px = 0, py = 0, seen = true, going = 0; const hand = { x: 0, y: 0 };
