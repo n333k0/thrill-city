@@ -1,7 +1,7 @@
 <!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Frames for the emails (build page)</title><style>body{margin:0;background:#000}canvas{display:block}</style>
 <!-- email/identities.py photographs this page. ?k=<gif name> lays out every frame of one moving header; ?stills=1 the still pictures -->
 <script type="module">
-import { draw, ready } from '../colour/engine.js?r=4'; import '../colour/tickets.js?r=2'; import '../colour/tickets2.js?r=1'; import '../colour/mosaic.js?r=1'; import '../colour/grounds.js?r=1';
+import { draw, ready } from '../colour/engine.js?r=5'; import '../colour/tickets.js?r=3'; import '../colour/tickets2.js?r=2'; import '../colour/mosaic.js?r=2'; import '../colour/grounds.js?r=2';
 const q = new URLSearchParams(location.search), N = ['Headliner One', 'Special Guest', 'Local Hero', 'Opening Set'], A = { info: 0, logo: 0, loop: 3 };
 const G = { 'acid-list': { comp: 'acid', pal: 'acid', words: ['You are', 'in'], turn: 0, seed: 1, solo: 1 }, 'acid-open': { comp: 'acid', pal: 'acid', words: ['Presale', 'is open'], turn: 1, seed: 2, solo: 1 }, 'acid-lineup': { comp: 'acid', pal: 'acid', part: 'names', names: N, turn: 0, seed: 1 },
   'chrome-list': { comp: 'chrome', pal: 'chrome', words: ['You are in'], pic: '@ch-star.webp', pair: 0, seed: 0 }, 'chrome-open': { comp: 'chrome', pal: 'chrome', words: ['Presale', 'is open'], pic: '@ch-bolt.webp', pair: 1, seed: 1 }, 'chrome-lineup': { comp: 'chrome', pal: 'chrome', part: 'names', names: N, pic: '@ch-heart.webp', pair: 0, seed: 0 },
