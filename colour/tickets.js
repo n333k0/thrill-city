@@ -1,7 +1,7 @@
 // The tickets and the sign-up scenes of the three identities picked on 2026-12-30: Acid, Chrome and Headliners.
 // S.words = [name, kind of ticket, number]. Each one fills any size: wide on a desk, tall on a phone, and the free zone of a Story.
-import { COMPS, word, label, shape, on, cyc, clamp, lerp } from './engine.js?r=4';
-import { grid, pullbox, checks, arrow, tape, pix, plate, halo, act, spread, box, disc, clip, step, free, len, mod, SET, TURN, ROW, ARTISTS } from './ids.js?r=3';
+import { COMPS, word, label, shape, on, cyc, clamp, lerp } from './engine.js?r=5';
+import { grid, pullbox, checks, arrow, tape, pix, plate, halo, act, spread, box, disc, clip, step, hop, free, len, mod, SET, TURN, ROW, ARTISTS } from './ids.js?r=4';
 const PI = Math.PI, { min, max, floor, round, hypot } = Math;
 const add = (k, name, need, fn) => (COMPS[k] = { name, words: 'many', part: 1, need, fn });
 /** where the ticket sits: [x, y, w, h, wide] */
@@ -16,7 +16,7 @@ add('tk-acid', 'Acid ticket', null, (c, W, H, K, S) => { const { u, P } = K, [Y,
   const s = b * (wide ? .04 : .038); spread(c, ['Thrill City', 'May 1, 2027', 'Los Angeles'], x + m, y + m, mw - m * 2, s, g, { w: 700, wd: 105 });
   const ny = y + m * 1.9 + s, nh = mh * (wide ? .46 : .44); word(c, name, x + m * 1.35, ny + nh * .12, mw - m * 2.7, nh * .76, { f: g, w: 900, g: K.pull('name', 1, x + m, mw - m * 2), max: 5 }); pullbox(c, x + m, ny, mw - m * 2, nh, g, f, b * 1.1);
   const ry = ny + nh + m * .6, rh = y + mh - ry - b * (wide ? .2 : .16), cw = (mw - m * 2) * cyc(u, [.26, .5, .34, .42]); if (rh > 0) { checks(c, x + m, ry, cw, rh, 4, g, f); word(c, kind, x + m * 1.5 + cw, ry + rh * .06, mw - m * 2.5 - cw, rh * .88, { f: g, w: 700, max: 1.3, al: 0 }); }
-  if (wide) { arrow(c, sx + sw / 2, y + h * .19, sw * .62, kt, step(u, 4) * PI / 2); const z = sw * .3; up(c, no, sx + sw / 2 + z / 2, y + h * .34, z, { f: kt, wd: clamp(h * .245 / len(c, no, z, { wd: 100, w: 900, tr: 0 }) * 88, 25, 151), w: 900, tr: 0 }); } else { label(c, no, x + m, sy + sh * .3, sh * .3, { f: kt, wd: 100, w: 900, tr: 0 }); arrow(c, x + w - m - sh * .3, sy + sh * .45, sh * .6, kt, step(u, 4) * PI / 2); }
+  if (wide) { arrow(c, sx + sw / 2, y + h * .19, sw * .62, kt, hop(u, 4) * PI / 2); const z = sw * .3; up(c, no, sx + sw / 2 + z / 2, y + h * .34, z, { f: kt, wd: clamp(h * .245 / len(c, no, z, { wd: 100, w: 900, tr: 0 }) * 88, 25, 151), w: 900, tr: 0 }); } else { label(c, no, x + m, sy + sh * .3, sh * .3, { f: kt, wd: 100, w: 900, tr: 0 }); arrow(c, x + w - m - sh * .3, sy + sh * .45, sh * .6, kt, hop(u, 4) * PI / 2); }
   const T = hypot(W, H) * 2.6, th = b * (wide ? .12 : .12), a = .045 + .02 * cyc(u, [0, 1, -.6, .4]); c.save(); c.translate(wide ? x + w * .8 : W * .9, y + h + th * .1); c.rotate(-a * 1.25); checks(c, -T / 2, -th * .35, T, th * .7, 4, P.ink, S.turn === 2 ? P.paper : f); c.restore(); tape(c, K, wide ? x + w * .92 : W * .98, y + h + th * (wide ? .25 : .6), a * 1.1, th * .8, T, 2, ['Ride', 'Dance', 'Again'], -1); });
 const wideness = (W, H) => W > H * 1.12 ? .1 : .06;
 

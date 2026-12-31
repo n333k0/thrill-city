@@ -1,10 +1,10 @@
-// The logo in 3D (logo/index.html): one big stage, twelve grounds under it, and three ways to save what is on it.
-import { play, poke, ready, draw } from './engine.js?r=4';
-import { sign, grab, sharpen, SKIES } from './sign.js?r=3';
-import { WAYS } from './routes.js?r=6';
+// The logo in 3D (logo/index.html): one big stage, eleven grounds under it, and three ways to save what is on it.
+import { play, poke, ready, draw } from './engine.js?r=5';
+import { sign, grab, sharpen } from './sign.js?r=4';
+import { WAYS } from './routes.js?r=7';
 const $ = (s) => document.querySelector(s), say = (t) => ($('#say').textContent = t), OUT = { post: [1080, 1350], story: [1080, 1920], screen: [1920, 1080] };
-const L = [...WAYS.slice(0, 3).map((w) => [w.id, w.name]), ...Object.entries(SKIES), ...WAYS.slice(3).map((w) => [w.id, w.name])], small = innerWidth <= 720;
-let look = L.some(([l]) => l === location.hash.slice(1)) ? location.hash.slice(1) : 'dusk', size = 'post';
+const L = [...WAYS.slice(0, 3).map((w) => [w.id, w.name]), ...WAYS.slice(3).map((w) => [w.id, w.name])], small = innerWidth <= 720;
+let look = L.some(([l]) => l === location.hash.slice(1)) ? location.hash.slice(1) : 'acid', size = 'post';
 const c = document.createElement('canvas'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'The Thrill City logo in 3D. Drag it to turn it'); $('.open').append(c);
 const o = play(c, { ...sign(look), size: 'screen', follow: 1 }), kick = grab(c, o); if (!small) sharpen(o); new ResizeObserver(poke).observe(c);
 $('.looks').innerHTML = L.map(([l, n]) => `<button type="button" data-l="${l}" aria-pressed="${l === look}"><canvas aria-hidden="true"></canvas><b>${n}</b></button>`).join('');

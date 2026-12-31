@@ -1,6 +1,6 @@
 // The colour picker of the route: a small floating button on every colour page. Pick one of twelve schemes, change any of the seven colours, lock some and shuffle the rest,
 // take them from a picture, or copy a link that opens the page in them. Everything drawn by engine.js follows at once, on this page and the next ones.
-import { SCHEMES, now, wear, invent, fromPicture, link, onScheme, ratio } from './schemes.js?r=1';
+import { SCHEMES, now, wear, invent, fromPicture, link, onScheme, ratio } from './schemes.js?r=2';
 const host = document.createElement('div'), root = host.attachShadow({ mode: 'open' }), LAB = ['One', 'Two', 'Three', 'Four', 'Five', 'Dark', 'Light'], lock = [], q = new URLSearchParams(location.search); host.id = 'colours-tool'; host.style.position = 'fixed';
 root.innerHTML = `<style>
 :host { all: initial; } * { box-sizing: border-box; font: 600 14px/1.2 'Google Sans Flex', Archivo, system-ui, sans-serif; } button { cursor: pointer; } :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

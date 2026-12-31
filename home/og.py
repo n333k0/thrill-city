@@ -10,7 +10,7 @@ P = [
  ('colour/index.html','Colour thrill','The selected route: one territory, eleven identities.','colour:cover','','colour'),
  ('colour/studio.html','The maker','Posters, tickets, backgrounds and mockups with your words.','colour:maker','','colour-maker'),
  ('colour/ticket/index.html','Your ticket','Write your name and the ticket draws itself.','colour:ticket','','colour-ticket'),
- ('colour/logo/index.html','The logo in 3D','The logo made solid, turning over every pattern and a vintage sky.','colour:logo','','colour-logo'),
+ ('colour/logo/index.html','The logo in 3D','The logo made solid, turning over every pattern of the route.','colour:logo','','colour-logo'),
  ('colour/acid/ticket/index.html','Your ticket, in Acid','Move over your name to stretch it. The tape does the rest.','colour:acid-ticket','','acid-ticket'),
  ('colour/acid/signup/index.html','First in line','One email, the moment presale opens.','colour:acid-signup','','acid-signup'),
  ('colour/chrome/ticket/index.html','Your ticket, in Chrome','Pick a charm, turn it and put your name next to it.','colour:chrome-ticket','','chrome-ticket'),

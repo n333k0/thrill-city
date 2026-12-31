@@ -1,5 +1,5 @@
 """The medal: the logo cut in thick polished metal, hanging from a ribbon printed with one route.
-Blender -b -P medal.py -- dir_from_layers right.png,left.png outprefix width samples angles '#light1,#light2,#light3' right,left   (angles: "0,30" or "loop96" = the film's own turn in 96 frames; right,left = where each print starts at the clamp, 0-1)
+Blender -b -P medal.py -- dir_from_layers right.png,left.png outprefix width samples angles '#light1,#light2,#light3' right,left   (angles: "0,30" or "soft180" = the film's own turn in 180 frames, "loop96" = the first, faster one; right,left = where each print starts at the clamp, 0-1)
 With "groups" in place of the three colours the lamps are white and every picture is written in four parts (N, A, B, C .exr): dye.py adds them up in any route's colours, so one render serves all."""
 import shutil, bpy, sys, json, math, os, numpy as np
 D, RB, OUT, SIZE, SPP, ANG, COL, OF = sys.argv[sys.argv.index('--') + 1:][:8]; RB = RB.split(','); OF = [float(x) for x in OF.split(',')]; SIZE = int(SIZE); K = .01
@@ -77,6 +77,11 @@ def turn(u):
     """faces you and sways, whips round once, settles, leans to show how thick it is, comes back"""
     e = lambda k: 8 * k ** 4 if k < .5 else 1 - (-2 * k + 2) ** 4 / 2
     return 9 * math.sin(u * 4 * math.pi) + (360 * e((u - .22) / .3) if .22 < u < .52 else 0) + (-46 * math.sin((u - .64) / .3 * math.pi) if .64 < u < .94 else 0)
+def smooth(u):
+    """the same dance, slower and with no corners: one long turn that leaves gently and lands long, then a lean"""
+    g = lambda k: k ** 3 * (k * (6 * k - 15) + 10); c = lambda a, b: min(1, max(0, (u - a) / (b - a)))
+    return 5 * math.sin(u * 4 * math.pi) + 360 * g(1 - (1 - c(.07, .69)) ** 1.15) - 34 * (1 - math.cos(c(.66, 1) * 2 * math.pi)) / 2
+if ANG[:4] == 'soft': turn = smooth; ANG = 'loop' + ANG[4:]
 A = [turn(i / int(ANG[4:])) for i in range(int(ANG[4:]))] if ANG[:4] == 'loop' else [float(x) for x in ANG.split(',')]
 seen = {}
 for i, a in enumerate(A):

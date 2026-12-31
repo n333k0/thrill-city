@@ -3,7 +3,7 @@
 // It adds a small pill (bottom left): back to the section (or the front page), the menu of every section, previous and next in this section.
 // Not shown inside a frame, in film mode (?film=1), or with ?bare=1 (clean screenshots and screen recordings).
 // Optional on the script tag: data-side="right" or data-lift="80" (px up; data-lift-m for phones) where the corner is taken on that page.
-import { GROUPS } from '../home/items.js?r=29';
+import { GROUPS } from '../home/items.js?r=30';
 import './fit.js?r=1';
 const me = document.querySelector('script[src*="brand/nav.js"]');
 const q = new URLSearchParams(location.search);
@@ -29,7 +29,7 @@ function build() {
   :host{all:initial;position:fixed;z-index:2147483000;${side}:max(14px,env(safe-area-inset-${side}));bottom:calc(max(14px,env(safe-area-inset-bottom)) + ${lift}px);font-family:Archivo,Inter,system-ui,sans-serif;color:#fff4e2}
   *{box-sizing:border-box}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
   .p{display:flex;align-items:stretch;height:44px;border-radius:99px;background:#110e1c;box-shadow:0 0 0 1px rgba(255,244,226,.22);overflow:hidden}
-  .p>*{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;line-height:1;letter-spacing:.02em;min-width:44px;transition:background .18s,color .18s;white-space:nowrap}
+  .p>*{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;line-height:1;letter-spacing:.02em;min-width:44px;transition:background .45s cubic-bezier(.22,1,.36,1),color .45s cubic-bezier(.22,1,.36,1);white-space:nowrap}
   .arr{padding:0}
   .p>*+*{border-left:1px solid rgba(255,244,226,.16)}
   .p>*:hover,.p>*:focus-visible{background:#ff3f92;color:#07060d}

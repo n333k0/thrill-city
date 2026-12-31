@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>One piece, picture by picture</title><style>body{margin:0;background:#333;display:flex;flex-wrap:wrap;gap:4px}canvas{display:block}</style><body>
+<!-- strip.html?S=<settings as JSON, or a list of them>&t=0,.1,.2&w=200&h=250 : the same piece at the seconds asked for, side by side -->
+<script type="module">
+const q = new URLSearchParams(location.search), get = (f) => import('../' + f + '.js?r=' + (q.get(f) || 1)); const { draw, ready, BASE } = await get('engine'); await get('ids'); await get('mosaic'); await get('grounds'); const { sign } = await get('sign'); await get('mock'); for (const x of (q.get('also') || '').split(',').filter(Boolean)) await get(x);
+let L = JSON.parse(q.get('S')); if (!Array.isArray(L)) L = [L]; const w = +q.get('w') || 200, h = +q.get('h') || 250;
+for (const S0 of L) { const S = { ...BASE, ...(S0.sign ? sign(S0.sign) : {}), ...S0 }; await ready(S); for (const t of q.get('t').split(',')) { const c = document.createElement('canvas'); c.width = w * (S.x || 1); c.height = h; document.body.append(c); draw(c.getContext('2d', { willReadFrequently: true }), c.width, h, +t, S); } }
+document.documentElement.classList.add('ready');
+</script>

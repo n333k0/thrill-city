@@ -1,8 +1,8 @@
 // Shared by the overview (index.html) and the eleven identities (<id>/index.html): live titles, the strip, and the parts of each page.
-import { play, poke, PALETTES, SHAPES, on, BASE, paletteFor, ready } from './engine.js?r=4';
-import { sign, grab, sharpen } from './sign.js?r=3';
-import { WAYS, KIND, CODES, R, pack, FILMED } from './routes.js?r=6';
-import { groundsOf } from './grounds.js?r=1'; import { MOCKS, mocksOf } from './mock.js?r=2'; import { onScheme, now, wear } from './schemes.js?r=1'; import './picker.js?r=1';
+import { play, poke, PALETTES, SHAPES, on, BASE, paletteFor, ready } from './engine.js?r=5';
+import { sign, grab, sharpen } from './sign.js?r=4';
+import { WAYS, KIND, CODES, R, pack, FILMED } from './routes.js?r=7';
+import { groundsOf } from './grounds.js?r=2'; import { MOCKS, mocksOf } from './mock.js?r=3'; import { onScheme, now, wear } from './schemes.js?r=2'; import './picker.js?r=2';
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], ROOT = new URL('./', import.meta.url).href, UP = new URL('../', import.meta.url).href;
 const live = []; const go = (host, S) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.append(c); const o = play(c, S); live.push([o, S.pal || 'full']); return o; };
 const small = matchMedia('(max-width: 720px)').matches, S0 = (S) => ({ logo: 0, ...S, words: S.words || [] }), id = document.body.dataset.d;
@@ -17,7 +17,7 @@ $('.strip').innerHTML = `<a href="${ROOT}"${id ? '' : ' aria-current="page"'}><s
 $$('.strip span').forEach((e, i) => go(e, { comp: 'one', shape: ICON[i], seed: 0, k: .4, loop: 5, pal: WAYS[i - 1]?.open.pal || 'full', keep: 1 })); { const c = $('.strip [aria-current]'), s = $('.strip'); if (c) s.scrollLeft = c.offsetLeft - (s.clientWidth - c.clientWidth) / 2; }
 const card = (x) => x.S ? `<a class="pc${R[x.r] > 1.2 ? ' wide' : ''}" style="--r:${R[x.r]}" href="${ROOT}studio.html#${pack(x.S)}" title="Open in the maker"><span data-p></span><em>${x.c}</em></a>` : `<a class="pc" style="--r:${R[x.r]}" href="${UP}${x.href}"><span><img src="${UP}${x.img}" alt="${x.c}" loading="lazy"></span><em>${x.c}</em></a>`;
 /** mockups and backgrounds, as pieces: taller on phones */
-const mock = (i) => mocksOf(i).map(([c, S]) => ({ r: small ? 'post' : 'screen', c, S: { ...S, size: small ? 'post' : 'screen', lazy: 4 } })), ground = (w) => groundsOf(w.id).slice(0, 3).map(([c, S], i) => ({ r: 'post', c, S: { ...S, size: 'post', seed: i + 2 } }));
+const mock = (i) => mocksOf(i).map(([c, S]) => ({ r: small ? 'post' : 'screen', c, S: { ...S, size: small ? 'post' : 'screen' } })), ground = (w) => groundsOf(w.id).slice(0, 3).map(([c, S], i) => ({ r: 'post', c, S: { ...S, size: 'post', seed: i + 2 } }));
 const rows = (L) => L.map((r) => `<div class="row" style="grid-template-columns:${r.map((x) => `minmax(0,${R[x.r]}fr)`).join(' ')}">${r.map(card).join('')}</div>`).join('');
 /** the logo in 3D, one turning band someone can drag */
 const band = (host, look) => { const o = go(host, { ...sign(look), size: 'screen', keep: 1, follow: 1 }); grab(o.el, o); if (!small) sharpen(o); return o; };
@@ -54,7 +54,7 @@ if (d) { const n = WAYS.indexOf(d), a = WAYS[(Math.max(0, n) + WAYS.length - 1) 
   hang($('.passes'), WAYS.map((w) => ({ h: w.id + '/', n: w.name, pass: w.passes?.[0] || { ...w.open, words: ['Artist'] }, strap: w.straps?.[0] ? { ...w.straps[0], ...(w.passes[0].pic ? { pic: w.passes[0].pic, pair: w.passes[0].pair } : {}) } : { comp: 'strap', words: ['Pick your thrill'], seed: 0, shape: 'rays' } })));
   // one big live mockup: pick who and where
   const at = { of: 'acid', comp: 'mk-street' }, scene = $('.scene'), set = (host, L, k, f) => { host.innerHTML = L.map(([i, n]) => `<button type="button" data-k="${i}" aria-pressed="${at[k] === i}">${n}</button>`).join(''); host.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; at[k] = b.dataset.k; [...host.children].forEach((x) => x.setAttribute('aria-pressed', x === b)); show(); }; }; let now2;
-  const show = async () => { const S = { ...BASE, comp: at.comp, of: at.of, words: [], seed: 0, info: 0, logo: 0, lazy: 4, size: 'screen', ...(small ? { shift: .3 } : {}) }; if (!now2) return (now2 = go(scene, S)); S.img = now2.S.img; await ready(S); now2.S = S; poke(); }; set($('#where'), MOCKS, 'comp'); set($('#who'), WAYS.map((w) => [w.id, w.name]), 'of'); show();
+  const show = async () => { const S = { ...BASE, comp: at.comp, of: at.of, words: [], seed: 0, info: 0, logo: 0, size: 'screen', ...(small ? { shift: .3 } : {}) }; if (!now2) return (now2 = go(scene, S)); S.img = now2.S.img; await ready(S); now2.S = S; poke(); }; set($('#where'), MOCKS, 'comp'); set($('#who'), WAYS.map((w) => [w.id, w.name]), 'of'); show();
   const B = ['acid', 'foil', 'slide', 'chrome', 'two-ink']; $('.bands').innerHTML = B.map(() => '<div></div>').join(''); $$('.bands div').forEach((e, i) => go(e, { ...S0(o(B[i]).straps[i % 2]), loop: 8 + i }));
   go($('.make > div'), { ...S0(o('slide').open), words: [' '], dens: .5, size: 'screen' }); }
 titles();

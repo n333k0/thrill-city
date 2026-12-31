@@ -1,12 +1,12 @@
 // The maker. One state S (what engine.js draws), one draw(), and controls that only change S. The link holds the whole state.
-import { draw, ready, BASE, COMPS, PALETTES, SHAPES, SIZES, on, paletteFor } from './engine.js?r=4';
-import { WAYS, pack, unpack } from './routes.js?r=6';
-import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=3';
-import { groundsOf } from './grounds.js?r=1';
-import { mocksOf, TK, tick } from './mock.js?r=2';
-import { THRILLS } from './tickets2.js?r=1';
-import { SCHEMES, now, wear, onScheme, decode, link, invent } from './schemes.js?r=1';
-import { open as openColours } from './picker.js?r=1';
+import { draw, ready, BASE, COMPS, PALETTES, SHAPES, SIZES, on, paletteFor } from './engine.js?r=5';
+import { WAYS, pack, unpack } from './routes.js?r=7';
+import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=4';
+import { groundsOf } from './grounds.js?r=2';
+import { mocksOf, TK, tick } from './mock.js?r=3';
+import { THRILLS } from './tickets2.js?r=2';
+import { SCHEMES, now, wear, onScheme, decode, link, invent } from './schemes.js?r=2';
+import { open as openColours } from './picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
 const START = { blocks: ['Stage 3'], wall: ['Ride'], mirror: ['Louder'], burst: ['Three', 'stages'], peaks: ['Let', 'go'], lineup: [], read: ['The doors open after dark', 'One ticket opens every ride'], optic: ['Look', 'down'], rings: ['Again'], weave: ['Hold', 'tight'], quilt: [], pills: ['Presale', 'Los Angeles', 'Sign up'], tapes: ['Thrill seekers only', 'After dark', 'Los Angeles'], giant: ['Spin', 'out'], sheet: ['Stage 3'], count: ['10', 'days to go'], pixels: ['Go', 'again'], towers: ['Tonight'], sunrise: ['After', 'dark'] };
 const MON = THRILLS.map((q) => q[0]), PICS = { giant: MON, 'gi-names': MON, 'tk-giants': MON, chrome: METAL, 'tk-chrome': METAL, live: ARTISTS, 'tk-live': ARTISTS, mosaic: ARTISTS, 'tk-mosaic': ARTISTS };
