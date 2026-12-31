@@ -54,13 +54,13 @@ def coaster(cx, cy, R, z0, m, gauge=1.1, lead=60):
         if i % 2 == 0: ties += [(p - s*gauge/2, B[-1]), (p + s*gauge/2, B[-1]), (p - s*gauge/2, p + s*gauge/2)]
     curve('railL', L, .09, m); curve('railR', Rr, .09, m); curve('spine', B, .24, m); rods('ties', ties, .05, m)
     return P
-def palm(x, y, h, m, seed=0):
+def palm(x, y, h, m, seed=0, n=14):
     r = random.Random(seed); lean = r.uniform(-.06, .06); pts = [(x + lean*h*(i/12)**2, y, h*i/12) for i in range(13)]; curve('trunk', pts, .16, m); top = Vector(pts[-1]); v, f = [], []
     for k in range(26):
-        a = k*2.399 + r.random(); el = r.uniform(-.5, 1.1); L = r.uniform(2.1, 3.0); d = Vector((math.cos(a), math.sin(a), 0)); s = Vector((-d.y, d.x, 0)); P = [top + d*L*q*math.cos(el*.5) + Vector((0,0, math.sin(el)*L*q - 1.35*L*q*q)) for q in [i/14 for i in range(15)]]
-        for i in range(1, 14):
-            p = P[i]; t = (P[i+1]-P[i-1]).normalized(); w = .75*math.sin(math.pi*min(1, i/14*1.02))**.6
-            for g in (-1, 1): n = len(v); e = p + s*g*w + t*.35 - Vector((0,0,.32*w)); v += [tuple(p - t*.05), tuple(p + t*.07), tuple(e)]; f.append((n, n+1, n+2))
+        a = k*2.399 + r.random(); el = r.uniform(-.5, 1.1); L = r.uniform(2.1, 3.0); d = Vector((math.cos(a), math.sin(a), 0)); s = Vector((-d.y, d.x, 0)); P = [top + d*L*q*math.cos(el*.5) + Vector((0,0, math.sin(el)*L*q - 1.35*L*q*q)) for q in [i/n for i in range(n+1)]]
+        for i in range(1, n):
+            p = P[i]; t = (P[i+1]-P[i-1]).normalized(); w = .75*math.sin(math.pi*min(1, i/n*1.02))**.6
+            for g in (-1, 1): b = len(v); e = p + s*g*w + t*.35 - Vector((0,0,.32*w)); v += [tuple(p - t*.7/n), tuple(p + t/n), tuple(e)]; f.append((b, b+1, b+2))
     mesh('fronds', v, f, m)
 def spot(x, y, z, to, power, group, size=9, blend=.35, r=.12):
     l = D.lights.new('spot', 'SPOT'); l.energy = power; l.spot_size = math.radians(size); l.spot_blend = blend; l.shadow_soft_size = r; l.volume_factor = 14; o = link(D.objects.new('spot', l)); o.location = (x, y, z); o.rotation_euler = (Vector(to) - Vector((x, y, z))).to_track_quat('-Z', 'Y').to_euler(); o['group'] = group; return o

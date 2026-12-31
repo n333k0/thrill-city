@@ -50,7 +50,7 @@ footer { padding: 40px var(--gx) 110px; text-align: center; font-size: 14px; } f
 
 /* phones: the strip keeps its names, a Story after a wide piece sits centred, copy breaks by itself */
 @media (max-width: 1280px) { .strip { display: flex; } .strip a { flex: none; } }
-@media (max-width: 720px) { .pc.wide + .pc { grid-column: 1 / 3; width: 64%; justify-self: center; } .in br { display: none; } .more b { font-size: 16px; } }
+@media (max-width: 720px) { .pc.wide + .pc:not(.wide) { grid-column: 1 / 3; width: 64%; justify-self: center; } .in br { display: none; } .more b { font-size: 16px; } }
 /* the floating menu sits at the bottom left (right on phones): the first screen leaves it its place */
 @media (min-width: 1001px) { .open + .under { padding-left: 376px; padding-right: 172px; } .open + .under .btn { padding: 0 20px; } }
 @media (max-width: 720px) { .open { height: calc(100svh - 256px); min-height: 340px; } .open + .under { min-height: 256px; padding-bottom: 76px; } }
@@ -61,3 +61,7 @@ p, h3 + p, .cap, .in { text-wrap: balance; }
 @media (max-width: 720px) { #metals { grid-template-columns: repeat(2, minmax(0, 1fr)); } #metals h3 { font-size: 20px; margin-top: 12px; } #metals .to a { font-size: 13.5px; min-height: 44px; } }
 
 .metal .to { max-width: 560px; margin-inline: auto; }
+
+/* the mobile ads in a row: five on a computer, two and three on a phone */
+.reels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(18px, 2vw, 34px); } .reels a { min-width: 0; text-decoration: none; } .reels video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; object-fit: cover; background: #211f2a; } .reels b { display: block; margin-top: 12px; font-weight: 800; font-stretch: 118%; font-size: clamp(16px, 1.4vw, 26px); }
+@media (max-width: 720px) { .reels { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 20px; } .reels a { grid-column: span 2; } .reels a:nth-child(-n+2) { grid-column: span 3; } }

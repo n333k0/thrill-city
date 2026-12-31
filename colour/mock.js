@@ -1,13 +1,13 @@
 // Live mockups for every identity: eight posters on a street wall, the screen of the main stage, and three phones. S.of = the identity.
 // The pieces inside are the real ones (routes.js), drawn small on every frame, so they move, take any colour scheme and save as a picture or a loop.
 // The photographs are prepared by src/mock.py; the stage is black and white and each identity lights it with its own colours.
-import { COMPS, draw, clamp, lerp, mod, label, glide, paletteFor } from './engine.js?r=5';
-import { WAYS } from './routes.js?r=7';
-import { groundsOf } from './grounds.js?r=2';
+import { COMPS, draw, clamp, lerp, mod, label, glide, paletteFor } from './engine.js?r=6';
+import { WAYS } from './routes.js?r=8';
+import { groundsOf } from './grounds.js?r=3';
 import { now } from './schemes.js?r=2';
-import { place } from './place.js?r=1';
-import './tickets.js?r=3'; import './tickets2.js?r=2';
-const { min, max, round, ceil, floor } = Math, TAU = Math.PI * 2, PH = { street: '@mock/street.webp', paper: '@mock/paper.webp', walker: '@mock/walker.webp', stage: '@mk/stage.webp' };
+import { place } from './place.js?r=2';
+import './tickets.js?r=4'; import './tickets2.js?r=3';
+const { min, max, round, ceil, floor } = Math, TAU = Math.PI * 2, PH = { street: '@mock/street.webp', paper: '@mock/paper.webp', walker: '@mock/walker.webp', stage: '@mk/stage.webp', highway: '@mk/highway.webp', corner: '@mk/corner.webp', panels: '@mk/street.webp' };
 export const TK = { acid: 'tk-acid', chrome: 'tk-chrome', headliners: 'tk-live', blocks: 'tk-blocks', spectrum: 'tk-spectrum', 'two-ink': 'tk-two-ink', slide: 'tk-slide', foil: 'tk-foil', dizzy: 'tk-dizzy', giants: 'tk-giants', mosaic: 'tk-mosaic' };
 const way = (S) => (lazy = S.lazy || 0, tag = (S.lazy ? S.of + S.comp + S.seed : ''), WAYS.find((w) => w.id === S.of) || WAYS[0]), all = (w) => w.rows.flat().map((x) => x.S).filter(Boolean), of = (w, r) => all(w).filter((s) => s.size === r);
 /** the piece with the words someone wrote, when they wrote some */
@@ -27,7 +27,7 @@ const slant = (c, I, [a, b, d, e]) => { const n = 16; for (let i = 0; i < n; i++
 const Q = [[[83, 308], [311, 319], [308, 668], [78, 672]], [[316, 321], [553, 331], [553, 664], [313, 666]], [[557, 333], [770, 341], [771, 664], [556, 666]], [[773, 343], [969, 349], [970, 662], [774, 664]], [[973, 350], [1159, 357], [1158, 660], [976, 662]], [[1161, 357], [1328, 364], [1332, 657], [1163, 660]], [[1332, 365], [1497, 372], [1500, 657], [1336, 658]], [[1499, 375], [1665, 379], [1664, 654], [1503, 656]]];
 const sat = (h) => { const a = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); return max(...a) - min(...a); };
 /** the two most colourful inks of an identity: its stage lights */
-const lamps = (S, w) => { if (w.id === 'foil' && !now.P) return ['#ff4fd2', '#25c8ff']; if (w.id === 'chrome' && !now.P) return ['#3f7bff', '#c8d4e6']; const P = paletteFor({ ...w.open, words: [] }), l = [...new Set([...P.c, P.ink, P.paper])].sort((a, b) => sat(b) - sat(a)); return [l[0], sat(l[1]) > 90 ? l[1] : l[0]]; };
+export const lamps = (S, w) => { if (w.id === 'foil' && !now.P) return ['#ff4fd2', '#25c8ff']; if (w.id === 'chrome' && !now.P) return ['#3f7bff', '#c8d4e6']; const P = paletteFor({ ...w.open, words: [] }), l = [...new Set([...P.c, P.ink, P.paper])].sort((a, b) => sat(b) - sat(a)); return [l[0], sat(l[1]) > 90 ? l[1] : l[0]]; };
 
 COMPS['mk-street'] = { name: 'Street wall', hide: 1, mock: 1, words: 'many', need: (S) => [PH.street, PH.paper, PH.walker, ...pics([...posts(way(S)), ...(S.put ? [S.put] : [])])], fn: (c, W, H, K, S) => { const w = way(S), L = posts(w), I = S.img || {}, k = max(W / 1672, H / 941), n = S.seed || 0; c.save(); cover(c, I[PH.street], W, H, 1672, 941, S.shift ?? .5, 1); const got = [];
     Q.forEach((q, i) => { const x0 = (W - 1672 * k) * (S.shift ?? .5); if ((q[1][0] * k + x0) < 0 || q[0][0] * k + x0 > W) return; const s = i % 3 === 1 ? mine(S, 'post', said(L[(i + n) % L.length], S)) : said(L[(i + n) % L.length], S), P = piece('p' + i, { ...s, size: 'post' }, (q[1][0] - q[0][0]) * k, (q[2][1] - q[1][1]) * k, K.t + i * .7, I); slant(c, P, q); got.push([P, q]); });
@@ -38,7 +38,10 @@ COMPS['mk-street'] = { name: 'Street wall', hide: 1, mock: 1, words: 'many', nee
     if (I[PH.walker]) c.drawImage(I[PH.walker], 285, 505, 200, 300); c.restore(); } };
 
 /** the scenes made in src/mock3d: how big, how the layers are laid out, and where the screens are */
-export const SCENES = { stage: { size: [1440, 900], grid: [2, 3], quads: [[[0.36022, 0.33066], [0.63978, 0.33066], [0.64415, 0.78329], [0.35585, 0.78329]]], gain: 1.6 } };
+export const SCENES = { stage: { size: [1440, 900], grid: [2, 3], quads: [[[0.36022, 0.33066], [0.63978, 0.33066], [0.64415, 0.78329], [0.35585, 0.78329]]], gain: 1.6 },
+  highway: { size: [1440, 900], grid: [2, 2], quads: [[[0.25275,0.11631],[0.70919,0.1497],[0.72182,0.54572],[0.23696,0.53303]]], gain: 1.7 },
+  corner: { size: [1200, 1200], grid: [2, 2], quads: [[[0.34496,0.34116],[0.5,0.2457],[0.5,0.67059],[0.31636,0.69248]],[[0.5,0.2457],[0.65504,0.34116],[0.68364,0.69248],[0.5,0.67059]]], gain: 1.7 },
+  street: { size: [1440, 900], grid: [2, 2], quads: [[[0.07002,0.1835],[0.28111,0.19497],[0.2738,0.77406],[0.05527,0.77829]],[[0.39419,0.20111],[0.58886,0.21169],[0.59171,0.76791],[0.39071,0.7718]],[[0.69332,0.21736],[0.87342,0.22715],[0.88491,0.76223],[0.69942,0.76582]]], gain: 1.7 } };
 /** one identity's piece on a screen, with every colour it can wear */
 const show = (S, w, size, i = 0) => { const L = of(w, size); return { ...mine(S, size, said(S.words?.length ? { ...w.open } : L.length ? L[i % L.length] : posts(w)[i], S)), size }; };
 COMPS['mk-stage'] = { name: 'Main stage', hide: 1, mock: 1, words: 'many', need: (S) => { const w = way(S); return [PH.stage, ...pics([...posts(w), w.open, ...(S.put ? [S.put] : [])])]; }, fn: (c, W, H, K, S) => { const w = way(S), I = S.img || {}, [a, b] = lamps(S, w), n = S.seed || 0, sc = SCENES.stage, s = { ...show(S, w, 'post', n), size: 'square' }, k = max(W / 1440, H / 900), q = min(1100, round(430 * k)); c.fillStyle = '#07060b'; c.fillRect(0, 0, W, H); place(c, W, H, sc, { layers: I[PH.stage], piece: piece('ss', s, q, q, K.t, I), A: a, B: b, ax: .5, ay: W < H ? .5 : .75 }); } };

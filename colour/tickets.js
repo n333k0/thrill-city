@@ -1,7 +1,7 @@
 // The tickets and the sign-up scenes of the three identities picked on 2026-12-30: Acid, Chrome and Headliners.
 // S.words = [name, kind of ticket, number]. Each one fills any size: wide on a desk, tall on a phone, and the free zone of a Story.
-import { COMPS, word, label, shape, on, cyc, clamp, lerp } from './engine.js?r=5';
-import { grid, pullbox, checks, arrow, tape, pix, plate, halo, act, spread, box, disc, clip, step, hop, free, len, mod, SET, TURN, ROW, ARTISTS } from './ids.js?r=4';
+import { COMPS, word, label, shape, on, cyc, clamp, lerp } from './engine.js?r=6';
+import { grid, pullbox, checks, arrow, tape, pix, plate, halo, act, spread, box, disc, clip, step, hop, free, len, mod, SET, TURN, ROW, ARTISTS } from './ids.js?r=5';
 const PI = Math.PI, { min, max, floor, round, hypot } = Math;
 const add = (k, name, need, fn) => (COMPS[k] = { name, words: 'many', part: 1, need, fn });
 /** where the ticket sits: [x, y, w, h, wide] */

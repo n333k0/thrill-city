@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Any piece, as a film</title><body style="margin:0;background:#222">
+<!-- film.mjs opens this page and asks for a piece as video: go({S, w, h, fps, sec, t0}) returns the number of packets; take(i) gives them back as base64 -->
+<script type="module">
+const q = new URLSearchParams(location.search), get = (f) => import('../' + f + '.js?r=' + (q.get(f) || 1)); const { draw, ready, BASE } = await get('engine'); await get('ids'); await get('mosaic'); await get('grounds'); await get('mock'); await get('ads'); for (const x of (q.get('also') || '').split(',').filter(Boolean)) await get(x);
+let bits = [];
+window.go = async ({ S, w, h, fps = 60, sec, t0 = 0, mbps = 60 }) => { bits = []; let bad = ''; const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d', { willReadFrequently: true }), s = await ready({ ...BASE, words: [], info: 0, logo: 0, ...S }), n = Math.round(sec * fps);
+  const e = new VideoEncoder({ output: (k) => { const b = new Uint8Array(k.byteLength); k.copyTo(b); bits.push(b); }, error: (x) => bad = String(x) }); e.configure({ codec: 'avc1.640033', width: w, height: h, bitrate: mbps * 1e6, framerate: fps, avc: { format: 'annexb' }, latencyMode: 'quality' });
+  for (let i = 0; i < n && !bad; i++) { draw(g, w, h, t0 + i / fps, s); const f = new VideoFrame(c, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); e.encode(f, { keyFrame: i % 60 === 0 }); f.close(); if (e.encodeQueueSize > 8) while (e.encodeQueueSize > 3) await new Promise((r) => setTimeout(r, 2)); } if (!bad) await e.flush(); e.close(); if (bad) throw Error(bad);
+  const all = new Uint8Array(bits.reduce((a, b) => a + b.length, 0)); let o = 0; bits.forEach((b) => { all.set(b, o); o += b.length; }); window.film = all; return Math.ceil(all.length / 6e6); };
+window.take = (i) => { const b = window.film.subarray(i * 6e6, (i + 1) * 6e6); let s = ''; for (let k = 0; k < b.length; k += 32768) s += String.fromCharCode(...b.subarray(k, k + 32768)); return btoa(s); };
+document.documentElement.classList.add('ready');
+</script>
