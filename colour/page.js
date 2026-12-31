@@ -2,7 +2,7 @@
 import { play, poke, PALETTES, SHAPES, on, BASE, paletteFor, ready } from './engine.js?r=7';
 import { sign, grab, sharpen } from './sign.js?r=7';
 import { WAYS, KIND, CODES, R, pack, FILMED } from './routes.js?r=10';
-import { groundsOf } from './grounds.js?r=5'; import { MOCKS, mocksOf } from './mock.js?r=7'; import { ADS, PLACES, placesOf } from './ads.js?r=6'; import { wearOf } from './wear.js?r=4'; import { mount, TOYS } from './toys.js?r=2'; import { show as bag } from './pack.js?r=2'; import './wheel.js?r=1'; import { onScheme, now, wear } from './schemes.js?r=2'; import './picker.js?r=2';
+import { groundsOf } from './grounds.js?r=5'; import { MOCKS, mocksOf } from './mock.js?r=7'; import { ADS, PLACES, placesOf } from './ads.js?r=6'; import { wearOf } from './wear.js?r=4'; import { mount, TOYS } from './toys.js?r=2'; import { show as bag } from './pack.js?r=2'; import './wheel.js?r=2'; import { onScheme, now, wear } from './schemes.js?r=2'; import './picker.js?r=2';
 const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)], ROOT = new URL('./', import.meta.url).href, UP = new URL('../', import.meta.url).href;
 const live = []; const go = (host, S) => { const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true'); host.append(c); const o = play(c, S); live.push([o, S.pal || 'full']); return o; };
 const small = matchMedia('(max-width: 720px)').matches, S0 = (S) => ({ logo: 0, ...S, words: S.words || [] }), id = document.body.dataset.d;

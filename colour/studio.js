@@ -4,7 +4,7 @@ import { WAYS, pack, unpack } from './routes.js?r=10';
 import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=7';
 import { groundsOf } from './grounds.js?r=5';
 import { mocksOf, TK, tick } from './mock.js?r=7';
-import { placesOf } from './ads.js?r=6'; import './pack.js?r=2'; import './wheel.js?r=1';
+import { placesOf } from './ads.js?r=6'; import './pack.js?r=2'; import './wheel.js?r=2';
 import { wearOf } from './wear.js?r=4';
 import { THRILLS } from './tickets2.js?r=5';
 import { SCHEMES, now, wear, onScheme, decode, link, invent } from './schemes.js?r=2';
