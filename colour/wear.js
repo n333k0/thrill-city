@@ -1,11 +1,11 @@
 // Shirts and caps. Each identity draws one flat sheet per piece (the cloth as it is cut, front and back); src/mock3d/turn.py says where every point of the sheet falls on the real thing.
 // 'tee' = front on the left half, back on the right half, 106 cm each way. 'cap' = the crown unrolled, then the peak, 96 x 24 cm.
 import { COMPS, draw, paletteFor, mod, on } from './engine.js?r=7';
-import { box, clip, foil, METAL, ARTISTS } from './ids.js?r=6';
-import { place } from './place.js?r=3';
-import { WAYS } from './routes.js?r=9';
-import { groundsOf } from './grounds.js?r=4';
-import { moment } from './ads.js?r=4';
+import { box, clip, foil, METAL, ARTISTS } from './ids.js?r=7';
+import { place } from './place.js?r=4';
+import { WAYS } from './routes.js?r=10';
+import { groundsOf } from './grounds.js?r=5';
+import { moment } from './ads.js?r=5';
 const way = (id) => WAYS.find((w) => w.id === id) || WAYS[0], { min } = Math, INK = '#15151b';
 /** cloth colour, the back, the front ('logo' = the official logo on dark cloth), what covers the sleeves, and the cap: [crown, front, peak ground] */
 export const KIT = {

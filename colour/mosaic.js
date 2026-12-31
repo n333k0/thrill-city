@@ -2,7 +2,7 @@
 // It comes from the designer's own posters for the route (After hours, the art posters, the cream artist poster). Same parts as every identity in ids.js.
 // The pieces of the same work that belong to Blocks are here too: the stage sheet, the falling squares, the count, the sunrise and the towers.
 import { COMPS, PALETTES, SHAPES, word, label, shape, star, on, cyc, clamp, lerp, mod, rng, glide } from './engine.js?r=7';
-import { id, lines, people, INFO, poly, box, disc, clip, step, hop, tint, free, len, spread, share, edges, along, run, HOURS, ARTISTS } from './ids.js?r=6';
+import { id, lines, people, INFO, poly, box, disc, clip, step, hop, tint, free, len, spread, share, edges, along, run, HOURS, ARTISTS } from './ids.js?r=7';
 const PI = Math.PI, TAU = PI * 2, { min, max, floor, round, ceil, sin, cos, hypot, abs } = Math;
 PALETTES.mosaic = { name: 'Mosaic', own: 1, ink: '#07060d', paper: '#fff7e9', c: ['#ff1090', '#055eff', '#ffd52f', '#8cff10', '#a99bff'], say: 'Black first. Pink, blue and yellow arrive one square at a time.' };
 const TILES = ['burst', 'ring', 'dots', 'arrows', 'box', 'diamond', 'stripes', 'rays'];

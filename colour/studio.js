@@ -1,12 +1,12 @@
 // The maker. One state S (what engine.js draws), one draw(), and controls that only change S. The link holds the whole state.
 import { draw, ready, BASE, COMPS, PALETTES, SHAPES, SIZES, on, paletteFor } from './engine.js?r=7';
-import { WAYS, pack, unpack } from './routes.js?r=9';
-import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=6';
-import { groundsOf } from './grounds.js?r=4';
-import { mocksOf, TK, tick } from './mock.js?r=5';
-import { placesOf } from './ads.js?r=4';
-import { wearOf } from './wear.js?r=2';
-import { THRILLS } from './tickets2.js?r=4';
+import { WAYS, pack, unpack } from './routes.js?r=10';
+import { PAIRS, PLATES, FORMS, METAL, ARTISTS } from './ids.js?r=7';
+import { groundsOf } from './grounds.js?r=5';
+import { mocksOf, TK, tick } from './mock.js?r=6';
+import { placesOf } from './ads.js?r=5'; import './pack.js?r=1';
+import { wearOf } from './wear.js?r=3';
+import { THRILLS } from './tickets2.js?r=5';
 import { SCHEMES, now, wear, onScheme, decode, link, invent } from './schemes.js?r=2';
 import { open as openColours } from './picker.js?r=2';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
@@ -18,9 +18,9 @@ const way = (id) => WAYS.find((w) => w.id === id) || WAYS[0], part = () => S.par
 /** everything one identity can make: [key, name, settings]. The same list for all eleven */
 const kinds = (id) => { const w = way(id), all = w.rows.flat().map((x) => x.S).filter(Boolean), gi = id === 'giants', full = { pal: 'full', logo: 0, info: 0 };
   return [['poster', 'Poster', w.rows[0][gi ? 1 : 0].S], ['names', 'Lineup', all.find((q) => q.part === 'names' && q.size === 'post') || (gi ? { ...full, comp: 'gi-names', words: [], pic: MON[2], shape: 'ring', seed: 1, size: 'post' } : w.rows[0][2].S)], ['pass', 'Pass', { ...w.passes[0], size: 'pass' }], ['strap', 'Strap', { ...w.straps[0], size: 'strip' }],
-    ['ticket', 'Ticket', { ...tick(w), comp: TK[id], words: ['Your name', 'First wave', 'No. 0412'], size: 'post', logo: 0, info: 0 }], ...groundsOf(id).slice(0, 3).map(([n, q], i) => ['bg' + i, n, { ...q, size: 'post', seed: 2 }]), ...wearOf(id).map((x, i) => [['shirt', 'cap'][i], x.c, x.S]), ...placesOf(id).map((x, i) => [['road', 'corner', 'panels'][i], x.c, x.S]), ...mocksOf(id).map(([n, q], i) => [['wall', 'stage', 'phones'][i], n, q])]; };
+    ['ticket', 'Ticket', { ...tick(w), comp: TK[id], words: ['Your name', 'First wave', 'No. 0412'], size: 'post', logo: 0, info: 0 }], ...groundsOf(id).slice(0, 3).map(([n, q], i) => ['bg' + i, n, { ...q, size: 'post', seed: 2 }]), ...wearOf(id).map((x, i) => [['shirt', 'cap'][i], x.c, x.S]), ...placesOf(id).map((x, i) => [['road', 'corner', 'panels', 'pop', 'way'][i], x.c, x.S]), ...mocksOf(id).map(([n, q], i) => [['wall', 'stage', 'phones'][i], n, q])]; };
 /** which identity and which piece a link holds, when it does not say it */
-const know = (q) => { const by = q.by || q.of || OF[q.comp] || (/^gi/.test(q.comp) ? 'giants' : ID[q.comp]?.id) || 'blocks'; return { by, kind: q.kind || (mock(q) ? { 'mk-shirt': 'shirt', 'mk-cap': 'cap', 'mk-highway': 'road', 'mk-corner': 'corner', 'mk-panels': 'panels', 'mk-street': 'wall', 'mk-stage': 'stage', 'mk-phones': 'phones' }[q.comp] : tk(q) ? q.size === 'pass' ? 'pass' : 'ticket' : q.part === 'bg' ? 'bg' + (q.turn % 3) : q.part || (['lineup', 'gi-names', 'sheet'].includes(q.comp) ? 'names' : q.comp === 'pass' ? 'pass' : q.comp === 'strap' ? 'strap' : 'poster')) }; };
+const know = (q) => { const by = q.by || q.of || OF[q.comp] || (/^gi/.test(q.comp) ? 'giants' : ID[q.comp]?.id) || 'blocks'; return { by, kind: q.kind || (mock(q) ? { 'mk-shirt': 'shirt', 'mk-cap': 'cap', 'mk-highway': 'road', 'mk-corner': 'corner', 'mk-panels': 'panels', 'mk-pop': 'pop', 'mk-tunnel': 'way', 'mk-street': 'wall', 'mk-stage': 'stage', 'mk-phones': 'phones' }[q.comp] : tk(q) ? q.size === 'pass' ? 'pass' : 'ticket' : q.part === 'bg' ? 'bg' + (q.turn % 3) : q.part || (['lineup', 'gi-names', 'sheet'].includes(q.comp) ? 'names' : q.comp === 'pass' ? 'pass' : q.comp === 'strap' ? 'strap' : 'poster')) }; };
 const clean = (q) => { const o = { ...q }; ['img', 'hits', 'put', 'mx', 'near', 'kind', 'sch', 'wd', 'nm'].forEach((k) => delete o[k]); return o; };
 const FIRST = { by: 'acid', kind: 'poster', ...way('acid').rows[0][0].S };
 let S = { ...BASE, logo: 0, ...(unpack(location.hash.slice(1)) || FIRST) }, T = 1.3, last = 0, on1 = !matchMedia('(prefers-reduced-motion: reduce)').matches, sel = null, speed = 1; S.hits = []; S.o ||= {}; Object.assign(S, know(S)); if (S.sch) wear(decode(S.sch), 0); if (now.P) S.sch = link();

@@ -2,7 +2,7 @@
 // (src/logo3d): its faces carry the logo's own picture, so its colours and its letters are the originals.
 // S.look = an identity or a sky. S.at = the angle someone is holding (degrees). Import it, then play(el, { comp: 'sign', look: 'acid' }).
 import { COMPS, shape, star, cyc, clamp, lerp, poke, ready, glide, hop } from './engine.js?r=7';
-import { foil, grid, checks, tape, box, disc, step, mod, SET } from './ids.js?r=6';
+import { foil, grid, checks, tape, box, disc, step, mod, SET } from './ids.js?r=7';
 const PI = Math.PI, TAU = PI * 2, { min, max, floor, round, hypot, sin, cos } = Math;
 /** the turn: FRAMES pictures in one sheet, ROW per line, each one at its own angle */
 export const SHEET = '@ch-sign.webp', ROW = 8, ASPECT = 2208 / 6 / 440, ANGLES = [0, 4, 8, 12, 16, 21, 25, 28, 37, 47, 57, 67, 77, 84, 99, 108, 117, 124, 130, 140, 149, 155, 161, 170, 179, 185, 188, 191, 194, 197, 200, 211, 217, 264, 286, 292, 302, 314, 324, 332, 335, 339, 341, 345, 348, 351, 353, 357];

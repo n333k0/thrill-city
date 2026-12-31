@@ -1,7 +1,7 @@
 // The front page, drawn from items.js: the path of a ticket, the eight sections, what is still needed, and the list of links to copy.
-import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=33';
+import { GROUPS, PATH, NEEDS, LIVE } from './items.js?r=34';
 import { play, BASE } from '../colour/engine.js?r=7';
-import { WAYS } from '../colour/routes.js?r=9';
+import { WAYS } from '../colour/routes.js?r=10';
 import '../brand/fit.js?r=1';
 const $ = (id) => document.getElementById(id);
 // the cover: the selected route, live, with its eleven identities as moving thumbnails, and the maker

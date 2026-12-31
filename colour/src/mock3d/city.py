@@ -1,5 +1,5 @@
-"""Three places at night with big screens. Blender -b -P city.py -- highway|corner|street outdir scale samples [layers]
-highway = a wide billboard over a palm lined road; corner = a tall screen that wraps the corner of a building; street = three lit panels on a pavement."""
+"""Three places at night with big screens. Blender -b -P city.py -- highway|corner|street|tunnel outdir scale samples [layers]
+highway = a wide billboard over a palm lined road; corner = a tall screen that wraps the corner of a building; street = three lit panels on a pavement; tunnel = a way in with screens on every side."""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import *
 A = sys.argv[sys.argv.index('--')+1:]; WHAT, OUT, SC, SPP = A[0], A[1], int(A[2]), int(A[3]); LAY = A[4].split(',') if len(A) > 4 else ['screen', 'A', 'B', 'night']; os.makedirs(OUT, exist_ok=True); clean(); r = random.Random(7)
@@ -74,8 +74,19 @@ if WHAT == 'street':
     street_lamp(-7.6, 2.2, 6.6, 1, 'night', 420); street_lamp(9.6, 2.2, 6.6, -1, 'night', 420); car(-11.5, 9.3, 1); 
     for s in (-1, 1): area(s*8.5, 5.5, 3.2, (s*3, 14, 6), 3, 3, 700, 'A' if s < 0 else 'B'); area(s*1.7, 2.6, .25, (s*1.7, 12, 7), 2, .4, 620, 'B' if s < 0 else 'A')
     camera((-1.1, -9.8, 1.6), (.08, 0, 2.42), 33); size = (1440, 900); hz = .012
+if WHAT == 'tunnel':
+    X, H, L, g = 2.9, 3.7, 10.5, .14; Y0 = 0.0                                                             # walls, ceiling and the end, all screens, over a black mirror floor
+    screen([(-X, Y0, H), (-X, L, H), (-X, L, g), (-X, Y0, g)], depth=.02); screen([(X, L, H), (X, Y0, H), (X, Y0, g), (X, L, g)], depth=.02); screen([(-X+g*2, L+.1, H-g), (X-g*2, L+.1, H-g), (X-g*2, L+.1, g*2), (-X+g*2, L+.1, g*2)], depth=.02); screen([(-X+g*2.4, Y0, H+.12), (X-g*2.4, Y0, H+.12), (X-g*2.4, L, H+.12), (-X+g*2.4, L, H+.12)], depth=.02)
+    for o in list(D.objects):
+        if o.name.startswith('frame'): D.objects.remove(o)
+    for x in (-X-.12, X+.12): box(x, L/2, H/2, .1, L+3, H+.6, black)
+    box(0, L/2, H+.3, X*2+.4, L+3, .1, black); box(0, L+.3, H/2, X*2+.4, .1, H+.6, black)
+    for x in (-X, X): rods('trim', [((x, Y0, H+.05), (x, L, H+.05)), ((x, Y0, .06), (x, L, .06)), ((x, L, 0), (x, L, H))], .05, steel, 8)
+    floor = wet('floor', (.012, .012, .014), .05, .2, .5); box(0, L/2, .004, X*2, L+8, .008, floor); [box(0, i*1.5, .009, X*2, .014, .004, black) for i in range(-2, 11)]; [box(x, L/2, .009, .014, L+8, .004, black) for x in (-1.45, 0, 1.45)]
+    for s in (-1, 1): area(s*1.6, -2.2, 3.0, (s*.6, 4, 0), 1.2, .4, 60, 'A' if s < 0 else 'B')
+    camera((0, -3.05, 1.5), (0, 8, 1.72), 19.5); size = (1440, 900); hz = .012
 bg = world((.35, .42, .8), .012); haze(hz); s = setup(*size, SPP, scale=SC); s.eevee.volumetric_end = 160
-json.dump([corners(q) for q in QUADS], open(OUT+'/quads.json', 'w'))
+json.dump([corners(q) for q in QUADS], open(OUT+'/quads.json', 'w')); json.dump([corners([(x, y, -z) for x, y, z in q]) for q in QUADS], open(OUT+'/mirror.json', 'w'))
 def glow(m, p): next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Emission Strength'].default_value = p
 for name in LAY:
     for o in D.objects:

@@ -1,7 +1,7 @@
 // The logo in 3D (logo/index.html): one big stage, eleven grounds under it, and three ways to save what is on it.
 import { play, poke, ready, draw } from './engine.js?r=7';
-import { sign, grab, sharpen } from './sign.js?r=6';
-import { WAYS } from './routes.js?r=9';
+import { sign, grab, sharpen } from './sign.js?r=7';
+import { WAYS } from './routes.js?r=10';
 const $ = (s) => document.querySelector(s), say = (t) => ($('#say').textContent = t), OUT = { post: [1080, 1350], story: [1080, 1920], screen: [1920, 1080] };
 const L = [...WAYS.slice(0, 3).map((w) => [w.id, w.name]), ...WAYS.slice(3).map((w) => [w.id, w.name])], small = innerWidth <= 720;
 let look = L.some(([l]) => l === location.hash.slice(1)) ? location.hash.slice(1) : 'acid', size = 'post';
