@@ -1,12 +1,12 @@
 // Live mockups for every identity: eight posters on a street wall, the screen of the main stage, and three phones. S.of = the identity.
 // The pieces inside are the real ones (routes.js), drawn small on every frame, so they move, take any colour scheme and save as a picture or a loop.
 // The photographs are prepared by src/mock.py; the stage is black and white and each identity lights it with its own colours.
-import { COMPS, draw, clamp, lerp, mod, label, glide, paletteFor } from './engine.js?r=6';
-import { WAYS } from './routes.js?r=8';
-import { groundsOf } from './grounds.js?r=3';
+import { COMPS, draw, clamp, lerp, mod, label, glide, paletteFor } from './engine.js?r=7';
+import { WAYS } from './routes.js?r=9';
+import { groundsOf } from './grounds.js?r=4';
 import { now } from './schemes.js?r=2';
-import { place } from './place.js?r=2';
-import './tickets.js?r=4'; import './tickets2.js?r=3';
+import { place } from './place.js?r=3';
+import './tickets.js?r=5'; import './tickets2.js?r=4';
 const { min, max, round, ceil, floor } = Math, TAU = Math.PI * 2, PH = { street: '@mock/street.webp', paper: '@mock/paper.webp', walker: '@mock/walker.webp', stage: '@mk/stage.webp', highway: '@mk/highway.webp', corner: '@mk/corner.webp', panels: '@mk/street.webp' };
 export const TK = { acid: 'tk-acid', chrome: 'tk-chrome', headliners: 'tk-live', blocks: 'tk-blocks', spectrum: 'tk-spectrum', 'two-ink': 'tk-two-ink', slide: 'tk-slide', foil: 'tk-foil', dizzy: 'tk-dizzy', giants: 'tk-giants', mosaic: 'tk-mosaic' };
 const way = (S) => (lazy = S.lazy || 0, tag = (S.lazy ? S.of + S.comp + S.seed : ''), WAYS.find((w) => w.id === S.of) || WAYS[0]), all = (w) => w.rows.flat().map((x) => x.S).filter(Boolean), of = (w, r) => all(w).filter((s) => s.size === r);
@@ -55,6 +55,6 @@ COMPS['mk-phones'] = { name: 'Stories', hide: 1, mock: 1, words: 'many', need: (
       const ty = a * .135, bw = (a - z * 2 - a * .012 * 2) / 3; for (let j = 0; j < 3; j++) { const bx = z + j * (bw + a * .012); c.fillStyle = 'rgba(255,255,255,.38)'; c.beginPath(); c.roundRect(bx, ty, bw, a * .009, a * .005); c.fill(); const f = j < i ? 1 : j === i ? u : 0; if (f > .01) { c.fillStyle = '#fff'; c.beginPath(); c.roundRect(bx, ty, bw * f, a * .009, a * .005); c.fill(); } }
       const ay = ty + a * .06, av = a * .085; c.save(); c.beginPath(); c.arc(z + av / 2, ay + av / 2, av / 2, 0, TAU); c.clip(); c.drawImage(piece('av', { ...G[0][1], seed: 1, dens: .2 }, av, av, K.t, I), z, ay, av, av); c.restore(); label(c, 'Thrill City', z + av * 1.3, ay + av * .32, a * .036, { f: '#fff', w: 700, wd: 100 }); c.fillStyle = '#050409'; c.beginPath(); c.roundRect(a * .36, a * .035, a * .28, a * .075, a * .04); c.fill(); c.restore(); };
     const T = [mine(S, 'story', said(story, S)), { ...tick(w), comp: TK[w.id], words: [S.words?.length ? S.words.join(' ') : 'Your Name', 'First wave', 'No 0427'] }, said(ps[0], S)]; for (let i = 0; i < m; i++) phone(i, T[i]); } };
-export const tick = (w) => { const o = w.open, P = o.pal || 'full'; return { pal: P, seed: 1, pic: w.id === 'giants' ? 'mon-tower-cut.webp' : w.id === 'headliners' ? '@art-laser.webp' : w.id === 'mosaic' ? '@art-gold.webp' : o.pic || '' }; };
+export const tick = (w) => { const o = w.open, P = o.pal || 'full'; return { pal: P, seed: 1, pic: w.id === 'giants' ? 'ico-scream-cut.webp' : w.id === 'headliners' ? '@art-laser.webp' : w.id === 'mosaic' ? '@art-gold.webp' : o.pic || '' }; };
 export const MOCKS = [['mk-street', 'Street wall', 'screen'], ['mk-stage', 'Main stage', 'screen'], ['mk-phones', 'Stories', 'screen']];
 export const mocksOf = (id) => MOCKS.map(([comp, name, size]) => [name, { comp, of: id, words: [], size, seed: 0, info: 0, logo: 0 }]);

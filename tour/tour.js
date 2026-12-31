@@ -2,16 +2,16 @@
 // Wide screens: one screen at a time (arrows, space, a clicker, a click on the background). Phones: the same screens, one under the other.
 // Change the story here: SLIDES is the order, the words and the pieces.
 import { LONG, PROMOS, NIGHT, tile } from '../home/films.js?r=4';
-import { NEEDS } from '../home/items.js?r=31';
+import { NEEDS } from '../home/items.js?r=32';
 import { LOOKS } from '../campaign/looks/looks.js?r=4';
 import { PIECES } from '../campaign/looks/pieces.js?r=7';
 import { THRILLS, BY } from '../campaign/looks/codes.js?r=1';
 import { pattern } from '../campaign/looks/shape.js?r=1';
 import { ACCOUNTS } from '../social/feed/accounts.js?r=3';
 import { fit } from '../brand/fit.js?r=1';
-import { play, drop, ready, BASE } from '../colour/engine.js?r=6';
-import { WAYS, FILMED } from '../colour/routes.js?r=8';
-import { sign } from '../colour/sign.js?r=5'; import '../colour/mock.js?r=4';
+import { play, drop, ready, BASE } from '../colour/engine.js?r=7';
+import { WAYS, FILMED } from '../colour/routes.js?r=9';
+import { sign } from '../colour/sign.js?r=6'; import '../colour/mock.js?r=5';
 const O = '../campaign/looks/out/', ALL = '../pictures/all/', $ = (i) => document.getElementById(i), P = (id) => PIECES.find((p) => p.id === id);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const im = (src, alt = '', w = 4, h = 5) => `<img data-src="${src}" alt="${esc(alt)}" width="${w * 100}" height="${h * 100}">`;

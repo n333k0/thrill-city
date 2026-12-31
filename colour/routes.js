@@ -2,7 +2,7 @@
 // Same territory, eleven brandings: each has its own colours, shapes, letters and way of moving. They are drawn in ids.js; Blocks and Giants come from engine.js.
 // open: the full-screen opening. rows: the gallery, one array per row; a row always fills the width, whatever the sizes in it.
 // A live piece is { r: size, S: what the engine draws, c: caption }. passes: four passes with their lanyards. straps: the bands under them.
-import './ids.js?r=5'; import './mosaic.js?r=3'; import './grounds.js?r=3';
+import './ids.js?r=6'; import './mosaic.js?r=4'; import './grounds.js?r=4';
 const N = ['Headliner One', 'Special Guest', 'Local Hero', 'Opening Set', 'Secret Set', 'Sunrise Set'];
 const mk = (comp, base = {}) => (r, words, seed, c, x = {}) => ({ r, c, S: { comp, words, seed, size: r, logo: 0, ...base, ...x } });
 const ROLES = [['Artist', 'Backstage'], ['VIP', 'All areas'], ['Crew', 'Stage 2'], ['Press', 'Photo pit']], BANDS = [['Thrill seekers', 'After dark'], ['Hold tight', 'Los Angeles']];
@@ -69,13 +69,14 @@ export const WAYS = [
     rows: [[op('post', ['Hold', 'tight'], 1, 'Poster'), op('post', ['Louder'], 2, 'Poster', { turn: 1 }), op('post', ['Lineup'], 3, 'Lineup', nm())],
       [op('screen', ['Lineup'], 1, 'Lineup on a wide screen', nm()), op('story', ['Go', 'again'], 0, 'Story')],
       [op('post', ['Ride'], 4, 'Poster', { dens: 1 }), op('post', ['Let', 'go'], 5, 'Poster', { turn: 1, dens: .7 }), op('post', ['One', 'night'], 6, 'Poster', { dens: .1 }), op('post', ['Scream'], 7, 'Poster', { turn: 1, dens: 1 })]], ...set('op') },
-  { id: 'giants', name: 'Giants', kind: '3d', line: 'Pick your thrill: three big pieces for the vote.',
-    what: ['Built pieces on the Blocks patterns, kept for one job: asking people which thrill they come for.', 'Everything else waits until we know what will really stand in the park.'], use: ['Pick your thrill vote', 'Launch posts', 'Billboards'],
-    open: { comp: 'giant', words: ['Pick your', 'thrill'], seed: 0, pic: 'mon-tower-cut.webp', shape: 'rays', info: 0, logo: 0, dens: .6 },
-    rows: [[big('post', ['Scream'], 2, 'Post', { pic: 'mon-scream-cut.webp', shape: 'arch', turn: 1 }), big('post', ['Pick your', 'thrill'], 0, 'Post', { pic: 'mon-tower-cut.webp', shape: 'rays' }), big('post', ['Spin out'], 3, 'Post', { pic: 'mon-spin-cut.webp', shape: 'rays' })],
-      [big('screen', ['Scream'], 1, 'Billboard', { pic: 'mon-scream-cut.webp', shape: 'box', pal: 'ultra', info: 0 }), big('story', ['Spin', 'out'], 1, 'Story', { pic: 'mon-spin-cut.webp', shape: 'ring', pal: 'jungle' })],
-      [big('post', ['Climb'], 4, 'Post', { pic: 'mon-tower-cut.webp', shape: 'burst', turn: 1 }), big('post', ['Three', 'stages'], 5, 'Post', { pic: 'mon-spin-cut.webp', shape: 'arch' }), big('post', ['Scream'], 6, 'Post', { pic: 'mon-scream-cut.webp', shape: 'rays' }), big('post', ['Pick your', 'thrill'], 7, 'Post', { pic: 'mon-tower-cut.webp', shape: 'ring', turn: 1 })]],
-    passes: ['tower', 'scream', 'spin', 'tower'].map((p, i) => ({ comp: 'tk-giants', pal: 'full', words: [ROLES[i][0], ROLES[i][1], 'No 0' + (427 + i * 86)], seed: i, pic: `mon-${p}-cut.webp`, size: 'pass', logo: 0 })), straps: BANDS.map((w, i) => ({ comp: 'strap', words: [w[0]], seed: i + 3, shape: ['rays', 'ring'][i], loop: 8 })) },
+  { id: 'giants', name: 'Giants', kind: '3d', line: 'Eight thrills, blown up like balloons, each with its own move.',
+    what: ['A mouth with a track for a tongue, an arrow that falls, a speaker that thumps. One big glossy piece, one word, two flat colours behind.', 'The same eight thrills also stand as buildings, for the billboard and the map. People vote for theirs and it goes on their ticket.'], use: ['Pick your thrill vote', 'Mobile ads', 'Stickers', 'Shirts', 'Billboards'],
+    open: { comp: 'ad', of: 'giants', ad: 'all', full: 1, pal: 'full', words: [], seed: 0, info: 0, logo: 0 },
+    rows: [[big('post', ['Scream'], 2, 'Post', { pic: 'ico-scream-cut.webp', shape: 'arch', turn: 1, info: 0 }), big('post', ['Drop'], 1, 'Post', { pic: 'ico-drop-cut.webp', shape: 'rays', info: 0 }), big('post', ['Spin'], 3, 'Post', { pic: 'ico-spin-cut.webp', shape: 'ring', info: 0 })],
+      [big('screen', ['Scream'], 0, 'Billboard', { pic: 'ico-scream-cut.webp', shape: 'rays', info: 0 }), big('story', ['Louder'], 1, 'Story', { pic: 'ico-loud-cut.webp', shape: 'rays', info: 0 })],
+      [big('post', ['Loop'], 4, 'Post', { pic: 'ico-loop-cut.webp', shape: 'ring', turn: 1, info: 0 }), big('post', ['Climb'], 2, 'Post', { pic: 'ico-climb-cut.webp', shape: 'rays', info: 0 }), big('post', ['Float'], 3, 'Post', { pic: 'ico-float-cut.webp', shape: 'box', info: 0 }), big('post', ['Crash'], 5, 'Post', { pic: 'ico-crash-cut.webp', shape: 'burst', info: 0 })],
+      [big('post', ['Pick your', 'thrill'], 0, 'The building', { pic: 'mon-tower-cut.webp', shape: 'rays', info: 0 }), big('post', ['Scream'], 6, 'The building', { pic: 'mon-scream-cut.webp', shape: 'rays', info: 0 }), big('post', ['Spin out'], 3, 'The building', { pic: 'mon-spin-cut.webp', shape: 'rays', info: 0 })]],
+    passes: ['climb', 'scream', 'spin', 'drop'].map((p, i) => ({ comp: 'tk-giants', pal: 'full', words: [ROLES[i][0], ROLES[i][1], 'No 0' + (427 + i * 86)], seed: i, pic: `ico-${p}-cut.webp`, size: 'pass', logo: 0 })), straps: BANDS.map((w, i) => ({ comp: 'strap', words: [w[0]], seed: i + 3, shape: ['rays', 'ring'][i], loop: 8 })) },
   { id: 'mosaic', name: 'Mosaic', kind: 'artist', line: 'A black grid, one artist in black and white, and squares that fall into place.',
     what: ['The photo loses its corners, a square at a time, and a small shape takes each empty place. The name slides across on its own bar, with the hours beside it.', 'It is the calmest way to show a person and a lot of information at once. On cream paper the photo turns into dots.'], use: ['Artist posts', 'Set times', 'Stage sheets', 'Printed programme', 'Table posters'],
     open: { comp: 'mosaic', pal: 'mosaic', words: ['After', 'hours'], who: 'Artist Name', seed: 2, turn: 0, pic: a('gold'), info: 0, logo: 0 },

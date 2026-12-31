@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Pictures for the emails (build page)</title><style>body{margin:0;background:#000}canvas{display:block}</style>
+<!-- email/mail.py photographs this page. ?g=acid-list&n=48&from=0&to=24 lays out frames of a moving header; ?i=acid-ticket one still -->
+<script type="module">
+import { draw, ready, BASE } from '../colour/engine.js?r=7'; import { WAYS } from '../colour/routes.js?r=9'; import { groundsOf } from '../colour/grounds.js?r=4'; import '../colour/tickets.js?r=5'; import '../colour/tickets2.js?r=4'; import '../colour/mosaic.js?r=4'; import '../colour/ads.js?r=3';
+const q = new URLSearchParams(location.search), N = ['Opening Set', 'Local Hero', 'Special Guest', 'Headliner One'], G = {}, F = { pal: 'full' }, ico = (n) => `ico-${n}-cut.webp`;
+/** the moving headers: [everything shared, you are in, presale is open, the names] */
+const H = (id, x, l, o, n) => { G[id + '-list'] = { ...x, words: ['You are', 'in'], ...l }; G[id + '-open'] = { ...x, words: ['Presale', 'is open'], ...o }; G[id + '-lineup'] = { ...x, part: 'names', names: N, ...n }; };
+H('acid', { comp: 'acid', pal: 'acid', solo: 1 }, { turn: 0, seed: 1 }, { turn: 1, seed: 2 }, { turn: 0, seed: 1 });
+H('chrome', { comp: 'chrome', pal: 'chrome' }, { words: ['You are in'], pic: '@ch-star.webp', pair: 0, seed: 0 }, { pic: '@ch-bolt.webp', pair: 1, seed: 1 }, { pic: '@ch-heart.webp', pair: 0, seed: 0 });
+H('headliners', { comp: 'live', pal: 'live' }, { words: ['You are in'], pic: '@art-gold.webp', seed: 2 }, { words: ['Presale is open'], pic: '@art-laser.webp', seed: 0 }, { seed: 0 });
+H('blocks', F, { comp: 'burst', seed: 3 }, { comp: 'pixels', seed: 2 }, { comp: 'sheet', part: '', words: ['Stage 1'], seed: 2 });
+H('spectrum', { comp: 'spectrum', pal: 'spectrum' }, { seed: 2, dens: .5 }, { seed: 0, dens: .5 }, { seed: 1 });
+H('two-ink', { comp: 'duo', pal: 'duo' }, { pair: 1, form: 1, seed: 1 }, { pair: 3, form: 0, seed: 2 }, { pair: 2, form: 2, seed: 3 });
+H('slide', { comp: 'slide', pal: 'slide' }, { seed: 1 }, { seed: 3, turn: 1 }, { part: '', words: ['Three', 'stages'], seed: 2 });
+H('foil', { comp: 'foil', pal: 'foil' }, { seed: 1 }, { seed: 2, turn: 1 }, { seed: 3 });
+H('dizzy', { comp: 'op', pal: 'op' }, { seed: 1 }, { seed: 2, turn: 1 }, { seed: 3 });
+H('giants', { ...F, comp: 'giant' }, { pic: ico('scream'), shape: 'arch', seed: 2 }, { pic: ico('loud'), shape: 'rays', seed: 0 }, { pic: ico('spin'), shape: 'ring', part: '', words: ['Three', 'stages'], seed: 1 });
+H('mosaic', { comp: 'mosaic', pal: 'mosaic' }, { pic: '@art-laser.webp', seed: 0, who: 'You are in', words: ['First in line'], hours: ['May', '01'] }, { pic: '@art-gold.webp', seed: 2, who: 'Presale', words: ['Is open'], hours: ['May', '01'] }, { seed: 1 });
+/** the square picture at the start of a row, four per identity */
+const one = (pal, list, k = .4) => list.map((shape, i) => ({ comp: 'one', pal, shape, seed: i, k, words: [] })), way = (id) => WAYS.find((w) => w.id === id);
+const TILE = (id, i) => ({ blocks: () => one('full', ['burst', 'arch', 'flower', 'rays'])[i], mosaic: () => ({ comp: 'mosaic', pal: 'mosaic', part: 'face', pic: `@art-${['laser', 'mask', 'gold', 'moon'][i]}.webp`, seed: i, words: [] }), headliners: () => ({ comp: 'live-solo', pal: 'live', pic: `@art-${['gold', 'moon', 'laser', 'mask'][i]}.webp`, seed: i + 1 }), chrome: () => ({ comp: 'charm', small: 1, pal: 'chrome', pic: `@ch-${['star', 'cherry', 'bolt', 'knot'][i]}.webp`, pair: i % 2 }), giants: () => ({ comp: 'tk-giants', ...F, thumb: 1, pic: ico(['climb', 'scream', 'spin', 'drop'][i]), words: ['', '', ''] }) }[id] || (() => { const g = groundsOf(id); return { ...g[i % g.length][1], seed: i + 1, ...(id === 'two-ink' ? { form: [3, 4, 5, 7][i] } : {}) }; }))();
+const STILL = (name) => { const [, id, what] = name.match(/^(.*?)-(ticket|open|lineup|tape|t\d(?:open|lineup)?)$/); return what === 'ticket' ? [1200, 780, { comp: 'invcard', of: id, words: ['Your name'], bg: q.get('bg') || '' }] : what === 'tape' ? [1200, 120, { ...way(id).straps[0], words: ['Thrill City', 'Los Angeles'], loop: 14 }] : what[0] === 't' ? [240, 240, { ...TILE(id, +what[1]), ...(what.endsWith('open') ? { pair: 3 } : what.endsWith('lineup') ? { pair: 2 } : {}) }] : [1200, 620, { comp: 'plate', of: id, words: what === 'open' ? ['You go', 'first'] : ['Bring', 'a friend'], act: 'open', k: what === 'open' ? id === 'two-ink' ? 3 : 6 : 2 }]; };
+const cv = async (S, w, h, x, y, t) => { S = await ready({ ...BASE, info: 0, logo: 0, loop: 3, ...S }); const c = document.createElement('canvas'); c.width = w; c.height = h; c.style.cssText = `position:absolute;left:${x}px;top:${y}px`; document.body.append(c); draw(c.getContext('2d'), w, h, t, S); };
+await document.fonts.ready; const g = q.get('g');
+if (g) { const n = +q.get('n'), a = +q.get('from'), b = +q.get('to'); for (let i = a; i < b; i++) await cv({ size: 'post', ...G[g] }, 600, 750, ((i - a) % 6) * 600, Math.floor((i - a) / 6) * 750, i / n * 3); } else { const [w, h, S] = STILL(q.get('i')); await cv(S, w, h, 0, 0, +q.get('t') || 1.3); }
+document.documentElement.classList.add('ready');
+</script>

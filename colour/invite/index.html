@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>The invitation · Colour thrill · Thrill City 2027 (internal preview)</title>
+<meta property="og:type" content="website"><meta property="og:title" content="Thrill City 2027 · The invitation"><meta property="og:description" content="A ticket in 3D with your name on it. Open the envelope, turn it over, send it."><meta property="og:url" content="https://n333k0.github.io/thrill-city/colour/invite/"><meta property="og:image" content="https://n333k0.github.io/thrill-city/home/og/colour-invite.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="An envelope, and a ticket with your name on it. In all eleven identities.">
+<link rel="icon" href="data:,"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../colour.css?r=9">
+<link rel="stylesheet" href="invite.css?r=1">
+</head>
+<body>
+<main class="inv">
+<section class="panel" aria-label="The invitation">
+<h1 class="ct" data-t="You’re|invited"></h1>
+<p class="in">Put a name on it and send it. Drag the ticket to catch the light.</p>
+<form><label for="name">Whose ticket is it?</label><input id="name" type="text" maxlength="14" autocomplete="off" placeholder="Your name" enterkeyhint="done"></form>
+<div class="two"><button class="btn solid" id="turn" type="button">Open it</button><button class="btn solid" id="send" type="button">Send it</button><button class="btn" id="save" type="button">Save as a Story</button><button class="btn" id="seal" type="button">Seal it again</button></div>
+<div class="who" role="group" aria-label="Identity"></div>
+<p id="say" role="status">Preview. This is not a real ticket.</p>
+<a class="btn" id="see" href="../">Get a ticket</a>
+</section>
+<section class="stage" aria-label="The ticket"><canvas id="ticket" tabindex="0" role="img"></canvas></section>
+</main>
+<footer><p>Internal preview. Nothing is sold or saved here. The date, venue and prices are to be confirmed.</p></footer>
+<script type="module" src="invite-page.js?r=1"></script>
+<script type="module" src="../../brand/nav.js?r=23"></script>
+</body>
+</html>

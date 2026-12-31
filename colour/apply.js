@@ -1,7 +1,8 @@
 // The ticket and the sign-up of Acid, Chrome and Headliners. body data-id and data-page say which one this is.
-import { play, poke, draw, ready, PALETTES, on } from './engine.js?r=6';
-import { PLATES, METAL, ARTISTS } from './ids.js?r=5';
-import './tickets.js?r=4';
+import { play, poke, draw, ready, PALETTES, on } from './engine.js?r=7';
+import { PLATES, METAL, ARTISTS } from './ids.js?r=6';
+import './tickets.js?r=5';
+import { after } from './after.js?r=1';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)], { id, page } = document.body.dataset, pal = { acid: 'acid', chrome: 'chrome', headliners: 'live' }[id];
 const base = { pal, info: 0, logo: 0, loop: 5 }, hit = (e) => { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); poke(); }, press = (L, b) => L.forEach((x) => x.setAttribute('aria-pressed', x === b)), say = (t) => ($('[role=status]').textContent = t);
 /** drag to turn a charm: it follows the finger, keeps some speed, then goes back to its own rhythm */
@@ -24,6 +25,6 @@ if (page === 'ticket') { let no = 412, kind = 'First wave', L = []; const nm = (
   if (id === 'acid') { const o = play($('#t'), { ...base, comp: 'acid', words: ['First', 'in line'], turn: 0, seed: 2, follow: 1, solo: 1, size: innerWidth > 860 ? 'screen' : 'post' }); done = () => { o.S.words = ['You are', 'in']; o.S.turn = 1; document.body.style.setProperty('--bg', '#5a3dff'); document.documentElement.style.background = '#5a3dff'; $('.foot').style.color = '#dcff1c'; hit($('#t')); }; }
   if (id === 'chrome') { const o = play($('#t'), { ...base, comp: 'charm', pic: METAL[0], pair: 0, seed: 0 }), title = play($('.px canvas'), { ...base, comp: 'px', words: ['You are early'], wd: 2.6 }), kick = turn($('#t'), o); if (innerWidth < 860) title.S.words = ['You are', 'early']; let first = 1; charms(0, (n, ink, fg) => { title.S.ink = fg; change(o, n); if (!first) { hit($('#t')); kick(); } first = 0; }); done = () => { title.S.words = ['You are in']; kick(); hit($('#t')); }; }
   if (id === 'headliners') { let i = 2; const o = play($('#t'), { ...base, comp: 'live-solo', pic: ARTISTS[2], seed: 2, loop: 4 }), w = play($('#c'), { ...base, comp: 'live-say', words: ['See who', 'plays', 'first'], seed: 2, loop: 4 }); const next = () => { i = (i + 1) % 4; o.S.pic = ARTISTS[i]; o.S.seed = w.S.seed = i; hit($('#t')); }; $('#t').onclick = next; if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]t=/.test(location.search)) setInterval(() => { if (!document.hidden) next(); }, 2600); done = () => { w.S.words = ['You', 'are', 'in']; next(); }; }
-  $('form').onsubmit = (e) => { e.preventDefault(); const i = $('#e'); if (!/^\S+@\S+\.\S+$/.test(i.value)) { say('Check the email and try again.'); return i.focus(); } done(); $('form').outerHTML = `<div class="done" role="status"><b>You are on the list</b><button class="go" type="button" id="sh">Send it to a friend</button><span class="nt">Preview. Nothing was saved or sent.</span></div>`; $('#sh').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Thrill City', url: location.href }); else { await navigator.clipboard.writeText(location.href); $('#sh').textContent = 'Link copied'; } } catch {} }; };
+  $('form').onsubmit = (e) => { e.preventDefault(); const i = $('#e'); if (!/^\S+@\S+\.\S+$/.test(i.value)) { say('Check the email and try again.'); return i.focus(); } done(); after(id); };
 }
 document.documentElement.classList.add('ready');

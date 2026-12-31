@@ -4,3 +4,5 @@ Mockup scenes. Each one is built in Blender from code and saved as grey layers, 
 2. `crowd.py` cuts the people out of our own picture `pictures/all/tnt-stage-blue.jpg`.
 3. `pack.py <folder> ../../img/mk/<name>.webp <w> <h> <columns> <layers…>` puts the layers in one picture.
 4. The quad goes in `SCENES` in `colour/mock.js`; `colour/place.js` puts the live piece on the screen.
+
+The shirts and the cap come from the same grey layers. `live.py` renders them turning, `colour/wear.js` puts the art on the cloth and the ground behind, and `colour/src/film.mjs` films them. The films live in the thrill-city-logo-films repository, in `wear/`.
